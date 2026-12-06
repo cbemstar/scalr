@@ -9,7 +9,7 @@ import type { DetailHeroContent } from "@/content/v3/ai-consulting"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
-import { TrendUpIcon } from "../icons"
+import { Eyebrow } from "../eyebrow"
 
 export function DetailHero({ content, id = "lx-page-title" }: { content: DetailHeroContent; id?: string }) {
   return (
@@ -19,10 +19,7 @@ export function DetailHero({ content, id = "lx-page-title" }: { content: DetailH
     >
       <div className="lx-appear flex flex-col gap-10 min-[1200px]:gap-[60px]">
         <div className="flex flex-col items-start gap-7 min-[1200px]:gap-8">
-          <p className="flex items-center gap-2 rounded-lx-pill bg-lx-surface px-3 py-1.5 text-[16px] leading-[1.4] font-medium text-lx-accent shadow-[var(--lx-shadow-tag)] min-[1200px]:text-[18px]">
-            <span>{content.tag}</span>
-            <TrendUpIcon size={24} />
-          </p>
+          <Eyebrow>{content.tag}</Eyebrow>
           <h1 id={id} className="lx-display max-w-[1200px] text-lx-text">
             {content.title}
           </h1>

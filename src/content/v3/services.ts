@@ -15,15 +15,16 @@ export type Service = {
   thumbnails: ImageAsset[]
   /** Optional deeper link (e.g. the AI consulting page). */
   link?: Link
-  /** Thumbnails are Luxina template images. */
+  /** Set when the thumbnails are template placeholders rather than Scalr imagery. */
   placeholder?: boolean
 }
 
-const thumb = (n: number, ext: "jpg" | "png", width: number, height: number): ImageAsset => ({
-  src: `/v3/services-thumb-${n}.${ext}`,
-  alt: "",
-  width,
-  height,
+/** Service thumbnails: Scalr UI screens on Craftwork's free device mockups (public/v3/brand). */
+const thumb = (file: string, alt: string): ImageAsset => ({
+  src: `/v3/brand/${file}.jpg`,
+  alt,
+  width: 600,
+  height: 400,
 })
 
 export const services: Service[] = [
@@ -34,9 +35,11 @@ export const services: Service[] = [
       "We map where your team’s time goes, then put AI to work inside the tools you already use. An AI audit first, then automations in Zapier, Make or n8n, custom assistants (Claude projects with MCP connectors to your email, files and CRM), team training and ongoing support — with a person checking anything that matters.",
     tags: ["AI audit", "Automation", "Custom assistants", "Team training"],
     link: { label: "Learn about AI consulting", href: v3Routes.aiConsulting },
-    // TODO: replace with real Scalr imagery (Luxina template thumbnails).
-    placeholder: true,
-    thumbnails: [thumb(1, "png", 1200, 673), thumb(2, "jpg", 1200, 673), thumb(3, "jpg", 1199, 767)],
+    thumbnails: [
+      thumb("thumb-ai-1", "Laptop showing an AI assistant connected to Gmail, Drive and HubSpot"),
+      thumb("thumb-ai-2", "Phone showing an AI assistant drafting a quote reply"),
+      thumb("thumb-ai-3", "Phone showing an enquiry automation with a human approval step"),
+    ],
   },
   {
     id: "webflow",
@@ -44,8 +47,11 @@ export const services: Service[] = [
     summary:
       "Fast, well-structured Webflow sites designed around how your customers decide — clear pages, quick load times and enquiry forms that land in the right inbox. Built so your team can update content without calling us, with SEO basics set up from day one.",
     tags: ["Webflow builds", "Redesigns", "CMS setup", "Technical SEO"],
-    placeholder: true,
-    thumbnails: [thumb(7, "jpg", 1200, 680), thumb(8, "jpg", 1200, 673), thumb(9, "jpg", 1200, 904)],
+    thumbnails: [
+      thumb("thumb-webflow-1", "Laptop showing a small business website homepage"),
+      thumb("thumb-webflow-2", "Phone showing the same website on mobile"),
+      thumb("thumb-webflow-3", "Close-up of a website hero with a book-a-visit button"),
+    ],
   },
   {
     id: "google-ads",
@@ -53,8 +59,11 @@ export const services: Service[] = [
     summary:
       "Search campaigns built around the people already looking for what you do. We set up conversion tracking first, write ads and landing pages that match, then review spend and search terms every month and explain what changed in plain English.",
     tags: ["Search campaigns", "Conversion tracking", "Landing pages", "Monthly reviews"],
-    placeholder: true,
-    thumbnails: [thumb(4, "jpg", 1200, 834), thumb(5, "jpg", 1200, 904), thumb(6, "jpg", 1199, 762)],
+    thumbnails: [
+      thumb("thumb-ads-1", "Laptop showing a search campaign report"),
+      thumb("thumb-ads-2", "Phone showing search ads clicks and enquiries"),
+      thumb("thumb-ads-3", "Close-up of enquiries per week and top search terms"),
+    ],
   },
   {
     id: "email",
@@ -62,8 +71,11 @@ export const services: Service[] = [
     summary:
       "Branded email templates that look right in every inbox, plus the flows that do the follow-up for you — welcome series, enquiry nurture and re-booking reminders in Klaviyo, Mailchimp or HubSpot.",
     tags: ["Email templates", "Automated flows", "Klaviyo", "List setup"],
-    placeholder: true,
-    thumbnails: [thumb(10, "jpg", 1200, 904), thumb(11, "jpg", 1200, 904), thumb(12, "jpg", 1200, 673)],
+    thumbnails: [
+      thumb("thumb-email-1", "Laptop showing a booking email template in an email builder"),
+      thumb("thumb-email-2", "Phone showing a booking-confirmation email"),
+      thumb("thumb-email-3", "Close-up of a branded email with an add-to-calendar button"),
+    ],
   },
 ]
 

@@ -70,9 +70,13 @@ export const aiHero: DetailHeroContent = {
     { label: "How we work", value: "Audit first, then a monthly retainer" },
     { label: "Tools", value: "Claude, ChatGPT, Copilot, Zapier, Make, n8n" },
   ],
-  // TODO: replace with a real photo of an audit workshop (Luxina template image).
-  image: { src: "/v3/contactpage-studio.png", alt: "", width: 1200, height: 673 },
-  imagePlaceholder: true,
+  image: {
+    src: "/v3/brand/laptop-ai-audit.jpg",
+    alt: "Laptop showing an AI opportunity map that ranks a business’s repetitive tasks by impact, effort and risk",
+    width: 2000,
+    height: 1200,
+  },
+  imagePlaceholder: false,
 }
 
 /* ─── The problem ─── */
@@ -379,9 +383,13 @@ export const aiLocal = {
   areasLabel: "Areas served",
   areas: ["Christchurch", "Selwyn", "Waimakariri", "Wider Canterbury", "New Zealand by video"],
   button: primaryCta,
-  // TODO: replace with a real photo of Karan on-site (Luxina template image, also on the home page).
-  image: { src: "/v3/about-banner-1.jpg", alt: "", width: 1988, height: 1326 } satisfies ImageAsset,
-  imagePlaceholder: true,
+  image: {
+    src: "/v3/brand/banner-navy-week.jpg",
+    alt: "Phone on a navy pedestal showing a weekly summary with an on-site team training session in Christchurch",
+    width: 2000,
+    height: 1200,
+  } satisfies ImageAsset,
+  imagePlaceholder: false,
 } as const
 
 /* ─── FAQ ─── */

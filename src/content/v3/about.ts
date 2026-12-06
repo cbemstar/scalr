@@ -27,21 +27,20 @@ export const aboutMeta = {
 export const aboutHero = {
   title: "Practical AI, built by someone who’s run the marketing",
   image: {
-    // TODO: replace with a real photo of Karan / Scalr at work (Luxina template image).
-    src: "/v3/aboutpage-hero.png",
-    alt: "",
-    width: 1200,
-    height: 840,
+    src: "/v3/brand/banner-navy-assistant.jpg",
+    alt: "Phone on a navy pedestal showing an AI assistant drafting a customer reply for a person to review",
+    width: 2133,
+    height: 1200,
   } satisfies ImageAsset,
-  imagePlaceholder: true,
+  imagePlaceholder: false,
   video: {
     caption: "A two-minute look at how an AI audit works",
     // TODO: record the walkthrough video and link/embed it here. Until then this is a still poster.
     poster: {
-      src: "/v3/aboutpage-hero-video-thumb.webp",
-      alt: "Video poster: walkthrough coming soon",
-      width: 640,
-      height: 480,
+      src: "/v3/brand/poster-ai-audit.jpg",
+      alt: "Video poster: an AI opportunity map ranking tasks by impact, effort and risk",
+      width: 960,
+      height: 544,
     } satisfies ImageAsset,
     status: "Video coming soon",
     placeholder: true,
@@ -53,13 +52,12 @@ export const aboutIntro = {
   lead: "Scalr is me, Karan — 6+ years in digital marketing, and tired of watching small teams lose hours to admin that AI could handle. I find the work worth automating and set it up in the tools you already use, then build the sites, ads and email that bring in enquiries. On-site across Canterbury, remote across NZ.",
   button: primaryCta,
   image: {
-    // TODO: replace with a real portrait of Karan (Luxina template image).
-    src: "/v3/aboutpage-intro-sticky.jpg",
-    alt: "",
-    width: 800,
+    src: "/v3/brand/phone-week.jpg",
+    alt: "Phone showing a weekly summary: inbox triaged, quotes drafted for review and an on-site team training session",
+    width: 900,
     height: 1200,
   } satisfies ImageAsset,
-  imagePlaceholder: true,
+  imagePlaceholder: false,
 } as const
 
 export const aboutStats = {
@@ -116,13 +114,12 @@ export const aboutTeam = {
       name: siteConfig.founder.name,
       role: "Founder & consultant",
       image: {
-        // TODO: replace with a real portrait of Karan (Luxina template image).
-        src: "/v3/aboutpage-team-2.jpg",
-        alt: "",
-        width: 800,
-        height: 1200,
+        src: "/v3/brand/karan.jpg",
+        alt: "Karan, founder of Scalr",
+        width: 460,
+        height: 460,
       },
-      placeholder: true,
+      placeholder: false,
     },
     {
       kind: "note",

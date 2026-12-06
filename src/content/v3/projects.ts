@@ -19,31 +19,30 @@ const project = (
   slug: string,
   name: string,
   category: string,
-  file: string,
-  height: number,
   alt: string
 ): Project => ({
   slug,
   name,
   category,
   href: `${v3Routes.projects}/${slug}`,
-  image: { src: `/v3/${file}`, alt, width: 1200, height },
+  // Neutral sample-site screen on Craftwork's free MacBook Air mockup (still a placeholder).
+  image: { src: `/v3/brand/project-${slug}.jpg`, alt, width: 1600, height: 1000 },
   placeholder: true,
 })
 
 export const projects: Project[] = [
   // TODO: replace with real Scalr project
-  project("driplo", "Driplo", "Brand Refresh", "projects-driplo.jpg", 800, "Matte black turntable on a pale shelf"),
+  project("driplo", "Driplo", "Brand Refresh", "Laptop showing a sample coffee roaster website"),
   // TODO: replace with real Scalr project
-  project("nestrow", "Nestrow", "Brand Strategy", "projects-nestrow.jpg", 908, "Red angular sculpture against a blue sky"),
+  project("nestrow", "Nestrow", "Brand Strategy", "Laptop showing a sample property management website"),
   // TODO: replace with real Scalr project
-  project("solaro", "Solaro", "Packaging Design", "projects-solaro.jpg", 904, "Rust-orange padded armchair on a steel frame"),
+  project("solaro", "Solaro", "Packaging Design", "Laptop showing a sample solar lantern shop website"),
   // TODO: replace with real Scalr project
-  project("velina", "Velina", "Logo Design", "projects-velina.jpg", 904, "Looking up at a coral and blue apartment tower"),
+  project("velina", "Velina", "Logo Design", "Laptop showing a sample architecture studio website"),
   // TODO: replace with real Scalr project (shown on /v3/projects only)
-  project("arcwell", "Arcwell", "Full Branding", "projectspage-arcwell.jpg", 904, "Arcwell brand identity project"),
+  project("arcwell", "Arcwell", "Full Branding", "Laptop showing a sample physiotherapy clinic website"),
   // TODO: replace with real Scalr project (shown on /v3/projects only)
-  project("fynn-folk", "Fynn & Folk", "Visual Identity", "projectspage-fynn-folk.jpg", 800, "Fynn & Folk visual identity project"),
+  project("fynn-folk", "Fynn & Folk", "Visual Identity", "Laptop showing a sample homeware store website"),
 ]
 
 /** The four projects featured on the home page grid. */
@@ -72,9 +71,9 @@ export type ProjectDetail = {
 }
 
 const gallery: ProjectDetail["gallery"] = [
-  { src: "/v3/driplo-gallery-1.jpg", alt: "Laptop and phone floating above an orange surface", width: 1200, height: 673 },
-  { src: "/v3/driplo-gallery-2.jpg", alt: "Blank picture frame leaning on a beige sofa", width: 1200, height: 686 },
-  { src: "/v3/driplo-gallery-3.jpg", alt: "Phone resting on tan leather and a rust-coloured throw", width: 1200, height: 686 },
+  { src: "/v3/brand/gallery-phone-site.jpg", alt: "Phone showing a sample small business website on mobile", width: 1600, height: 1140 },
+  { src: "/v3/brand/gallery-site-detail.jpg", alt: "Close-up of a sample website hero on a laptop", width: 1600, height: 1140 },
+  { src: "/v3/brand/gallery-laptop-site.jpg", alt: "Laptop showing a sample small business website homepage", width: 2000, height: 1200 },
 ]
 
 /**

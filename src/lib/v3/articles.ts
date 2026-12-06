@@ -238,7 +238,7 @@ export function toArticleCard(a: MarkdownArticle): Article {
     date: a.date,
     href: a.href,
     // Cards render the image with `fill`; width/height are nominal (only used as hints).
-    image: { src: a.cover, alt: a.coverAlt, width: 1200, height: 800 },
+    image: { src: a.cover, alt: a.coverAlt, width: 1800, height: 1200 },
     placeholder: a.placeholder,
   }
 }

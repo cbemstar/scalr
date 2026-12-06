@@ -17,7 +17,7 @@ import { hero } from "@/content/v3/home"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
-import { TrendUpIcon } from "../icons"
+import { Eyebrow } from "../eyebrow"
 import { lxTransition, useIsDesktop, useLxReducedMotion } from "../motion"
 
 const FADE_DISTANCE = 805
@@ -55,10 +55,7 @@ export function Hero() {
       >
         <div className="lx-appear flex flex-col items-center gap-10">
           <div className="flex flex-col items-center gap-7 text-center min-[1200px]:gap-8">
-            <p className="flex items-center gap-2 rounded-lx-pill bg-lx-surface px-3 py-1.5 text-[16px] leading-[1.4] font-medium text-lx-accent shadow-[var(--lx-shadow-tag)] min-[1200px]:text-[18px]">
-              <span>{hero.tag}</span>
-              <TrendUpIcon size={24} />
-            </p>
+            <Eyebrow>{hero.tag}</Eyebrow>
             <div className="flex flex-col items-center gap-4 min-[1200px]:gap-5">
               <h1 id="lx-hero-title" className="lx-display max-w-[1200px] text-lx-text">
                 {hero.title}

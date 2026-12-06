@@ -43,9 +43,13 @@ export const webHero: DetailHeroContent = {
     { label: "Built for", value: "Enquiries, bookings and calls" },
     { label: "Pricing", value: "Fixed quote after a free call" },
   ],
-  // TODO: replace with real Scalr imagery (Luxina template image).
-  image: { src: "/v3/aboutpage-hero.png", alt: "", width: 1200, height: 840 },
-  imagePlaceholder: true,
+  image: {
+    src: "/v3/brand/laptop-webflow-site.jpg",
+    alt: "Laptop showing a Christchurch small business website with a book-a-visit button",
+    width: 2000,
+    height: 1200,
+  },
+  imagePlaceholder: false,
 }
 
 export type ReasonCard = { id: string; title: string; body: string }

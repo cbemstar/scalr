@@ -11,8 +11,8 @@ secondaryKeywords:
   - claude ai for business
   - anthropic claude
   - claude for small business
-cover: /v3/articles-featured-cohesive-identity.jpg
-coverAlt: "An orange ball resting on a pale block in a softly lit green and pink room"
+cover: /v3/brand/article-ai-assistant.jpg
+coverAlt: "Phone on a navy pedestal showing an AI assistant drafting a quote reply from a price list"
 faq:
   - q: "Is Claude safe to use for business in New Zealand?"
     a: "It can be, if you choose the right plan and settings. On Anthropic's commercial plans (Team, Enterprise and the API) your inputs aren't used to train models by default. On personal plans you control a model-training setting yourself. Either way the Privacy Act 2020 applies, so keep customer personal information out unless you have a proper basis, and check outputs before they go to customers."

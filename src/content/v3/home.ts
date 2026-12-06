@@ -38,21 +38,21 @@ export const hero = {
   secondary: { label: "Explore services", href: "#services", variant: "secondary" } satisfies ButtonLink,
   /**
    * Three image columns (desktop). Phone/tablet show only the first image of column 1.
-   * TODO: replace with real Scalr photography — these are Luxina template images.
+   * Scalr UI screens (one per service) on Craftwork's free “Clay Free Mockup” iPhone scene.
    */
-  placeholder: true,
+  placeholder: false,
   columns: [
     [
-      { src: "/v3/hero-col1-1.jpg", alt: "", width: 800, height: 1200 },
-      { src: "/v3/hero-col1-2.jpg", alt: "", width: 904, height: 1200 },
+      { src: "/v3/brand/phone-ai-assistant.jpg", alt: "Phone showing an AI assistant drafting a quote reply for a customer, ready for review", width: 900, height: 1200 },
+      { src: "/v3/brand/phone-automation.jpg", alt: "Phone showing an automation that turns a website enquiry into a reply draft", width: 900, height: 1200 },
     ],
     [
-      { src: "/v3/hero-col2-1.jpg", alt: "", width: 904, height: 1200 },
-      { src: "/v3/hero-col2-2.jpg", alt: "", width: 800, height: 1200 },
+      { src: "/v3/brand/phone-webflow-site.jpg", alt: "Phone showing a small business website with a book-a-visit button", width: 900, height: 1200 },
+      { src: "/v3/brand/phone-google-ads.jpg", alt: "Phone showing a search ads report with clicks, enquiries and top search terms", width: 900, height: 1200 },
     ],
     [
-      { src: "/v3/hero-col3-1.jpg", alt: "", width: 904, height: 1200 },
-      { src: "/v3/hero-col3-2.jpg", alt: "", width: 800, height: 1200 },
+      { src: "/v3/brand/phone-email.jpg", alt: "Phone showing a branded booking-confirmation email", width: 900, height: 1200 },
+      { src: "/v3/brand/phone-week.jpg", alt: "Phone showing a weekly summary of tasks handled by automations", width: 900, height: 1200 },
     ],
   ] satisfies ImageAsset[][],
 } as const
@@ -81,13 +81,12 @@ export const aboutBanner = {
     "Big-business systems for small businesses, minus the jargon",
   button: { label: "About Scalr", href: v3Routes.about, variant: "secondary" } satisfies ButtonLink,
   image: {
-    src: "/v3/about-banner-1.jpg",
-    // TODO: replace with a real photo of Scalr at work (Luxina template image).
-    alt: "",
-    width: 1988,
-    height: 1326,
+    src: "/v3/brand/banner-navy-automation.jpg",
+    alt: "Phone on a navy pedestal showing an enquiry automation: website form, AI summary, CRM and a reply waiting for approval",
+    width: 2000,
+    height: 1200,
   } satisfies ImageAsset,
-  imagePlaceholder: true,
+  imagePlaceholder: false,
   statsLabel: "AI and small business in numbers",
   stats: [
     {
