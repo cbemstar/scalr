@@ -34,14 +34,15 @@ export function Hero() {
     on.set(enabled ? 1 : 0)
   }, [enabled, on])
 
-  const contentY = useTransform(() => (on.get() ? smooth.get() * 0.5 : 0))
-  const contentScale = useTransform(() =>
-    on.get() ? 1 - 0.5 * Math.min(smooth.get() / FADE_DISTANCE, 1) : 1
-  )
-  const contentOpacity = useTransform(() =>
-    on.get() ? 1 - Math.min(smooth.get() / FADE_DISTANCE, 1) : 1
-  )
-  const column2Y = useTransform(() => (on.get() ? smooth.get() * -0.1 : 0))
+  // useTransform(fn) tracks the motion values read on its first run, so read both every time.
+  const progress = useTransform(() => {
+    const y = smooth.get()
+    return on.get() ? y : 0
+  })
+  const contentY = useTransform(progress, (y) => y * 0.5)
+  const contentScale = useTransform(progress, [0, FADE_DISTANCE], [1, 0.5])
+  const contentOpacity = useTransform(progress, [0, FADE_DISTANCE], [1, 0])
+  const column2Y = useTransform(progress, (y) => y * -0.1)
 
   return (
     <section
