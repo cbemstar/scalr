@@ -45,7 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getPublishedArticle(slug)
   if (article) {
     return {
-      title: { absolute: `${article.title} | Scalr` },
+      // Keep the <title> within ~60 characters: add the brand only when it fits.
+      title: { absolute: article.title.length <= 52 ? `${article.title} | Scalr` : article.title },
       description: article.description,
       keywords: [article.targetKeyword, ...article.secondaryKeywords],
       authors: [{ name: article.author }],

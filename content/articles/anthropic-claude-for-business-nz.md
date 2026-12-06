@@ -44,7 +44,7 @@ Anthropic offers personal plans (Free, Pro and higher-usage tiers) and business 
 
 The most important difference for a business isn't features; it's which **terms** your data falls under.
 
-- **Personal plans (Free, Pro and similar)** come under Anthropic's consumer terms. Since late 2025, [users choose whether their chats can be used to improve Anthropic's models](https://www.anthropic.com/news/updates-to-our-consumer-terms), and can change that in their privacy settings at any time.
+- **Personal plans (Free, Pro and similar)** come under Anthropic's consumer terms. Since August 2025, [users choose whether their chats can be used to improve Anthropic's models](https://www.anthropic.com/news/updates-to-our-consumer-terms), and can change that in their privacy settings at any time.
 - **Business plans (Team, Enterprise) and the API** come under Anthropic's commercial terms. Anthropic states that [by default it will not use inputs or outputs from its commercial products to train its models](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training).
 
 A sensible rule of thumb: if staff are putting business or customer information into Claude, use a business plan so the business controls the accounts and the data terms. A personal plan is fine for one person testing ideas with non-sensitive material, as long as they have checked their privacy setting.
