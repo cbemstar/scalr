@@ -1,0 +1,33 @@
+/**
+ * /v4 — Scalr home in the STORCK layout. Sections follow STORCK's order (spec §a, Home);
+ * the shared contact block and footer come from the v4 layout.
+ */
+import { About } from "@/components/v4/home/about"
+import { Blog } from "@/components/v4/home/blog"
+import { Engage } from "@/components/v4/home/engage"
+import { Faq } from "@/components/v4/home/faq"
+import { Hero } from "@/components/v4/home/hero"
+import { HowItWorks } from "@/components/v4/home/how-it-works"
+import { Services } from "@/components/v4/home/services"
+import { Team } from "@/components/v4/home/team"
+import { Testimonials } from "@/components/v4/home/testimonials"
+import { Tools } from "@/components/v4/home/tools"
+import { Work } from "@/components/v4/home/work"
+
+export default function V4HomePage() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <Tools />
+      <Work />
+      <Services />
+      <Testimonials />
+      <HowItWorks />
+      <Engage />
+      <Team />
+      <Blog />
+      <Faq />
+    </>
+  )
+}

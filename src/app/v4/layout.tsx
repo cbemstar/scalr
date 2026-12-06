@@ -1,0 +1,81 @@
+import type { Metadata } from "next"
+import { Covered_By_Your_Grace, DM_Mono, Plus_Jakarta_Sans } from "next/font/google"
+
+import { ContactBlock } from "@/components/v4/contact-block"
+import { Footer } from "@/components/v4/footer"
+import { Header } from "@/components/v4/header"
+import { MenuProvider } from "@/components/v4/menu"
+import { MotionProvider } from "@/components/v4/motion-provider"
+import { PRELOADER_SCRIPT, Preloader } from "@/components/v4/preloader"
+import { cn } from "@/lib/utils"
+import "./v4.css"
+
+/** STORCK type: Plus Jakarta Sans (UI + headings), DM Mono (labels), Covered By Your Grace (hand). */
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+})
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+})
+const coveredBy = Covered_By_Your_Grace({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-covered-by",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  title: "Practical AI, Webflow & Google Ads for NZ small businesses",
+  description:
+    "Scalr is a founder-led studio in Christchurch. We put AI to work in the tools you already use, then build the websites, ads and email that bring in work.",
+  // Preview of a redesign: keep it out of search.
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/" },
+}
+
+/**
+ * Without JavaScript: reveal/parallax start states and collapsed accordion panels would stay
+ * hidden — this forces them visible. (<noscript> is inert when scripting is on.)
+ */
+const NO_JS_CSS =
+  ".storck [data-sk-reveal],.storck [data-sk-parallax]{opacity:1!important;transform:none!important}.storck [data-sk-collapsible]{height:auto!important;opacity:1!important;visibility:visible!important}.storck [data-sk-draw]{stroke-dasharray:none!important}"
+
+export default function V4Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className={cn(
+        "storck relative flex min-h-dvh flex-col overflow-x-clip font-sk-sans",
+        plusJakarta.variable,
+        dmMono.variable,
+        coveredBy.variable
+      )}
+    >
+      {/* Pre-paint: decide whether the preloader plays (first visit this session, motion OK). */}
+      <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
+      <noscript dangerouslySetInnerHTML={{ __html: `<style>${NO_JS_CSS}</style>` }} />
+      <a
+        href="#main"
+        className="sk-label sr-only z-[80] rounded-sk-button bg-sk-ink px-4 py-4 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+      <MotionProvider>
+        <MenuProvider>
+          <Preloader />
+          <Header />
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <ContactBlock />
+          <Footer />
+        </MenuProvider>
+      </MotionProvider>
+    </div>
+  )
+}
