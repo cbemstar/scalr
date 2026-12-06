@@ -27,9 +27,9 @@ export default function ProjectsPage() {
       <section aria-labelledby="lx-projects-title" className="lx-container">
         {allPlaceholders ? <p className="sr-only">{projectsPage.placeholderNote}</p> : null}
         <ul className="grid grid-cols-1 gap-3 min-[1200px]:grid-cols-2">
-          {projectsInPageOrder.map((project) => (
+          {projectsInPageOrder.map((project, i) => (
             <li key={project.slug}>
-              <ProjectCard project={project} headingLevel="h2" />
+              <ProjectCard project={project} headingLevel="h2" preload={i < 2} />
             </li>
           ))}
         </ul>

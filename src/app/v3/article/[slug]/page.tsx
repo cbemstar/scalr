@@ -17,6 +17,7 @@ import { siteConfig } from "@/config/site"
 import {
   articles,
   formatArticleDate,
+  realArticles,
   templateArticleBody,
   templateArticles,
   type Article,
@@ -145,12 +146,15 @@ function JsonLd({ data }: { data: object }) {
   )
 }
 
-/** Two other cards for "Read more": the ones after this article in list order (wrapping). */
+/**
+ * Two other cards for "Read more": real articles first (the ones after this one, wrapping),
+ * then template placeholders only if there aren't enough real ones.
+ */
 function readMore(slug: string): Article[] {
-  const pool = articles.some((a) => a.slug === slug) ? articles : [...articles, ...templateArticles]
-  const i = pool.findIndex((a) => a.slug === slug)
-  const others = [...pool.slice(i + 1), ...pool.slice(0, Math.max(i, 0))].filter((a) => a.slug !== slug)
-  return others.slice(0, 2)
+  const i = realArticles.findIndex((a) => a.slug === slug)
+  const real = i >= 0 ? [...realArticles.slice(i + 1), ...realArticles.slice(0, i)] : realArticles
+  const rest = articles.filter((a) => a.placeholder && a.slug !== slug)
+  return [...real, ...rest].filter((a) => a.slug !== slug).slice(0, 2)
 }
 
 type HeroData = { title: string; date: string; category: string; cover: string; coverAlt: string }

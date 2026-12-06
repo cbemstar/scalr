@@ -15,11 +15,14 @@ export function ProjectCard({
   sizes,
   className,
   headingLevel = "h3",
+  preload,
 }: {
   project: Project
   sizes?: string
   className?: string
   headingLevel?: "h2" | "h3"
+  /** Above-the-fold card: preload the image (LCP). */
+  preload?: boolean
 }) {
   const Heading = headingLevel
   return (
@@ -33,6 +36,7 @@ export function ProjectCard({
           src={project.image.src}
           alt={project.image.alt}
           fill
+          {...(preload ? { preload: true } : {})}
           sizes={sizes ?? "(min-width: 1200px) 674px, calc(100vw - 40px)"}
           className="lx-hover-image object-cover"
         />

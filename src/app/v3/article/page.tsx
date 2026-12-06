@@ -28,9 +28,9 @@ export default function ArticlesPage() {
       />
       <section aria-labelledby="lx-articles-title" className="lx-container">
         <ul className="grid grid-cols-1 gap-3 min-[1200px]:grid-cols-2">
-          {articles.map((article) => (
+          {articles.map((article, i) => (
             <li key={article.slug}>
-              <ArticleCard article={article} variant="feature" headingLevel="h2" />
+              <ArticleCard article={article} variant="feature" headingLevel="h2" preload={i < 2} />
             </li>
           ))}
         </ul>

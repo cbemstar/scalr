@@ -17,9 +17,11 @@ type Props = {
   sizes?: string
   className?: string
   headingLevel?: "h2" | "h3" | "h4"
+  /** Above-the-fold card: preload the image (LCP). */
+  preload?: boolean
 }
 
-export function ArticleCard({ article, variant = "feature", sizes, className, headingLevel = "h3" }: Props) {
+export function ArticleCard({ article, variant = "feature", sizes, className, headingLevel = "h3", preload }: Props) {
   const Heading = headingLevel
   if (variant === "text") {
     return (
@@ -59,6 +61,7 @@ export function ArticleCard({ article, variant = "feature", sizes, className, he
         src={article.image.src}
         alt={article.image.alt}
         fill
+        {...(preload ? { preload: true } : {})}
         sizes={sizes ?? "(min-width: 1200px) 674px, calc(100vw - 40px)"}
         className="lx-hover-image lx-hover-image--article object-cover"
       />

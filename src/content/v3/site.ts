@@ -67,7 +67,7 @@ export const v3Contact = {
 
 /** Closing CTA block at the top of the footer (all pages). */
 export const footerCta = {
-  heading: "Let’s find the hours AI can give back to your business.",
+  heading: "Let’s make your business easier to run and easier to find.",
   lead: "Book a free 30-minute call. We’ll look at where your week goes and show you what’s worth automating first.",
   primary: primaryCta,
   secondary: { label: "Email us", href: mailto, variant: "secondary" } satisfies ButtonLink,
@@ -84,6 +84,13 @@ export const footer = {
   },
   columns: [
     { title: "Navigation", links: menuLinks },
+    {
+      title: "Services",
+      links: [
+        { label: "AI consulting", href: v3Routes.aiConsulting },
+        { label: "Web design Christchurch", href: "/v3/web-design-christchurch" },
+      ] satisfies Link[] as Link[],
+    },
     { title: "Socials", links: socialLinks },
   ],
   copyright: `© ${siteConfig.name} ${new Date().getFullYear()}. All rights reserved.`,
