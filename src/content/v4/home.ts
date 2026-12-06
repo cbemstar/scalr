@@ -245,8 +245,6 @@ export const howItWorks = {
     title: "Monthly report",
     body: "Automations kept running as your apps change, with hours saved reported against the baseline.",
   },
-  /** Charts are illustrative shapes — they carry no data. */
-  chartNote: "Illustrative — not client data.",
 } as const
 
 /* ─── 8. Ways to work together (STORCK pricing — no prices) ── */

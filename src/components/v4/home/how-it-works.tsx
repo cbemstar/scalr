@@ -100,7 +100,6 @@ export function HowItWorks() {
           </StepCard>
         </Reveal>
       </div>
-      <p className="sk-small mt-4 text-sk-muted">{h.chartNote}</p>
     </section>
   )
 }
