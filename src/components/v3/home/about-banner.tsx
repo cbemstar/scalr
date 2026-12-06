@@ -7,6 +7,7 @@
 import Image from "next/image"
 
 import { aboutBanner } from "@/content/v3/home"
+import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
 import { StatCard } from "../stat-card"
@@ -48,7 +49,7 @@ export function AboutBanner() {
 
 function StatsGrid({ className }: { className?: string }) {
   return (
-    <ul aria-label={aboutBanner.statsLabel} className={`grid-cols-1 gap-3 min-[810px]:grid-cols-2 ${className ?? ""}`}>
+    <ul aria-label={aboutBanner.statsLabel} className={cn("grid-cols-1 gap-3 min-[600px]:grid-cols-2", className)}>
       {aboutBanner.stats.map((stat) => (
         <li key={stat.label} className="flex">
           <StatCard stat={stat} className="w-full" />
