@@ -82,6 +82,29 @@
   --color-color-neutral-100: var(----color-neutral-100);
   --color-color-dark: var(----color-dark);
   --color-color-primary: var(----color-primary);
+  /* Luxina (v3) — values are defined inside .luxina in src/app/v3/v3.css */
+  --color-lx-bg: var(--lx-bg);
+  --color-lx-surface: var(--lx-surface);
+  --color-lx-text: var(--lx-text);
+  --color-lx-muted: var(--lx-text-muted);
+  --color-lx-secondary: var(--lx-text-secondary);
+  --color-lx-line: var(--lx-line);
+  --color-lx-line-dark: var(--lx-line-dark);
+  --color-lx-accent: var(--lx-accent);
+  --color-lx-button: var(--lx-button);
+  --color-lx-ink: var(--lx-ink);
+  --color-lx-on-dark: var(--lx-on-dark);
+  --color-lx-overlay: var(--lx-overlay);
+  --color-lx-backdrop: var(--lx-backdrop);
+  --font-lx-sans: var(--lx-font-sans);
+  --radius-lx-pill: var(--lx-radius-pill);
+  --radius-lx-banner: var(--lx-radius-banner);
+  --radius-lx-card: var(--lx-radius-card);
+  --radius-lx-form: var(--lx-radius-form);
+  --radius-lx-panel: var(--lx-radius-panel);
+  --radius-lx-tile: var(--lx-radius-tile);
+  --radius-lx-field: var(--lx-radius-field);
+  --radius-lx-thumb: var(--lx-radius-thumb);
   @keyframes marquee {
   from {
     transform: translateX(0);

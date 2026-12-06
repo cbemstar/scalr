@@ -1,0 +1,383 @@
+/*
+ * Scalr v3 — "Luxina" design system (rebuilt from the Luxina Framer template by Qoim,
+ * used under a Craftwork Commercial licence).
+ *
+ * Every token lives under `.luxina`, so v1 and v2 are untouched. The palette is light-only:
+ * nothing here reads `.dark`, so the root layout's theme class can't change it.
+ * Tailwind utilities (`bg-lx-bg`, `text-lx-muted`, `rounded-lx-card`, `font-lx-sans` …) are
+ * mapped in globals.css `@theme inline` and resolve to these variables.
+ *
+ * Breakpoints (Framer's own): desktop ≥1200px, tablet 810–1199px, phone ≤809px.
+ * Tablet and phone share the type scale; only widths change.
+ *
+ * Contrast (WCAG 2.x, measured): text #050505 on #F6F6F8 18.6:1 · muted #6E6E86 on #F6F6F8 4.59:1,
+ * on #FFF 4.96:1 · accent #5174A4 on #FFF 4.79:1 (accent is only used on white or at ≥24px) ·
+ * #DBDBE2 on #050505 14.8:1 · white on button #344258 10.2:1. No colour needed darkening.
+ */
+
+.luxina {
+  /* ─── Colour ─────────────────────────────────────────────── */
+  --lx-bg: #f6f6f8;
+  --lx-surface: #ffffff;
+  --lx-text: #050505;
+  --lx-text-muted: #6e6e86;
+  --lx-text-secondary: #333239;
+  --lx-line: #dbdbe2;
+  --lx-line-dark: #333239;
+  --lx-accent: #5174a4;
+  --lx-button: #344258;
+  --lx-ink: #050505;
+  --lx-on-dark: #dbdbe2;
+  --lx-overlay: rgb(5 5 5 / 0.2);
+  --lx-backdrop: rgb(0 0 0 / 0.8);
+  --lx-image-fade: linear-gradient(179deg, rgb(5 5 5 / 0) 25%, #050505 100%);
+
+  /* ─── Type ───────────────────────────────────────────────── */
+  --lx-font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --lx-tracking-tight: -0.04em; /* display sizes */
+  --lx-tracking: -0.02em; /* body & UI */
+
+  /* ─── Radii ──────────────────────────────────────────────── */
+  --lx-radius-pill: 100px;
+  --lx-radius-banner: 20px; /* 40px on desktop (below) */
+  --lx-radius-card: 16px; /* 24px on desktop */
+  --lx-radius-form: 20px;
+  --lx-radius-panel: 16px;
+  --lx-radius-tile: 12px;
+  --lx-radius-field: 10px;
+  --lx-radius-thumb: 8px;
+
+  /* ─── Elevation ──────────────────────────────────────────── */
+  --lx-shadow-button:
+    0.565px 0.565px 0.799px -0.333px rgb(0 0 0 / 0.1),
+    1.445px 1.445px 2.044px -0.667px rgb(0 0 0 / 0.1),
+    2.897px 2.897px 4.098px -1px rgb(0 0 0 / 0.11),
+    5.492px 5.492px 7.768px -1.333px rgb(0 0 0 / 0.11),
+    10.917px 10.917px 15.44px -1.667px rgb(0 0 0 / 0.12),
+    24px 24px 33.94px -2px rgb(0 0 0 / 0.15);
+  --lx-shadow-tag:
+    0 0.796px 0.796px -0.5px rgb(0 0 0 / 0.04),
+    0 2.415px 2.415px -1px rgb(0 0 0 / 0.04),
+    0 6.383px 6.383px -1.5px rgb(0 0 0 / 0.05),
+    0 20px 20px -2px rgb(0 0 0 / 0.06);
+
+  /* ─── Motion (mirrored in src/components/v3/motion.tsx) ───── */
+  --lx-ease: cubic-bezier(0.44, 0, 0.56, 1); /* Framer default tween */
+  --lx-ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* image hover settle */
+  --lx-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1); /* label roll, ~3% overshoot */
+  --lx-ease-spring-soft: cubic-bezier(0.3, 1.15, 0.6, 1); /* article arrow swap */
+  --lx-duration-appear: 0.6s;
+  --lx-duration-roll: 0.4s;
+  --lx-duration-image: 0.6s;
+  --lx-duration-arrow: 0.5s;
+  --lx-duration-fast: 0.25s;
+  --lx-appear-distance: 40px;
+
+  color-scheme: light;
+  background-color: var(--lx-bg);
+  color: var(--lx-text);
+  font-family: var(--lx-font-sans);
+  font-feature-settings: "liga", "clig", "calt";
+  letter-spacing: var(--lx-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1200px) {
+  .luxina {
+    --lx-radius-banner: 40px;
+    --lx-radius-card: 24px;
+  }
+}
+
+/* The page behind overscroll / short pages stays on the Luxina background, even in dark mode. */
+html:has(.luxina) {
+  background-color: #f6f6f8;
+}
+html:has(.luxina) body {
+  background-color: #f6f6f8;
+}
+
+.luxina :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+.luxina :is(p, li, blockquote, dd) {
+  text-wrap: pretty;
+}
+
+/* Visible keyboard focus everywhere; white on the dark services panel and image cards. */
+.luxina :focus-visible {
+  outline: 2px solid var(--lx-accent);
+  outline-offset: 3px;
+}
+.luxina .lx-on-dark :focus-visible,
+.luxina .lx-focus-light:focus-visible {
+  outline-color: #ffffff;
+}
+
+@layer components {
+  /* ─── Layout ───────────────────────────────────────────── */
+  .lx-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 1200px) {
+    .lx-container {
+      padding-inline: 40px;
+    }
+  }
+
+  /* ─── Type scale (phone/tablet first, desktop ≥1200) ───── */
+  .lx-display {
+    font-size: 48px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: var(--lx-tracking-tight);
+  }
+  .lx-cta {
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: var(--lx-tracking-tight);
+  }
+  .lx-h2 {
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: var(--lx-tracking-tight);
+  }
+  /* Long-form banner statement (Scalr copy is ~2× the template's) */
+  .lx-statement {
+    font-size: 30px;
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: var(--lx-tracking-tight);
+  }
+  .lx-h3 {
+    font-size: 20px;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: var(--lx-tracking);
+  }
+  .lx-menu-link {
+    font-size: 44px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: var(--lx-tracking-tight);
+  }
+  .lx-title-l {
+    font-size: 20px;
+    line-height: 1.1;
+    font-weight: 500;
+  }
+  .lx-title-m {
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 500;
+  }
+  .lx-lead {
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 400;
+  }
+  .lx-quote-l {
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .lx-quote-s {
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .lx-body {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .lx-button-text {
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .lx-small {
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 400;
+  }
+  .lx-stat {
+    font-size: 80px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: var(--lx-tracking-tight);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 1200px) {
+    .lx-display {
+      font-size: 100px;
+    }
+    .lx-cta {
+      font-size: 80px;
+    }
+    .lx-h2 {
+      font-size: 72px;
+    }
+    .lx-statement {
+      font-size: 52px;
+      line-height: 1.04;
+    }
+    .lx-h3 {
+      font-size: 40px;
+      font-weight: 600;
+    }
+    .lx-menu-link {
+      font-size: 64px;
+    }
+    .lx-title-l {
+      font-size: 24px;
+    }
+    .lx-title-m {
+      font-size: 20px;
+    }
+    .lx-lead {
+      font-size: 22px;
+    }
+    .lx-quote-l {
+      font-size: 22px;
+    }
+    .lx-quote-s {
+      line-height: 1.4;
+    }
+    .lx-body {
+      font-size: 18px;
+    }
+    .lx-button-text {
+      font-size: 16px;
+    }
+    .lx-small {
+      font-size: 15px;
+    }
+  }
+
+  /* ─── Label roll (buttons, Menu/Close, footer + menu links) ───
+   * The label is rendered twice in a one-line window; on hover both copies move up one line. */
+  .lx-roll {
+    display: block;
+    overflow: hidden;
+    height: 1.2em;
+    line-height: 1.2;
+  }
+  .lx-roll__track {
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--lx-duration-roll) var(--lx-ease-spring);
+  }
+  .lx-roll__track > span {
+    display: block;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    .lx-roll-trigger:hover .lx-roll__track {
+      transform: translateY(-50%);
+    }
+  }
+  .lx-roll-trigger:focus-visible .lx-roll__track {
+    transform: translateY(-50%);
+  }
+
+  /* ─── Image hover: blur in while the oversized image settles to the frame ─── */
+  .lx-hover-image {
+    transform: scale(1.035);
+    transition:
+      transform var(--lx-duration-image) var(--lx-ease-out),
+      filter var(--lx-duration-image) var(--lx-ease-out);
+    will-change: transform;
+  }
+  .lx-hover-image--article {
+    transform: scale(1.027);
+  }
+  @media (hover: hover) {
+    .lx-hover-card:hover .lx-hover-image {
+      transform: scale(1);
+      filter: blur(2px);
+    }
+  }
+  .lx-hover-card:focus-visible .lx-hover-image {
+    transform: scale(1);
+    filter: blur(2px);
+  }
+
+  /* ─── Article card arrow swap ─── */
+  .lx-arrow {
+    transition:
+      transform var(--lx-duration-arrow) var(--lx-ease-spring-soft),
+      opacity var(--lx-duration-arrow) var(--lx-ease-out);
+  }
+  .lx-arrow--rest {
+    opacity: 0.5;
+  }
+  .lx-arrow--next {
+    transform: translate(-32px, 32px);
+  }
+  @media (hover: hover) {
+    .lx-hover-card:hover .lx-arrow--rest {
+      transform: translate(32px, -32px);
+    }
+    .lx-hover-card:hover .lx-arrow--next {
+      transform: translate(0, 0);
+    }
+  }
+  .lx-hover-card:focus-visible .lx-arrow--rest {
+    transform: translate(32px, -32px);
+  }
+  .lx-hover-card:focus-visible .lx-arrow--next {
+    transform: translate(0, 0);
+  }
+
+  /* ─── Load appear (CSS, so it runs before hydration and without JS) ─── */
+  .lx-appear {
+    animation: lx-appear var(--lx-duration-appear) var(--lx-ease) backwards;
+    animation-delay: var(--lx-appear-delay, 0s);
+  }
+
+  /* ─── Marquee edge fade ─── */
+  .lx-marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0%, #000 12.5%, #000 87.5%, transparent 100%);
+  }
+}
+
+@keyframes lx-appear {
+  from {
+    opacity: 0.001;
+    transform: translateY(var(--lx-appear-distance));
+  }
+}
+@keyframes lx-fade-in {
+  from {
+    opacity: 0.001;
+  }
+}
+
+/* Reduced motion: keep fades, drop movement (rolls, zooms, slides). */
+@media (prefers-reduced-motion: reduce) {
+  .luxina .lx-appear {
+    animation-name: lx-fade-in;
+  }
+  .luxina .lx-roll__track,
+  .luxina .lx-arrow {
+    transition: none;
+  }
+  .luxina .lx-roll-trigger:hover .lx-roll__track,
+  .luxina .lx-roll-trigger:focus-visible .lx-roll__track {
+    transform: none;
+  }
+  .luxina .lx-hover-image {
+    transition: filter var(--lx-duration-image) var(--lx-ease-out);
+  }
+  .luxina .lx-hover-card:hover .lx-hover-image,
+  .luxina .lx-hover-card:focus-visible .lx-hover-image {
+    transform: scale(1.035);
+  }
+}
