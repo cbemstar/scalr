@@ -148,8 +148,8 @@ export const servicesSection: SectionHeader = {
 
 export const testimonialsSection: SectionHeader = {
   eyebrow: "Testimonials",
-  title: "Trusted by small businesses",
-  lead: "Real stories from New Zealand businesses that wanted their time back — and more of the right enquiries coming in.",
+  title: "What people say about working with Karan",
+  lead: "Recommendations from managers, colleagues and clients, word for word from LinkedIn.",
 }
 
 export const articlesSection: SectionHeader = {

@@ -2,10 +2,10 @@
  * Testimonials: centred header, then two rows at desktop —
  * [feature | card card] / [card card | feature]. Below 1200px: one column, the second feature
  * card hidden (as the reference).
- * All entries are template placeholders (see src/content/v3/testimonials.ts).
+ * Real LinkedIn recommendations (see src/content/shared/testimonials.ts).
  */
 import { testimonialsSection } from "@/content/v3/home"
-import { testimonials } from "@/content/v3/testimonials"
+import { recommendationsSource, testimonials } from "@/content/v3/testimonials"
 import { cn } from "@/lib/utils"
 
 import { SectionHeading } from "../section-heading"
@@ -33,6 +33,7 @@ export function Testimonials() {
             </li>
           ))}
         </ul>
+        <p className="lx-small max-w-[560px] text-center text-lx-muted">{recommendationsSource}</p>
       </div>
     </section>
   )
