@@ -18,6 +18,13 @@ export type Project = {
   liveUrl: string
   href: string
   image: ImageAsset
+  /**
+   * How the detail page frames the one image we have: `browser` puts it in a CSS browser
+   * window (site imagery / social previews), `photo` shows it as a plain photograph.
+   */
+  frame: "browser" | "photo"
+  /** Honest caption for the detail-page image (what the image actually is). */
+  caption: string
   featured: boolean
 }
 
@@ -41,6 +48,8 @@ export const projects: Project[] = [
       width: 960,
       height: 697,
     },
+    frame: "browser",
+    caption: "Hero imagery from the Signature Homes site.",
     featured: true,
   }),
   project({
@@ -60,6 +69,8 @@ export const projects: Project[] = [
       width: 1200,
       height: 630,
     },
+    frame: "browser",
+    caption: "Social preview image from madrassquare.co.nz.",
     featured: true,
   }),
   project({
@@ -79,6 +90,8 @@ export const projects: Project[] = [
       width: 1200,
       height: 630,
     },
+    frame: "browser",
+    caption: "Social preview image from askforlicensed.co.nz.",
     featured: true,
   }),
   project({
@@ -98,6 +111,8 @@ export const projects: Project[] = [
       width: 1080,
       height: 1620,
     },
+    frame: "photo",
+    caption: "Product photography from the Made of Gold store.",
     featured: true,
   }),
   project({
@@ -117,6 +132,8 @@ export const projects: Project[] = [
       width: 1200,
       height: 630,
     },
+    frame: "browser",
+    caption: "Social preview image from thestash.xyz.",
     featured: false,
   }),
 ]
@@ -124,3 +141,15 @@ export const projects: Project[] = [
 export const featuredProjects = projects.filter((p) => p.featured)
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)
+
+/** Filter categories for /v4/work — each project's real industry tag, in list order. */
+export const projectCategories = [...new Set(projects.map((p) => p.sector))]
+
+/** Host name for display (“madrassquare.co.nz”). */
+export const displayDomain = (url: string) => new URL(url).hostname.replace(/^www\./, "")
+
+/** The next `count` projects after `slug`, wrapping round the list. */
+export function nextProjects(slug: string, count = 2): Project[] {
+  const i = projects.findIndex((p) => p.slug === slug)
+  return [...projects.slice(i + 1), ...projects.slice(0, Math.max(0, i))].slice(0, count)
+}

@@ -72,3 +72,53 @@ export function SlideIn({
     </motion.div>
   )
 }
+
+/**
+ * Word-by-word heading reveal (STORCK Contact H1 is split into per-word spans): each word
+ * rises 40px and fades in, staggered, once the heading is ~15% in view. Words are inline-block
+ * spans separated by real spaces, so the heading reads and wraps normally (and the text-indent
+ * still applies). Server-rendered; the no-JS style shows the words at rest.
+ */
+export function WordReveal({
+  text,
+  as: Tag = "h1",
+  className,
+  id,
+  delay = 0.1,
+  stagger = 0.06,
+}: {
+  text: string
+  as?: "h1" | "h2"
+  className?: string
+  id?: string
+  delay?: number
+  stagger?: number
+}) {
+  const words = text.split(/\s+/)
+  const M = motion[Tag] as typeof motion.h1
+  return (
+    <M
+      id={id}
+      className={className}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: skTiming.revealAmount }}
+    >
+      {words.map((w, i) => (
+        <span key={i}>
+          <motion.span
+            data-sk-reveal=""
+            className="inline-block indent-0"
+            variants={{
+              hidden: { opacity: 0, y: skTiming.revealDistance },
+              shown: { opacity: 1, y: 0, transition: { ...skSpring.reveal, delay: delay + i * stagger } },
+            }}
+          >
+            {w}
+          </motion.span>
+          {i < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </M>
+  )
+}

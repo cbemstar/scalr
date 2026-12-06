@@ -7,6 +7,8 @@ import { Header } from "@/components/v4/header"
 import { MenuProvider } from "@/components/v4/menu"
 import { MotionProvider } from "@/components/v4/motion-provider"
 import { PRELOADER_SCRIPT, Preloader } from "@/components/v4/preloader"
+import { HideOn } from "@/components/v4/route-gate"
+import { v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 import "./v4.css"
 
@@ -72,7 +74,10 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
-          <ContactBlock />
+          {/* /v4/contact has its own form — don’t repeat it above the footer. */}
+          <HideOn paths={[v4Routes.contact]}>
+            <ContactBlock />
+          </HideOn>
           <Footer />
         </MenuProvider>
       </MotionProvider>

@@ -4,6 +4,7 @@
  */
 import { getPublishedArticles, type MarkdownArticle } from "@/lib/v3/articles"
 
+import { articleLinkMap } from "./blog"
 import { blogHref, type ImageAsset } from "./site"
 
 export type BlogCard = {
@@ -40,4 +41,19 @@ export function formatDate(iso: string) {
   return new Intl.DateTimeFormat("en-NZ", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${iso}T00:00:00Z`)
   )
+}
+
+/**
+ * A published article for /v4/blog/[slug], with its internal v3 links re-pointed at v4
+ * (see articleLinkMap). Server-only.
+ */
+export function getV4Article(slug: string): (MarkdownArticle & { v4Href: string }) | undefined {
+  const a = getPublishedArticles().find((x) => x.slug === slug && !x.placeholder)
+  if (!a) return undefined
+  const html = articleLinkMap.reduce((out, [re, to]) => out.replace(re, to), a.html)
+  return { ...a, html, v4Href: blogHref(a.slug) }
+}
+
+export function getV4ArticleSlugs(): string[] {
+  return getBlogCards().map((c) => c.slug)
 }

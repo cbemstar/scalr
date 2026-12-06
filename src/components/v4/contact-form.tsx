@@ -5,7 +5,7 @@
  * Client-side validation (noValidate): errors show under each field on submit, are linked with
  * aria-describedby/aria-invalid, re-check as you type, and focus moves to the first bad field.
  *
- * TODO (phase 2): post to a server action / API route. The existing /api/inquiry route expects
+ * TODO: post to a server action / API route. The existing /api/inquiry route expects
  * the live site's multi-step brief (Turnstile + Airtable schema), so it is not reused here.
  * Until then a valid submit shows a success state with a pre-filled email fallback.
  */
@@ -38,7 +38,18 @@ function validate(v: Values): Errors {
 const fieldCls =
   "w-full min-w-0 rounded-sk-pill bg-sk-bg px-4 py-3.5 text-[16px] leading-[1.4] text-sk-ink outline-none transition-shadow placeholder:text-sk-muted focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none aria-[invalid=true]:shadow-[inset_0_0_0_2px_var(--sk-error)]"
 
-export function ContactForm({ className }: { className?: string }) {
+export function ContactForm({
+  className,
+  title,
+  headingLevel = 3,
+}: {
+  className?: string
+  /** Overrides the card title (the /v4/contact page uses its own). */
+  title?: string
+  /** h2 when the form is a page's main section (/v4/contact), h3 inside the contact block. */
+  headingLevel?: 2 | 3
+}) {
+  const H = `h${headingLevel}` as "h2" | "h3"
   const id = useId()
   const [values, setValues] = useState<Values>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
@@ -105,9 +116,9 @@ export function ContactForm({ className }: { className?: string }) {
     <div className={cn("rounded-sk-button bg-sk-surface p-6 text-sk-ink min-[810px]:p-10", className)}>
       {done ? (
         <div className="flex flex-col gap-5" role="status">
-          <h3 ref={successRef} tabIndex={-1} className="sk-h3 outline-none">
+          <H ref={successRef} tabIndex={-1} className="sk-h3 outline-none">
             {form.success.title}
-          </h3>
+          </H>
           <p className="sk-body-l text-sk-muted">{form.success.body}</p>
           <div className="flex flex-wrap gap-3">
             <Button href={mailto()} label={form.success.emailLabel} variant="dark" />
@@ -135,9 +146,9 @@ export function ContactForm({ className }: { className?: string }) {
         </div>
       ) : (
         <form ref={formRef} noValidate onSubmit={onSubmit} aria-labelledby={`${id}-title`} className="flex flex-col gap-5">
-          <h3 id={`${id}-title`} className="sk-h3 mb-1">
-            {form.title}
-          </h3>
+          <H id={`${id}-title`} className="sk-h3 mb-1">
+            {title ?? form.title}
+          </H>
           {attempted && Object.keys(errors).length > 0 ? (
             <p role="alert" className="sk-small text-sk-error">
               {form.errorSummary}

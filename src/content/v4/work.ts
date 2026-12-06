@@ -1,0 +1,41 @@
+/**
+ * /v4/work and /v4/work/[slug] page copy (STORCK Work + project detail). Project facts live in
+ * projects.ts and come from the live site; nothing here adds clients, years or results.
+ */
+import { v4Routes, type NavLink } from "./site"
+
+export const workPage = {
+  meta: {
+    title: "Work — live sites by Scalr",
+    description:
+      "Five live sites built by Scalr: a home builder, a restaurant, a licensed-trades directory, a jewellery store and a resources directory.",
+  },
+  intro: {
+    /** STORCK `[ 2016-2026© ]`. */
+    label: "Portfolio",
+    title: "Real sites, live today. Each one built around the next step a visitor should take.",
+  },
+  /** Replaces STORCK's “4K+ trust us”: a plain fact about what's listed. */
+  proof: { value: "5 live sites", note: "Webflow and Next.js" },
+  filterLabel: "Filter projects by industry",
+  allLabel: "All",
+  giant: "Projects",
+  gridTitle: "All projects",
+  empty: "No projects in this category yet.",
+} as const
+
+export const projectPage = {
+  introLabel: "Introduction",
+  meta: {
+    client: "Client",
+    industry: "Industry",
+    builtWith: "Platform & focus",
+    liveSite: "Live site",
+  },
+  challengeLabel: "The challenge",
+  shippedLabel: "What we shipped",
+  visit: "Visit live site",
+  next: "Next projects.",
+  nextTitle: "Next projects",
+  back: { label: "All work", href: v4Routes.work } satisfies NavLink,
+} as const
