@@ -31,24 +31,37 @@ export function Counter({ value, decimals = 0, prefix = "", suffix = "", classNa
   const started = useRef(false)
   const finalText = format(value, decimals)
 
-  // Before the counter is seen, park it at 0 (client only — the SSR markup keeps the final value).
   useEffect(() => {
-    if (reduced || started.current || inView || !numberRef.current) return
-    numberRef.current.textContent = format(0, decimals)
-  }, [reduced, inView, decimals])
-
-  useEffect(() => {
-    if (reduced || !inView || started.current) return
+    const el = numberRef.current
+    if (!el) return
+    // Reduced motion (which can resolve after hydration): always show the final value.
+    if (reduced) {
+      el.textContent = finalText
+      return
+    }
+    if (started.current) return
+    // Not seen yet: park at 0 (client only — SSR markup keeps the final value).
+    if (!inView) {
+      el.textContent = format(0, decimals)
+      return
+    }
     started.current = true
     const controls = animate(0, value, {
       duration: lxDuration.count,
       ease: lxEaseCount,
       onUpdate: (v) => {
-        if (numberRef.current) numberRef.current.textContent = format(v, decimals)
+        el.textContent = format(v, decimals)
+      },
+      onComplete: () => {
+        el.textContent = finalText
       },
     })
-    return () => controls.stop()
-  }, [inView, reduced, value, decimals])
+    return () => {
+      // Interrupted (dev double-invoke, prop change): allow a clean restart.
+      if (el.textContent !== finalText) started.current = false
+      controls.stop()
+    }
+  }, [inView, reduced, value, decimals, finalText])
 
   return (
     <span ref={ref} className={cn("relative inline-grid tabular-nums", className)}>
