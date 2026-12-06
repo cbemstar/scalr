@@ -54,10 +54,12 @@ export const contactForm = {
     { value: "not-sure", label: "Not sure yet" },
   ] satisfies ContactTopic[],
   submit: "Send message",
+  /** Subject line of the pre-filled email (until the form posts to a real endpoint). */
+  mailSubject: "Website enquiry",
   errorSummary: "Please fix the highlighted fields.",
   success: {
-    title: "Thanks — message received.",
-    body: "Karan will be in touch soon. Need something sooner? Email or call directly.",
+    title: "Nearly there — check your email app",
+    body: "We’ve opened a pre-filled email to Karan. Press send and he’ll be in touch. Nothing opened? Email or call directly:",
     reset: "Send another message",
   },
 } as const
