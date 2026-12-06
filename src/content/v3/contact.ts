@@ -66,7 +66,7 @@ export const contactForm = {
 
 export const contactStudio = {
   title: "Scalr — Christchurch, New Zealand",
-  lines: ["On-site across Christchurch", "and Canterbury", "Remote across New Zealand"],
+  lines: ["On-site visits across", "Christchurch & Canterbury", "Remote across New Zealand"],
   image: {
     // TODO: replace with a real Christchurch / Scalr photo (Luxina template image).
     src: "/v3/contactpage-studio.png",

@@ -50,7 +50,7 @@ export const aboutHero = {
 
 export const aboutIntro = {
   title: "Founder-led help to put AI to work in your business",
-  lead: "Scalr is me, Karan. I’ve spent 6+ years in digital marketing — campaigns, websites and the systems behind them — and I kept seeing the same thing: small teams losing hours to admin that AI and a few good automations could handle. So Scalr does both. I find the work worth automating and set it up inside the tools you already use, then build the Webflow sites, Google Ads and email that bring in the right enquiries. You deal with me from first call to handover — on-site in Christchurch and across Canterbury, and remotely anywhere in New Zealand.",
+  lead: "Scalr is me, Karan — 6+ years in digital marketing, and tired of watching small teams lose hours to admin that AI could handle. I find the work worth automating and set it up in the tools you already use, then build the sites, ads and email that bring in enquiries. On-site across Canterbury, remote across NZ.",
   button: primaryCta,
   image: {
     // TODO: replace with a real portrait of Karan (Luxina template image).
@@ -114,7 +114,7 @@ export const aboutTeam = {
     {
       kind: "person",
       name: siteConfig.founder.name,
-      role: "Founder · AI, Webflow, Google Ads & email",
+      role: "Founder & consultant",
       image: {
         // TODO: replace with a real portrait of Karan (Luxina template image).
         src: "/v3/aboutpage-team-2.jpg",

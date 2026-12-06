@@ -10,7 +10,18 @@ import { cn } from "@/lib/utils"
 
 import { ArrowUpRightIcon } from "./icons"
 
-export function ProjectCard({ project, sizes, className }: { project: Project; sizes?: string; className?: string }) {
+export function ProjectCard({
+  project,
+  sizes,
+  className,
+  headingLevel = "h3",
+}: {
+  project: Project
+  sizes?: string
+  className?: string
+  headingLevel?: "h2" | "h3"
+}) {
+  const Heading = headingLevel
   return (
     <Link
       href={project.href}
@@ -33,7 +44,7 @@ export function ProjectCard({ project, sizes, className }: { project: Project; s
         </span>
       </div>
       <div className="flex items-center justify-between gap-3 p-4 min-[1200px]:p-6">
-        <h3 className="lx-title-l text-lx-text">{project.name}</h3>
+        <Heading className="lx-title-l text-lx-text">{project.name}</Heading>
         <p className="lx-body text-lx-muted">{project.category}</p>
       </div>
     </Link>

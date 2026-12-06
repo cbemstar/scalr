@@ -16,7 +16,7 @@ type Props = {
   variant?: "feature" | "text"
   sizes?: string
   className?: string
-  headingLevel?: "h3" | "h4"
+  headingLevel?: "h2" | "h3" | "h4"
 }
 
 export function ArticleCard({ article, variant = "feature", sizes, className, headingLevel = "h3" }: Props) {

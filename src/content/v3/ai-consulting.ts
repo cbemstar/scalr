@@ -162,7 +162,7 @@ export const aiOffer = {
     {
       id: "audit",
       title: "AI Opportunity Audit",
-      format: "Half-day workshop and report · fixed fee · about 1–2 weeks",
+      format: "Half-day workshop and report · fixed fee · 1–2 weeks",
       summary:
         "A workshop with you and key staff — on-site in Canterbury or by video — then a review of the tools you use: email, Xero, CRM, website, bookings. Every repetitive task is mapped with a rough time per week.",
       deliverables: [
