@@ -32,7 +32,7 @@ export type Stat = {
 
 export const hero = {
   tag: "AI · Webflow · Google Ads — New Zealand",
-  title: "Practical AI and marketing that give small businesses time back.",
+  title: "Practical AI that gives small businesses time back",
   lead: "Scalr is a founder-led studio in Christchurch. We automate the admin with Claude and the tools you already use, then build the Webflow sites and Google Ads that bring in work.",
   primary: primaryCta,
   secondary: { label: "Explore services", href: "#services", variant: "secondary" } satisfies ButtonLink,
@@ -78,7 +78,7 @@ export const tools = {
 
 export const aboutBanner = {
   title:
-    "Since starting Scalr, one idea has driven every project: small businesses deserve the same smart systems as big ones — without the big-agency price or jargon.",
+    "Big-business systems for small businesses, minus the jargon",
   button: { label: "About Scalr", href: v3Routes.about, variant: "secondary" } satisfies ButtonLink,
   image: {
     src: "/v3/about-banner-1.jpg",

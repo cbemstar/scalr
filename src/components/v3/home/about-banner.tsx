@@ -30,7 +30,7 @@ export function AboutBanner() {
           className="absolute inset-0 -z-10 bg-[linear-gradient(160deg,rgb(5_5_5/0.55)_0%,rgb(5_5_5/0.2)_45%,rgb(5_5_5/0)_70%)]"
         />
         <div className="absolute top-5 left-5 right-5 flex max-w-[800px] flex-col items-start gap-8 min-[1200px]:top-10 min-[1200px]:left-10 min-[1200px]:right-auto min-[1200px]:max-w-[700px]">
-          <h2 id="lx-about-title" className="lx-statement text-white">
+          <h2 id="lx-about-title" className="lx-h2 text-white">
             {aboutBanner.title}
           </h2>
           <Button
