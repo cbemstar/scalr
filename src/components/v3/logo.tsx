@@ -1,4 +1,4 @@
-/** Scalr wordmark in the Luxina logo slot: 28px round mark + name. Hover → opacity 0.5. */
+/** Scalr wordmark (brand typeface) in the Luxina logo slot. Hover → opacity 0.5. */
 import Link from "next/link"
 
 import { v3Brand } from "@/content/v3/site"
@@ -15,13 +15,8 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
         className
       )}
     >
-      <span
-        aria-hidden="true"
-        className="flex size-7 items-center justify-center rounded-full bg-lx-button font-logo text-[17px] leading-none text-white"
-      >
-        s
-      </span>
-      <span aria-hidden="true" className="text-[20px] leading-[1.1] font-semibold min-[1200px]:text-[24px]">
+      {/* The Scalr wordmark: the brand's own typeface (src/app/fonts/scalr.woff2, loaded as --font-logo in the root layout). */}
+      <span aria-hidden="true" className="font-logo text-[26px] leading-none tracking-tight min-[1200px]:text-[30px]">
         {v3Brand.name}
       </span>
     </Link>
