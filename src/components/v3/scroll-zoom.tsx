@@ -27,11 +27,11 @@ export function ScrollZoom({ rate, shift, maxScale = Infinity, maxShift = Infini
   const reduced = useLxReducedMotion()
   const { scrollY } = useScroll()
   const smooth = useSpring(scrollY, lxTransition.scrollSpring)
-  const scale = useTransform(smooth, (y) => (reduced ? 1 : Math.min(1 + Math.max(y, 0) * rate, maxScale)))
-  const y = useTransform(smooth, (v) => (reduced ? 0 : -Math.min(Math.max(v, 0) * shift, maxShift)))
+  const scale = useTransform(smooth, (v) => Math.min(1 + Math.max(v, 0) * rate, maxScale))
+  const y = useTransform(smooth, (v) => -Math.min(Math.max(v, 0) * shift, maxShift))
 
   return (
-    <motion.div aria-hidden="true" className={cn("absolute inset-0 will-change-transform", className)} style={{ scale, y }}>
+    <motion.div aria-hidden="true" className={cn("absolute inset-0 will-change-transform", className)} style={reduced ? undefined : { scale, y }}>
       {children}
     </motion.div>
   )
