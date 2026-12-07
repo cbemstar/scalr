@@ -5,6 +5,7 @@
 import { About } from "@/components/v4/home/about"
 import { Blog } from "@/components/v4/home/blog"
 import { Engage } from "@/components/v4/home/engage"
+import { EnginePromo } from "@/components/v4/home/engine-promo"
 import { Faq } from "@/components/v4/home/faq"
 import { Hero } from "@/components/v4/home/hero"
 import { HowItWorks } from "@/components/v4/home/how-it-works"
@@ -22,6 +23,7 @@ export default function V4HomePage() {
       <Tools />
       <Work />
       <Services />
+      <EnginePromo />
       <Testimonials />
       <HowItWorks />
       <Engage />

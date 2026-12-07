@@ -8,7 +8,7 @@
  */
 import { v4Routes, type NavLink } from "./site"
 
-export const engineRoute = "/v4/engine"
+export const engineRoute = v4Routes.engine
 
 const auditCta: NavLink = { label: "Book a free time audit", href: v4Routes.contact }
 

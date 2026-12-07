@@ -24,6 +24,7 @@ export type Source = { name: string; year: number; url: string }
 
 export const v4Routes = {
   home: "/v4",
+  engine: "/v4/engine",
   work: "/v4/work",
   services: "/v4#services",
   about: "/v4/about",
@@ -53,6 +54,7 @@ export const v4Contact = {
 /** Primary navigation — the menu overlay. */
 export const menuLinks: NavLink[] = [
   { label: "Home", href: v4Routes.home },
+  { label: "Scalr Engine", href: v4Routes.engine },
   { label: "Work", href: v4Routes.work },
   { label: "Services", href: v4Routes.services },
   { label: "About", href: v4Routes.about },
@@ -128,6 +130,7 @@ export const contactBlock = {
 export const footer = {
   navTitle: "Navigation",
   nav: [
+    { label: "Scalr Engine", href: v4Routes.engine },
     { label: "Work", href: v4Routes.work },
     { label: "Services", href: v4Routes.services },
     { label: "About", href: v4Routes.about },
