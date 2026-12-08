@@ -18,8 +18,8 @@ type FitTextProps = {
   estimate?: number
   /** Element for the text (decorative words render a <span aria-hidden>). */
   as?: "h1" | "h2" | "p" | "span"
-  /** Cap the font size in px (optional). */
-  max?: number
+  /** Cap the font size: a number in px, or any CSS length (e.g. a viewport-height calc). */
+  max?: number | string
 } & Omit<React.HTMLAttributes<HTMLElement>, "children">
 
 const useIsoLayoutEffect = typeof window === "undefined" ? () => {} : useLayoutEffect
@@ -57,7 +57,7 @@ export function FitText({ children, className, estimate, as = "span", max, style
       <Tag
         ref={ref as React.Ref<HTMLSpanElement>}
         className={cn("block whitespace-nowrap", className)}
-        style={{ fontSize: max ? `min(${size}, ${max}px)` : size, ...style }}
+        style={{ fontSize: max != null ? `min(${size}, ${typeof max === "number" ? `${max}px` : max})` : size, ...style }}
         {...rest}
       >
         {children}

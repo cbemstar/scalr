@@ -5,6 +5,9 @@
  * overlay with 5px backdrop blur and grain. A fit-to-width “Scalr” with the service categories
  * beside it; the h1 + body bottom-left and the book-a-call card bottom-right.
  *
+ * Height: the card fills the viewport (100svh − the 8px inset). The fit-to-width word is also
+ * capped by viewport height (--hero-word-max) so wide, short screens don’t push it taller.
+ *
  * Entrance (spec §d): word y −60 (spring 121/27/.3), categories y −60, body y −40, card scale .8
  * + y 180 (1s tween). Delays wait for the preloader when it plays, otherwise start at once.
  */
@@ -27,12 +30,12 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="p-2">
-      <div className="sk-on-dark relative isolate flex min-h-[max(640px,calc(100svh-16px))] flex-col overflow-hidden rounded-sk-hero bg-sk-ink text-white">
+      <div className="sk-on-dark relative isolate flex min-h-[calc(100svh-16px)] [--hero-word-max:max(96px,calc(100svh-610px))] min-[810px]:[--hero-word-max:max(120px,calc(100svh-500px))] min-[1200px]:[--hero-word-max:max(160px,calc(100svh-440px))] flex-col overflow-hidden rounded-sk-hero bg-sk-ink text-white">
         <WaveGradient className="-z-20" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-sk-ink/40 backdrop-blur-[5px]" />
         <div aria-hidden="true" className="sk-noise absolute inset-0 -z-10 opacity-[0.28]" />
 
-        <div className="flex flex-1 flex-col gap-10 px-6 pt-[124px] pb-6 min-[810px]:px-8 min-[810px]:pt-[150px] min-[810px]:pb-8 min-[1200px]:px-8 min-[1200px]:pb-8">
+        <div className="flex flex-1 flex-col gap-8 px-6 pt-[104px] pb-6 min-[810px]:gap-10 min-[810px]:px-8 min-[810px]:pt-[150px] min-[810px]:pb-8 min-[1200px]:px-8 min-[1200px]:pb-8">
           {/* Word + categories */}
           <div className="flex flex-1 flex-col justify-center gap-6 min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:gap-16">
             <motion.div
@@ -45,6 +48,7 @@ export function Hero() {
               <FitText
                 aria-hidden="true"
                 estimate={2.55}
+                max="var(--hero-word-max)"
                 className="font-bold tracking-[-0.06em] leading-[1] text-white/90 mix-blend-plus-lighter"
               >
                 {hero.word}
@@ -104,7 +108,7 @@ function BookCard() {
   return (
     <Link
       href={c.href}
-      className="group relative flex h-[159px] w-full flex-col justify-between rounded-sk-panel bg-white p-4 text-sk-ink transition-colors duration-300 hover:bg-sk-ink hover:text-white focus-visible:bg-sk-ink focus-visible:text-white min-[810px]:w-[260px]"
+      className="group relative flex h-[132px] w-full min-[810px]:h-[159px] flex-col justify-between rounded-sk-panel bg-white p-4 text-sk-ink transition-colors duration-300 hover:bg-sk-ink hover:text-white focus-visible:bg-sk-ink focus-visible:text-white min-[810px]:w-[260px]"
     >
       <span className="flex items-start justify-between">
         <Image
