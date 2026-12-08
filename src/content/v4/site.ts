@@ -89,7 +89,7 @@ export const contactBlock = {
     { icon: "hash", label: "You own every account" },
   ],
   background: {
-    src: "/v3/brand/banner-navy-week.jpg",
+    src: "/v4/visuals/contact.jpg",
     alt: "",
     width: 2000,
     height: 1200,

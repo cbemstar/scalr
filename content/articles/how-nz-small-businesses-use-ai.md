@@ -11,8 +11,8 @@ secondaryKeywords:
   - ai for business
   - ai automation nz
   - ai for small business nz
-cover: /v3/brand/article-ai-week.jpg
-coverAlt: "Phone on a navy pedestal showing a weekly summary of tasks handled by automations"
+cover: /v4/visuals/article-ai-week.jpg
+coverAlt: "3D illustration of a calendar, an alarm clock and a tick — time back in the week"
 faq:
   - q: "What percentage of NZ businesses use AI?"
     a: "MBIE and Stats NZ's Survey of Business Operations 2026 found that 52% of New Zealand businesses with six or more employees use AI, and a further 18% plan to. Surveys of smaller firms vary because they sample different businesses and define use differently."

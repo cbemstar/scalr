@@ -125,14 +125,14 @@ export const drives = {
   ],
   images: [
     {
-      src: "/v3/brand/laptop-ai-audit.jpg",
-      alt: "Laptop showing an AI opportunity map that ranks repetitive tasks by impact, effort and risk",
+      src: "/v4/visuals/time-audit.jpg",
+      alt: "3D illustration of an alarm clock, a magnifying glass and a document — finding where the week goes",
       width: 2000,
       height: 1200,
     },
     {
-      src: "/v3/brand/banner-navy-automation.jpg",
-      alt: "Phone showing an enquiry automation with a reply waiting for a person to approve it",
+      src: "/v4/visuals/approval.jpg",
+      alt: "3D illustration of a chat bubble and a shield with a tick — a person approves before anything goes out",
       width: 2000,
       height: 1200,
     },

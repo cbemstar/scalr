@@ -137,8 +137,8 @@ export const services = {
       tags: ["AI audit", "Zapier & Make", "Claude & ChatGPT assistants", "Team training"],
       note: "Remote, NZ-wide and beyond",
       image: {
-        src: "/v3/brand/laptop-ai-audit.jpg",
-        alt: "Laptop showing an AI opportunity map that ranks repetitive tasks by impact, effort and risk",
+        src: "/v4/visuals/ai-admin.jpg",
+        alt: "3D illustration of a document, gears, a chat bubble and a tick — admin handled by AI, checked by a person",
         width: 2000,
         height: 1200,
       },
@@ -150,8 +150,8 @@ export const services = {
       tags: ["Webflow builds", "Redesigns", "CMS setup", "Technical SEO"],
       note: "You own the site",
       image: {
-        src: "/v3/brand/laptop-webflow-site.jpg",
-        alt: "Laptop showing a small business website with a book-a-visit button",
+        src: "/v4/visuals/websites.jpg",
+        alt: "The Signature Homes website in a browser and the Made of Gold site on a phone — real sites Karan has worked on",
         width: 2000,
         height: 1200,
       },
@@ -163,8 +163,8 @@ export const services = {
       tags: ["Search campaigns", "Conversion tracking", "Landing pages", "Monthly reviews"],
       note: "Plain-English reports",
       image: {
-        src: "/v3/brand/phone-google-ads.jpg",
-        alt: "Phone showing a search ads report with clicks, enquiries and top search terms",
+        src: "/v4/visuals/google-ads.jpg",
+        alt: "3D illustration of a magnifying glass over a rising bar chart — search ads and results",
         width: 900,
         height: 1200,
       },
@@ -176,8 +176,8 @@ export const services = {
       tags: ["Email templates", "Automated flows", "Klaviyo", "Mailchimp"],
       note: "List setup included",
       image: {
-        src: "/v3/brand/phone-email.jpg",
-        alt: "Phone showing a branded booking-confirmation email",
+        src: "/v4/visuals/email.jpg",
+        alt: "3D illustration of an envelope with a notification dot and a paper plane — follow-up emails",
         width: 900,
         height: 1200,
       },
@@ -223,8 +223,8 @@ export const howItWorks = {
     title: "Every project starts with your week, not the tech.",
     link: { label: "Book the call", href: v4Routes.contact } satisfies NavLink,
     image: {
-      src: "/v3/brand/banner-navy-automation.jpg",
-      alt: "Phone showing an enquiry automation: website form, AI summary, CRM and a reply waiting for approval",
+      src: "/v4/visuals/intro-call.jpg",
+      alt: "3D illustration of a calendar, a video camera and an alarm clock — a free video call",
       width: 2000,
       height: 1200,
     } satisfies ImageAsset,
@@ -305,7 +305,7 @@ export const team = {
   body: "I’m Karan — a marketer who builds. Years of campaigns, funnels and Webflow sites, now helping New Zealand businesses put AI to work.",
   button: { label: "About Scalr", href: v4Routes.about } satisfies NavLink,
   image: {
-    src: "/v3/brand/banner-navy-assistant.jpg",
+    src: "/v4/visuals/founder.jpg",
     alt: "",
     width: 2133,
     height: 1200,

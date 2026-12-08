@@ -95,8 +95,8 @@ export function EngineHero() {
             transition={{ duration: 1, ease: skEase.card, delay: d.card + 0.2 }}
           >
             <Image
-              src="/v3/brand/laptop-ai-audit.jpg"
-              alt="Laptop showing an AI opportunity map: admin tasks ranked by impact, effort and risk"
+              src="/v4/visuals/ai-admin.jpg"
+              alt="3D illustration of a document, gears, a chat bubble and a tick — admin handled by AI, checked by a person"
               width={2000}
               height={1200}
               loading="eager"
@@ -107,8 +107,8 @@ export function EngineHero() {
             <div className="absolute bottom-0 left-[-2%] w-[34%] min-[810px]:left-[-4%]">
               <div className="sk-float">
                 <Image
-                  src="/v3/brand/phone-automation.jpg"
-                  alt="Phone showing a new-enquiry automation that drafts a reply for approval"
+                  src="/v4/visuals/email.jpg"
+                  alt="3D illustration of an envelope and a paper plane — follow-up emails"
                   width={900}
                   height={1200}
                   loading="eager"

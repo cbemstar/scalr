@@ -83,7 +83,7 @@ export const engineModules: EngineModule[] = [
       "Review replies drafted for approval",
     ],
     tier: "core",
-    image: { src: "/v3/brand/phone-automation.jpg", alt: "Phone mockup of an automation flow drafting an enquiry reply", width: 900, height: 1200 },
+    image: { src: "/v4/visuals/ai-admin-portrait.jpg", alt: "3D illustration of gears, a chat bubble and a document — admin tasks automated", width: 900, height: 1200 },
   },
   {
     id: "content",
@@ -95,7 +95,7 @@ export const engineModules: EngineModule[] = [
       "Shared to LinkedIn and Google Business Profile",
     ],
     tier: "full",
-    image: { src: "/v3/brand/article-ai-week.jpg", alt: "Article cover mockup for a small-business guide", width: 1800, height: 1200 },
+    image: { src: "/v4/visuals/articles.jpg", alt: "3D illustration of a document, pencil and magnifying glass — researched, edited articles", width: 1800, height: 1200 },
   },
   {
     id: "website",
@@ -103,7 +103,7 @@ export const engineModules: EngineModule[] = [
     monthly: "Your Webflow site looked after, with small improvements as we go.",
     details: ["Updates and backups handled", "Enquiry forms that land in the right inbox", "New site or rebuild quoted separately if needed"],
     tier: "full",
-    image: { src: "/v3/brand/laptop-webflow-site.jpg", alt: "Laptop mockup of a small-business Webflow site", width: 2000, height: 1200 },
+    image: { src: "/v4/visuals/websites.jpg", alt: "The Signature Homes website in a browser and the Made of Gold site on a phone", width: 2000, height: 1200 },
   },
   {
     id: "ads",
@@ -111,7 +111,7 @@ export const engineModules: EngineModule[] = [
     monthly: "A monthly review of spend and search terms, in plain English.",
     details: ["Conversion tracking set up first", "Search campaigns for people already looking", "Ad spend paid by you, directly to Google"],
     tier: "full",
-    image: { src: "/v3/brand/phone-google-ads.jpg", alt: "Phone mockup of a Google Ads campaign summary", width: 900, height: 1200 },
+    image: { src: "/v4/visuals/google-ads.jpg", alt: "3D illustration of a magnifying glass over a rising bar chart", width: 900, height: 1200 },
   },
   {
     id: "email",
@@ -119,7 +119,7 @@ export const engineModules: EngineModule[] = [
     monthly: "Follow-up emails that send themselves, plus a newsletter when it’s useful.",
     details: ["Welcome and enquiry follow-up emails", "Branded templates that work in every inbox", "Klaviyo or Mailchimp set up and kept tidy"],
     tier: "full",
-    image: { src: "/v3/brand/phone-email.jpg", alt: "Phone mockup of a branded follow-up email", width: 900, height: 1200 },
+    image: { src: "/v4/visuals/email.jpg", alt: "3D illustration of an envelope and a paper plane", width: 900, height: 1200 },
   },
   {
     id: "report",
@@ -127,7 +127,7 @@ export const engineModules: EngineModule[] = [
     monthly: "A one-page report and a monthly video catch-up.",
     details: ["What changed this month", "Enquiries by source", "What to work on next — your call"],
     tier: "core",
-    image: { src: "/v3/brand/laptop-ai-audit.jpg", alt: "Laptop mockup of a one-page monthly report", width: 2000, height: 1200 },
+    image: { src: "/v4/visuals/report.jpg", alt: "3D illustration of a bar chart, a one-page report and a video camera — the monthly report and catch-up", width: 2000, height: 1200 },
   },
 ]
 
