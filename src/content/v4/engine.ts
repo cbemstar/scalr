@@ -1,32 +1,39 @@
 /**
- * /v4/engine — the flagship offer: "Scalr Engine".
- * Strategy and reasoning: docs/growth/offer.md.
+ * /v4/monthly-support — the flagship offer: “Monthly AI & marketing support”.
+ * Strategy and reasoning: docs/growth/offer.md. (File and export names keep the old “engine”
+ * prefix internally; nothing user-facing says “engine”.)
  *
- * Honesty rules for this page: no outcome guarantees (rankings, leads, revenue); guarantees
- * only cover things Scalr controls. Prices are optional and hidden while `price` is undefined.
- * ⚠️ Karan to confirm the guarantee numbers (5 hours, 14 days) and the capacity line before launch.
+ * Honesty rules for this page: no outcome guarantees (rankings, leads, revenue), no numeric
+ * promises about time or turnaround, no lock-ins. Everything is remote. Scalr is deliberately
+ * small, so the copy never over-commits. Prices are hidden while `price` is undefined.
  */
 import { v4Routes, type NavLink } from "./site"
 
-export const engineRoute = v4Routes.engine
+export const engineRoute = v4Routes.monthlySupport
 
-const auditCta: NavLink = { label: "Book a free time audit", href: v4Routes.contact }
+export const offerName = "Monthly AI & marketing support"
+export const offerShortName = "Monthly support"
+
+const auditCta: NavLink = { label: "Book a free intro call", href: v4Routes.contact }
 
 export const engineHero = {
-  eyebrow: "Scalr Engine",
-  title: "Your marketing and admin, running in the background.",
-  lead: "One founder-led system that drafts your replies, writes your content, runs your ads and email, and keeps your website improving — set up in about 30 days, then looked after every month by one person in Christchurch.",
+  eyebrow: offerName,
+  title: "AI and marketing help for small businesses, every month.",
+  lead: "I set up AI tools that take repetitive admin off your plate, and look after your website, Google Ads and email — remotely, month to month.",
   cta: auditCta,
-  secondary: { label: "See what’s inside", href: "#inside" } satisfies NavLink,
-  reassurance: ["Free 30-minute call", "You own every account", "No lock-in after 3 months"],
+  secondary: { label: "See what’s included", href: "#inside" } satisfies NavLink,
+  reassurance: ["Free 30-minute video call", "You own every account", "Month to month, cancel any time"],
+  /** Giant decorative word at the bottom of the hero. */
+  word: "Support",
 }
 
-/** The connected-tools diagram (animated beams): the business's tools → the Engine → outcomes. */
+/** The connected-tools diagram (animated beams): the business's tools → Scalr → outcomes. */
 export const engineDiagram = {
-  title: "It runs inside the tools you already use",
-  lead: "No new software for your team to learn. The Engine connects to what you have and works in the background; a person checks anything a customer will see.",
+  title: "It works inside the tools you already use",
+  lead: "No new software for your team to learn. I connect AI to what you already have, and a person checks anything a customer will see.",
   inputs: ["Gmail or Outlook", "Xero", "Your website", "Google Ads", "Google Business Profile", "Calendar"],
-  core: "Scalr Engine",
+  core: "Scalr monthly support",
+  coreLabel: "Monthly",
   outputs: ["Replies drafted", "Quotes & invoices prepared", "Articles published", "Ads reviewed", "Follow-up emails sent", "Monthly report"],
 }
 
@@ -39,7 +46,7 @@ export const enginePain = {
       body: "Quotes, invoices, enquiry replies and reminders get done at 9pm, because the day is for the actual work.",
     },
     {
-      title: "Three suppliers, no system",
+      title: "Too many suppliers",
       body: "A web person, an ads agency and a newsletter that never quite goes out — each with its own invoice and its own dashboard.",
     },
     {
@@ -55,16 +62,19 @@ export type EngineModule = {
   /** What happens every month — one plain sentence. */
   monthly: string
   details: string[]
-  /** Which tier includes it. */
+  /** Which plan includes it. */
   tier: "core" | "full"
   image?: { src: string; alt: string; width: number; height: number }
 }
 
+/** Plan names, used by the tier tags and the plan cards. */
+export const tierNames = { core: "Admin help", full: "Admin + marketing" } as const
+
 export const engineModules: EngineModule[] = [
   {
     id: "assistants",
-    name: "Admin assistants",
-    monthly: "One new or improved automation every month.",
+    name: "AI help with admin",
+    monthly: "A set number of improvements each month, agreed with you.",
     details: [
       "Enquiry replies drafted in your voice",
       "Quotes from job notes, invoices into Xero",
@@ -76,8 +86,8 @@ export const engineModules: EngineModule[] = [
   },
   {
     id: "content",
-    name: "Content that compounds",
-    monthly: "Two articles a month for Google and AI search, reused as social posts.",
+    name: "Articles for Google and AI search",
+    monthly: "Regular articles, at a pace that suits, reused as social posts.",
     details: [
       "Topics from real keyword data for your area",
       "Drafted with AI, edited by Karan, approved by you",
@@ -88,15 +98,15 @@ export const engineModules: EngineModule[] = [
   },
   {
     id: "website",
-    name: "A website that keeps improving",
-    monthly: "Your Webflow site looked after, plus one conversion fix a month.",
-    details: ["Hosting, updates and backups handled", "Enquiry forms that land in the right inbox", "New site or rebuild quoted separately if needed"],
+    name: "Website care",
+    monthly: "Your Webflow site looked after, with small improvements as we go.",
+    details: ["Updates and backups handled", "Enquiry forms that land in the right inbox", "New site or rebuild quoted separately if needed"],
     tier: "full",
     image: { src: "/v3/brand/laptop-webflow-site.jpg", alt: "Laptop mockup of a small-business Webflow site", width: 2000, height: 1200 },
   },
   {
     id: "ads",
-    name: "Google Ads, managed",
+    name: "Google Ads",
     monthly: "A monthly review of spend and search terms, in plain English.",
     details: ["Conversion tracking set up first", "Search campaigns for people already looking", "Ad spend paid by you, directly to Google"],
     tier: "full",
@@ -104,17 +114,17 @@ export const engineModules: EngineModule[] = [
   },
   {
     id: "email",
-    name: "Email that follows up",
-    monthly: "Follow-up flows running, plus a monthly newsletter from that month’s article.",
-    details: ["Welcome and enquiry follow-up flows", "Branded templates that work in every inbox", "Klaviyo or Mailchimp set up and kept tidy"],
+    name: "Email follow-ups",
+    monthly: "Follow-up emails that send themselves, plus a newsletter when it’s useful.",
+    details: ["Welcome and enquiry follow-up emails", "Branded templates that work in every inbox", "Klaviyo or Mailchimp set up and kept tidy"],
     tier: "full",
     image: { src: "/v3/brand/phone-email.jpg", alt: "Phone mockup of a branded follow-up email", width: 900, height: 1200 },
   },
   {
     id: "report",
-    name: "Report and session",
-    monthly: "A one-page report and a 60-minute session, in person in Christchurch or by video.",
-    details: ["Hours saved against your baseline", "Enquiries by source", "What we build next — your call"],
+    name: "Report and catch-up",
+    monthly: "A one-page report and a monthly video catch-up.",
+    details: ["What changed this month", "Enquiries by source", "What to work on next — your call"],
     tier: "core",
     image: { src: "/v3/brand/laptop-ai-audit.jpg", alt: "Laptop mockup of a one-page monthly report", width: 2000, height: 1200 },
   },
@@ -122,88 +132,90 @@ export const engineModules: EngineModule[] = [
 
 export const engineTimeline = {
   label: "How it starts",
-  title: "Switched on in about 30 days.",
+  title: "Four simple steps.",
   steps: [
-    { when: "Week 1", title: "Time audit", body: "A half-day workshop on-site or by video. Every repetitive task mapped, timed and ranked. You get an hours baseline and a one-page AI use policy." },
-    { when: "Weeks 2–3", title: "First win", body: "The top-ranked automation goes live, with a person approving anything customer-facing. Tracking is fixed so we can measure what changes." },
-    { when: "Week 4", title: "Engine on", body: "Content, email and ads (if you’re on Full) start running on a monthly rhythm." },
-    { when: "Every month", title: "Build, report, decide", body: "One new automation, a one-page report and a session. You decide what’s next." },
+    { when: "First", title: "Time audit", body: "A video call to map the repetitive tasks in your week and rank them. You get a short written plan and a one-page AI use policy." },
+    { when: "Next", title: "First improvement", body: "The top task gets automated, with a person approving anything customer-facing. Tracking is set up so we can see what changes." },
+    { when: "Then", title: "Marketing added", body: "If you’re on Admin + marketing, articles, email and ads start running on a monthly rhythm." },
+    { when: "Ongoing", title: "Improve, report, decide", body: "Improvements each month, a one-page report and a video catch-up. You decide what’s next." },
   ],
 }
 
 export const engineTiers = {
-  label: "Two ways in",
+  label: "Two plans",
   title: "Start with the admin. Add the marketing when you’re ready.",
-  note: "Fixed monthly fee, quoted upfront after the audit. Minimum 3 months, then month to month. Ad spend is separate and paid by you, directly to Google.",
+  note: "Fixed monthly fee, with scope and price agreed with you up front. Month to month, cancel any time. Ad spend is separate and paid by you, directly to Google.",
   tiers: [
     {
       id: "core",
-      name: "Engine Core",
+      name: tierNames.core,
       for: "For teams buried in admin",
       /** Leave undefined to hide prices. */
       price: undefined as string | undefined,
-      includes: ["Admin assistants — one new automation a month", "Upkeep when your tools change", "One-page report + monthly session", "AI use policy for your team"],
+      includes: ["AI automations for your admin", "Upkeep when your tools change", "One-page report + monthly video catch-up", "AI use policy for your team"],
       cta: auditCta,
       featured: false,
     },
     {
       id: "full",
-      name: "Engine Full",
-      for: "For businesses that want growth running too",
+      name: tierNames.full,
+      for: "For businesses that want marketing looked after too",
       price: undefined as string | undefined,
-      includes: ["Everything in Core", "Two articles a month + social reuse", "Webflow site care + monthly conversion fix", "Google Ads management", "Email flows + monthly newsletter"],
+      includes: ["Everything in Admin help", "Regular articles + social posts", "Webflow website care", "Google Ads management", "Email follow-ups + newsletter"],
       cta: auditCta,
       featured: true,
     },
   ],
   audit: {
-    name: "Not ready for monthly? Start with the AI Time Audit.",
-    body: "A fixed-fee half-day audit with a ranked opportunity map you can use with or without us. The fee is credited to the Engine if you start within 30 days.",
+    name: "Not ready for monthly? Start with an AI time audit.",
+    body: "A fixed-fee audit by video call, with a ranked list of what to automate that you can use with or without me. If you carry on with monthly support, the fee is credited.",
     cta: { label: "Ask about the audit", href: v4Routes.contact } satisfies NavLink,
   },
 }
 
+/** Calm, non-numeric commitments (replaces the old “guarantees”). */
 export const engineGuarantees = {
-  label: "The fine print, in big print",
-  title: "Promises about the things we control.",
-  lead: "Nobody honest can guarantee rankings or revenue. These we can keep.",
+  label: "What you can count on",
+  title: "Simple, fair terms.",
+  lead: "No one honest can promise rankings or revenue. These are the things I can.",
   items: [
-    { title: "Time-found guarantee", body: "If the audit doesn’t find at least 5 hours a week your team could get back, you don’t pay for the audit." },
-    { title: "First win in 14 days", body: "Your first automation is live within 14 days of the audit — or your first month’s fee is waived." },
-    { title: "You own everything", body: "Every account, article, automation and login is yours and documented. Leave any time after 3 months and take it all with you." },
-    { title: "One person, no handoffs", body: "The person on the call is the person doing the work. No account managers, no juniors." },
+    { title: "You own everything", body: "Every account, article, automation and login is in your name and documented." },
+    { title: "Clear scope and price", body: "We agree what’s included and what it costs before any work starts." },
+    { title: "Month to month", body: "No lock-in contract. Cancel any time and keep everything built for you." },
+    { title: "Plain-English updates", body: "A short report each month that says what changed, without the jargon." },
+    { title: "A person checks it", body: "Anything a customer will see is checked by a person before it goes out." },
   ],
 }
 
 export const engineCompare = {
   label: "Compared",
-  title: "One system instead of four suppliers.",
-  columns: ["The usual way", "Scalr Engine"],
+  title: "One point of contact instead of four suppliers.",
+  columns: ["The usual way", "Monthly support"],
   rows: [
-    { topic: "Who you deal with", usual: "A web person, an ads agency, a writer, maybe a VA", engine: "One person, start to finish" },
+    { topic: "Who you deal with", usual: "A web person, an ads agency, a writer, maybe a VA", engine: "Karan, the person doing the work" },
     { topic: "Reporting", usual: "Several dashboards, if any", engine: "One page a month, in plain English" },
     { topic: "AI", usual: "Staff trying ChatGPT on their own", engine: "Set up inside your tools, with a policy and a person checking" },
     { topic: "Ownership", usual: "Accounts sometimes held by the supplier", engine: "Every account in your name" },
-    { topic: "Commitment", usual: "Often long contracts", engine: "3 months, then month to month" },
+    { topic: "Commitment", usual: "Often long contracts", engine: "Month to month, cancel any time" },
   ],
 }
 
 export const engineProof = {
   label: "Proof",
-  title: "Scalr runs on the same engine.",
-  body: "This site’s articles are researched from live keyword data and drafted every week by a scheduled AI agent — then edited and approved by Karan before anything goes out. It’s the same set-up the Engine installs for you, with the same rule: a person checks it.",
-  points: ["Weekly article drafts from an AI pipeline", "Keyword research from live NZ search data", "6+ years of Google Ads, web and email behind the checks"],
+  title: "I use the same setup for my own business.",
+  body: "Scalr’s articles are researched from live keyword data and drafted by an AI pipeline — then edited and approved by Karan before anything goes out. It’s the same kind of setup I put in for clients, with the same rule: a person checks it.",
+  points: ["Article drafts from an AI pipeline", "Keyword research from live NZ search data", "7+ years of Google Ads, web and email behind the checks"],
 }
 
 export const engineFit = {
   label: "Is it a fit?",
   for: {
     title: "A good fit if you…",
-    items: ["Run an owner-led NZ business with roughly 3–50 people", "Already get enquiries and want more of the right ones", "Do admin after hours and juggle suppliers", "Want AI used carefully, with a person checking"],
+    items: ["Run a small, owner-led business", "Already get enquiries and want more of the right ones", "Do admin after hours and juggle suppliers", "Want AI used carefully, with a person checking"],
   },
   notFor: {
     title: "Not a fit if you…",
-    items: ["Want guaranteed rankings or leads", "Want AI talking to customers with no human check", "Need a big in-house team or a 24/7 agency"],
+    items: ["Want guaranteed rankings or leads", "Want AI talking to customers with no human check", "Need a big team, in-person visits or a 24/7 agency"],
   },
 }
 
@@ -213,19 +225,23 @@ export const engineFaq = {
   items: [
     {
       q: "Is my customer data safe?",
-      a: "We use business plans of the AI tools with training on your data switched off, give each tool only the access it needs, and write a one-page AI use policy for your team, written with the NZ Privacy Act 2020 in mind.",
+      a: "I use business plans of the AI tools with training on your data switched off, give each tool only the access it needs, and write a one-page AI use policy for your team, written with the NZ Privacy Act 2020 in mind.",
     },
     {
       q: "Will AI talk to my customers on its own?",
-      a: "Not unless you decide it should. By default the Engine drafts and a person approves anything a customer will see.",
+      a: "Not unless you decide it should. By default AI drafts and a person approves anything a customer will see.",
     },
     {
       q: "I already have a website or an ads agency.",
-      a: "Start on Engine Core for the admin side and keep them. If you later want everything in one place, we’ll move it across carefully and you keep ownership throughout.",
+      a: "Start with Admin help and keep them. If you later want everything in one place, we can move it across carefully and you keep ownership throughout.",
+    },
+    {
+      q: "Do you work in person?",
+      a: "No — everything is remote, by video call, email and shared documents. That keeps things simple and means I can work with businesses anywhere in New Zealand and beyond.",
     },
     {
       q: "How much of my time does it take?",
-      a: "The audit half-day, then the monthly session and quick approvals as things come up. The point is to give you time back, not take more.",
+      a: "The audit call, then a monthly video catch-up and quick approvals as things come up. The point is to give you time back, not take more.",
     },
     {
       q: "What tools do you use?",
@@ -233,16 +249,16 @@ export const engineFaq = {
     },
     {
       q: "What if it isn’t working for us?",
-      a: "The guarantees cover the start. After the first 3 months it’s month to month, and you keep everything we’ve built.",
+      a: "It’s month to month, so you can stop any time — and you keep everything that’s been built.",
     },
   ],
 }
 
 export const engineCapacity =
-  "I take on a small number of Engine clients at a time so every one gets proper attention. If there’s a wait, you’ll know on the call."
+  "Scalr is deliberately small. I take on a handful of clients and work remotely, so every project gets proper attention. If there’s a wait, you’ll know on the call."
 
 export const engineFinalCta = {
-  title: "Find out how many hours a week you could get back.",
-  body: "A free 30-minute call. We look at where your week goes and you leave with two or three ideas — whether or not we work together.",
+  title: "Find out what you could hand over.",
+  body: "A free 30-minute video call. We look at where your week goes and you leave with two or three ideas — whether or not we work together.",
   cta: auditCta,
 }

@@ -1,5 +1,5 @@
 /**
- * /v4/engine — 2. Pain: the standard section intro, then three sticky notes (note, cream, mint)
+ * /v4/monthly-support — 2. Pain: the standard section intro, then three sticky notes (note, cream, mint)
  * pinned at slight angles on desktop, the way STORCK's About stats are.
  */
 import { enginePain as p } from "@/content/v4/engine"

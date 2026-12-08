@@ -1,8 +1,8 @@
 /**
- * /v4/engine — 8. Tiers: two cards in the home “ways to work together” style (p 8, r24, inner
- * panel r16). Engine Full is the featured ink card with a Magic UI Border Beam
+ * /v4/monthly-support — 8. Tiers: two cards in the home “ways to work together” style (p 8, r24, inner
+ * panel r16). “Admin + marketing” is the featured ink card with a Magic UI Border Beam
  * (src/components/v4/craftwork/border-beam.tsx). A price only renders when the content sets
- * one. Under the cards: the AI Time Audit band (sticky-note yellow) and the terms note.
+ * one. Under the cards: the AI time audit band (sticky-note yellow) and the terms note.
  */
 import { engineTiers as t } from "@/content/v4/engine"
 import { cn } from "@/lib/utils"

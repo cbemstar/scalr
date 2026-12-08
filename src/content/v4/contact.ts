@@ -7,9 +7,9 @@ import { v4Contact } from "./site"
 
 export const contactPage = {
   meta: {
-    title: "Contact Scalr — book a free AI audit call",
+    title: "Contact Scalr — book a free intro call",
     description:
-      "Email karan@scalr.co.nz or call +64 28 851 30071. Based in Christchurch, working with small businesses across New Zealand.",
+      "Email karan@scalr.co.nz or call +64 28 851 30071. Based in Christchurch, working remotely with small businesses NZ-wide and beyond.",
   },
   intro: {
     label: "Get in touch",
@@ -23,8 +23,8 @@ export const contactPage = {
     eyebrow: "Book an intro call",
     phone: { label: v4Contact.phone, href: v4Contact.tel },
     details: [
-      { label: "Location", value: "Christchurch, New Zealand — working NZ-wide" },
-      { label: "Replies", value: "Within one New Zealand business day" },
+      { label: "Location", value: "Based in Christchurch, working remotely" },
+      { label: "Replies", value: "Within two business days" },
     ],
     nzbn: { label: `NZBN ${v4Contact.nzbn}`, href: v4Contact.nzbnUrl },
     linkedin: { label: "LinkedIn", href: v4Contact.linkedin },

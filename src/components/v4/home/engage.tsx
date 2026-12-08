@@ -1,6 +1,6 @@
 /**
  * 8. Ways to work together (STORCK “Pricing”, without prices): giant title over two 688px cards
- * (padding 8, r24) — light “free AI audit call” and dark “AI Operations Partner”. Each has an
+ * (padding 8, r24) — light “free intro call” and dark “Monthly support”. Each has an
  * inner panel (r16) with headline, a slot where the price was, a button and a short verbatim
  * quote, then a two-column checklist.
  */

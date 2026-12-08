@@ -3,6 +3,8 @@
  * scroll-settling image (r20); title row with name (H4), mono `[ sector ]`, one-line summary.
  * Hover: image scales 1.1 and blurs, the project name fades up in the centre, and the notch dot
  * turns into an arrow circle that spins from 180° to 0. Shared by home and /v4/work (phase 2).
+ * Per-project `cover` settings keep text and subjects in frame (contain + matching background
+ * for social images, an object-position for photos and screenshots).
  */
 import Link from "next/link"
 
@@ -14,6 +16,7 @@ import { ParallaxImage } from "./parallax-image"
 
 export function ProjectCard({ project, className, headingLevel = 3 }: { project: Project; className?: string; headingLevel?: 2 | 3 }) {
   const H = `h${headingLevel}` as "h2" | "h3"
+  const contain = project.cover?.fit === "contain"
   return (
     <Link
       href={project.href}
@@ -21,11 +24,16 @@ export function ProjectCard({ project, className, headingLevel = 3 }: { project:
     >
       <div className="relative">
         <ParallaxImage
-          src={project.image.src}
+          src={project.cover?.src ?? project.image.src}
           alt={project.image.alt}
           sizes="(min-width: 1200px) 672px, (min-width: 810px) 50vw, 100vw"
           frameClassName="aspect-[672/551] rounded-sk-image bg-sk-surface-2"
-          className="sk-hover-image"
+          frameStyle={project.cover?.background ? { backgroundColor: project.cover.background } : undefined}
+          /* Contained covers (social images with big text) get a little breathing room. */
+          layerClassName={contain ? "inset-[4%]" : undefined}
+          from={contain ? { scale: 1.05, y: "-3%", opacity: 0.5 } : undefined}
+          className={cn("sk-hover-image", contain && "object-contain")}
+          style={project.cover?.position ? { objectPosition: project.cover.position } : undefined}
         >
           <span
             aria-hidden="true"

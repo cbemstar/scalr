@@ -18,6 +18,15 @@ export type Project = {
   liveUrl: string
   href: string
   image: ImageAsset
+  /** Optional phone screenshot, shown beside the desktop one on the detail page. */
+  mobileImage?: ImageAsset
+  /**
+   * How the cover sits in fixed-ratio frames (project cards). Default: `cover`, centred.
+   * `contain` shows the whole image (for social images with text) on `background` — use the
+   * image's own edge colour so the letterbox reads as part of the artwork. `src` swaps in a
+   * tighter crop of the same image made for the card ratio (alt text stays the same).
+   */
+  cover?: { src?: string; fit?: "cover" | "contain"; position?: string; background?: string }
   /**
    * How the detail page frames the one image we have: `browser` puts it in a CSS browser
    * window (site imagery / social previews), `photo` shows it as a plain photograph.
@@ -48,6 +57,7 @@ export const projects: Project[] = [
       width: 960,
       height: 697,
     },
+    cover: { position: "50% 60%" },
     frame: "browser",
     caption: "Hero imagery from the Signature Homes site.",
     featured: true,
@@ -69,6 +79,7 @@ export const projects: Project[] = [
       width: 1200,
       height: 630,
     },
+    cover: { fit: "contain", background: "#36453d" },
     frame: "browser",
     caption: "Social preview image from madrassquare.co.nz.",
     featured: true,
@@ -90,6 +101,7 @@ export const projects: Project[] = [
       width: 1200,
       height: 630,
     },
+    cover: { src: "/images/portfolio/ask-licensed-cover.png", fit: "contain", background: "#ecdfff" },
     frame: "browser",
     caption: "Social preview image from askforlicensed.co.nz.",
     featured: true,
@@ -111,29 +123,39 @@ export const projects: Project[] = [
       width: 1080,
       height: 1620,
     },
+    cover: { position: "50% 56%" },
     frame: "photo",
     caption: "Product photography from the Made of Gold store.",
     featured: true,
   }),
   project({
-    slug: "the-stash",
-    name: "The Stash.xyz",
-    sector: "Resources",
-    summary: "A searchable directory that stays fast as it grows.",
+    slug: "colouring-nest",
+    name: "Colouring Nest",
+    sector: "Publishing & ecommerce",
+    summary: "My own platform: free printables, games and a shop.",
     description:
-      "A resources directory built with React and Next.js, deployed on Vercel — fast search, clear categories, built to scale.",
-    challenge: "Ship a searchable directory that stays fast as the list grows.",
-    shipped: "Next.js on Vercel with category-led IA and search that stays responsive.",
-    stack: ["Next.js", "Vercel", "Directory"],
-    liveUrl: "https://www.thestash.xyz/",
+      "My own platform — free coloring pages, printables and games for kids and adults, from worksheets and mandalas to colour by number, solitaire and jigsaws.",
+    challenge:
+      "Make thousands of free pages easy to find for very different visitors — teachers, parents, care homes and grown-ups — with no sign-up needed.",
+    shipped:
+      "6,928 free pages to print, search across everything, paths for each audience, and a shop with printable packs such as a Christmas Pass.",
+    stack: ["My own product", "Search", "Shop"],
+    liveUrl: "https://colouringnest.com",
     image: {
-      src: "/images/portfolio/the-stash.png",
-      alt: "The Stash — Open Graph image from thestash.xyz",
-      width: 1200,
-      height: 630,
+      src: "/images/portfolio/colouring-nest.jpg",
+      alt: "Colouring Nest home page — “Free coloring pages, printables and games” with a search box and paths for teachers, parents, care homes and grown-ups",
+      width: 2400,
+      height: 1500,
     },
+    mobileImage: {
+      src: "/images/portfolio/colouring-nest-mobile.jpg",
+      alt: "Colouring Nest on a phone — the same home page with search and audience paths",
+      width: 780,
+      height: 1688,
+    },
+    cover: { src: "/images/portfolio/colouring-nest-cover.jpg", position: "50% 0%" },
     frame: "browser",
-    caption: "Social preview image from thestash.xyz.",
+    caption: "Screenshots of the colouringnest.com home page on desktop and mobile.",
     featured: false,
   }),
 ]

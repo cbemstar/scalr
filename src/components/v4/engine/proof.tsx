@@ -1,13 +1,14 @@
 /**
- * /v4/engine — 6. Proof: the section intro (Scalr runs on the same engine), an ink card with
- * the three proof points, and three real LinkedIn recommendations quoted verbatim from
+ * /v4/monthly-support — 6. Proof: the section intro (I use the same set-up), an ink card with
+ * the three proof points and the LinkedIn card under it, and three real LinkedIn recommendations quoted verbatim from
  * src/content/shared/testimonials.ts (a client first), then the source footnote.
  */
-import { initials, recommendations, recommendationsSource, type Recommendation } from "@/content/shared/testimonials"
+import { initials, recommendations, type Recommendation } from "@/content/shared/testimonials"
 import { engineProof as p } from "@/content/v4/engine"
 import { cn } from "@/lib/utils"
 
 import { TrendingUp } from "../icons"
+import { LinkedInCard, RecommendationsNote } from "../linkedin-card"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
 
@@ -57,6 +58,7 @@ export function EngineProof() {
               ))}
             </ul>
           </div>
+          <LinkedInCard layout="stack" className="mt-4" />
         </Reveal>
 
         <ul className="grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:gap-6">
@@ -71,7 +73,7 @@ export function EngineProof() {
             </Reveal>
           ))}
         </ul>
-        <p className="sk-small text-sk-muted min-[1200px]:col-start-2">{recommendationsSource}</p>
+        <RecommendationsNote className="min-[1200px]:col-start-2" />
       </div>
     </section>
   )

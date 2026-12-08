@@ -7,14 +7,14 @@ import { v4Contact, v4Routes, type ImageAsset, type NavLink } from "./site"
 
 export const aboutPage = {
   meta: {
-    title: "About Scalr — founder-led AI consulting in Christchurch",
+    title: "About Scalr — founder-led AI and marketing help, working remotely",
     description:
-      "Scalr is Karan: a Christchurch marketer who builds. 6+ years in digital marketing, now helping NZ small businesses put AI to work.",
+      "Scalr is Karan: a Christchurch-based marketer who builds. 7+ years in digital marketing, now helping small businesses put AI to work — remotely, NZ-wide and beyond.",
   },
   intro: {
     label: "Meet the founder",
     title: "Founder-led by design. Practical about AI. Built to give small businesses time back.",
-    lead: "Not a web designer who knows some marketing — a marketer who builds. One person, start to finish, with a goal on every screen and a person checking anything that matters.",
+    lead: "Not a web designer who knows some marketing — a marketer who builds. You deal with me directly, there’s a goal on every screen, and a person checks anything that matters."
   },
   founder: {
     name: "Karan",
@@ -28,8 +28,8 @@ export const aboutPage = {
   },
   /** Sticky notes (STORCK 320+ / 3X / 95%) — facts from the live About section. */
   notes: [
-    { icon: "flag", value: "6+", label: "years in digital marketing" },
-    { icon: "target", value: "NZ-wide", label: "based in Christchurch" },
+    { icon: "flag", value: "7+", label: "years in digital marketing" },
+    { icon: "target", value: "Remote", label: "based in Christchurch" },
     {
       icon: "key",
       value: "2023",
@@ -51,8 +51,8 @@ export type FactCard = {
 export const people = {
   srTitle: "Who you work with",
   join: {
-    title: "One person, start to finish",
-    body: "Scalr is a sole trader on purpose — you talk to the person doing the work, not an account manager. If that sounds like what you need, let’s talk.",
+    title: "Small on purpose",
+    body: "Scalr is deliberately small. I take on a handful of clients and work remotely, so every project gets proper attention — and you talk to the person doing the work, not an account manager.",
     cta: { label: "Let’s talk", href: v4Routes.contact } satisfies NavLink,
   },
   founder: {
@@ -61,14 +61,14 @@ export const people = {
   },
   facts: [
     {
-      value: "6+",
+      value: "7+",
       title: "Years in digital marketing",
       body: "Campaigns, funnels and website delivery — not just templates.",
     },
     {
       value: "NZ",
       title: "Based in Christchurch",
-      body: "Projects and calls across New Zealand.",
+      body: "Working remotely, by video call — NZ-wide and beyond.",
     },
     {
       value: "NZBN",

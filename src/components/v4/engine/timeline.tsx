@@ -1,5 +1,5 @@
 /**
- * /v4/engine — 5. Timeline: four steps on a track. Desktop: four columns under a horizontal
+ * /v4/monthly-support — 5. Timeline: four steps on a track. Desktop: four columns under a horizontal
  * rule with a numbered stop per step; phone/tablet: a vertical rule with the stops on the left.
  * The last step (“Every month”) is the ink card — the part that keeps running.
  */

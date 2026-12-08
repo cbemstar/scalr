@@ -9,7 +9,7 @@ export const faqs: FaqItem[] = [
     id: "ownership",
     question: "Will I own what you build?",
     answer:
-      "Yes, completely. You own the accounts, automations, code, domain and content. Everything sits in your name, so there’s no lock-in and no ongoing dependency on us unless you choose it.",
+      "Yes, completely. You own the accounts, automations, code, domain and content. Everything sits in your name, so there’s no lock-in and no ongoing dependency on me unless you choose it.",
   },
   {
     id: "tools",
@@ -27,12 +27,12 @@ export const faqs: FaqItem[] = [
     id: "after-launch",
     question: "Can we make changes after launch?",
     answer:
-      "Yes. Every automation comes with plain-English instructions, and websites come with a handover so your team can update content. For ongoing changes, the AI Operations Partner retainer covers upkeep and one new improvement each month.",
+      "Yes. Every automation comes with plain-English instructions, and websites come with a handover so your team can update content. For ongoing changes, monthly support covers upkeep and a set number of improvements each month, agreed with you — month to month, cancel any time.",
   },
   {
     id: "areas",
     question: "What areas do you serve?",
     answer:
-      "Businesses across New Zealand. We’re based in Christchurch, so workshops can be on-site in Canterbury; everything else works well by video, phone and email in NZ business hours.",
+      "Businesses across New Zealand and beyond. Scalr is based in Christchurch but works fully remotely — by video call, email and shared documents. There are no in-person visits.",
   },
 ]

@@ -2,7 +2,7 @@
  * About 2. People (STORCK team grid: a dark “Join our team” card + five 384px portrait cards in
  * a 3-column grid). Scalr is one person, so: the dark card explains that, ONE portrait card for
  * Karan, and four fact cards (same card shell, a big value in place of a photo) — each fact from
- * the live site or LinkedIn.
+ * the live site or LinkedIn — then the shared LinkedIn profile card.
  */
 import Image from "next/image"
 
@@ -10,6 +10,7 @@ import { aboutPage, people } from "@/content/v4/about"
 
 import { Button } from "../button"
 import { ArrowRight } from "../icons"
+import { LinkedInCard } from "../linkedin-card"
 import { Wordmark } from "../logo"
 import { Reveal } from "../reveal"
 
@@ -83,6 +84,9 @@ export function AboutPeople() {
           </Reveal>
         ))}
       </ul>
+      <Reveal delay={0.1} className="mt-4 min-[1200px]:mt-8">
+        <LinkedInCard />
+      </Reveal>
     </section>
   )
 }

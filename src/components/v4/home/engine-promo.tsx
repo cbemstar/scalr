@@ -1,6 +1,6 @@
 /**
- * Home entry point to /v4/engine: a slim ink band after the services panel — eyebrow, the
- * Engine headline and a link through to the offer page. Copy comes from the Engine content.
+ * Home entry point to /v4/monthly-support: a slim ink band after the services panel — eyebrow,
+ * the offer headline and a link through to the offer page. Copy comes from engine.ts.
  */
 import { engineHero } from "@/content/v4/engine"
 import { v4Routes } from "@/content/v4/site"
@@ -21,7 +21,7 @@ export function EnginePromo() {
               {engineHero.title}
             </h2>
           </div>
-          <Button href={v4Routes.engine} label="See the Scalr Engine" variant="light" className="min-w-[240px]" />
+          <Button href={v4Routes.monthlySupport} label="See monthly support" variant="light" className="min-w-[240px]" />
         </div>
       </Reveal>
     </section>

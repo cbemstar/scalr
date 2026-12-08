@@ -1,5 +1,5 @@
 /**
- * /v4/engine — “Scalr Engine”, the flagship monthly offer. All copy comes from
+ * /v4/monthly-support — “Monthly AI & marketing support”, the flagship monthly offer. All copy comes from
  * src/content/v4/engine.ts (reasoning: docs/growth/offer.md). The layout adds the shared
  * contact block and footer after the final CTA.
  */
@@ -21,12 +21,12 @@ import { engineHero } from "@/content/v4/engine"
 import { v4Routes } from "@/content/v4/site"
 
 export const metadata: Metadata = {
-  title: { absolute: "Scalr Engine — marketing and admin, running in the background" },
+  title: { absolute: "Monthly AI & marketing support for small businesses — Scalr" },
   description: engineHero.lead,
-  alternates: { canonical: v4Routes.engine },
+  alternates: { canonical: v4Routes.monthlySupport },
 }
 
-export default function V4EnginePage() {
+export default function V4MonthlySupportPage() {
   return (
     <>
       <EngineHero />

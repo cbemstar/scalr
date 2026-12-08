@@ -1,6 +1,6 @@
 /**
- * /v4/engine — 7. Compare: “the usual way” vs “Scalr Engine”. From 810px a real table (caption,
- * column and row headers with scope) in a white card with the Engine column on ink; on phones
+ * /v4/monthly-support — 7. Compare: “the usual way” vs “Monthly support”. From 810px a real table (caption,
+ * column and row headers with scope) in a white card with the monthly-support column on ink; on phones
  * the same rows as stacked cards (the table is display:none there, so nothing is read twice).
  */
 import { engineCompare as c } from "@/content/v4/engine"

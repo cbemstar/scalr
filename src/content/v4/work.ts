@@ -8,7 +8,7 @@ export const workPage = {
   meta: {
     title: "Work — live sites by Scalr",
     description:
-      "Five live sites built by Scalr: a home builder, a restaurant, a licensed-trades directory, a jewellery store and a resources directory.",
+      "Five live sites by Scalr: a home builder, a restaurant, a licensed-trades directory, a jewellery store and Colouring Nest, my own printables platform.",
   },
   intro: {
     /** STORCK `[ 2016-2026© ]`. */
@@ -16,7 +16,7 @@ export const workPage = {
     title: "Real sites, live today. Each one built around the next step a visitor should take.",
   },
   /** Replaces STORCK's “4K+ trust us”: a plain fact about what's listed. */
-  proof: { value: "5 live sites", note: "Webflow and Next.js" },
+  proof: { value: "5 live sites", note: "Client sites and my own platform" },
   filterLabel: "Filter projects by industry",
   allLabel: "All",
   giant: "Projects",

@@ -1,12 +1,12 @@
 /**
- * /v4/engine — 4. Modules (#inside): what runs every month, as a bento of white cards (p 8,
+ * /v4/monthly-support — 4. Modules (#inside): what runs every month, as a bento of white cards (p 8,
  * r24) with a mockup panel (r16) on top. 6-column grid on desktop (3 + 3, 2 + 2 + 2, then the
- * report card full width), 2 columns on tablet, 1 on phone. Each card carries a tier tag:
- * “Core + Full” for modules in both tiers, “Full” for Engine Full only.
+ * report card full width), 2 columns on tablet, 1 on phone. Each card carries a plan tag:
+ * “Both plans”, or “Admin + marketing” for modules only in that plan.
  */
 import Image from "next/image"
 
-import { engineModules, type EngineModule } from "@/content/v4/engine"
+import { engineModules, tierNames, type EngineModule } from "@/content/v4/engine"
 import { cn } from "@/lib/utils"
 
 import { CheckCircle } from "../icons"
@@ -33,7 +33,7 @@ function TierTag({ tier, className }: { tier: EngineModule["tier"]; className?: 
       )}
     >
       <span className="sr-only">Included in: </span>
-      {core ? "Core + Full" : "Full"}
+      {core ? "Both plans" : tierNames.full}
     </span>
   )
 }
@@ -92,14 +92,14 @@ function ModuleCard({ m, index }: { m: EngineModule; index: number }) {
 export function EngineModules() {
   return (
     <section id="inside" aria-labelledby="inside-title" className="sk-container sk-section scroll-mt-24">
-      <SectionIntro label="Inside the Engine" title="What you get every month." titleId="inside-title">
+      <SectionIntro label="What’s included" title="What you get every month." titleId="inside-title">
         <Reveal delay={0.35}>
           <ul aria-label="Tier tags" className="flex flex-wrap gap-x-6 gap-y-3">
             <li className="sk-body flex items-center gap-3 text-sk-muted">
-              <TierTag tier="core" /> In Engine Core and Engine Full
+              <TierTag tier="core" /> In {tierNames.core} and {tierNames.full}
             </li>
             <li className="sk-body flex items-center gap-3 text-sk-muted">
-              <TierTag tier="full" /> Engine Full only
+              <TierTag tier="full" /> {tierNames.full} only
             </li>
           </ul>
         </Reveal>

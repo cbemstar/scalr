@@ -7,12 +7,13 @@
  * Column 3: slide-in card + handwritten card quoting a short verbatim fragment.
  * Below: the other four recommendations in full, then the source footnote.
  */
-import { initials, recommendations, recommendationsSource, type Recommendation } from "@/content/shared/testimonials"
+import { initials, recommendations, type Recommendation } from "@/content/shared/testimonials"
 import { testimonials as t } from "@/content/v4/home"
 import { cn } from "@/lib/utils"
 
 import { ArrowRight, Key, LinkedIn } from "../icons"
 import { Reveal, SlideIn } from "../reveal"
+import { LinkedInCard, RecommendationsNote } from "../linkedin-card"
 import { SectionIntro } from "../section-intro"
 
 const byId = (id: string) => recommendations.find((r) => r.id === id) as Recommendation
@@ -144,7 +145,10 @@ export function Testimonials() {
           </Reveal>
         ))}
       </ul>
-      <p className="sk-small mt-6 text-sk-muted">{recommendationsSource}</p>
+      <Reveal delay={0.1} className="mt-4 min-[1200px]:mt-8">
+        <LinkedInCard />
+      </Reveal>
+      <RecommendationsNote className="mt-6" />
     </section>
   )
 }

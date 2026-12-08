@@ -1,5 +1,5 @@
 /**
- * /v4/engine — 11. FAQ: the home FAQ layout — label + H2 on the left (sticky on desktop), the
+ * /v4/monthly-support — 11. FAQ: the home FAQ layout — label + H2 on the left (sticky on desktop), the
  * shared single-open Accordion on the right.
  */
 import { engineFaq } from "@/content/v4/engine"

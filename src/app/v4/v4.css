@@ -354,21 +354,11 @@ html.sk-preload .sk-preloader {
   .sk-float {
     animation: sk-float 3.5s cubic-bezier(0.44, 0, 0.56, 1) infinite alternate;
   }
-
-  /* ─── Slow turn (Engine guarantee seals) ─── */
-  .sk-spin-slow {
-    animation: sk-spin 40s linear infinite;
-  }
 }
 
 @keyframes sk-marquee {
   to {
     transform: translateX(-50%);
-  }
-}
-@keyframes sk-spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 @keyframes sk-float {
@@ -389,8 +379,7 @@ html.sk-preload .sk-preloader {
     transform: none;
   }
   .storck .sk-marquee-track,
-  .storck .sk-float,
-  .storck .sk-spin-slow {
+  .storck .sk-float {
     animation: none;
   }
 }

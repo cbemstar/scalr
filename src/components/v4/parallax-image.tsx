@@ -19,6 +19,8 @@ import { useSkReducedMotion } from "./motion"
 type ParallaxImageProps = Omit<ImageProps, "fill"> & {
   /** Classes on the overflow-hidden frame (size, radius). */
   frameClassName?: string
+  /** Inline styles on the frame (e.g. a per-image background colour). */
+  frameStyle?: React.CSSProperties
   /** Extra classes on the moving layer (e.g. hover zoom). */
   layerClassName?: string
   from?: { scale?: number; y?: string | number; opacity?: number }
@@ -27,6 +29,7 @@ type ParallaxImageProps = Omit<ImageProps, "fill"> & {
 
 export function ParallaxImage({
   frameClassName,
+  frameStyle,
   layerClassName,
   className,
   from = { scale: 1.2, y: "-8%", opacity: 0.5 },
@@ -43,7 +46,7 @@ export function ParallaxImage({
   const opacity = useTransform(p, [0, 1], [from.opacity ?? 1, 1])
 
   return (
-    <div ref={ref} className={cn("relative overflow-hidden", frameClassName)}>
+    <div ref={ref} className={cn("relative overflow-hidden", frameClassName)} style={frameStyle}>
       <motion.div
         data-sk-parallax=""
         className={cn("absolute inset-0", layerClassName)}

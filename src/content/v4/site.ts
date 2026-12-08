@@ -24,7 +24,7 @@ export type Source = { name: string; year: number; url: string }
 
 export const v4Routes = {
   home: "/v4",
-  engine: "/v4/engine",
+  monthlySupport: "/v4/monthly-support",
   work: "/v4/work",
   services: "/v4#services",
   about: "/v4/about",
@@ -54,7 +54,7 @@ export const v4Contact = {
 /** Primary navigation — the menu overlay. */
 export const menuLinks: NavLink[] = [
   { label: "Home", href: v4Routes.home },
-  { label: "Scalr Engine", href: v4Routes.engine },
+  { label: "Monthly support", href: v4Routes.monthlySupport },
   { label: "Work", href: v4Routes.work },
   { label: "Services", href: v4Routes.services },
   { label: "About", href: v4Routes.about },
@@ -64,7 +64,7 @@ export const menuLinks: NavLink[] = [
 
 /** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
 export const menuRows: NavLink[] = [
-  { label: "Book a free AI audit call", href: v4Routes.contact },
+  { label: "Book a free intro call", href: v4Routes.contact },
   { label: "Email Karan", href: v4Contact.mailto },
 ]
 
@@ -80,10 +80,10 @@ export const headerCta: NavLink = { label: "Let’s talk", href: v4Routes.contac
 /** Shared contact block (STORCK CTA) — on every page above the footer. */
 export const contactBlock = {
   heading: "Let’s make your week easier to run",
-  lead: "Tell us where the time goes — AI, your website, ads or email. We’ll reply within one New Zealand business day.",
+  lead: "Tell me where the time goes — AI, your website, ads or email. I work remotely, NZ-wide and beyond, and reply within two business days.",
   points: [
-    { icon: "key", label: "Founder-led, no handoffs" },
-    { icon: "target", label: "Audit first, then build" },
+    { icon: "key", label: "Remote, by video call" },
+    { icon: "target", label: "Scope agreed up front" },
     { icon: "heart", label: "Plain English, no jargon" },
     { icon: "hash", label: "You own every account" },
   ],
@@ -108,7 +108,7 @@ export const contactBlock = {
         label: "What do you need help with?",
         placeholder: "Choose one",
         required: "Please choose what you need help with.",
-        options: ["Scalr Engine (monthly)", "AI Time Audit", "AI consulting", "Webflow website", "Google Ads", "Email marketing", "Not sure yet"],
+        options: ["Monthly support", "AI time audit", "AI consulting", "Webflow website", "Google Ads", "Email marketing", "Not sure yet"],
       },
       message: {
         label: "Message",
@@ -119,7 +119,7 @@ export const contactBlock = {
     submit: "Send message",
     success: {
       title: "Thanks — message noted.",
-      body: "This preview form doesn’t send anything yet. To reach Karan today, email or call — he replies within one New Zealand business day.",
+      body: "This preview form doesn’t send anything yet. To reach Karan, email or call — he replies within two business days.",
       emailLabel: "Send it by email",
       reset: "Write another message",
     },
@@ -130,7 +130,7 @@ export const contactBlock = {
 export const footer = {
   navTitle: "Navigation",
   nav: [
-    { label: "Scalr Engine", href: v4Routes.engine },
+    { label: "Monthly support", href: v4Routes.monthlySupport },
     { label: "Work", href: v4Routes.work },
     { label: "Services", href: v4Routes.services },
     { label: "About", href: v4Routes.about },
@@ -140,4 +140,21 @@ export const footer = {
   socialTitle: "Social",
   copyright: `© ${new Date().getFullYear()} Scalr. All rights reserved.`,
   nzbnLabel: "NZBN",
+} as const
+
+/** LinkedIn trust card (src/components/v4/linkedin-card.tsx): home, about, monthly support. */
+export const linkedinCard = {
+  eyebrow: "Who you’ll work with",
+  name: "Karan — Founder, Scalr",
+  facts: ["7+ years in digital marketing", "5 recommendations on LinkedIn"],
+  location: "Based in Christchurch, working remotely",
+  cta: { label: "View my LinkedIn profile", href: siteConfig.social.linkedin, external: true } satisfies NavLink,
+  /** Footnote link under testimonial quotes. */
+  readLink: { label: "Read them on LinkedIn", href: siteConfig.social.linkedin, external: true } satisfies NavLink,
+  image: {
+    src: "/images/about/karan-profile.png",
+    alt: "Karan, founder of Scalr",
+    width: 460,
+    height: 460,
+  } satisfies ImageAsset,
 } as const

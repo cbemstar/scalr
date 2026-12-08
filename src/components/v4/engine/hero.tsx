@@ -1,10 +1,10 @@
 "use client"
 
 /**
- * /v4/engine — 1. Hero: an 8px-inset dark panel (r32, grain, a navy glow) like the home hero.
+ * /v4/monthly-support — 1. Hero: an 8px-inset dark panel (r32, grain, a navy glow) like the home hero.
  * Copy column (label, h1, lead, two CTAs, reassurance chips) beside a mockup stack — the
  * AI-audit laptop with the enquiry-automation phone floating over it — and a giant decorative
- * “Engine” fading into the bottom edge.
+ * word (“Support”) fading into the bottom edge.
  *
  * Entrance uses the home hero's spring tokens; it waits for the preloader when that plays.
  */
@@ -123,10 +123,10 @@ export function EngineHero() {
         {/* Giant decorative word */}
         <div aria-hidden="true" className="-mb-[4%] px-4 select-none">
           <FitText
-            estimate={3.6}
+            estimate={4.1}
             className="block pb-[0.06em] leading-[0.8] font-semibold tracking-[-0.04em] text-white/[0.07]"
           >
-            Engine
+            {h.word}
           </FitText>
         </div>
       </div>

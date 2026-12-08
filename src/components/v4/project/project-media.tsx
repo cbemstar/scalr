@@ -1,14 +1,14 @@
 /**
  * Project 2. Media (STORCK work-brightly image grid, 740px tall at 1440). We have one real image
  * per project, so instead of a gallery (which would need invented or repeated images) it is a
- * single large panel: site imagery sits in a CSS browser-window mockup showing the live domain;
- * product photography is shown as a plain photo. An honest caption says what the image is.
+ * single large panel: site imagery sits in a CSS browser-window mockup showing the live domain
+ * (plus a phone screenshot when we have one); product photography is shown whole at its own
+ * ratio. Nothing is cropped. An honest caption says what the image is.
  */
 import Image from "next/image"
 
 import { displayDomain, type Project } from "@/content/v4/projects"
 
-import { ParallaxImage } from "../parallax-image"
 import { Reveal } from "../reveal"
 
 function BrowserFrame({ project }: { project: Project }) {
@@ -38,27 +38,52 @@ function BrowserFrame({ project }: { project: Project }) {
   )
 }
 
+function PhoneShot({ project }: { project: Project }) {
+  const m = project.mobileImage
+  if (!m) return null
+  return (
+    <div className="absolute -right-1 -bottom-4 w-[26%] max-w-[240px] min-[810px]:-right-6 min-[810px]:-bottom-8 min-[1200px]:-right-16">
+      <div className="overflow-hidden rounded-[18px] bg-sk-surface p-1 shadow-[0_24px_60px_-24px_rgb(17_18_18/0.55)] ring-1 ring-sk-line min-[810px]:rounded-[28px] min-[810px]:p-1.5">
+        <Image
+          src={m.src}
+          alt={m.alt}
+          width={m.width}
+          height={m.height}
+          sizes="(min-width: 1200px) 240px, 26vw"
+          className="block h-auto w-full rounded-[14px] min-[810px]:rounded-[22px]"
+        />
+      </div>
+    </div>
+  )
+}
+
 export function ProjectMedia({ project }: { project: Project }) {
+  const { image } = project
   return (
     <section aria-label={`${project.name} imagery`} className="sk-container">
       <Reveal>
         <figure className="flex flex-col gap-4">
-          {project.frame === "browser" ? (
-            <div className="relative overflow-hidden rounded-sk-large bg-sk-stone/50 px-3 py-6 min-[810px]:px-12 min-[810px]:py-16 min-[1200px]:px-[140px] min-[1200px]:py-[90px]">
-              <div aria-hidden="true" className="sk-noise pointer-events-none absolute inset-0 opacity-30" />
-              <div className="relative mx-auto max-w-[1080px]">
+          <div className="relative overflow-hidden rounded-sk-large bg-sk-stone/50 px-3 py-6 min-[810px]:px-12 min-[810px]:py-16 min-[1200px]:px-[140px] min-[1200px]:py-[90px]">
+            <div aria-hidden="true" className="sk-noise pointer-events-none absolute inset-0 opacity-30" />
+            {project.frame === "browser" ? (
+              <div className={project.mobileImage ? "relative mx-auto max-w-[1080px] pb-4 min-[810px]:pb-8" : "relative mx-auto max-w-[1080px]"}>
                 <BrowserFrame project={project} />
+                <PhoneShot project={project} />
               </div>
-            </div>
-          ) : (
-            <ParallaxImage
-              src={project.image.src}
-              alt={project.image.alt}
-              sizes="(min-width: 1440px) 1408px, 100vw"
-              frameClassName="h-[480px] rounded-sk-large bg-sk-surface-2 min-[810px]:h-[640px] min-[1200px]:h-[740px]"
-              from={{ scale: 1.15, y: "-6%", opacity: 1 }}
-            />
-          )}
+            ) : (
+              /* Photographs are shown whole at their own ratio, never cropped to a strip. */
+              <div className="relative mx-auto w-full max-w-[480px]">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes="(min-width: 810px) 520px, 92vw"
+                  className="block h-auto w-full rounded-sk-panel shadow-[0_30px_80px_-40px_rgb(17_18_18/0.45)]"
+                />
+              </div>
+            )}
+          </div>
           <figcaption className="sk-small text-sk-muted">{project.caption}</figcaption>
         </figure>
       </Reveal>

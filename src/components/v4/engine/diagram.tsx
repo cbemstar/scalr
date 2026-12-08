@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * /v4/engine — 3. Diagram: the business's tools → the Scalr Engine → what comes out, joined by
+ * /v4/monthly-support — 3. Diagram: the business's tools → Scalr → what comes out, joined by
  * Magic UI Animated Beams (src/components/v4/craftwork/animated-beam.tsx) on a dark panel.
  *
  * ≥810px: three columns, one beam per tool into the core and one per outcome out of it.
@@ -60,7 +60,7 @@ export function EngineDiagram() {
             {/* Inputs */}
             <div className="flex flex-col gap-4">
               <p className="sk-label text-sk-muted-dark min-[810px]:text-left">Your tools</p>
-              <ul aria-label="Tools the Engine connects to" className="grid grid-cols-2 gap-2 min-[810px]:grid-cols-1 min-[810px]:gap-3">
+              <ul aria-label="Tools I connect to" className="grid grid-cols-2 gap-2 min-[810px]:grid-cols-1 min-[810px]:gap-3">
                 {dg.inputs.map((t, i) => (
                   <li key={t} className={cn(pill, "bg-sk-dark-2 text-sk-paper ring-1 ring-white/10 ring-inset")}>
                     <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-sk-note" />
@@ -84,7 +84,7 @@ export function EngineDiagram() {
                 className="flex size-[148px] flex-col items-center justify-center gap-2 rounded-sk-large bg-white text-sk-ink shadow-[0_0_0_8px_rgb(255_255_255/0.06),0_0_60px_rgb(253_235_180/0.25)] min-[1200px]:size-[176px]"
               >
                 <Wordmark className="text-[40px] min-[1200px]:text-[48px]" />
-                <span className="sk-label text-sk-muted">Engine</span>
+                <span className="sk-label text-sk-muted">{dg.coreLabel}</span>
                 <span className="sr-only">{dg.core}</span>
               </div>
             </div>
@@ -93,7 +93,7 @@ export function EngineDiagram() {
             <div className="flex flex-col gap-4">
               <span ref={outTopRef} aria-hidden="true" className="mx-auto size-2 rounded-full bg-sk-paper min-[810px]:hidden" />
               <p className="sk-label text-sk-muted-dark min-[810px]:text-right">What comes out</p>
-              <ul aria-label="What the Engine produces" className="grid grid-cols-2 gap-2 min-[810px]:grid-cols-1 min-[810px]:gap-3">
+              <ul aria-label="What comes out" className="grid grid-cols-2 gap-2 min-[810px]:grid-cols-1 min-[810px]:gap-3">
                 {dg.outputs.map((t, i) => (
                   <li key={t} className={cn(pill, "bg-white text-sk-ink")}>
                     <CheckCircle className="size-4 shrink-0" />
