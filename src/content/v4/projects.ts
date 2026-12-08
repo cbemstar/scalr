@@ -50,7 +50,7 @@ export const projects: Project[] = [
     challenge: "Present a premium builder brand online without a bloated CMS or generic template feel.",
     shipped: "Visual-first layouts and enquiry paths aligned with how people shortlist home builders.",
     stack: ["Webflow", "Brand showcase"],
-    liveUrl: "https://signature-homes-duplicate.webflow.io/",
+    liveUrl: "https://www.signature.co.nz/",
     image: {
       src: "/images/portfolio/signature-homes.webp",
       alt: "Signature Homes website — a new home with a gabled roof set on a green lawn",

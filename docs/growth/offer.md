@@ -9,7 +9,7 @@
 
 ## What you actually are (the insight)
 
-1. **A marketer who builds.** You have 7+ years of Google Ads, websites, email and SEO, with recommendations to back it up. You also build Webflow sites and HTML email for a UK agency.
+1. **A marketer who builds.** You have 8+ years of Google Ads, websites, email and SEO, with recommendations to back it up. You also build Webflow sites and HTML email for a UK agency.
 2. **You already run your own business with AI.** Your SEO articles are researched from live keyword data and drafted by an AI pipeline, and you review them. You also run your own product, Colouring Nest (https://colouringnest.com) — free printables and games with a shop.
 3. **Small businesses don't want AI. They want their evenings back and a steady flow of enquiries.** Today they pay several suppliers for that (web person, ads agency, a writer or VA), plus their own admin time.
 

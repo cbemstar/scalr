@@ -10,6 +10,7 @@ import { Faq } from "@/components/v4/home/faq"
 import { Hero } from "@/components/v4/home/hero"
 import { HowItWorks } from "@/components/v4/home/how-it-works"
 import { Services } from "@/components/v4/home/services"
+import { Strengths } from "@/components/v4/home/strengths"
 import { Team } from "@/components/v4/home/team"
 import { Testimonials } from "@/components/v4/home/testimonials"
 import { Tools } from "@/components/v4/home/tools"
@@ -24,6 +25,7 @@ export default function V4HomePage() {
       <Work />
       <Services />
       <EnginePromo />
+      <Strengths />
       <Testimonials />
       <HowItWorks />
       <Engage />

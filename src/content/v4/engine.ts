@@ -205,7 +205,11 @@ export const engineProof = {
   label: "Proof",
   title: "I use the same setup for my own business.",
   body: "Scalr’s articles are researched from live keyword data and drafted by an AI pipeline — then edited and approved by Karan before anything goes out. It’s the same kind of setup I put in for clients, with the same rule: a person checks it.",
-  points: ["Article drafts from an AI pipeline", "Keyword research from live NZ search data", `${experienceLabel} of Google Ads, web and email behind the checks`],
+  points: ["Article drafts from an AI pipeline", "Keyword research from live NZ search data", `${experienceLabel} of Google Ads, websites, tracking and email behind it`],
+  /** Compact link under the proof points to the home strengths section (/v4#strengths). */
+  strengths: {
+    link: { label: "See the strengths", href: v4Routes.strengths } satisfies NavLink,
+  },
 }
 
 export const engineFit = {

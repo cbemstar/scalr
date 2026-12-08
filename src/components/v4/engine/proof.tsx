@@ -1,13 +1,15 @@
 /**
  * /v4/monthly-support — 6. Proof: the section intro (I use the same set-up), an ink card with
- * the three proof points and the LinkedIn card under it, and three real LinkedIn recommendations quoted verbatim from
+ * the three proof points (the last links to the home strengths, /v4#strengths) and the LinkedIn card under it, and three real LinkedIn recommendations quoted verbatim from
  * src/content/shared/testimonials.ts (a client first), then the source footnote.
  */
+import Link from "next/link"
+
 import { initials, recommendations, type Recommendation } from "@/content/shared/testimonials"
 import { engineProof as p } from "@/content/v4/engine"
 import { cn } from "@/lib/utils"
 
-import { TrendingUp } from "../icons"
+import { ArrowRight, TrendingUp } from "../icons"
 import { LinkedInCard, RecommendationsNote } from "../linkedin-card"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
@@ -57,6 +59,13 @@ export function EngineProof() {
                 </li>
               ))}
             </ul>
+            <Link
+              href={p.strengths.link.href}
+              className="group sk-label relative -mt-4 inline-flex min-h-11 w-fit items-center gap-2 text-sk-note underline decoration-1 underline-offset-4 hover:text-white"
+            >
+              {p.strengths.link.label}
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
           <LinkedInCard layout="stack" className="mt-4" />
         </Reveal>

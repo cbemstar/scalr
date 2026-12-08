@@ -4,12 +4,13 @@
  * Where a date isn't known it is left out rather than guessed.
  */
 import { v4Contact, v4Routes, type ImageAsset, type NavLink } from "./site"
+import { experienceLabel } from "./strengths"
 
 export const aboutPage = {
   meta: {
     title: "About Scalr — founder-led AI and marketing help, working remotely",
     description:
-      "Scalr is Karan: a Christchurch-based marketer who builds. 7+ years in digital marketing, now helping small businesses put AI to work — remotely, NZ-wide and beyond.",
+      `Scalr is Karan: a Christchurch-based marketer who builds. ${experienceLabel} in digital marketing, now helping small businesses put AI to work — remotely, NZ-wide and beyond.`,
   },
   intro: {
     label: "Meet the founder",
@@ -28,7 +29,7 @@ export const aboutPage = {
   },
   /** Sticky notes (STORCK 320+ / 3X / 95%) — facts from the live About section. */
   notes: [
-    { icon: "flag", value: "7+", label: "years in digital marketing" },
+    { icon: "flag", value: "8+", label: "years in digital marketing" },
     { icon: "target", value: "Remote", label: "based in Christchurch" },
     {
       icon: "key",
@@ -61,7 +62,7 @@ export const people = {
   },
   facts: [
     {
-      value: "7+",
+      value: "8+",
       title: "Years in digital marketing",
       body: "Campaigns, funnels and website delivery — not just templates.",
     },
@@ -85,45 +86,12 @@ export const people = {
   ] satisfies FactCard[],
 } as const
 
-/* ─── “Awards” → Background ─────────────────────────────────── */
-
-export type BackgroundRow = {
-  when: string
-  where: string
-  tag: string
-  role: string
-}
+/* ─── “Awards” → Background (career timeline lives in strengths.ts) ─ */
 
 export const background = {
   title: "Background",
   srTitle: "Background and experience",
-  columns: { when: "When", where: "Where", role: "Role" },
-  rows: [
-    {
-      when: "2019–20",
-      where: "HR Profiling Solutions",
-      tag: "Google Ads",
-      role: "Digital Marketing Specialist (eight months)",
-    },
-    {
-      when: "2020",
-      where: "PixelWheels",
-      tag: "Freelance",
-      role: "Salesforce automation, website upgrade, Google Ads setup",
-    },
-    {
-      when: "Agency years",
-      where: "Strategy Creative",
-      tag: "Agency",
-      role: "Digital marketing — SEO/GEO, AI and Webflow",
-    },
-    {
-      when: "2023",
-      where: "Scalr · Logicstar",
-      tag: "NZBN",
-      role: "Registered as a sole trader",
-    },
-  ] satisfies BackgroundRow[],
+  columns: { when: "When", role: "Role", detail: "What I did" },
   quoteIds: ["courtney-hubbard", "matt-innes"] as const,
 } as const
 
@@ -186,12 +154,12 @@ export const journey = {
   notes: [
     {
       year: "2019–20",
-      body: "Digital Marketing Specialist at HR Profiling Solutions — Google Ads, plus content marketing and design.",
+      body: "Google Ads & Analytics Specialist at HR Profiling Solutions — Google Ads, plus content marketing and design.",
       icon: "flag",
       tone: "note",
     },
     {
-      year: "2020",
+      year: "2020–22",
       body: "Freelance digital specialist: Salesforce automation, a website upgrade and Google Ads for a local business owner.",
       icon: "star",
       tone: "cream",

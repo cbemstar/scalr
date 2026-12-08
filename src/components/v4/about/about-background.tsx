@@ -1,11 +1,15 @@
 /**
  * About 3. Background (STORCK “Awards”: dark panel r24, giant dark-gradient title, a table of
- * Year | Client Name [tag] | Award). Here Karan's experience from the live site and his LinkedIn
- * recommendations — no awards. Below the table, two of those recommendations (shared data).
+ * Year | Client Name [tag] | Award). Here Karan's career timeline from LinkedIn, newest first
+ * (`career` in strengths.ts) — no awards — then a link to the full profile. Phone: each row
+ * stacks into a card-like block. Below, two LinkedIn recommendations (shared data).
  */
 import { recommendations } from "@/content/shared/testimonials"
 import { background } from "@/content/v4/about"
+import { career, linkedinCta } from "@/content/v4/strengths"
+import { cn } from "@/lib/utils"
 
+import { Button } from "../button"
 import { GiantTitle } from "../giant-title"
 import { Reveal } from "../reveal"
 
@@ -29,40 +33,42 @@ export function AboutBackground() {
           <table className="w-full border-collapse text-left">
             <thead className="max-[809px]:sr-only">
               <tr className="sk-small text-sk-muted-dark">
-                <th scope="col" className="w-[15%] px-2 pb-4 font-medium">
+                <th scope="col" className="w-[14%] px-2 pb-4 font-medium">
                   {background.columns.when}
                 </th>
                 <th scope="col" className="px-2 pb-4 font-medium">
-                  {background.columns.where}
+                  {background.columns.role}
                 </th>
                 <th scope="col" className="w-[38%] px-2 pb-4 font-medium">
-                  {background.columns.role}
+                  {background.columns.detail}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {background.rows.map((r) => (
+              {career.map((r) => (
                 <tr
-                  key={r.where}
+                  key={`${r.when}-${r.org}`}
                   className="border-t border-sk-line-dark max-[809px]:flex max-[809px]:flex-col max-[809px]:gap-2 max-[809px]:py-5"
                 >
-                  <td className="sk-body px-2 text-sk-muted-dark min-[810px]:py-7">{r.when}</td>
-                  <th scope="row" className="px-2 font-semibold min-[810px]:py-7">
-                    <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="text-[clamp(26px,1.2rem+1vw,39px)] leading-[1.2] tracking-[-0.02em]">{r.where}</span>
-                      <span className="sk-label text-[12.32px] text-sk-muted-dark">
-                        <span aria-hidden="true">[ </span>
-                        {r.tag}
-                        <span aria-hidden="true"> ]</span>
-                      </span>
+                  <td className="sk-label px-2 text-sk-note min-[810px]:py-7 min-[810px]:align-top min-[810px]:pt-[2.15rem]">{r.when}</td>
+                  <th scope="row" className="px-2 text-left font-semibold min-[810px]:py-7 min-[810px]:align-top">
+                    <span className="block text-[clamp(22px,1rem+0.9vw,32px)] leading-[1.2] tracking-[-0.02em] text-balance">
+                      {r.role}
                     </span>
+                    <span className="sk-body mt-1 block font-medium text-sk-muted-dark">{r.org}</span>
                   </th>
-                  <td className="sk-body px-2 min-[810px]:py-7">{r.role}</td>
+                  <td className={cn("sk-body px-2 text-sk-paper/90 min-[810px]:py-7 min-[810px]:align-top", !r.detail && "max-[809px]:hidden")}>
+                    {r.detail ?? <span aria-hidden="true" className="text-sk-muted-dark">—</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </Reveal>
+
+        <div className="relative mt-6 border-t border-sk-line-dark px-2 pt-6">
+          <Button href={linkedinCta.href} external label={linkedinCta.label} variant="light" />
+        </div>
 
         <ul className="relative mt-8 grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:mt-10 min-[1200px]:gap-8">
           {quotes.map((q, i) => (

@@ -27,6 +27,7 @@ export const v4Routes = {
   monthlySupport: "/v4/monthly-support",
   work: "/v4/work",
   services: "/v4#services",
+  strengths: "/v4#strengths",
   about: "/v4/about",
   blog: "/v4/blog",
   contact: "/v4/contact",
@@ -146,7 +147,7 @@ export const footer = {
 export const linkedinCard = {
   eyebrow: "Who you’ll work with",
   name: "Karan — Founder, Scalr",
-  facts: ["7+ years in digital marketing", "5 recommendations on LinkedIn"],
+  facts: ["8+ years in digital marketing", "5 recommendations on LinkedIn"],
   location: "Based in Christchurch, working remotely",
   cta: { label: "View my LinkedIn profile", href: siteConfig.social.linkedin, external: true } satisfies NavLink,
   /** Footnote link under testimonial quotes. */
