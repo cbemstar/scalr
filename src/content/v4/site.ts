@@ -108,7 +108,7 @@ export const contactBlock = {
         label: "What do you need help with?",
         placeholder: "Choose one",
         required: "Please choose what you need help with.",
-        options: ["AI consulting", "Webflow website", "Google Ads", "Email marketing", "Not sure yet"],
+        options: ["Scalr Engine (monthly)", "AI Time Audit", "AI consulting", "Webflow website", "Google Ads", "Email marketing", "Not sure yet"],
       },
       message: {
         label: "Message",
