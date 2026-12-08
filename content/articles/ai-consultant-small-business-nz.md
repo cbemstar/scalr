@@ -11,8 +11,8 @@ secondaryKeywords:
   - ai consulting
   - ai consultant services
   - ai consultant nz
-cover: /v4/visuals/article-ai-consultant.jpg
-coverAlt: "3D illustration of a light bulb and gears — practical ideas put to work"
+cover: /v4/visuals/article-ai-consultant.png
+coverAlt: "Audit tiers — quick wins, next, later — beside a checklist of tasks to automate"
 faq:
   - q: "How much does an AI consultant cost for a small business?"
     a: "It depends on scope. A sensible way to start is a fixed-fee audit, so you know the price up front and get a ranked list of opportunities before committing to any build work. Automations are usually priced per workflow, and ongoing support as a small monthly retainer. Be wary of anyone who quotes a large project before they have looked at how your business actually runs."

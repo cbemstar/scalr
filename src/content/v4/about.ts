@@ -125,16 +125,16 @@ export const drives = {
   ],
   images: [
     {
-      src: "/v4/visuals/time-audit.jpg",
-      alt: "3D illustration of an alarm clock, a magnifying glass and a document — finding where the week goes",
-      width: 2000,
-      height: 1200,
+      src: "/v4/visuals/time-audit.png",
+      alt: "Chart of a working week showing how much of each day goes on admin",
+      width: 1200,
+      height: 1400,
     },
     {
-      src: "/v4/visuals/approval.jpg",
-      alt: "3D illustration of a chat bubble and a shield with a tick — a person approves before anything goes out",
-      width: 2000,
-      height: 1200,
+      src: "/v4/visuals/approval.png",
+      alt: "An AI-drafted reply with Edit and Approve buttons; it is sent only after you approve",
+      width: 1200,
+      height: 1400,
     },
   ] satisfies ImageAsset[],
 } as const
