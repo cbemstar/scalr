@@ -8,6 +8,7 @@
  * small, so the copy never over-commits. Prices are hidden while `price` is undefined.
  */
 import { v4Routes, type NavLink } from "./site"
+import { experienceLabel } from "./strengths"
 
 export const engineRoute = v4Routes.monthlySupport
 
@@ -204,7 +205,7 @@ export const engineProof = {
   label: "Proof",
   title: "I use the same setup for my own business.",
   body: "Scalr’s articles are researched from live keyword data and drafted by an AI pipeline — then edited and approved by Karan before anything goes out. It’s the same kind of setup I put in for clients, with the same rule: a person checks it.",
-  points: ["Article drafts from an AI pipeline", "Keyword research from live NZ search data", "7+ years of Google Ads, web and email behind the checks"],
+  points: ["Article drafts from an AI pipeline", "Keyword research from live NZ search data", `${experienceLabel} of Google Ads, web and email behind the checks`],
 }
 
 export const engineFit = {
@@ -245,7 +246,7 @@ export const engineFaq = {
     },
     {
       q: "What tools do you use?",
-      a: "Mostly what you already have — Gmail or Outlook, Xero, your calendar and website — plus Claude, ChatGPT and Zapier, Make or n8n to connect them. Webflow for sites, Klaviyo or Mailchimp for email.",
+      a: "Mostly what you already have — Gmail or Outlook, Xero, your calendar and website — plus Claude, ChatGPT and Zapier or Make to connect them. Webflow for sites, Klaviyo or Mailchimp for email.",
     },
     {
       q: "What if it isn’t working for us?",

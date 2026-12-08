@@ -69,7 +69,7 @@ Next, the consultant builds one to three of the quick wins. Common examples for 
 - sending a tailored first reply to new website or Google Ads leads within minutes
 - pulling bills and receipts into Xero and flagging anything odd
 
-These are usually built by connecting the AI to your existing tools, sometimes with an automation platform such as Zapier, Make or n8n. Good builds include testing with your real work, an approval step wherever a customer or money is involved, a short written guide for each workflow, and a plan for switching it off if something goes wrong.
+These are usually built by connecting the AI to your existing tools, sometimes with an automation platform such as Zapier or Make. Good builds include testing with your real work, an approval step wherever a customer or money is involved, a short written guide for each workflow, and a plan for switching it off if something goes wrong.
 
 Timeline: roughly one to four weeks per workflow, depending on how many systems are involved.
 

@@ -68,7 +68,7 @@ export const aiHero: DetailHeroContent = {
     { label: "Who it’s for", value: "Small businesses, 5–50 staff" },
     { label: "Where", value: "On-site in Canterbury, video NZ-wide" },
     { label: "How we work", value: "Audit first, then a monthly retainer" },
-    { label: "Tools", value: "Claude, ChatGPT, Copilot, Zapier, Make, n8n" },
+    { label: "Tools", value: "Claude, ChatGPT, Copilot, Zapier, Make" },
   ],
   image: {
     src: "/v3/brand/laptop-ai-audit.jpg",
@@ -183,7 +183,7 @@ export const aiOffer = {
       title: "Automation builds",
       format: "Project fee per workflow · about 1–4 weeks each",
       summary:
-        "One to three workflows from the audit — inbox triage, quote drafting, lead follow-up — built in Zapier, Make or n8n around the apps you already pay for, with testing, error handling and a human approval step.",
+        "One to three workflows from the audit — inbox triage, quote drafting, lead follow-up — built in Zapier or Make around the apps you already pay for, with testing, error handling and a human approval step.",
       deliverables: ["Working automations", "A short video or SOP for each", "A run log", "A rollback plan"],
       measures: [
         "Hours saved against the baseline",
@@ -423,7 +423,7 @@ export const aiFaq: FaqSectionContent = {
       id: "which-tools",
       question: "Which AI tools do you use?",
       answer:
-        "Whatever suits your business — often Claude, ChatGPT or Microsoft Copilot, connected to Google Workspace or Microsoft 365, Xero, HubSpot and Shopify through built-in connectors, MCP or automation platforms like Zapier, Make and n8n. I recommend tools on fit and cost, not commission, and you own every account.",
+        "Whatever suits your business — often Claude, ChatGPT or Microsoft Copilot, connected to Google Workspace or Microsoft 365, Xero, HubSpot and Shopify through built-in connectors, MCP or automation platforms like Zapier and Make. I recommend tools on fit and cost, not commission, and you own every account.",
     },
     {
       id: "how-quickly",

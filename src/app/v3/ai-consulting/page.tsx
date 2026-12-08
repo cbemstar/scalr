@@ -37,7 +37,6 @@ const structuredData = [
       "Model Context Protocol",
       "Zapier",
       "Make",
-      "n8n",
       "Webflow",
       "Google Ads",
       "Email marketing",

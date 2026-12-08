@@ -3,6 +3,7 @@
  * NZ English; curly quotes; no pricing; no invented results — every figure has a source.
  */
 import { v4Contact, v4Routes, type ImageAsset, type NavLink, type Source } from "./site"
+import { experienceLabel } from "./strengths"
 
 export type SectionIntro = {
   /** Mono `[ LABEL ]`. */
@@ -93,7 +94,6 @@ export const tools = {
     "ChatGPT",
     "Zapier",
     "Make",
-    "n8n",
     "Webflow",
     "Google Ads",
     "Klaviyo",
@@ -134,7 +134,7 @@ export const services = {
       title: "AI consulting",
       body: "Expert-led and practical. We map where your team’s time goes, then put AI to work in the tools you already use — with a person checking anything customer-facing.",
       steps: ["Audit", "Automations", "Assistants", "Training"],
-      tags: ["AI audit", "Zapier, Make & n8n", "Claude & ChatGPT assistants", "Team training"],
+      tags: ["AI audit", "Zapier & Make", "Claude & ChatGPT assistants", "Team training"],
       note: "Remote, NZ-wide and beyond",
       image: {
         src: "/v3/brand/laptop-ai-audit.jpg",
@@ -200,7 +200,7 @@ export const testimonials = {
     link: { label: "Read them on LinkedIn", href: v4Contact.linkedin, external: true } satisfies NavLink,
   },
   /** Black card (STORCK “25+ Design Awards”) — a fact from the live site. */
-  fact: "7+ years in digital marketing",
+  fact: `${experienceLabel} in digital marketing`,
   /** Big quote card (replaces STORCK's video card). */
   featuredId: "matt-innes",
   /** Small slide-in card (STORCK “72% Clients Return”). */
@@ -312,7 +312,7 @@ export const team = {
   } satisfies ImageAsset,
   avatar: hero.card.image,
   stats: [
-    { value: "7+", title: "Years in digital marketing", body: "Campaigns, funnels and websites" },
+    { value: "8+", title: "Years in digital marketing", body: "Campaigns, funnels and websites" },
     { value: "1", title: "Point of contact", body: "You deal with Karan directly" },
     { value: "NZ", title: "Based in Christchurch", body: "Working remotely, NZ-wide and beyond" },
   ],

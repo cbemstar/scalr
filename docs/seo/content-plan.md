@@ -44,7 +44,7 @@ title ≤ 60 chars, meta description ≤ 155 chars; FAQ block with 3–5 Q&As (a
    kw: website design christchurch, web designer christchurch · commercial · Links: /web-design-christchurch.
 7. **Best AI tools for small businesses in NZ (tested, 2026)** — status: planned
    kw: best ai tools, ai tools for small business · commercial · Angle: honest shortlist by job-to-be-done; note pricing in NZD where possible.
-8. **Zapier vs Make vs n8n for small business automation** — status: planned
+8. **Zapier vs Make for small business automation** — status: planned
    kw: workflow automation, zapier consultant · commercial.
 9. **Google Ads for small business in NZ: a realistic starter budget** — status: planned
    kw: google ads for small business, google ads agency nz · commercial.

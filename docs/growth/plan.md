@@ -18,7 +18,7 @@ expert-led rather than hands-on, and keeping a steady stream of remote build wor
 3. **AI Operations Partner — NZ$1,200/month retainer** (the one you want more of). Each month: one new or improved automation/assistant, upkeep when tools change, a 90-minute on-site or video session with the team, and a one-page "hours saved" report. Minimum 3 months, then month to month.
 4. **Add-ons:** team training sessions; Webflow site / Google Ads / email bundled at a retainer rate.
 
-**Expert-led, not hands-on:** you diagnose, design and decide; the build is mostly configured tools (Claude Projects and connectors, Zapier/Make/n8n), templated playbooks you reuse across clients, and — as you grow — a contractor for repetitive build work. On-site time is planned and fixed (workshops and monthly sessions), not on-call.
+**Expert-led, not hands-on:** you diagnose, design and decide; the build is mostly configured tools (Claude Projects and connectors, Zapier/Make), templated playbooks you reuse across clients, and — as you grow — a contractor for repetitive build work. On-site time is planned and fixed (workshops and monthly sessions), not on-call.
 
 **Maths:** 3 more retainers × $1,200 = **$3,600/month** additional. If ~1 in 3 audits converts to a retainer, you need ~9 audits; if ~1 in 4 free calls books an audit, ~35 free calls over 6 months ≈ 1–2 a week.
 

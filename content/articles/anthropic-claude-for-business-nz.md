@@ -19,7 +19,7 @@ faq:
   - q: "Which Claude plan should a small business use?"
     a: "For trying it out, a personal Pro plan is fine for non-sensitive work. Once a team is using it with business information, a Team plan is usually the better fit, because it comes under Anthropic's commercial terms with central admin and no model training on your data by default. Check Anthropic's pricing page for current plans and prices."
   - q: "Does Claude connect to Xero?"
-    a: "We haven't confirmed an official Xero connector for Claude. Claude's connectors directory does include Google Workspace, Microsoft 365, HubSpot and Shopify. Xero data can be brought in through Xero's API or an automation platform such as Zapier, Make or n8n, set up carefully with limited access."
+    a: "We haven't confirmed an official Xero connector for Claude. Claude's connectors directory does include Google Workspace, Microsoft 365, HubSpot and Shopify. Xero data can be brought in through Xero's API or an automation platform such as Zapier or Make, set up carefully with limited access."
   - q: "What is the difference between Claude and ChatGPT for business?"
     a: "Both are capable general-purpose AI assistants with business plans, file handling and connections to other tools. The better choice usually comes down to which one fits your existing tools, your team's preference and the data terms of the plan you pick. Many businesses trial both on the same real task before deciding."
   - q: "What are Claude Projects?"
@@ -64,7 +64,7 @@ Connectors let Claude read from, and in some cases act in, the other tools you u
 That means Claude can, for instance, find the relevant email thread and draft a reply, pull figures from a spreadsheet in Drive, or summarise recent activity on a HubSpot deal. Two cautions:
 
 - **Connect only what each task needs.** If a workflow only needs one shared folder, don't connect the whole drive. Access can be revoked at any time, and it's worth reviewing who has connected what.
-- **Check what isn't there.** We couldn't confirm an official Xero connector at the time of writing. Xero data can still be used via Xero's own API or an automation platform such as Zapier, Make or n8n, but that needs more careful setup.
+- **Check what isn't there.** We couldn't confirm an official Xero connector at the time of writing. Xero data can still be used via Xero's own API or an automation platform such as Zapier or Make, but that needs more careful setup.
 
 ### Artifacts and files
 

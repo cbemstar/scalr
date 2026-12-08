@@ -66,7 +66,6 @@ export const tools = {
     "Microsoft Copilot",
     "Zapier",
     "Make",
-    "n8n",
     "Webflow",
     "Google Ads",
     "Google Workspace",

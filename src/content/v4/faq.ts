@@ -15,7 +15,7 @@ export const faqs: FaqItem[] = [
     id: "tools",
     question: "What do you build with?",
     answer:
-      "Whatever suits your business — often Claude or ChatGPT, connected to your email, Xero or CRM through Zapier, Make or n8n. Websites are built in Webflow so you can edit them yourself. We recommend tools on fit and cost, not commission.",
+      "Whatever suits your business — often Claude or ChatGPT, connected to your email, Xero or CRM through Zapier or Make. Websites are built in Webflow so you can edit them yourself. We recommend tools on fit and cost, not commission.",
   },
   {
     id: "direction",

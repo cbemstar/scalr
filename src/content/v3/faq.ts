@@ -31,7 +31,7 @@ export const faqs: FaqItem[] = [
     id: "which-tools",
     question: "Which tools do you use?",
     answer:
-      "Whatever suits your business — often Claude, ChatGPT or Microsoft Copilot, connected to Google Workspace or Microsoft 365, Xero, HubSpot and Shopify through built-in connectors or Zapier, Make and n8n. We recommend tools on fit and cost, not commission, and you own every account and automation.",
+      "Whatever suits your business — often Claude, ChatGPT or Microsoft Copilot, connected to Google Workspace or Microsoft 365, Xero, HubSpot and Shopify through built-in connectors or Zapier and Make. We recommend tools on fit and cost, not commission, and you own every account and automation.",
   },
   {
     id: "how-quickly",

@@ -32,7 +32,7 @@ export const services: Service[] = [
     id: "ai-consulting",
     title: "AI consulting & automation",
     summary:
-      "We map where your team’s time goes, then put AI to work inside the tools you already use. An AI audit first, then automations in Zapier, Make or n8n, custom assistants (Claude projects with MCP connectors to your email, files and CRM), team training and ongoing support — with a person checking anything that matters.",
+      "We map where your team’s time goes, then put AI to work inside the tools you already use. An AI audit first, then automations in Zapier or Make, custom assistants (Claude projects with MCP connectors to your email, files and CRM), team training and ongoing support — with a person checking anything that matters.",
     tags: ["AI audit", "Automation", "Custom assistants", "Team training"],
     link: { label: "Learn about AI consulting", href: v3Routes.aiConsulting },
     thumbnails: [
@@ -111,7 +111,7 @@ export const aiConsultingOffer: AiOfferStep[] = [
     id: "build",
     title: "Automation build",
     format: "Project fee per workflow · about 1–4 weeks each",
-    what: "We build one to three workflows from the audit — inbox triage, quote drafting, lead follow-up — in Zapier, Make or n8n, with testing, error handling and a human approval step.",
+    what: "We build one to three workflows from the audit — inbox triage, quote drafting, lead follow-up — in Zapier or Make, with testing, error handling and a human approval step.",
     deliverables: ["Working automations", "A short video or SOP for each", "A run log", "A rollback plan"],
     measures: ["Hours saved against the baseline", "Response time", "Error and rework rate"],
   },
