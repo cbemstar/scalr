@@ -68,7 +68,7 @@ export function Button(props: ButtonProps) {
   const { label, variant = "dark", block, className } = props
   const v = variants[variant]
   const classes = cn(
-    "sk-roll-trigger sk-label inline-flex min-h-[50px] items-center gap-6 overflow-hidden rounded-sk-button px-4 transition-colors duration-[var(--sk-duration-fast)]",
+    "sk-roll-trigger sk-label inline-flex min-h-[50px] max-w-full items-center gap-6 overflow-hidden rounded-sk-button px-4 transition-colors duration-[var(--sk-duration-fast)]",
     block ? "w-full" : "w-fit",
     v.root,
     className

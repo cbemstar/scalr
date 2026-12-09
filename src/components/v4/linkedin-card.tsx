@@ -4,7 +4,7 @@
  * Used on home (under the testimonials), /v4/about and /v4/monthly-support. No follower counts,
  * ratings or badges: only facts that can be checked on the profile itself.
  *
- * `layout="wide"`: photo + text + button in a row from 810px (full-width bands).
+ * `layout="wide"`: photo + text + button in a row from 1200px (full-width bands).
  * `layout="stack"`: always stacked (narrow columns). `tone` picks white or ink.
  *
  * Also exports `RecommendationsNote`: the testimonial source line + a “Read them on LinkedIn”
@@ -37,11 +37,11 @@ export function LinkedInCard({ layout = "wide", tone = "light", className, as: N
       className={cn(
         "relative flex flex-col gap-6 overflow-hidden rounded-sk-large p-6 min-[810px]:p-8",
         dark ? "sk-on-dark bg-sk-ink text-sk-paper ring-1 ring-white/10 ring-inset" : "bg-sk-surface text-sk-ink",
-        wide && "min-[810px]:flex-row min-[810px]:items-center min-[810px]:gap-8",
+        wide && "min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:gap-8",
         className
       )}
     >
-      <div className={cn("flex items-center gap-4", wide && "min-[810px]:flex-1 min-[810px]:gap-6")}>
+      <div className={cn("flex items-center gap-4", wide && "min-[1200px]:flex-1 min-[1200px]:gap-6")}>
         {photo ? (
           <div className="relative shrink-0">
             <Image
@@ -77,7 +77,7 @@ export function LinkedInCard({ layout = "wide", tone = "light", className, as: N
         </div>
       </div>
 
-      <ul className={cn("flex flex-col gap-2", wide && "min-[810px]:shrink-0")}>
+      <ul className={cn("flex flex-col gap-2", wide && "min-[1200px]:shrink-0")}>
         {c.facts.map((f) => (
           <li key={f} className="sk-body flex items-center gap-2.5">
             <CheckCircle className={cn("size-4 shrink-0", dark && "text-sk-note")} />

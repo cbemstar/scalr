@@ -29,7 +29,7 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="p-2">
-      <div className="sk-on-dark relative isolate flex min-h-[calc(100svh-16px)] flex-col overflow-hidden rounded-sk-hero bg-sk-ink text-white">
+      <div className="sk-on-dark relative isolate flex min-h-[calc(100svh-16px)] flex-col overflow-hidden rounded-sk-hero bg-sk-ink text-white [clip-path:inset(0_round_var(--sk-radius-hero))]">
         <WebGLLiquid
           aria-hidden="true"
           title=""

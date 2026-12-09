@@ -120,6 +120,14 @@ html.sk-preload .sk-preloader {
   display: flex;
 }
 
+@layer base {
+  /* Grids default to one shrinkable column, so a no-wrap line can't widen the track past the
+     screen on phones (Tailwind's grid-cols-* utilities override this from the utilities layer). */
+  .storck .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @layer components {
   /* ─── Layout ───────────────────────────────────────────── */
   .sk-container {

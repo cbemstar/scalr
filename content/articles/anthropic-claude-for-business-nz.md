@@ -1,5 +1,5 @@
 ---
-title: "Anthropic’s Claude for business: a guide for Kiwi teams"
+title: "Anthropic's Claude for business: a guide for Kiwi teams"
 slug: anthropic-claude-for-business-nz
 description: "A practical guide to Anthropic's Claude for NZ businesses: which plan, Projects, connectors, privacy settings and five starter workflows."
 date: 2026-12-06
@@ -106,6 +106,6 @@ Claude will also sometimes be confidently wrong. Treat its output as a strong fi
 
 ## Getting set up properly
 
-You can absolutely start on your own with one project and one workflow. If you'd like help choosing the plan, connecting Claude safely to Google Workspace or Microsoft 365, and training your team, that's the core of Scalr's [AI consulting for NZ small businesses](/v3/ai-consulting). We don't claim any partnership with Anthropic; we recommend tools on fit, and you own every account. For a wider view of how other Kiwi businesses are using AI, see [how NZ small businesses use AI in 2026](/v3/article/how-nz-small-businesses-use-ai).
+You can absolutely start on your own with one project and one workflow. If you'd like help choosing the plan, connecting Claude safely to Google Workspace or Microsoft 365, and training your team, that's the core of Scalr's [AI consulting for NZ small businesses](/v3/ai-consulting). I don't claim any partnership with Anthropic; I recommend tools on fit, and you own every account. For a wider view of how other Kiwi businesses are using AI, see [how NZ small businesses use AI in 2026](/v3/article/how-nz-small-businesses-use-ai).
 
-If you'd like a hand working out where Claude fits in your business, [book a free AI audit call](/v3/contact).
+If you'd like a hand working out where Claude fits in your business, [book a free intro call](/v3/contact) — a 30-minute video call, no obligation.

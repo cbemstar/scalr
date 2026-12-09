@@ -101,6 +101,6 @@ Set realistic expectations as you go. The Federal Reserve Bank of St. Louis foun
 
 Plenty of businesses can get their first win on their own using the plan above. It's worth bringing in help when you want AI connected to several tools (email, Xero, your CRM, your website), when customer data is involved, or when you simply don't have the time to work it out. Time, after all, was the main obstacle in Xero's research.
 
-If you're weighing that up, our guide to [what an AI consultant does for a small business](/v3/article/ai-consultant-small-business-nz) explains what a good engagement looks like and how to choose someone. You can also read more about how Scalr approaches [AI consulting for NZ businesses](/v3/ai-consulting), with Canterbury clients seen in person.
+If you're weighing that up, our guide to [what an AI consultant does for a small business](/v3/article/ai-consultant-small-business-nz) explains what a good engagement looks like and how to choose someone. You can also read more about how Scalr approaches [AI consulting for NZ businesses](/v3/ai-consulting), all done remotely by video call.
 
-Want a second opinion on where AI fits in your business? [Book a free AI audit call](/v3/contact) and we'll look at where your week goes and which task is worth tackling first.
+Want a second opinion on where AI fits in your business? [Book a free intro call](/v3/contact) — a 30-minute video call where we'll look at where your week goes and which task is worth tackling first.

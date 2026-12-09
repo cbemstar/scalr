@@ -2,7 +2,7 @@
 
 /**
  * Giant footer wordmark (STORCK): fits the 1408px content width and settles as it scrolls in —
- * opacity 0→1, scale 1.2→1, y −280→0 (scroll-linked). Reduced motion: static.
+ * opacity 0→1, scale 1.2→1, y −65%→0 (≈ −280px on desktop; scroll-linked). Reduced motion: static.
  */
 import { useRef } from "react"
 import { motion, useScroll, useSpring, useTransform } from "motion/react"
@@ -19,7 +19,8 @@ export function FooterWordmark() {
   const p = useSpring(scrollYProgress, { stiffness: 300, damping: 40, restDelta: 0.001 })
   const opacity = useTransform(p, [0, 1], [0, 1])
   const scale = useTransform(p, [0, 1], [1.2, 1])
-  const y = useTransform(p, [0, 1], [-280, 0])
+  // Proportional (≈ −280px on desktop) so the small phone wordmark doesn't slide over the links above.
+  const y = useTransform(p, [0, 1], ["-65%", "0%"])
 
   return (
     <div ref={ref} aria-hidden="true" className="relative py-10 min-[1200px]:py-16">

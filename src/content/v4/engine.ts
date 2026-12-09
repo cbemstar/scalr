@@ -91,7 +91,7 @@ export const engineModules: EngineModule[] = [
     monthly: "Regular articles, at a pace that suits, reused as social posts.",
     details: [
       "Topics from real keyword data for your area",
-      "Drafted with AI, edited by Karan, approved by you",
+      "Drafted with AI, edited by me, approved by you",
       "Shared to LinkedIn and Google Business Profile",
     ],
     tier: "full",
@@ -135,7 +135,7 @@ export const engineTimeline = {
   label: "How it starts",
   title: "Four simple steps.",
   steps: [
-    { when: "First", title: "Time audit", body: "A video call to map the repetitive tasks in your week and rank them. You get a short written plan and a one-page AI use policy." },
+    { when: "First", title: "AI time audit", body: "A video call to map the repetitive tasks in your week and rank them. You get a short written plan and a one-page AI use policy." },
     { when: "Next", title: "First improvement", body: "The top task gets automated, with a person approving anything customer-facing. Tracking is set up so we can see what changes." },
     { when: "Then", title: "Marketing added", body: "If you’re on Admin + marketing, articles, email and ads start running on a monthly rhythm." },
     { when: "Ongoing", title: "Improve, report, decide", body: "Improvements each month, a one-page report and a video catch-up. You decide what’s next." },
@@ -204,8 +204,8 @@ export const engineCompare = {
 export const engineProof = {
   label: "Proof",
   title: "I use the same setup for my own business.",
-  body: "Scalr’s articles are researched from live keyword data and drafted by an AI pipeline — then edited and approved by Karan before anything goes out. It’s the same kind of setup I put in for clients, with the same rule: a person checks it.",
-  points: ["Article drafts from an AI pipeline", "Keyword research from live NZ search data", `${experienceLabel} of Google Ads, websites, tracking and email behind it`],
+  body: "Scalr’s articles are researched from live keyword data and drafted with AI — then edited and approved by me before anything goes out. It’s the same kind of setup I put in for clients, with the same rule: a person checks it.",
+  points: ["Article drafts written with AI, checked by me", "Keyword research from live NZ search data", `${experienceLabel} of Google Ads, websites, tracking and email behind it`],
   /** Compact link under the proof points to the home strengths section (/v4#strengths). */
   strengths: {
     link: { label: "See the strengths", href: v4Routes.strengths } satisfies NavLink,

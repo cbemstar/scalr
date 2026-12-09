@@ -44,13 +44,13 @@ export type NoteStat = {
 export const about = {
   intro: {
     label: "About",
-    title: "We help small businesses put AI to work, inside the tools they already use.",
-    lead: "Most Kiwi businesses have tried AI. Few have made it stick. We map where your week goes, fix the right things first, and keep a person checking anything that matters.",
+    title: "I help small businesses put AI to work, inside the tools they already use.",
+    lead: "Most Kiwi businesses have tried AI. Few have made it stick. I map where your week goes, fix the right things first, and keep a person checking anything that matters.",
   } satisfies SectionIntro,
   stats: [
     {
       value: "52%",
-      label: "of NZ businesses now use AI",
+      label: "of NZ businesses (6+ staff) now use AI",
       icon: "flag",
       source: {
         name: "MBIE / Stats NZ",
@@ -86,7 +86,7 @@ export const about = {
 /* ─── 3. Tools marquee ────────────────────────────────────── */
 
 export const tools = {
-  label: "Tools we work with",
+  label: "Tools I work with",
   /** Plain text names — no third-party logo artwork, no partnership implied. */
   items: [
     "Claude",
@@ -131,9 +131,9 @@ export const services = {
     {
       id: "ai-consulting",
       title: "AI consulting",
-      body: "Expert-led and practical. We map where your team’s time goes, then put AI to work in the tools you already use — with a person checking anything customer-facing.",
+      body: "Expert-led and practical. I map where your team’s time goes, then put AI to work in the tools you already use — with a person checking anything customer-facing.",
       steps: ["Audit", "Automations", "Assistants", "Training"],
-      tags: ["AI audit", "Zapier & Make", "Claude & ChatGPT assistants", "Team training"],
+      tags: ["AI time audit", "Zapier & Make", "Claude & ChatGPT assistants", "Team training"],
       note: "Remote, NZ-wide and beyond",
       image: {
         src: "/v4/visuals/ai-admin.png",
@@ -145,7 +145,7 @@ export const services = {
     {
       id: "webflow",
       title: "Webflow websites",
-      body: "Fast, well-structured sites designed around how your customers decide — clear pages, quick load times and enquiry forms that land in the right inbox. Your team can update content without calling us.",
+      body: "Fast, well-structured sites designed around how your customers decide — clear pages, quick load times and enquiry forms that land in the right inbox. Your team can update content without calling me.",
       tags: ["Webflow builds", "Redesigns", "CMS setup", "Technical SEO"],
       note: "You own the site",
       image: {
@@ -220,7 +220,7 @@ export const howItWorks = {
   image: {
     step: "01 — Free call",
     title: "Every project starts with your week, not the tech.",
-    link: { label: "Book the call", href: v4Routes.contact } satisfies NavLink,
+    link: { label: "Book a free intro call", href: v4Routes.contact } satisfies NavLink,
     image: {
       src: "/v4/visuals/intro-call.png",
       alt: "A calendar with one day booked for a free 30-minute video call",
@@ -229,7 +229,7 @@ export const howItWorks = {
     } satisfies ImageAsset,
   },
   map: {
-    step: "02 — AI audit",
+    step: "02 — AI time audit",
     title: "Opportunity map",
     body: "Every repetitive task ranked by impact, effort and risk.",
     tiers: ["Quick wins", "Next", "Later"],
@@ -281,7 +281,7 @@ export const engage = {
       headline: "For teams ready to keep going.",
       headlineMuted: "Month to month.",
       slot: "Monthly",
-      slotNote: "after an AI time audit",
+      slotNote: "starting with an AI time audit",
       cta: { label: "See monthly support", href: v4Routes.monthlySupport } satisfies NavLink,
       quoteId: "chris-flack",
       quote: "Smart, reliable, and easy to work with.",
@@ -329,7 +329,7 @@ export const blog = {
 
 export const faq = {
   intro: {
-    label: "FAQ’s",
+    label: "FAQs",
     title: "Answers to the questions that matter.",
   } satisfies SectionIntro,
   side: {

@@ -55,7 +55,7 @@ export function Testimonials() {
     <section aria-labelledby="testimonials-title" className="sk-container sk-section">
       <SectionIntro label={t.intro.label} title={t.intro.title} titleId="testimonials-title" />
 
-      <div className="mt-12 grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:mt-16 min-[1200px]:grid-cols-3 min-[1200px]:gap-8">
+      <div className="mt-12 grid grid-cols-1 gap-4 min-[810px]:grid-cols-2 min-[1200px]:mt-16 min-[1200px]:grid-cols-3 min-[1200px]:gap-8">
         {/* Column 1 */}
         <Reveal className="flex flex-col gap-4 min-[1200px]:h-[680px]">
           <div className="flex flex-1 flex-col gap-8 rounded-sk-card bg-sk-surface p-8">
@@ -79,7 +79,7 @@ export function Testimonials() {
                 href={t.summary.link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sk-body group inline-flex min-h-11 items-center gap-2 underline decoration-1 underline-offset-4 hover:text-sk-muted"
+                className="sk-body group inline-flex min-h-11 min-w-0 items-center gap-2 underline decoration-1 underline-offset-4 hover:text-sk-muted"
               >
                 <LinkedIn className="size-4" />
                 {t.summary.link.label}
@@ -91,7 +91,7 @@ export function Testimonials() {
           <div className="sk-on-dark relative flex h-[120px] items-center justify-center gap-4 overflow-hidden rounded-sk-card bg-black px-6 text-white">
             <div aria-hidden="true" className="sk-noise absolute inset-0 opacity-50" />
             <Key className="relative size-7" />
-            <p className="sk-h4 relative">{t.fact}</p>
+            <p className="sk-h4 relative text-balance">{t.fact}</p>
           </div>
         </Reveal>
 
@@ -113,12 +113,12 @@ export function Testimonials() {
 
         {/* Column 3 */}
         <Reveal delay={0.4} className="flex flex-col gap-4 min-[810px]:col-span-2 min-[1200px]:col-span-1 min-[1200px]:h-[680px]">
-          <div className="flex h-[120px] items-center overflow-hidden rounded-sk-card bg-sk-surface px-6">
-            <SlideIn className="flex items-center gap-4 rounded-full bg-gradient-to-r from-sk-line via-sk-surface-2 to-transparent py-2 pr-16 pl-2">
-              <span className="flex size-11 items-center justify-center rounded-full bg-sk-ink text-white">
+          <div className="flex min-h-[120px] items-center overflow-hidden rounded-sk-card bg-sk-surface px-4 py-4 min-[480px]:px-6">
+            <SlideIn className="flex items-center gap-4 rounded-full bg-gradient-to-r from-sk-line via-sk-surface-2 to-transparent py-2 pr-6 pl-2 min-[480px]:pr-16">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sk-ink text-white">
                 <LinkedIn className="size-5" />
               </span>
-              <span className="sk-h4 whitespace-nowrap">{t.range}</span>
+              <span className="sk-h4 min-[480px]:whitespace-nowrap">{t.range}</span>
             </SlideIn>
           </div>
           <figure className="flex flex-1 flex-col justify-between gap-10 rounded-sk-card bg-sk-surface p-8">
@@ -133,7 +133,7 @@ export function Testimonials() {
       </div>
 
       {/* The rest, in full */}
-      <ul className="mt-4 grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:mt-8 min-[1200px]:grid-cols-4 min-[1200px]:gap-8">
+      <ul className="mt-4 grid grid-cols-1 gap-4 min-[810px]:grid-cols-2 min-[1200px]:mt-8 min-[1200px]:grid-cols-4 min-[1200px]:gap-8">
         {rest.map((r, i) => (
           <Reveal as="li" key={r.id} delay={0.1 + i * 0.1}>
             <figure className="flex h-full flex-col justify-between gap-8 rounded-sk-card bg-sk-surface p-6">

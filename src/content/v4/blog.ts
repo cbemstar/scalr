@@ -15,7 +15,7 @@ export const blogPage = {
     title: "Practical notes on AI for New Zealand small businesses — tested, sourced and jargon-free.",
   },
   /** STORCK “Book an intro call / (212) 555-0147”. */
-  call: { eyebrow: "Book an intro call", label: v4Contact.phone, href: v4Contact.tel },
+  call: { eyebrow: "Prefer to call?", label: v4Contact.phone, href: v4Contact.tel },
   filterLabel: "Filter articles by topic",
   allLabel: "All",
   giant: "Articles",
@@ -35,12 +35,12 @@ export const postPage = {
 
 /**
  * The markdown articles link to v3 routes. On v4 they point at the v4 equivalents so readers
- * stay in this version (v3's AI-consulting page maps to v4's monthly support page).
+ * stay in this version (v3's AI-consulting page maps to the services section on the v4 home page).
  */
 export const articleLinkMap: [RegExp, string][] = [
   [/href="\/v3\/article\/([a-z0-9-]+)"/g, `href="${v4Routes.blog}/$1"`],
   [/href="\/v3\/article"/g, `href="${v4Routes.blog}"`],
   [/href="\/v3\/contact"/g, `href="${v4Routes.contact}"`],
-  [/href="\/v3\/ai-consulting"/g, `href="${v4Routes.monthlySupport}"`],
+  [/href="\/v3\/ai-consulting"/g, `href="${v4Routes.home}#services"`],
   [/href="\/v3\/?"/g, `href="${v4Routes.home}"`],
 ]

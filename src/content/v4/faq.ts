@@ -15,13 +15,13 @@ export const faqs: FaqItem[] = [
     id: "tools",
     question: "What do you build with?",
     answer:
-      "Whatever suits your business — often Claude or ChatGPT, connected to your email, Xero or CRM through Zapier or Make. Websites are built in Webflow so you can edit them yourself. We recommend tools on fit and cost, not commission.",
+      "Whatever suits your business — often Claude or ChatGPT, connected to your email, Xero or CRM through Zapier or Make. Websites are built in Webflow so you can edit them yourself. I recommend tools on fit and cost, not commission.",
   },
   {
     id: "direction",
     question: "What if I don’t like the direction?",
     answer:
-      "You approve the plan before anything is built — a written workflow for automations, a design mockup for websites. If the direction isn’t right at that stage, we change it or stop there.",
+      "You approve the plan before anything is built — a written workflow for automations, a design mockup for websites. If the direction isn’t right at that stage, I change it or we stop there.",
   },
   {
     id: "after-launch",

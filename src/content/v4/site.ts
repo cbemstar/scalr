@@ -97,11 +97,11 @@ export const contactBlock = {
   form: {
     title: "Ready to start?",
     fields: {
-      name: { label: "Your name", placeholder: "Jane Smith", required: "Please tell us your name." },
+      name: { label: "Your name", placeholder: "Jane Smith", required: "Please tell me your name." },
       email: {
         label: "Email",
         placeholder: "hello@business.co.nz",
-        required: "Please add your email so we can reply.",
+        required: "Please add your email so I can reply.",
         invalid: "That email doesn’t look right — check for typos.",
       },
       business: { label: "Business name", placeholder: "Optional" },
@@ -109,7 +109,7 @@ export const contactBlock = {
         label: "What do you need help with?",
         placeholder: "Choose one",
         required: "Please choose what you need help with.",
-        options: ["Monthly support", "AI time audit", "AI consulting", "Webflow website", "Google Ads", "Email marketing", "Not sure yet"],
+        options: ["Monthly support", "AI time audit", "AI consulting", "Webflow website", "Google Ads", "Email marketing", "SEO articles", "Not sure yet"],
       },
       message: {
         label: "Message",
@@ -119,8 +119,8 @@ export const contactBlock = {
     },
     submit: "Send message",
     success: {
-      title: "Thanks — message noted.",
-      body: "This preview form doesn’t send anything yet. To reach Karan, email or call — he replies within two business days.",
+      title: "Almost there.",
+      body: "Tap below to send your message from your email app — it’s already filled in. I reply within two business days.",
       emailLabel: "Send it by email",
       reset: "Write another message",
     },

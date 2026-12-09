@@ -18,9 +18,9 @@ export const contactPage = {
   },
   /** STORCK “Work for us? / hiring@…”. */
   email: { eyebrow: "Prefer email?", label: v4Contact.email, href: v4Contact.mailto },
-  giant: "Let’s Talk",
+  giant: "Let’s talk",
   panel: {
-    eyebrow: "Book an intro call",
+    eyebrow: "Prefer to call?",
     phone: { label: v4Contact.phone, href: v4Contact.tel },
     details: [
       { label: "Location", value: "Based in Christchurch, working remotely" },
@@ -29,5 +29,5 @@ export const contactPage = {
     nzbn: { label: `NZBN ${v4Contact.nzbn}`, href: v4Contact.nzbnUrl },
     linkedin: { label: "LinkedIn", href: v4Contact.linkedin },
   },
-  formTitle: "Tell us where the time goes",
+  formTitle: "Tell me where the time goes",
 } as const

@@ -40,7 +40,7 @@ export const strengths: Strength[] = [
     body: "Sites built to be easy to update and quick to load, with an enquiry path on every page.",
     proof: [
       "Co-developed the Signature Homes website",
-      "Built Made of Gold, Texture Plants and Seddon Terrace (Shopify)",
+      "Built Made of Gold, Texture Plants and Seddon Terrace on Shopify",
       "Webflow work for Crampton & Smith, Northside Dermatology and The IT Team",
     ],
   },
@@ -115,7 +115,7 @@ export const career: CareerItem[] = [
 ]
 
 export const linkedinCta: NavLink = {
-  label: "See the full history on LinkedIn",
+  label: "Full history on LinkedIn",
   href: v4Contact.linkedin,
   external: true,
 }

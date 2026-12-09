@@ -98,8 +98,8 @@ export const background = {
 /* ─── What drives us → principles ───────────────────────────── */
 
 export const drives = {
-  label: "What drives us",
-  title: "We don’t sell AI for its own sake. We give your week back.",
+  label: "What drives me",
+  title: "I don’t sell AI for its own sake. I give your week back.",
   lead: "The same rules apply to every job, whether it’s an automation, a Webflow site, a Google Ads account or an email flow.",
   principles: [
     {
@@ -108,7 +108,7 @@ export const drives = {
     },
     {
       title: "Audit first",
-      body: "We measure where your time goes before anything is built, so savings are real, not promised.",
+      body: "I measure where your time goes before anything is built, so savings are real, not promised.",
     },
     {
       title: "Plain English",

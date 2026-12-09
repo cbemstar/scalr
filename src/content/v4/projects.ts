@@ -46,7 +46,7 @@ export const projects: Project[] = [
     sector: "Home builder",
     summary: "A premium builder brand, shown without a bloated CMS.",
     description:
-      "Showcase site for a home-building brand — clear layouts, strong visuals, and structure built to guide visitors toward enquiry.",
+      "Showcase site for a home-building brand, co-developed while I was at Strategy Creative — clear layouts, strong visuals, and structure built to guide visitors toward enquiry.",
     challenge: "Present a premium builder brand online without a bloated CMS or generic template feel.",
     shipped: "Visual-first layouts and enquiry paths aligned with how people shortlist home builders.",
     stack: ["Webflow", "Brand showcase"],
@@ -112,10 +112,10 @@ export const projects: Project[] = [
     sector: "Ecommerce",
     summary: "Jewellery ecommerce that feels brand-led.",
     description:
-      "Product-led ecommerce experience on Webflow — built to browse, compare, and buy without friction.",
+      "Product-led ecommerce on Shopify — built to browse, compare, and buy without friction.",
     challenge: "Jewellery ecommerce that feels brand-led — not a one-size catalogue skin.",
-    shipped: "Browse-and-buy flows on Webflow with imagery and structure tuned for products.",
-    stack: ["Webflow", "Ecommerce"],
+    shipped: "Browse-and-buy flows on Shopify with imagery and structure tuned for products.",
+    stack: ["Shopify", "Ecommerce"],
     liveUrl: "https://www.madeofgold.co.nz/",
     image: {
       src: "/images/portfolio/made-of-gold.jpg",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     sector: "Publishing & ecommerce",
     summary: "My own platform: free printables, games and a shop.",
     description:
-      "My own platform — free coloring pages, printables and games for kids and adults, from worksheets and mandalas to colour by number, solitaire and jigsaws.",
+      "My own platform — free colouring pages, printables and games for kids and adults, from worksheets and mandalas to colour by number, solitaire and jigsaws.",
     challenge:
       "Make thousands of free pages easy to find for very different visitors — teachers, parents, care homes and grown-ups — with no sign-up needed.",
     shipped:

@@ -8,7 +8,7 @@ export const workPage = {
   meta: {
     title: "Work — live sites by Scalr",
     description:
-      "Five live sites by Scalr: a home builder, a restaurant, a licensed-trades directory, a jewellery store and Colouring Nest, my own printables platform.",
+      "Five live sites I’ve built or co-built: a home builder, a restaurant, a licensed-trades site, a jewellery store and Colouring Nest, my own printables platform.",
   },
   intro: {
     /** STORCK `[ 2016-2026© ]`. */
@@ -33,7 +33,7 @@ export const projectPage = {
     liveSite: "Live site",
   },
   challengeLabel: "The challenge",
-  shippedLabel: "What we shipped",
+  shippedLabel: "What I built",
   visit: "Visit live site",
   next: "Next projects.",
   nextTitle: "Next projects",
