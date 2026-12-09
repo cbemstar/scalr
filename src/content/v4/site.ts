@@ -23,14 +23,14 @@ export type ImageAsset = {
 export type Source = { name: string; year: number; url: string }
 
 export const v4Routes = {
-  home: "/v4",
-  monthlySupport: "/v4/monthly-support",
-  work: "/v4/work",
-  services: "/v4#services",
-  strengths: "/v4#strengths",
-  about: "/v4/about",
-  blog: "/v4/blog",
-  contact: "/v4/contact",
+  home: "/",
+  monthlySupport: "/monthly-support",
+  work: "/work",
+  services: "/#services",
+  strengths: "/#strengths",
+  about: "/about",
+  blog: "/blog",
+  contact: "/contact",
 } as const
 
 export const workHref = (slug: string) => `${v4Routes.work}/${slug}`

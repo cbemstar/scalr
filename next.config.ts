@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+/** Pages of the live site, served from src/app/v4 at these clean URLs. */
+const V4_PAGES = [
+  "/",
+  "/about",
+  "/blog",
+  "/blog/:slug",
+  "/contact",
+  "/monthly-support",
+  "/work",
+  "/work/:slug",
+];
+
 const nextConfig: NextConfig = {
   transpilePackages: ["@mael-667/liquid-glass-react"],
   turbopack: {
@@ -23,10 +35,37 @@ const nextConfig: NextConfig = {
         destination: "https://www.scalr.co.nz/:path*",
         permanent: true,
       },
+      // The v4 site is served at clean URLs (see rewrites) — send its /v4 addresses there.
+      // Page paths only: /v4/visuals/* and /v3/* images in public/ must keep working.
+      ...V4_PAGES.map((p) => ({
+        source: `/v4${p === "/" ? "" : p}`,
+        destination: p,
+        permanent: true,
+      })),
+      // Retired designs and pages → nearest page on the current site.
+      ...[
+        ["/v2", "/"],
+        ["/v3", "/"],
+        ["/v3/about", "/about"],
+        ["/v3/contact", "/contact"],
+        ["/v3/ai-consulting", "/#services"],
+        ["/v3/web-design-christchurch", "/#services"],
+        ["/v3/article", "/blog"],
+        ["/v3/article/:slug", "/blog/:slug"],
+        ["/v3/projects", "/work"],
+        ["/v3/projects/:slug", "/work"],
+        ["/services/integrations", "/monthly-support"],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
   async rewrites() {
-    return [
+    return {
+      // Before the filesystem, so "/" serves the v4 home rather than the old src/app/page.tsx.
+      beforeFiles: V4_PAGES.map((p) => ({
+        source: p,
+        destination: `/v4${p === "/" ? "" : p}`,
+      })),
+      afterFiles: [
       {
         source: "/ingest/static/:path*",
         destination: "https://us-assets.i.posthog.com/static/:path*",
@@ -35,7 +74,8 @@ const nextConfig: NextConfig = {
         source: "/ingest/:path*",
         destination: "https://us.i.posthog.com/:path*",
       },
-    ];
+      ],
+    };
   },
   async headers() {
     const security = [

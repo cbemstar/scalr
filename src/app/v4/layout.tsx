@@ -36,8 +36,7 @@ export const metadata: Metadata = {
   title: "Practical AI, Webflow & Google Ads for NZ small businesses",
   description:
     "Scalr is a small, founder-led studio based in Christchurch, working remotely. I put AI to work in the tools you already use, then look after the websites, ads and email that bring in work.",
-  // Preview of a redesign: keep it out of search.
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   alternates: { canonical: "/" },
 }
 

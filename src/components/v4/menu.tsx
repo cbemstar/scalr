@@ -9,7 +9,6 @@
  * button that opened it; page scroll is locked (native + Lenis `stop()`).
  */
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 import {
   createContext,
   useCallback,
@@ -25,6 +24,7 @@ import { menuLinks, menuRows, socialLinks } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 
 import { ArrowRight, Close, socialIcons } from "./icons"
+import { useSitePath } from "./use-site-path"
 
 export const MENU_ID = "sk-menu"
 
@@ -68,7 +68,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 function MenuOverlay() {
   const { open, close } = useMenu()
   const lenis = useLenis()
-  const pathname = usePathname()
+  const pathname = useSitePath()
   const panelRef = useRef<HTMLDivElement>(null)
 
   // Scroll lock + initial focus.

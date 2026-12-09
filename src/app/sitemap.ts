@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next"
 import { siteConfig } from "@/config/site"
+import { getV4ArticleSlugs } from "@/content/v4/articles"
+import { projects } from "@/content/v4/projects"
+import { blogHref, v4Routes } from "@/content/v4/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url
@@ -8,8 +11,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"]
     priority: number
   }[] = [
-    { path: "/", changeFrequency: "weekly", priority: 1 },
-    { path: "/services/integrations", changeFrequency: "monthly", priority: 0.85 },
+    { path: v4Routes.home, changeFrequency: "weekly", priority: 1 },
+    { path: v4Routes.monthlySupport, changeFrequency: "monthly", priority: 0.9 },
+    { path: v4Routes.work, changeFrequency: "monthly", priority: 0.8 },
+    { path: v4Routes.about, changeFrequency: "monthly", priority: 0.7 },
+    { path: v4Routes.blog, changeFrequency: "weekly", priority: 0.7 },
+    { path: v4Routes.contact, changeFrequency: "yearly", priority: 0.6 },
+    ...getV4ArticleSlugs().map((slug) => ({
+      path: blogHref(slug),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...projects.map((p) => ({ path: p.href, changeFrequency: "yearly" as const, priority: 0.5 })),
     { path: "/privacy", changeFrequency: "yearly", priority: 0.5 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.5 },
     { path: "/cookies", changeFrequency: "yearly", priority: 0.5 },

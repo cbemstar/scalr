@@ -12,7 +12,6 @@
  *
  * Phase 2: inner pages need nothing extra — the tone follows the route (dark on all but home).
  */
-import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
 
@@ -23,6 +22,7 @@ import { Button } from "./button"
 import { Logo } from "./logo"
 import { MENU_ID, useMenu } from "./menu"
 import { skSpring } from "./motion"
+import { useSitePath } from "./use-site-path"
 
 export const NAV_TRIGGER_ID = "nav-trigger"
 
@@ -78,7 +78,7 @@ function NavPill({ inverted }: { inverted: boolean }) {
 }
 
 export function Header() {
-  const pathname = usePathname()
+  const pathname = useSitePath()
   // Pages that open on a dark hero panel get the light logo.
   const onHero = pathname === v4Routes.home || pathname === v4Routes.monthlySupport
   const { scrollY } = useScroll()
