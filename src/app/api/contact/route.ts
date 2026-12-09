@@ -5,19 +5,17 @@
  *   RESEND_API_KEY      required — a Resend "sending access" key
  *   CONTACT_FROM_EMAIL  optional — must be on a domain verified in Resend
  *   CONTACT_TO_EMAIL    optional — where enquiries land (defaults to the site email)
- *   AIRTABLE_PAT, AIRTABLE_BASE_ID   optional — also save each enquiry as a lead in Airtable
- *   AIRTABLE_LEADS_TABLE             optional — table name (default "Leads")
+ *   BLOB_READ_WRITE_TOKEN  optional — added automatically when a *private* Vercel Blob store is
+ *                          connected to the project; each enquiry is then also saved as
+ *                          leads/<date>-<name>-<random>.json (browse them in Vercel → Storage).
  *
- * Leads table fields (create them in Airtable; names must match):
- *   Name, Email, Business, Topic, Message (long text), Status (single select), Source (single line).
- *   Add a "Created time" field yourself if you want a received date.
- *
- * The enquiry counts as received if either the email or the Airtable save succeeds, so one
+ * The enquiry counts as received if either the email or the Blob save succeeds, so one
  * service being down never loses a lead. With neither configured the route answers 503 and the
  * form falls back to a pre-filled email.
  */
 import { NextResponse } from "next/server"
 import { z } from "zod"
+import { put } from "@vercel/blob"
 
 import { contactBlock, v4Contact } from "@/content/v4/site"
 
@@ -64,47 +62,26 @@ async function sendEmail(key: string, d: Enquiry): Promise<boolean> {
   }
 }
 
-async function saveLead(token: string, baseId: string, d: Enquiry): Promise<boolean> {
-  const table = process.env.AIRTABLE_LEADS_TABLE || "Leads"
+async function saveLead(d: Enquiry): Promise<boolean> {
+  const at = new Date().toISOString()
+  const slug = d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "lead"
   try {
-    const res = await fetch(
-      `https://api.airtable.com/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(table)}`,
-      {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          // typecast lets Airtable add new single-select options (Status, Topic) on the fly.
-          typecast: true,
-          records: [
-            {
-              fields: {
-                Name: d.name,
-                Email: d.email,
-                Business: d.business,
-                Topic: d.topic,
-                Message: d.message,
-                Status: "New",
-                Source: "Website form",
-              },
-            },
-          ],
-        }),
-      }
+    await put(
+      `leads/${at.slice(0, 10)}-${slug}.json`,
+      JSON.stringify({ receivedAt: at, ...d, website: undefined }, null, 2),
+      { access: "private", addRandomSuffix: true, contentType: "application/json" }
     )
-    if (!res.ok) console.error("Airtable save failed", res.status, await res.text().catch(() => ""))
-    return res.ok
+    return true
   } catch (err) {
-    console.error("Airtable save error", err)
+    console.error("Blob save error", err)
     return false
   }
 }
 
 export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY
-  const airtableToken = process.env.AIRTABLE_PAT
-  const airtableBase = process.env.AIRTABLE_BASE_ID
-  const hasAirtable = Boolean(airtableToken && airtableBase)
-  if (!key && !hasAirtable) {
+  const hasBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN)
+  if (!key && !hasBlob) {
     return NextResponse.json({ error: "Enquiry delivery is not configured" }, { status: 503 })
   }
 
@@ -123,7 +100,7 @@ export async function POST(request: Request) {
 
   const [emailed, saved] = await Promise.all([
     key ? sendEmail(key, d) : Promise.resolve(false),
-    hasAirtable ? saveLead(airtableToken!, airtableBase!, d) : Promise.resolve(false),
+    hasBlob ? saveLead(d) : Promise.resolve(false),
   ])
   if (!emailed && !saved) return NextResponse.json({ error: "Send failed" }, { status: 502 })
   return NextResponse.json({ ok: true })
