@@ -1,0 +1,229 @@
+"use client"
+
+/**
+ * Menu overlay (STORCK): full-screen rgba(10,10,10,.94) backdrop (click closes) and a white
+ * panel (r16, padding 40, gap 64) — desktop top/right 40 × 600px, tablet 90vw, phone full width
+ * minus 12px. Opens and closes instantly, as in the reference.
+ *
+ * A11y: modal dialog; focus moves to Close and is trapped; Escape closes; focus returns to the
+ * button that opened it; page scroll is locked (native + Lenis `stop()`).
+ */
+import Link from "next/link"
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
+import { useLenis } from "lenis/react"
+
+import { menuLinks, menuRows, socialLinks } from "@/content/v4/site"
+import { cn } from "@/lib/utils"
+
+import { ArrowRight, Close, socialIcons } from "./icons"
+import { useSitePath } from "./use-site-path"
+
+export const MENU_ID = "sk-menu"
+
+type MenuContextValue = {
+  open: boolean
+  openMenu: (opener: HTMLElement | null) => void
+  close: () => void
+}
+
+const MenuContext = createContext<MenuContextValue | null>(null)
+
+export function useMenu() {
+  const ctx = useContext(MenuContext)
+  if (!ctx) throw new Error("useMenu must be used inside <MenuProvider>")
+  return ctx
+}
+
+export function MenuProvider({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const openerRef = useRef<HTMLElement | null>(null)
+  const openMenu = useCallback((opener: HTMLElement | null) => {
+    openerRef.current = opener
+    setOpen(true)
+  }, [])
+  const close = useCallback(() => {
+    setOpen(false)
+    // Return focus after the dialog unmounts.
+    requestAnimationFrame(() => openerRef.current?.focus())
+  }, [])
+  const value = useMemo(() => ({ open, openMenu, close }), [open, openMenu, close])
+  return (
+    <MenuContext.Provider value={value}>
+      {children}
+      <MenuOverlay />
+    </MenuContext.Provider>
+  )
+}
+
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+function MenuOverlay() {
+  const { open, close } = useMenu()
+  const lenis = useLenis()
+  const pathname = useSitePath()
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  // Scroll lock + initial focus.
+  useEffect(() => {
+    if (!open) return
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = "hidden"
+    lenis?.stop()
+    panelRef.current?.querySelector<HTMLElement>("[data-menu-close]")?.focus()
+    return () => {
+      root.style.overflow = prev
+      lenis?.start()
+    }
+  }, [open, lenis])
+
+  // Escape closes; Tab cycles inside the panel.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault()
+        close()
+        return
+      }
+      if (e.key !== "Tab" || !panelRef.current) return
+      const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+      if (items.length === 0) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || !panelRef.current.contains(active))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !panelRef.current.contains(active))) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [open, close])
+
+  if (!open) return null
+
+  const isCurrent = (href: string) => href === pathname
+
+  return (
+    <div id={MENU_ID} className="fixed inset-0 z-[70]">
+      <div aria-hidden="true" className="absolute inset-0 bg-sk-backdrop" onClick={close} />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        data-lenis-prevent
+        className={cn(
+          "absolute flex max-h-[calc(100dvh-24px)] flex-col gap-12 overflow-y-auto rounded-sk-panel bg-sk-surface p-6 text-sk-ink",
+          "inset-x-3 top-3",
+          "min-[810px]:inset-x-auto min-[810px]:top-10 min-[810px]:right-[5vw] min-[810px]:max-h-[calc(100dvh-80px)] min-[810px]:w-[90vw] min-[810px]:gap-16 min-[810px]:p-10",
+          "min-[1200px]:right-10 min-[1200px]:w-[600px]"
+        )}
+      >
+        <button
+          type="button"
+          onClick={close}
+          data-menu-close=""
+          aria-label="Close menu"
+          aria-controls={MENU_ID}
+          aria-expanded={true}
+          className="-m-2.5 flex size-12 items-center justify-center rounded-sk-pill transition-colors hover:bg-sk-surface-2"
+        >
+          <Close className="size-7" />
+        </button>
+
+        <nav aria-label="Main">
+          <ul className="flex flex-col gap-3 min-[810px]:gap-4">
+            {menuLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  className="group sk-menu-link inline-flex items-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mr-0 size-0 rounded-full bg-sk-ink transition-all duration-300 ease-[var(--sk-ease-spring)] group-hover:mr-[18px] group-hover:size-2.5 group-focus-visible:mr-[18px] group-focus-visible:size-2.5 group-aria-[current=page]:mr-[18px] group-aria-[current=page]:size-2.5"
+                  />
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <ul className="flex flex-col">
+          {menuRows.map((row) => {
+            const external = /^(mailto:|tel:|https?:)/.test(row.href)
+            const inner = (
+              <>
+                <span className="sk-roll">
+                  <span>{row.label}</span>
+                  <span aria-hidden="true">{row.label}</span>
+                </span>
+                <span className="sk-roll ml-auto">
+                  <span>
+                    <ArrowRight className="size-5" />
+                  </span>
+                  <span aria-hidden="true">
+                    <ArrowRight className="size-5" />
+                  </span>
+                </span>
+              </>
+            )
+            const cls =
+              "sk-roll-trigger sk-h5 flex min-h-11 items-center gap-4 py-4"
+            return (
+              <li key={row.href} className="border-b border-sk-line first:border-t">
+                {external ? (
+                  <a href={row.href} className={cls}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link href={row.href} onClick={close} className={cls}>
+                    {inner}
+                  </Link>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <ul className="flex gap-2">
+            {socialLinks.map((s) => {
+              const Icon = socialIcons[s.label as keyof typeof socialIcons]
+              return (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.label} (opens in a new tab)`}
+                    className="flex size-11 items-center justify-center rounded-sk-pill transition-colors hover:bg-sk-surface-2"
+                  >
+                    {Icon ? <Icon className="size-6" /> : s.label}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="sk-body">© {new Date().getFullYear()} Scalr.</p>
+        </div>
+      </div>
+    </div>
+  )
+}

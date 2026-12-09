@@ -1,0 +1,142 @@
+/*
+ * v4 (STORCK) article body. Reference (blog post, 1440): section headings H3 39.06/46.87 600
+ * −0.02em, paragraphs 16/22.4 500 in ink, heading → paragraph 16px, paragraph → heading 48px.
+ * Markdown `##` maps to that H3 style, `###` to H5 (25/35). Scoped to `.storck .sk-prose`;
+ * colours are the semantic --sk-* tokens.
+ */
+
+.storck .sk-prose {
+  color: var(--sk-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+.storck .sk-prose > :first-child {
+  margin-top: 0;
+}
+
+.storck .sk-prose :is(h2, h3, h4) {
+  color: var(--sk-ink);
+  font-weight: 600;
+  text-wrap: balance;
+  scroll-margin-top: 110px;
+}
+.storck .sk-prose h2 {
+  margin: 48px 0 16px;
+  font-size: clamp(28px, 1.4rem + 1vw, 39.06px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.storck .sk-prose h3 {
+  margin: 32px 0 12px;
+  font-size: clamp(20px, 1.15rem + 0.3vw, 25px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.storck .sk-prose h4 {
+  margin: 24px 0 8px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.storck .sk-prose :is(p, ul, ol, blockquote, .lx-prose__table) {
+  margin: 0 0 16px;
+}
+.storck .sk-prose strong {
+  font-weight: 600;
+}
+
+.storck .sk-prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--sk-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--sk-duration-fast) var(--sk-ease);
+}
+@media (hover: hover) {
+  .storck .sk-prose a:hover {
+    text-decoration-color: var(--sk-ink);
+  }
+}
+
+.storck .sk-prose :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.storck .sk-prose ul {
+  list-style: disc;
+}
+.storck .sk-prose ol {
+  list-style: decimal;
+}
+.storck .sk-prose li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+.storck .sk-prose li::marker {
+  color: var(--sk-muted);
+  font-family: var(--sk-font-mono);
+}
+.storck .sk-prose li > :is(ul, ol) {
+  margin: 8px 0 0;
+}
+
+.storck .sk-prose blockquote {
+  margin-inline: 0;
+  padding: 20px 24px;
+  border-radius: var(--sk-radius-card);
+  background: var(--sk-surface);
+  font-size: 18.08px;
+  line-height: 1.4;
+}
+.storck .sk-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.storck .sk-prose hr {
+  margin: 48px 0;
+  border: 0;
+  border-top: 1px solid var(--sk-line);
+}
+
+.storck .sk-prose code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--sk-surface);
+  font-family: var(--sk-font-mono);
+  font-size: 0.9em;
+}
+
+/* Tables (the shared loader wraps them in .lx-prose__table): white card, scrolls inside. */
+.storck .sk-prose .lx-prose__table {
+  overflow-x: auto;
+  border-radius: var(--sk-radius-card);
+  background: var(--sk-surface);
+}
+.storck .sk-prose .lx-prose__table:focus-visible {
+  outline: 2px solid var(--sk-accent);
+  outline-offset: 3px;
+}
+.storck .sk-prose table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.storck .sk-prose :is(th, td) {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--sk-line);
+}
+.storck .sk-prose th {
+  font-family: var(--sk-font-mono);
+  font-size: 12.32px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--sk-muted);
+}
+.storck .sk-prose tr:last-child td {
+  border-bottom: 0;
+}

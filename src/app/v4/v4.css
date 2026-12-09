@@ -1,0 +1,393 @@
+/*
+ * Scalr v4 — "STORCK" design system (rebuilt from the STORCK Framer template by Son Nguyen Xuan,
+ * used under the owner's Craftwork licence for this site only — not redistributed as a template).
+ *
+ * Every token lives under `.storck`, so v1–v3 are untouched. Tailwind utilities
+ * (`bg-sk-bg`, `text-sk-muted`, `rounded-sk-card`, `font-sk-mono` …) are mapped in globals.css
+ * `@theme inline` and resolve to these variables. Colour tokens are semantic only.
+ *
+ * Breakpoints (Framer's own): desktop ≥1200px, tablet 810–1199px, phone ≤809px.
+ *
+ * Contrast (WCAG 2.x): ink #111212 on bg #F5F5F5 17.4:1 · muted #636363 on #F5F5F5 5.5:1, on
+ * #FFF 6.0:1 (the template's #808080 failed, so it was darkened) · muted-on-dark #9A9A9A on
+ * #111212 6.9:1 · paper #F6F6F6 on #111212 17.6:1 · ink on note #FDEBB4 15.6:1.
+ */
+
+.storck {
+  /* ─── Colour ─────────────────────────────────────────────── */
+  --sk-ink: #111212;
+  --sk-bg: #f5f5f5;
+  --sk-surface: #ffffff;
+  --sk-surface-2: #f7f7f7;
+  --sk-paper: #f6f6f6; /* text on dark */
+  --sk-muted: #636363;
+  --sk-muted-dark: #9a9a9a; /* muted text on dark panels */
+  --sk-line: #d9d9d9;
+  --sk-line-dark: rgb(255 255 255 / 0.12);
+  --sk-dark-2: #272727;
+  --sk-dark-3: #2b2b2b;
+  --sk-dark-4: #171717;
+  --sk-stone: #cccccc; /* giant titles */
+  --sk-mint: #eaf5df; /* blog card */
+  --sk-cream: #fff4e0; /* blog card */
+  --sk-note: #fdebb4; /* sticky note */
+  --sk-note-band: #f9dc92;
+  --sk-accent: #4a5f86; /* Scalr navy — hero gradient, focus ring on light */
+  --sk-error: #b42318;
+  --sk-backdrop: rgb(10 10 10 / 0.94);
+  --sk-glass: rgb(255 255 255 / 0.08);
+
+  /* ─── Type ───────────────────────────────────────────────── */
+  --sk-font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --sk-font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --sk-font-hand: var(--font-covered-by), "Comic Sans MS", cursive;
+
+  /* ─── Radii ──────────────────────────────────────────────── */
+  --sk-radius-pill: 8px; /* pills, avatars */
+  --sk-radius-button: 12px; /* buttons, form card */
+  --sk-radius-panel: 16px; /* menu panel, inner cards */
+  --sk-radius-card: 18px; /* testimonial + FAQ cards */
+  --sk-radius-image: 20px; /* project image */
+  --sk-radius-large: 24px; /* big cards, CTA, team */
+  --sk-radius-hero: 32px; /* hero, services panel */
+
+  /* ─── Layout ─────────────────────────────────────────────── */
+  --sk-gutter: 8px; /* 16px ≥1200 */
+  --sk-section-y: 64px; /* 80 tablet, 100 desktop */
+  --sk-indent: 40px; /* first-line indent of section headings */
+
+  /* ─── Motion (mirrored in src/components/v4/motion.ts) ───── */
+  --sk-ease: cubic-bezier(0.44, 0, 0.56, 1);
+  --sk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Spring bounce .2 / duration .4 (buttons, card hovers) as a CSS curve, ~4% overshoot. */
+  --sk-ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --sk-duration-roll: 0.4s;
+  --sk-duration-image: 0.6s;
+  --sk-duration-fast: 0.2s;
+
+  /* Film grain (generated, no template asset). */
+  --sk-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  color-scheme: light;
+  background-color: var(--sk-bg);
+  color: var(--sk-ink);
+  font-family: var(--sk-font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 810px) {
+  .storck {
+    --sk-section-y: 80px;
+    --sk-indent: 80px;
+  }
+}
+@media (min-width: 1200px) {
+  .storck {
+    --sk-gutter: 16px;
+    --sk-section-y: 100px;
+    --sk-indent: 110px;
+  }
+}
+
+html:has(.storck),
+html:has(.storck) body {
+  background-color: #f5f5f5;
+}
+
+.storck :is(h1, h2, h3, h4, h5) {
+  text-wrap: balance;
+}
+.storck :is(p, li, blockquote, dd) {
+  text-wrap: pretty;
+}
+
+.storck :focus-visible {
+  outline: 2px solid var(--sk-accent);
+  outline-offset: 3px;
+}
+.storck .sk-on-dark :focus-visible,
+.storck .sk-focus-light:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Preloader is SSR-rendered but only shown when the inline head script opts in (JS on,
+ * first visit this session, motion allowed). Without JS it never appears. */
+.sk-preloader {
+  display: none;
+}
+html.sk-preload .sk-preloader {
+  display: flex;
+}
+
+@layer base {
+  /* Grids default to one shrinkable column, so a no-wrap line can't widen the track past the
+     screen on phones (Tailwind's grid-cols-* utilities override this from the utilities layer). */
+  .storck .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@layer components {
+  /* ─── Layout ───────────────────────────────────────────── */
+  .sk-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--sk-gutter);
+  }
+  .sk-section {
+    padding-block: var(--sk-section-y);
+  }
+
+  /* ─── Type scale (phone/tablet first; desktop ≥1200) ─────
+   * Fluid sizes use clamp() between the template's 390 and 1440 samples. */
+  .sk-team {
+    font-size: clamp(44px, 2.6rem + 3vw, 80px);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .sk-h1 {
+    font-size: clamp(40px, 1.9rem + 2.2vw, 60.96px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .sk-h2 {
+    font-size: clamp(36px, 1.75rem + 1.75vw, 54.08px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .sk-stat {
+    font-size: 48px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .sk-h3 {
+    font-size: clamp(30px, 1.5rem + 0.9vw, 39.06px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .sk-h4 {
+    font-size: clamp(24px, 1.4rem + 0.3vw, 28px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sk-h5 {
+    font-size: clamp(21.88px, 1.3rem + 0.25vw, 25px);
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sk-h6 {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .sk-lead {
+    font-size: clamp(18px, 1rem + 0.35vw, 22.08px);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .sk-body-l {
+    font-size: 18.08px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .sk-body {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .sk-small {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .sk-label {
+    font-family: var(--sk-font-mono);
+    font-size: 14.08px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .sk-hand {
+    font-family: var(--sk-font-hand);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  .sk-menu-link {
+    font-size: clamp(40px, 2rem + 1.4vw, 54.08px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  /* First-line indent used by STORCK section headings. */
+  .sk-indent {
+    text-indent: var(--sk-indent);
+  }
+
+  /* ─── Giant fit-to-width titles (Projects, Services, …) ── */
+  .sk-giant {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+    background-image: linear-gradient(0deg, #f5f5f5 15.98%, #cccccc 75.69%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sk-giant--dark {
+    background-image: linear-gradient(0deg, #111212 16%, #252525 74%, #ccc9c0 100%);
+  }
+
+  /* ─── Roll-up label (buttons, menu rows) ─────────────────
+   * The label is drawn twice in a one-line window: on hover the first copy rolls up and the
+   * second rises in from below-left. */
+  .sk-roll {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 1.25em;
+    line-height: 1.25;
+  }
+  .sk-roll > span {
+    display: block;
+    white-space: nowrap;
+    transition:
+      transform var(--sk-duration-roll) var(--sk-ease-spring),
+      opacity var(--sk-duration-roll) var(--sk-ease-out);
+  }
+  .sk-roll > span + span {
+    position: absolute;
+    inset: 0;
+    transform: translate(-50%, 110%);
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .sk-roll-trigger:hover .sk-roll > span:first-child {
+      transform: translateY(-110%);
+    }
+    .sk-roll-trigger:hover .sk-roll > span + span {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  .sk-roll-trigger:focus-visible .sk-roll > span:first-child {
+    transform: translateY(-110%);
+  }
+  .sk-roll-trigger:focus-visible .sk-roll > span + span {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Button dot → arrow circle. */
+  .sk-btn-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: currentColor;
+    transition:
+      transform var(--sk-duration-roll) var(--sk-ease-spring),
+      opacity var(--sk-duration-roll) var(--sk-ease-out);
+  }
+  .sk-btn-arrow {
+    transform: translateX(-60px);
+    opacity: 0;
+    transition:
+      transform var(--sk-duration-roll) var(--sk-ease-spring),
+      opacity var(--sk-duration-roll) var(--sk-ease-out);
+  }
+  @media (hover: hover) {
+    .sk-roll-trigger:hover .sk-btn-dot {
+      transform: scale(0.25);
+      opacity: 0;
+    }
+    .sk-roll-trigger:hover .sk-btn-arrow {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  .sk-roll-trigger:focus-visible .sk-btn-dot {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+  .sk-roll-trigger:focus-visible .sk-btn-arrow {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* ─── Card image hover (project + blog cards) ─── */
+  .sk-hover-image {
+    transition:
+      transform var(--sk-duration-image) var(--sk-ease-out),
+      filter var(--sk-duration-image) var(--sk-ease-out);
+  }
+  @media (hover: hover) {
+    .sk-hover-card:hover .sk-hover-image {
+      transform: scale(1.1);
+      filter: blur(5px);
+    }
+    .sk-hover-card--soft:hover .sk-hover-image {
+      filter: none;
+    }
+  }
+  .sk-hover-card:focus-visible .sk-hover-image {
+    transform: scale(1.1);
+  }
+
+  /* ─── Grain ─── */
+  .sk-noise {
+    background-image: var(--sk-noise);
+    background-size: 256px 256px;
+    mix-blend-mode: soft-light;
+  }
+
+  /* ─── Marquee ─── */
+  .sk-marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0, #000 7.5%, #000 92.5%, transparent);
+  }
+  .sk-marquee-track {
+    animation: sk-marquee var(--sk-marquee-duration, 40s) linear infinite;
+  }
+
+  /* ─── Floating shapes (services) ─── */
+  .sk-float {
+    animation: sk-float 3.5s cubic-bezier(0.44, 0, 0.56, 1) infinite alternate;
+  }
+}
+
+@keyframes sk-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes sk-float {
+  to {
+    transform: translateY(-30px);
+  }
+}
+
+/* Reduced motion: keep fades and colour changes, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  .storck .sk-roll > span,
+  .storck .sk-btn-arrow,
+  .storck .sk-btn-dot,
+  .storck .sk-hover-image {
+    transition-duration: 0.01s;
+  }
+  .storck .sk-hover-card:hover .sk-hover-image {
+    transform: none;
+  }
+  .storck .sk-marquee-track,
+  .storck .sk-float {
+    animation: none;
+  }
+}
