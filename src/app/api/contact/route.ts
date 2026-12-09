@@ -5,11 +5,17 @@
  *   RESEND_API_KEY      required — a Resend "sending access" key
  *   CONTACT_FROM_EMAIL  optional — must be on a domain verified in Resend
  *   CONTACT_TO_EMAIL    optional — where enquiries land (defaults to the site email)
+ *   BLOB_READ_WRITE_TOKEN  optional — added automatically when a *private* Vercel Blob store is
+ *                          connected to the project; each enquiry is then also saved as
+ *                          leads/<date>-<name>-<random>.json (browse them in Vercel → Storage).
  *
- * Without RESEND_API_KEY the route answers 503 and the form falls back to a pre-filled email.
+ * The enquiry counts as received if either the email or the Blob save succeeds, so one
+ * service being down never loses a lead. With neither configured the route answers 503 and the
+ * form falls back to a pre-filled email.
  */
 import { NextResponse } from "next/server"
 import { z } from "zod"
+import { put } from "@vercel/blob"
 
 import { contactBlock, v4Contact } from "@/content/v4/site"
 
@@ -26,9 +32,58 @@ const schema = z.object({
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
 
+type Enquiry = z.infer<typeof schema>
+
+async function sendEmail(key: string, d: Enquiry): Promise<boolean> {
+  const from = process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.colouringnest.com>"
+  const to = process.env.CONTACT_TO_EMAIL || v4Contact.email
+  const subject = `Enquiry: ${d.topic}${d.business ? ` — ${d.business}` : ""} (${d.name})`
+  const rows: [string, string][] = [
+    ["Name", d.name],
+    ["Email", d.email],
+    ["Business", d.business || "—"],
+    ["Topic", d.topic],
+  ]
+  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${d.message}\n\n— Sent from the scalr.co.nz contact form. Reply to answer ${d.name} directly.`
+  const html = `<table style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${k}</td><td>${esc(v)}</td></tr>`)
+    .join("")}</table><p style="font:15px/1.6 sans-serif;white-space:pre-wrap">${esc(d.message)}</p><p style="font:12px sans-serif;color:#888">Sent from the scalr.co.nz contact form. Reply to answer ${esc(d.name)} directly.</p>`
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [to], reply_to: d.email, subject, text, html }),
+    })
+    if (!res.ok) console.error("Resend send failed", res.status, await res.text().catch(() => ""))
+    return res.ok
+  } catch (err) {
+    console.error("Resend send error", err)
+    return false
+  }
+}
+
+async function saveLead(d: Enquiry): Promise<boolean> {
+  const at = new Date().toISOString()
+  const slug = d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "lead"
+  try {
+    await put(
+      `leads/${at.slice(0, 10)}-${slug}.json`,
+      JSON.stringify({ receivedAt: at, ...d, website: undefined }, null, 2),
+      { access: "private", addRandomSuffix: true, contentType: "application/json" }
+    )
+    return true
+  } catch (err) {
+    console.error("Blob save error", err)
+    return false
+  }
+}
+
 export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY
-  if (!key) return NextResponse.json({ error: "Email sending is not configured" }, { status: 503 })
+  const hasBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN)
+  if (!key && !hasBlob) {
+    return NextResponse.json({ error: "Enquiry delivery is not configured" }, { status: 503 })
+  }
 
   let body: unknown
   try {
@@ -43,33 +98,10 @@ export async function POST(request: Request) {
   // Pretend success for bots so they don't retry.
   if (d.website) return NextResponse.json({ ok: true })
 
-  const from = process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.colouringnest.com>"
-  const to = process.env.CONTACT_TO_EMAIL || v4Contact.email
-  const subject = `Enquiry: ${d.topic}${d.business ? ` — ${d.business}` : ""} (${d.name})`
-  const rows: [string, string][] = [
-    ["Name", d.name],
-    ["Email", d.email],
-    ["Business", d.business || "—"],
-    ["Topic", d.topic],
-  ]
-  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${d.message}\n\n— Sent from the scalr.co.nz contact form. Reply to answer ${d.name} directly.`
-  const html = `<table style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${k}</td><td>${esc(v)}</td></tr>`)
-    .join("")}</table><p style="font:15px/1.6 sans-serif;white-space:pre-wrap">${esc(d.message)}</p><p style="font:12px sans-serif;color:#888">Sent from the scalr.co.nz contact form. Reply to answer ${esc(d.name)} directly.</p>`
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], reply_to: d.email, subject, text, html }),
-    })
-    if (!res.ok) {
-      console.error("Resend send failed", res.status, await res.text().catch(() => ""))
-      return NextResponse.json({ error: "Send failed" }, { status: 502 })
-    }
-  } catch (err) {
-    console.error("Resend send error", err)
-    return NextResponse.json({ error: "Send failed" }, { status: 502 })
-  }
+  const [emailed, saved] = await Promise.all([
+    key ? sendEmail(key, d) : Promise.resolve(false),
+    hasBlob ? saveLead(d) : Promise.resolve(false),
+  ])
+  if (!emailed && !saved) return NextResponse.json({ error: "Send failed" }, { status: 502 })
   return NextResponse.json({ ok: true })
 }
