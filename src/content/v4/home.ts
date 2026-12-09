@@ -15,8 +15,6 @@ export type SectionIntro = {
 /* ─── 1. Hero ─────────────────────────────────────────────── */
 
 export const hero = {
-  /** Fit-to-width display word (STORCK “Design Studio”). Decorative; the h1 carries the meaning. */
-  word: "Scalr",
   categories: ["AI consulting", "Webflow websites", "Google Ads", "Email marketing"],
   title: "Practical AI that gives small businesses time back",
   body: "A small, founder-led studio based in Christchurch, working remotely. I automate the admin with the tools you already use, then build the websites and ads that bring in work.",
@@ -31,6 +29,7 @@ export const hero = {
       height: 460,
     } satisfies ImageAsset,
   },
+  secondary: { label: "See monthly support", href: v4Routes.monthlySupport } satisfies NavLink,
 } as const
 
 /* ─── 2. About (sticky-note stats) ────────────────────────── */

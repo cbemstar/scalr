@@ -1,100 +1,113 @@
 "use client"
 
 /**
- * 1. Hero (STORCK “Design Studio”): 8px-inset card (r32) over the live wave-gradient, an ink
- * overlay with 5px backdrop blur and grain. A fit-to-width “Scalr” with the service categories
- * beside it; the h1 + body bottom-left and the book-a-call card bottom-right.
+ * 1. Hero: an 8px-inset card (r32) over the Fluid Motion liquid field (components/ui/webgl-liquid,
+ * in the Scalr navy ramp). Text sits bottom-left: services eyebrow, the h1, body and two CTAs;
+ * the book-a-call card sits bottom-right where the liquid is brightest.
  *
- * Height: the card fills the viewport (100svh − the 8px inset). The fit-to-width word is also
- * capped by viewport height (--hero-word-max) so wide, short screens don’t push it taller.
+ * Height: the card fills the viewport (100svh − the 8px inset).
  *
- * Entrance (spec §d): word y −60 (spring 121/27/.3), categories y −60, body y −40, card scale .8
- * + y 180 (1s tween). Delays wait for the preloader when it plays, otherwise start at once.
+ * Entrance (spec §d): eyebrow/h1 y −60 (spring 121/27/.3), body y −40, card scale .8 + y 180
+ * (1s tween). The liquid wipes in from the left as the heading lands. Delays wait for the
+ * preloader when it plays, otherwise start at once.
  */
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { motion } from "motion/react"
 
+import { WebGLLiquid } from "@/components/ui/webgl-liquid"
 import { hero } from "@/content/v4/home"
 
-import { FitText } from "../fit-text"
+import { Button } from "../button"
 import { NAV_TRIGGER_ID } from "../header"
 import { ArrowRight } from "../icons"
 import { heroDelays, skEase, skSpring } from "../motion"
 import { isPreloading } from "../preloader"
-import { WaveGradient } from "../wave-gradient"
 
 export function Hero() {
   const [d] = useState(() => (isPreloading() ? heroDelays.withPreloader : heroDelays.direct))
 
   return (
     <section aria-labelledby="hero-title" className="p-2">
-      <div className="sk-on-dark relative isolate flex min-h-[calc(100svh-16px)] [--hero-word-max:max(96px,calc(100svh-610px))] min-[810px]:[--hero-word-max:max(120px,calc(100svh-500px))] min-[1200px]:[--hero-word-max:max(160px,calc(100svh-440px))] flex-col overflow-hidden rounded-sk-hero bg-sk-ink text-white">
-        <WaveGradient className="-z-20" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-sk-ink/40 backdrop-blur-[5px]" />
-        <div aria-hidden="true" className="sk-noise absolute inset-0 -z-10 opacity-[0.28]" />
+      <div className="sk-on-dark relative isolate flex min-h-[calc(100svh-16px)] flex-col overflow-hidden rounded-sk-hero bg-sk-ink text-white">
+        <WebGLLiquid
+          aria-hidden="true"
+          title=""
+          subtitle=""
+          description=""
+          speed={0.8}
+          delayMs={Math.round(d.heading * 1000)}
+          revealDuration={1.6}
+          className="!absolute inset-0 -z-20 !min-h-0"
+        />
+        {/* Keeps the left (text side) calm and readable; the liquid shows through on the right. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-sk-ink/85 via-sk-ink/40 to-sk-ink/10 min-[810px]:bg-gradient-to-r min-[810px]:from-sk-ink/90 min-[810px]:via-sk-ink/45 min-[810px]:to-transparent"
+        />
+        <div aria-hidden="true" className="sk-noise absolute inset-0 -z-10 opacity-[0.22]" />
 
-        <div className="flex flex-1 flex-col gap-8 px-6 pt-[104px] pb-6 min-[810px]:gap-10 min-[810px]:px-8 min-[810px]:pt-[150px] min-[810px]:pb-8 min-[1200px]:px-8 min-[1200px]:pb-8">
-          {/* Word + categories */}
-          <div className="flex flex-1 flex-col justify-center gap-6 min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:gap-16">
-            <motion.div
-              data-sk-reveal=""
-              className="min-w-0 flex-1"
-              initial={{ opacity: 0, y: -60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...skSpring.hero, delay: d.heading }}
-            >
-              <FitText
-                aria-hidden="true"
-                estimate={2.55}
-                max="var(--hero-word-max)"
-                className="font-bold tracking-[-0.06em] leading-[1] text-white/90 mix-blend-plus-lighter"
-              >
-                {hero.word}
-              </FitText>
-            </motion.div>
+        <div className="flex flex-1 flex-col justify-end gap-10 px-6 pt-[112px] pb-6 min-[810px]:flex-row min-[810px]:items-end min-[810px]:justify-between min-[810px]:px-8 min-[810px]:pt-[150px] min-[810px]:pb-8 min-[1200px]:px-12 min-[1200px]:pb-12">
+          <div className="flex max-w-[760px] flex-col gap-6 min-[810px]:gap-8">
             <motion.ul
               data-sk-reveal=""
               aria-label="Services"
-              className="flex flex-wrap gap-x-5 gap-y-1 text-[16px] leading-[1.6] font-medium min-[810px]:text-[18px] min-[1200px]:flex-col min-[1200px]:gap-y-1.5 min-[1200px]:pr-2"
+              className="sk-label flex flex-wrap gap-x-2 gap-y-1 text-white/75"
               initial={{ opacity: 0, y: -60 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...skSpring.hero, delay: d.categories }}
             >
-              {hero.categories.map((c) => (
-                <li key={c} className="whitespace-nowrap">
+              {hero.categories.map((c, i) => (
+                <li key={c} className="flex items-center gap-2 whitespace-nowrap">
+                  {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-white/40" />}
                   {c}
                 </li>
               ))}
             </motion.ul>
-          </div>
-
-          {/* h1 + body, book card */}
-          <div className="flex flex-col gap-8 min-[810px]:flex-row min-[810px]:items-end min-[810px]:justify-between">
+            <motion.h1
+              id="hero-title"
+              data-sk-reveal=""
+              className="text-[40px] leading-[1.02] font-semibold tracking-[-0.035em] text-balance min-[810px]:text-[56px] min-[1200px]:text-[72px]"
+              initial={{ opacity: 0, y: -60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...skSpring.hero, delay: d.heading }}
+            >
+              {hero.title}
+            </motion.h1>
             <motion.div
               data-sk-reveal=""
-              className="flex max-w-[480px] flex-col gap-4"
+              className="flex flex-col gap-8"
               initial={{ opacity: 0, y: -40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...skSpring.hero, delay: d.body }}
             >
-              <h1 id="hero-title" className="sk-h4 min-[1200px]:text-[32px]">
-                {hero.title}
-              </h1>
-              <p className="sk-body-l indent-10 text-white/90">{hero.body}</p>
-            </motion.div>
-
-            <motion.div
-              data-sk-reveal=""
-              className="origin-bottom-right"
-              initial={{ opacity: 0, scale: 0.8, y: 180 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 1, ease: skEase.card, delay: d.card }}
-            >
-              <BookCard />
+              <p className="sk-body-l max-w-[560px] text-white/80">{hero.body}</p>
+              <div className="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
+                <Button
+                  href={hero.card.href}
+                  label="Book a free intro call"
+                  variant="light"
+                  className="w-full min-[480px]:w-fit min-[480px]:min-w-[250px] min-[810px]:hidden"
+                />
+                <Button
+                  href={hero.secondary.href}
+                  label={hero.secondary.label}
+                  className="w-full bg-transparent text-white ring-1 ring-white/30 ring-inset hover:bg-white/10 min-[480px]:w-fit min-[480px]:min-w-[230px]"
+                />
+              </div>
             </motion.div>
           </div>
+
+          <motion.div
+            data-sk-reveal=""
+            className="hidden shrink-0 origin-bottom-right min-[810px]:block"
+            initial={{ opacity: 0, scale: 0.8, y: 180 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 1, ease: skEase.card, delay: d.card }}
+          >
+            <BookCard />
+          </motion.div>
         </div>
       </div>
       {/* The reveal header appears once the page scrolls past here. */}
