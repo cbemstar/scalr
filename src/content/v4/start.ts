@@ -212,6 +212,9 @@ export const startPage = {
     title: "Here's where I'd start",
     lead: "Based on your answers, these are the jobs most worth handing over first. AI drafts, you approve: nothing goes to a customer without your yes.",
     next: "I'll email you within one working day to set up a free 30-minute video call. I'll bring one of these worked through for your business.",
+    book: "Pick a time for a free 30-minute video call. I'll bring one of these worked through for your business.",
+    bookTimes: "Times are NZ time: weekday evenings, Saturday afternoons and Sundays.",
+    bookTitle: "Book a free 30-minute call",
     fallback:
       "Your answers didn't send, so I haven't received them. Please email me instead and mention the wins below, or try again.",
   },

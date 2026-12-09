@@ -51,6 +51,8 @@ export const v4Contact = {
   nzbn: "9429051448363",
   nzbnUrl: "https://www.nzbn.govt.nz/mynzbn/nzbndetails/9429051448363",
   linkedin: siteConfig.social.linkedin,
+  /** Google Calendar appointment-schedule link. Empty = no booking calendar shown. */
+  booking: "" as string,
 } as const
 
 /** Primary navigation — the menu overlay. */

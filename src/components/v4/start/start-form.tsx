@@ -219,7 +219,18 @@ export function StartForm() {
             </li>
           ))}
         </ol>
-        {done === "sent" ? (
+        {done === "sent" && v4Contact.booking ? (
+          <div className="mt-8">
+            <p className="sk-body-l max-w-[640px]">{P.result.book}</p>
+            <p className="sk-body mt-2 text-sk-muted">{P.result.bookTimes}</p>
+            <iframe
+              src={`${v4Contact.booking}${v4Contact.booking.includes("?") ? "&" : "?"}gv=true`}
+              title={P.result.bookTitle}
+              loading="lazy"
+              className="mt-4 h-[640px] w-full rounded-sk-large border-0 bg-sk-bg"
+            />
+          </div>
+        ) : done === "sent" ? (
           <p className="sk-body-l mt-6 max-w-[640px]">{P.result.next}</p>
         ) : (
           <div className="mt-6 flex flex-wrap gap-3">
