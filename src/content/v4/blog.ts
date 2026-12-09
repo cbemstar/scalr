@@ -2,7 +2,7 @@
  * /v4/blog and /v4/blog/[slug] page copy (STORCK Blog + blog post). Articles themselves come
  * from content/articles/*.md via articles.ts.
  */
-import { v4Contact, v4Routes, type NavLink } from "./site"
+import { v4Contact, v4Routes, type NavLink } from "./site";
 
 export const blogPage = {
   meta: {
@@ -12,15 +12,25 @@ export const blogPage = {
   },
   intro: {
     label: "Blog",
-    title: "Practical notes on AI for New Zealand small businesses — tested, sourced and jargon-free.",
+    title:
+      "Practical notes on AI for New Zealand small businesses — tested, sourced and jargon-free.",
   },
   /** STORCK “Book an intro call / (212) 555-0147”. */
-  call: { eyebrow: "Prefer to call?", label: v4Contact.phone, href: v4Contact.tel },
+  call: {
+    eyebrow: "Prefer to call?",
+    label: v4Contact.phone,
+    href: v4Contact.tel,
+  },
   filterLabel: "Filter articles by topic",
   allLabel: "All",
   giant: "Articles",
   gridTitle: "All articles",
-} as const
+  empty: {
+    title: "New articles are on the way",
+    body: "Each one is written from my own client work, fact-checked against its sources and read by me before it goes up. In the meantime, the quickest way to get an answer is a free 30-minute intro call.",
+    cta: { label: "Book a free intro call", href: "/contact" },
+  },
+} as const;
 
 export const postPage = {
   back: { label: "Back to blog", href: v4Routes.blog } satisfies NavLink,
@@ -31,7 +41,7 @@ export const postPage = {
   related: "More articles",
   allArticles: "All articles",
   relatedTitle: "More articles",
-} as const
+} as const;
 
 /**
  * The markdown articles link to v3 routes. On v4 they point at the v4 equivalents so readers
@@ -43,4 +53,4 @@ export const articleLinkMap: [RegExp, string][] = [
   [/href="\/v3\/contact"/g, `href="${v4Routes.contact}"`],
   [/href="\/v3\/ai-consulting"/g, `href="${v4Routes.home}#services"`],
   [/href="\/v3\/?"/g, `href="${v4Routes.home}"`],
-]
+];

@@ -22,7 +22,7 @@ faq:
     a: "Getting started can be inexpensive, because many businesses already pay for tools with AI built in (Microsoft 365, Google Workspace, Xero). The real cost is setup time and getting the team confident, which is why starting with one well-chosen task matters."
   - q: "What are the main risks of using AI in a small business?"
     a: "The main ones are putting customer information into the wrong tool, trusting output without checking it, and staff using personal AI accounts nobody knows about. A short AI use policy, business-grade accounts and a human review step cover most of it."
-status: published
+status: draft
 placeholder: false
 ---
 
