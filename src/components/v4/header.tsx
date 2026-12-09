@@ -71,7 +71,7 @@ function NavPill({ inverted }: { inverted: boolean }) {
         href={headerCta.href}
         label={headerCta.label}
         variant={inverted ? "light" : "dark"}
-        className="hidden min-w-[140px] gap-4 min-[810px]:inline-flex"
+        className="min-w-0 gap-3 px-4 min-[810px]:min-w-[140px] min-[810px]:gap-4"
       />
     </div>
   )

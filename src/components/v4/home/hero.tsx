@@ -84,10 +84,10 @@ export function Hero() {
               <p className="sk-body-l max-w-[560px] text-white/80">{hero.body}</p>
               <div className="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
                 <Button
-                  href={hero.card.href}
-                  label="Book a free intro call"
+                  href={hero.primary.href}
+                  label={hero.primary.label}
                   variant="light"
-                  className="w-full min-[480px]:w-fit min-[480px]:min-w-[250px] min-[810px]:hidden"
+                  className="w-full min-[480px]:w-fit min-[480px]:min-w-[300px]"
                 />
                 <Button
                   href={hero.secondary.href}

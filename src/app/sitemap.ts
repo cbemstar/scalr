@@ -1,35 +1,23 @@
-import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
-import { getV4ArticleSlugs } from "@/content/v4/articles";
-import { projects } from "@/content/v4/projects";
-import { blogHref, v4Routes } from "@/content/v4/site";
+import type { MetadataRoute } from "next"
+import { siteConfig } from "@/config/site"
+import { getV4ArticleSlugs } from "@/content/v4/articles"
+import { projects } from "@/content/v4/projects"
+import { blogHref, v4Routes } from "@/content/v4/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
-  const articleSlugs = getV4ArticleSlugs();
+  const base = siteConfig.url
+  const articleSlugs = getV4ArticleSlugs()
   const routes: {
-    path: string;
-    changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"];
-    priority: number;
+    path: string
+    changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"]
+    priority: number
   }[] = [
     { path: v4Routes.home, changeFrequency: "weekly", priority: 1 },
-    {
-      path: v4Routes.monthlySupport,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
+    { path: v4Routes.monthlySupport, changeFrequency: "monthly", priority: 0.9 },
     { path: v4Routes.work, changeFrequency: "monthly", priority: 0.8 },
     { path: v4Routes.about, changeFrequency: "monthly", priority: 0.7 },
     // The blog index is listed only once at least one article is published.
-    ...(articleSlugs.length > 0
-      ? [
-          {
-            path: v4Routes.blog,
-            changeFrequency: "weekly" as const,
-            priority: 0.7,
-          },
-        ]
-      : []),
+    ...(articleSlugs.length > 0 ? [{ path: v4Routes.blog, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
     { path: v4Routes.contact, changeFrequency: "yearly", priority: 0.6 },
     { path: v4Routes.start, changeFrequency: "monthly", priority: 0.7 },
     ...articleSlugs.map((slug) => ({
@@ -37,22 +25,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...projects.map((p) => ({
-      path: p.href,
-      changeFrequency: "yearly" as const,
-      priority: 0.5,
-    })),
+    ...projects.map((p) => ({ path: p.href, changeFrequency: "yearly" as const, priority: 0.5 })),
     { path: "/privacy", changeFrequency: "yearly", priority: 0.5 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.5 },
     { path: "/cookies", changeFrequency: "yearly", priority: 0.5 },
     { path: "/security", changeFrequency: "yearly", priority: 0.5 },
     { path: "/legal/business", changeFrequency: "yearly", priority: 0.45 },
-  ];
+  ]
 
   return routes.map(({ path, changeFrequency, priority }) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
     changeFrequency,
     priority,
-  }));
+  }))
 }

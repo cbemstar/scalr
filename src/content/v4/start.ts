@@ -7,9 +7,9 @@
  * each lead, so rename labels freely but keep ids stable.
  */
 
-export type Option = { id: string; label: string };
+export type Option = { id: string; label: string }
 
-const o = (id: string, label: string): Option => ({ id, label });
+const o = (id: string, label: string): Option => ({ id, label })
 
 export const startQuestions = {
   industry: {
@@ -17,10 +17,7 @@ export const startQuestions = {
     options: [
       o("trades", "Trades or construction"),
       o("property", "Property or real estate"),
-      o(
-        "professional",
-        "Professional services (accounting, legal, consulting)",
-      ),
+      o("professional", "Professional services (accounting, legal, consulting)"),
       o("health", "Health or a clinic"),
       o("hospitality", "Hospitality or retail"),
       o("other", "Something else"),
@@ -28,12 +25,7 @@ export const startQuestions = {
   },
   team: {
     label: "How many people work in it, including you?",
-    options: [
-      o("solo", "Just me"),
-      o("2-5", "2–5"),
-      o("6-20", "6–20"),
-      o("20+", "More than 20"),
-    ],
+    options: [o("solo", "Just me"), o("2-5", "2–5"), o("6-20", "6–20"), o("20+", "More than 20")],
   },
   drains: {
     label: "Which jobs take the most of your time? Pick up to three.",
@@ -52,15 +44,10 @@ export const startQuestions = {
   },
   hours: {
     label: "Roughly how many hours a week go on admin?",
-    options: [
-      o("<5", "Under 5"),
-      o("5-10", "5–10"),
-      o("10-20", "10–20"),
-      o("20+", "More than 20"),
-    ],
+    options: [o("<5", "Under 5"), o("5-10", "5–10"), o("10-20", "10–20"), o("20+", "More than 20")],
   },
   email: {
-    label: "Which email and office tools do you use?",
+    label: "Which email and office tools do you use? Pick any.",
     options: [
       o("google", "Google (Gmail, Workspace)"),
       o("microsoft", "Microsoft 365 (Outlook)"),
@@ -92,11 +79,7 @@ export const startQuestions = {
   },
   ads: {
     label: "Do you run Google Ads?",
-    options: [
-      o("yes", "Yes"),
-      o("stopped", "Tried them and stopped"),
-      o("no", "No"),
-    ],
+    options: [o("yes", "Yes"), o("stopped", "Tried them and stopped"), o("no", "No")],
   },
   ai: {
     label: "Where are you with AI so far?",
@@ -141,13 +124,10 @@ export const startQuestions = {
       o("unsure", "Not sure yet"),
     ],
   },
-} as const;
+} as const
 
 /** What the visitor sees for each time drain, and what Karan should look at. */
-export const wins: Record<
-  string,
-  { title: string; body: string; check: string }
-> = {
+export const wins: Record<string, { title: string; body: string; check: string }> = {
   quotes: {
     title: "Quotes drafted for you",
     body: "Describe the job in a voice note or a few photos and get a quote drafted in your format, from your own price list. You check it and send.",
@@ -161,8 +141,7 @@ export const wins: Record<
   enquiries: {
     title: "No more lost enquiries",
     body: "A quick, human-sounding reply to every web enquiry and missed call, with the details passed straight to you. Not a robot answering your phone.",
-    check:
-      "Where do enquiries arrive (phone, form, Facebook, email) and how fast are they answered?",
+    check: "Where do enquiries arrive (phone, form, Facebook, email) and how fast are they answered?",
   },
   invoices: {
     title: "Invoices and reminders handled",
@@ -172,14 +151,12 @@ export const wins: Record<
   inbox: {
     title: "A calmer inbox",
     body: "Email sorted by what needs you, with replies drafted in your voice for you to approve.",
-    check:
-      "Which kinds of emails eat the most time? Get two or three examples.",
+    check: "Which kinds of emails eat the most time? Get two or three examples.",
   },
   paperwork: {
     title: "Paperwork from a voice memo",
     body: "Talk through the job on the drive home and get tidy job notes, forms or reports written up for you to check.",
-    check:
-      "Which forms or notes are filled in after each job, and where do they live?",
+    check: "Which forms or notes are filled in after each job, and where do they live?",
   },
   copying: {
     title: "Type it once",
@@ -196,7 +173,7 @@ export const wins: Record<
     body: "A short monthly summary of enquiries, jobs and money pulled together for you, instead of hours in spreadsheets.",
     check: "Which numbers do they check each month, and where from?",
   },
-};
+}
 
 export const startPage = {
   meta: {
@@ -211,14 +188,7 @@ export const startPage = {
     eyebrow: "About 4 minutes",
     body: "No sign-up. Your answers only go to me.",
   },
-  steps: [
-    "Your business",
-    "Your week",
-    "Your tools",
-    "AI so far",
-    "What would help",
-    "Your details",
-  ],
+  steps: ["Your business", "Your week", "Your tools", "AI so far", "What would help", "Your details"],
   contact: {
     name: { label: "Your name", required: "Please enter your name." },
     email: {
@@ -245,4 +215,4 @@ export const startPage = {
     fallback:
       "Your answers didn't send, so I haven't received them. Please email me instead and mention the wins below, or try again.",
   },
-} as const;
+} as const

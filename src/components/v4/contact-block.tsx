@@ -3,10 +3,12 @@
  * padding 40, gap 128) over a desaturated, scroll-settling background image and grain. Left:
  * wordmark, heading, lead and four points. Right: the contact form card.
  */
+import Link from "next/link"
+
 import { contactBlock } from "@/content/v4/site"
 
 import { ContactForm } from "./contact-form"
-import { pointIcons } from "./icons"
+import { ArrowRight, pointIcons } from "./icons"
 import { Wordmark } from "./logo"
 import { ParallaxImage } from "./parallax-image"
 import { Reveal } from "./reveal"
@@ -36,6 +38,20 @@ export function ContactBlock({ id = "contact" }: { id?: string }) {
               </Reveal>
               <Reveal delay={0.3}>
                 <p className="sk-body-l max-w-[520px] text-sk-paper">{c.lead}</p>
+              </Reveal>
+              <Reveal delay={0.4}>
+                <Link
+                  href={c.start.href}
+                  className="group inline-flex w-fit max-w-full items-center gap-3 rounded-sk-pill bg-white px-5 py-3 text-sk-ink transition-colors hover:bg-sk-surface"
+                >
+                  <span className="flex flex-col leading-[1.3]">
+                    <span className="text-[17px] font-semibold">{c.start.label}</span>
+                    <span className="sk-small text-sk-muted">{c.start.note}</span>
+                  </span>
+                  <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1">
+                    <ArrowRight className="size-4" />
+                  </span>
+                </Link>
               </Reveal>
             </div>
             <ul className="mt-auto flex flex-col gap-4 pt-6">

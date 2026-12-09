@@ -21,7 +21,7 @@ export const engineHero = {
   eyebrow: offerName,
   title: "AI and marketing help for small businesses, every month.",
   lead: "I set up AI tools that take repetitive admin off your plate, and look after your website, Google Ads and email — remotely, month to month.",
-  cta: auditCta,
+  cta: { label: "Start here — 4 minutes", href: v4Routes.start } satisfies NavLink,
   secondary: { label: "See what’s included", href: "#inside" } satisfies NavLink,
   reassurance: ["Free 30-minute video call", "You own every account", "Month to month, cancel any time"],
   /** Giant decorative word at the bottom of the hero. */

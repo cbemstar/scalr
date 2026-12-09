@@ -4,23 +4,23 @@
  *
  * Phase 2 adds pages under these routes; every shared component reads from here.
  */
-import { siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site"
 
 export type NavLink = {
-  label: string;
-  href: string;
+  label: string
+  href: string
   /** Opens in a new tab (external profiles, sources). */
-  external?: boolean;
-};
+  external?: boolean
+}
 
 export type ImageAsset = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
+  src: string
+  alt: string
+  width: number
+  height: number
+}
 
-export type Source = { name: string; year: number; url: string };
+export type Source = { name: string; year: number; url: string }
 
 export const v4Routes = {
   home: "/",
@@ -32,15 +32,15 @@ export const v4Routes = {
   blog: "/blog",
   contact: "/contact",
   start: "/start",
-} as const;
+} as const
 
-export const workHref = (slug: string) => `${v4Routes.work}/${slug}`;
-export const blogHref = (slug: string) => `${v4Routes.blog}/${slug}`;
+export const workHref = (slug: string) => `${v4Routes.work}/${slug}`
+export const blogHref = (slug: string) => `${v4Routes.blog}/${slug}`
 
 export const v4Brand = {
   name: siteConfig.name,
   href: v4Routes.home,
-} as const;
+} as const
 
 export const v4Contact = {
   email: "karan@scalr.co.nz",
@@ -51,7 +51,7 @@ export const v4Contact = {
   nzbn: "9429051448363",
   nzbnUrl: "https://www.nzbn.govt.nz/mynzbn/nzbndetails/9429051448363",
   linkedin: siteConfig.social.linkedin,
-} as const;
+} as const
 
 /** Primary navigation — the menu overlay. */
 export const menuLinks: NavLink[] = [
@@ -63,31 +63,29 @@ export const menuLinks: NavLink[] = [
   { label: "About", href: v4Routes.about },
   { label: "Blog", href: v4Routes.blog },
   { label: "Contact", href: v4Routes.contact },
-];
+]
 
 /** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
 export const menuRows: NavLink[] = [
   { label: "Start here: find your first wins", href: v4Routes.start },
   { label: "Book a free intro call", href: v4Routes.contact },
   { label: "Email Karan", href: v4Contact.mailto },
-];
+]
 
 export const socialLinks: NavLink[] = [
   { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
   { label: "Instagram", href: siteConfig.social.instagram, external: true },
   { label: "Facebook", href: siteConfig.social.facebook, external: true },
-];
+]
 
 /** Header CTA (STORCK “Let’s talk”). */
-export const headerCta: NavLink = {
-  label: "Let’s talk",
-  href: v4Routes.contact,
-};
+export const headerCta: NavLink = { label: "Start here", href: v4Routes.start }
 
 /** Shared contact block (STORCK CTA) — on every page above the footer. */
 export const contactBlock = {
   heading: "Let’s make your week easier to run",
   lead: "Tell me where the time goes — AI, your website, ads or email. I work remotely, NZ-wide and beyond, and reply within two business days.",
+  start: { label: "Not sure what to ask? Start here", note: "6 quick questions, about 4 minutes", href: v4Routes.start },
   points: [
     { icon: "key", label: "Remote, by video call" },
     { icon: "target", label: "Scope agreed up front" },
@@ -103,11 +101,7 @@ export const contactBlock = {
   form: {
     title: "Ready to start?",
     fields: {
-      name: {
-        label: "Your name",
-        placeholder: "Jane Smith",
-        required: "Please tell me your name.",
-      },
+      name: { label: "Your name", placeholder: "Jane Smith", required: "Please tell me your name." },
       email: {
         label: "Email",
         placeholder: "hello@business.co.nz",
@@ -119,21 +113,11 @@ export const contactBlock = {
         label: "What do you need help with?",
         placeholder: "Choose one",
         required: "Please choose what you need help with.",
-        options: [
-          "Monthly support",
-          "AI time audit",
-          "AI consulting",
-          "Webflow website",
-          "Google Ads",
-          "Email marketing",
-          "SEO articles",
-          "Not sure yet",
-        ],
+        options: ["Monthly support", "AI time audit", "AI consulting", "Webflow website", "Google Ads", "Email marketing", "SEO articles", "Not sure yet"],
       },
       message: {
         label: "Message",
-        placeholder:
-          "Where does your week go? What would you like to fix first?",
+        placeholder: "Where does your week go? What would you like to fix first?",
         required: "Please add a short message.",
       },
     },
@@ -151,7 +135,7 @@ export const contactBlock = {
     },
     errorSummary: "Please fix the highlighted fields.",
   },
-} as const;
+} as const
 
 export const footer = {
   navTitle: "Navigation",
@@ -167,7 +151,7 @@ export const footer = {
   socialTitle: "Social",
   copyright: `© ${new Date().getFullYear()} Scalr. All rights reserved.`,
   nzbnLabel: "NZBN",
-} as const;
+} as const
 
 /** LinkedIn trust card (src/components/v4/linkedin-card.tsx): home, about, monthly support. */
 export const linkedinCard = {
@@ -175,21 +159,13 @@ export const linkedinCard = {
   name: "Karan — Founder, Scalr",
   facts: ["8+ years in digital marketing", "5 recommendations on LinkedIn"],
   location: "Based in Christchurch, working remotely",
-  cta: {
-    label: "View my LinkedIn profile",
-    href: siteConfig.social.linkedin,
-    external: true,
-  } satisfies NavLink,
+  cta: { label: "View my LinkedIn profile", href: siteConfig.social.linkedin, external: true } satisfies NavLink,
   /** Footnote link under testimonial quotes. */
-  readLink: {
-    label: "Read them on LinkedIn",
-    href: siteConfig.social.linkedin,
-    external: true,
-  } satisfies NavLink,
+  readLink: { label: "Read them on LinkedIn", href: siteConfig.social.linkedin, external: true } satisfies NavLink,
   image: {
     src: "/v3/brand/karan.jpg",
     alt: "Karan, founder of Scalr",
     width: 460,
     height: 460,
   } satisfies ImageAsset,
-} as const;
+} as const
