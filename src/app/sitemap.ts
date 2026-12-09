@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]
       : []),
     { path: v4Routes.contact, changeFrequency: "yearly", priority: 0.6 },
+    { path: v4Routes.start, changeFrequency: "monthly", priority: 0.7 },
     ...articleSlugs.map((slug) => ({
       path: blogHref(slug),
       changeFrequency: "monthly" as const,

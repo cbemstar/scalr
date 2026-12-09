@@ -74,7 +74,7 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
             {children}
           </main>
           {/* /v4/contact has its own form — don’t repeat it above the footer. */}
-          <HideOn paths={[v4Routes.contact]}>
+          <HideOn paths={[v4Routes.contact, v4Routes.start]}>
             <ContactBlock />
           </HideOn>
           <Footer />
