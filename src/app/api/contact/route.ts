@@ -34,7 +34,7 @@ const esc = (s: string) =>
 
 type Enquiry = z.infer<typeof schema>
 
-async function sendEmail(key: string, d: Enquiry): Promise<boolean> {
+async function sendEmail(key: string, d: Enquiry, storageNote: string | null): Promise<boolean> {
   const from = process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.colouringnest.com>"
   const to = process.env.CONTACT_TO_EMAIL || v4Contact.email
   const subject = `Enquiry: ${d.topic}${d.business ? ` — ${d.business}` : ""} (${d.name})`
@@ -44,6 +44,7 @@ async function sendEmail(key: string, d: Enquiry): Promise<boolean> {
     ["Business", d.business || "—"],
     ["Topic", d.topic],
   ]
+  if (storageNote) rows.push(["Storage", `NOT saved: ${storageNote}`])
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${d.message}\n\n— Sent from the scalr.co.nz contact form. Reply to answer ${d.name} directly.`
   const html = `<table style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${k}</td><td>${esc(v)}</td></tr>`)
@@ -62,7 +63,9 @@ async function sendEmail(key: string, d: Enquiry): Promise<boolean> {
   }
 }
 
-async function saveLead(d: Enquiry): Promise<boolean> {
+/** Returns null when saved, otherwise the reason it wasn't. */
+async function saveLead(d: Enquiry): Promise<string | null> {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return "storage not configured (no BLOB_READ_WRITE_TOKEN in this deployment)"
   const at = new Date().toISOString()
   const slug = d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "lead"
   try {
@@ -71,17 +74,16 @@ async function saveLead(d: Enquiry): Promise<boolean> {
       JSON.stringify({ receivedAt: at, ...d, website: undefined }, null, 2),
       { access: "private", addRandomSuffix: true, contentType: "application/json" }
     )
-    return true
+    return null
   } catch (err) {
     console.error("Blob save error", err)
-    return false
+    return err instanceof Error ? err.message : String(err)
   }
 }
 
 export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY
-  const hasBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN)
-  if (!key && !hasBlob) {
+  if (!key && !process.env.BLOB_READ_WRITE_TOKEN) {
     return NextResponse.json({ error: "Enquiry delivery is not configured" }, { status: 503 })
   }
 
@@ -98,10 +100,10 @@ export async function POST(request: Request) {
   // Pretend success for bots so they don't retry.
   if (d.website) return NextResponse.json({ ok: true })
 
-  const [emailed, saved] = await Promise.all([
-    key ? sendEmail(key, d) : Promise.resolve(false),
-    hasBlob ? saveLead(d) : Promise.resolve(false),
-  ])
+  // Save first so the email can say if storage failed.
+  const saveError = await saveLead(d)
+  const saved = saveError === null
+  const emailed = key ? await sendEmail(key, d, saveError) : false
   if (!emailed && !saved) return NextResponse.json({ error: "Send failed" }, { status: 502 })
   return NextResponse.json({ ok: true })
 }
