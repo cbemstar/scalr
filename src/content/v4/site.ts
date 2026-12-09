@@ -153,7 +153,7 @@ export const linkedinCard = {
   /** Footnote link under testimonial quotes. */
   readLink: { label: "Read them on LinkedIn", href: siteConfig.social.linkedin, external: true } satisfies NavLink,
   image: {
-    src: "/images/about/karan-profile.png",
+    src: "/v3/brand/karan.jpg",
     alt: "Karan, founder of Scalr",
     width: 460,
     height: 460,
