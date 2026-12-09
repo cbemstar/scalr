@@ -5,9 +5,9 @@
  * Client-side validation (noValidate): errors show under each field on submit, are linked with
  * aria-describedby/aria-invalid, re-check as you type, and focus moves to the first bad field.
  *
- * TODO: post to a server action / API route. The existing /api/inquiry route expects
- * the live site's multi-step brief (Turnstile + Airtable schema), so it is not reused here.
- * Until then a valid submit shows a success state with a pre-filled email fallback.
+ * A valid submit POSTs to /api/contact (Resend). If sending isn't configured or fails, it falls
+ * back to the "Almost there" state with a pre-filled email, so no enquiry is lost.
+ * A hidden "website" honeypot field catches simple bots.
  */
 import { useId, useRef, useState } from "react"
 
@@ -54,7 +54,9 @@ export function ContactForm({
   const [values, setValues] = useState<Values>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
   const [attempted, setAttempted] = useState(false)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState<false | "sent" | "fallback">(false)
+  const [sending, setSending] = useState(false)
+  const [honeypot, setHoneypot] = useState("")
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLHeadingElement>(null)
   const fid = (n: FieldName) => `${id}-${n}`
@@ -66,7 +68,7 @@ export function ContactForm({
     if (attempted) setErrors(validate(next))
   }
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setAttempted(true)
     const errs = validate(values)
@@ -76,7 +78,21 @@ export function ContactForm({
       formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(fid(first))}`)?.focus()
       return
     }
-    setDone(true)
+    if (sending) return
+    setSending(true)
+    let result: "sent" | "fallback" = "fallback"
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website: honeypot }),
+      })
+      if (res.ok) result = "sent"
+    } catch {
+      // network error → email fallback
+    }
+    setSending(false)
+    setDone(result)
     requestAnimationFrame(() => successRef.current?.focus())
   }
 
@@ -117,11 +133,11 @@ export function ContactForm({
       {done ? (
         <div className="flex flex-col gap-5" role="status">
           <H ref={successRef} tabIndex={-1} className="sk-h3 outline-none">
-            {form.success.title}
+            {done === "sent" ? form.sent.title : form.success.title}
           </H>
-          <p className="sk-body-l text-sk-muted">{form.success.body}</p>
+          <p className="sk-body-l text-sk-muted">{done === "sent" ? form.sent.body : form.success.body}</p>
           <div className="flex flex-wrap gap-3">
-            <Button href={mailto()} label={form.success.emailLabel} variant="dark" />
+            {done === "fallback" ? <Button href={mailto()} label={form.success.emailLabel} variant="dark" /> : null}
             <Button
               label={form.success.reset}
               variant="light"
@@ -145,7 +161,7 @@ export function ContactForm({
           </p>
         </div>
       ) : (
-        <form ref={formRef} noValidate onSubmit={onSubmit} aria-labelledby={`${id}-title`} className="flex flex-col gap-5">
+        <form ref={formRef} noValidate onSubmit={onSubmit} aria-labelledby={`${id}-title`} className="relative flex flex-col gap-5">
           <H id={`${id}-title`} className="sk-h3 mb-1">
             {title ?? form.title}
           </H>
@@ -232,7 +248,27 @@ export function ContactForm({
             />
             {error("message")}
           </div>
-          <Button type="submit" label={form.submit} variant="dark" block className="justify-center" />
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label htmlFor={`${id}-website`}>Website</label>
+            <input
+              id={`${id}-website`}
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </div>
+          <Button
+            type="submit"
+            label={sending ? form.sending : form.submit}
+            variant="dark"
+            block
+            disabled={sending}
+            aria-busy={sending || undefined}
+            className="justify-center disabled:opacity-60"
+          />
         </form>
       )}
     </div>

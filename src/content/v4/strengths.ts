@@ -2,8 +2,7 @@
  * Karan's existing strengths (besides AI) — all facts from his public LinkedIn profile
  * (linkedin.com/in/cbemstar) and The Property Factory team page. No results/ROI figures on
  * purpose: they're self-reported and the site avoids outcome claims.
- * ⚠️ Karan to confirm: naming past client brands (worked on while employed at agencies), and
- * the specifics of his current Property Factory role (only the title is public).
+ * Confirmed by Karan: past client brands can be named; Property Factory role details below.
  */
 import { v4Contact, type NavLink } from "./site"
 
@@ -102,7 +101,7 @@ export type CareerItem = { when: string; role: string; org: string; detail?: str
 
 /** Career timeline — newest first. Dates as on LinkedIn. */
 export const career: CareerItem[] = [
-  { when: "Now", role: "Marketing Executive", org: "The Property Factory", detail: "In-house marketing for an NZ new-build property agency." },
+  { when: "Now", role: "Marketing Executive", org: "The Property Factory", detail: "In-house marketing for an NZ new-build property agency: Google Ads, social media, the Webflow website, conversion tracking in Google Tag Manager and data analysis — with AI automating much of the process work." },
   { when: "2025", role: "Digital Strategist", org: "Strategy Creative", detail: "Co-developed the Signature Homes website; Airtable, Whalesync and Webflow automation; media strategy." },
   { when: "2024–25", role: "Digital Marketing Specialist", org: "Innovate Digital" },
   { when: "2024", role: "Search Engine Marketing Specialist", org: "Imagic Creative Agency", detail: "Google Ads, SEO, tracking and Webflow sites for around 45 clients." },

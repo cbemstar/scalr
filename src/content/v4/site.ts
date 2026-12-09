@@ -118,6 +118,11 @@ export const contactBlock = {
       },
     },
     submit: "Send message",
+    sending: "Sending…",
+    sent: {
+      title: "Thanks — message sent.",
+      body: "It’s in my inbox. I reply within two business days, usually sooner.",
+    },
     success: {
       title: "Almost there.",
       body: "Tap below to send your message from your email app — it’s already filled in. I reply within two business days.",
