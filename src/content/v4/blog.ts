@@ -25,7 +25,7 @@ export const blogPage = {
 export const postPage = {
   back: { label: "Back to blog", href: v4Routes.blog } satisfies NavLink,
   readingSuffix: "min read",
-  author: { name: "Karan", role: "Founder, Scalr", avatar: "/v3/brand/karan.jpg" },
+  author: { name: "Karan", role: "Founder, Scalr" },
   updatedLabel: "Updated",
   faqTitle: "Frequently asked questions",
   related: "More articles",

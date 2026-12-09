@@ -25,9 +25,11 @@ type Props = {
   className?: string
   /** Heading level for the name (defaults to a paragraph, so it never breaks the outline). */
   as?: "h2" | "h3" | "p"
+  /** Show Karan's photo (home and monthly support). Off where the page already shows it. */
+  photo?: boolean
 }
 
-export function LinkedInCard({ layout = "wide", tone = "light", className, as: Name = "p" }: Props) {
+export function LinkedInCard({ layout = "wide", tone = "light", className, as: Name = "p", photo = true }: Props) {
   const dark = tone === "dark"
   const wide = layout === "wide"
   return (
@@ -40,25 +42,34 @@ export function LinkedInCard({ layout = "wide", tone = "light", className, as: N
       )}
     >
       <div className={cn("flex items-center gap-4", wide && "min-[810px]:flex-1 min-[810px]:gap-6")}>
-        <div className="relative shrink-0">
-          <Image
-            src={c.image.src}
-            alt={c.image.alt}
-            width={c.image.width}
-            height={c.image.height}
-            sizes="96px"
-            className={cn("size-[72px] rounded-full object-cover min-[810px]:size-[88px]", dark ? "ring-2 ring-white/20" : "ring-1 ring-sk-line")}
-          />
+        {photo ? (
+          <div className="relative shrink-0">
+            <Image
+              src={c.image.src}
+              alt={c.image.alt}
+              width={c.image.width}
+              height={c.image.height}
+              sizes="96px"
+              className={cn("size-[72px] rounded-full object-cover min-[810px]:size-[88px]", dark ? "ring-2 ring-white/20" : "ring-1 ring-sk-line")}
+            />
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-[#0a66c2] text-white ring-2",
+                dark ? "ring-sk-ink" : "ring-sk-surface"
+              )}
+            >
+              <LinkedIn className="size-3.5" />
+            </span>
+          </div>
+        ) : (
           <span
             aria-hidden="true"
-            className={cn(
-              "absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-[#0a66c2] text-white ring-2",
-              dark ? "ring-sk-ink" : "ring-sk-surface"
-            )}
+            className="flex size-[56px] shrink-0 items-center justify-center rounded-sk-pill bg-[#0a66c2] text-white min-[810px]:size-[64px]"
           >
-            <LinkedIn className="size-3.5" />
+            <LinkedIn className="size-6" />
           </span>
-        </div>
+        )}
         <div className="flex min-w-0 flex-col gap-1">
           <p className={cn("sk-label", dark ? "text-sk-note" : "text-sk-muted")}>{c.eyebrow}</p>
           <Name className="sk-h5">{c.name}</Name>

@@ -3,27 +3,16 @@
  * and small 328×520 tinted cards (mint / cream) with the title at the bottom. Hover: the
  * author avatar grows 40→60 and the big card's image scales 1.1. Shared with /v4/blog (phase 2).
  */
-import Image from "next/image"
 import Link from "next/link"
 
 import { formatDate, type BlogCard } from "@/content/v4/articles"
-import { hero } from "@/content/v4/home"
 import { cn } from "@/lib/utils"
 
 import { PlusCircle } from "./icons"
 import { ParallaxImage } from "./parallax-image"
 
 function Avatar() {
-  return (
-    <Image
-      src={hero.card.image.src}
-      alt=""
-      width={60}
-      height={60}
-      sizes="60px"
-      className="size-10 rounded-sk-pill object-cover transition-all duration-[var(--sk-duration-roll)] ease-[var(--sk-ease-spring)] group-hover:size-[60px] group-focus-visible:size-[60px]"
-    />
-  )
+  return <span className="sk-label text-sk-muted">By Karan</span>
 }
 
 function Meta({ card }: { card: BlogCard }) {

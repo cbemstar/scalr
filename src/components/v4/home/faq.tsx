@@ -2,9 +2,8 @@
  * 11. FAQ (STORCK): label + H2 on the left (sticky on desktop), five accordion items on the
  * right, then the “Questions before we start?” card with a book-a-call button.
  */
-import Image from "next/image"
 
-import { faq, hero } from "@/content/v4/home"
+import { faq } from "@/content/v4/home"
 import { faqs } from "@/content/v4/faq"
 
 import { Accordion } from "../accordion"
@@ -37,14 +36,6 @@ export function Faq() {
                 <p className="sk-body-l text-sk-muted">{faq.side.body}</p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <Image
-                  src={hero.card.image.src}
-                  alt={hero.card.image.alt}
-                  width={48}
-                  height={48}
-                  sizes="48px"
-                  className="size-12 rounded-sk-pill object-cover"
-                />
                 <Button href={faq.side.cta.href} label={faq.side.cta.label} />
               </div>
             </div>

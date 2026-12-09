@@ -3,7 +3,6 @@
  * h1 in the 845px column, the author block bottom-left; then the full-width cover (r24) that
  * settles on scroll.
  */
-import Image from "next/image"
 import Link from "next/link"
 
 import { formatDate } from "@/content/v4/articles"
@@ -71,7 +70,6 @@ export function PostHeader({ article }: { article: MarkdownArticle }) {
           delay={0.3}
           className="flex items-center gap-3 min-[1200px]:col-start-1 min-[1200px]:row-start-2 min-[1200px]:self-end min-[1200px]:pb-2"
         >
-          <Image src={a.avatar} alt="" width={52} height={52} sizes="52px" className="size-[52px] rounded-sk-pill object-cover" />
           <p className="flex flex-col">
             <span className="sk-body">
               <span className="sr-only">By </span>

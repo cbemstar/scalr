@@ -85,7 +85,7 @@ export function AboutPeople() {
         ))}
       </ul>
       <Reveal delay={0.1} className="mt-4 min-[1200px]:mt-8">
-        <LinkedInCard />
+        <LinkedInCard photo={false} />
       </Reveal>
     </section>
   )

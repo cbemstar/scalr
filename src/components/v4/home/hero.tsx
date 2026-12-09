@@ -11,7 +11,6 @@
  * (1s tween). The liquid wipes in from the left as the heading lands. Delays wait for the
  * preloader when it plays, otherwise start at once.
  */
-import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { motion } from "motion/react"
@@ -124,14 +123,13 @@ function BookCard() {
       className="group relative flex h-[132px] w-full min-[810px]:h-[159px] flex-col justify-between rounded-sk-panel bg-white p-4 text-sk-ink transition-colors duration-300 hover:bg-sk-ink hover:text-white focus-visible:bg-sk-ink focus-visible:text-white min-[810px]:w-[260px]"
     >
       <span className="flex items-start justify-between">
-        <Image
-          src={c.image.src}
-          alt=""
-          width={52}
-          height={52}
-          sizes="52px"
-          className="size-[52px] rounded-sk-pill object-cover"
-        />
+        <span
+          aria-hidden="true"
+          className="flex size-[52px] flex-col items-center justify-center rounded-sk-pill bg-sk-surface leading-none text-sk-ink"
+        >
+          <span className="text-[20px] font-semibold tracking-[-0.02em]">30</span>
+          <span className="sk-label text-[10px]">min</span>
+        </span>
         <span aria-hidden="true" className="mt-1 mr-1 size-1.5 rounded-full bg-current" />
       </span>
       <span className="flex items-end justify-between gap-3">

@@ -3,7 +3,6 @@
  * yellow, pinned at an angle) overlapping a large white card with the closing question, body
  * and the audit-call button. The layout's shared contact block follows, so no form here.
  */
-import Image from "next/image"
 
 import { engineCapacity, engineFinalCta as f } from "@/content/v4/engine"
 
@@ -23,14 +22,6 @@ export function EngineFinalCta() {
             <p className="sk-lead max-w-[640px] text-sk-muted">{f.body}</p>
             <div className="flex flex-wrap items-center gap-4">
               <Button href={f.cta.href} label={f.cta.label} className="min-w-[260px]" />
-              <Image
-                src="/v3/brand/karan.jpg"
-                alt="Karan, founder of Scalr"
-                width={460}
-                height={460}
-                sizes="50px"
-                className="size-[50px] rounded-sk-pill object-cover"
-              />
             </div>
           </div>
         </Reveal>

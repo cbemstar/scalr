@@ -1,41 +1,32 @@
 /**
  * About 1. Intro (STORCK `[ MEET THE TEAM ]`): h1 + 22px lead in the 845px column with three
- * sticky notes under it (the middle one tilted −3°); bottom-left the founders' polaroids — here
- * one polaroid of Karan with the hand-written “Founder of Scalr”.
+ * sticky notes under it (the middle one tilted −3°). Karan’s photo lives in the people section
+ * below; the intro aside is the intro-call phone line (as on /v4/blog).
  */
-import Image from "next/image"
-
 import { aboutPage } from "@/content/v4/about"
+import { blogPage } from "@/content/v4/blog"
 import { cn } from "@/lib/utils"
 
 import { PageHeader } from "../page-header"
 import { Reveal } from "../reveal"
 import { StickyNote } from "../sticky-note"
 
-function Polaroid() {
-  const f = aboutPage.founder
-  return (
-    <Reveal delay={0.4} className="flex w-fit flex-col items-center gap-3">
-      <figure className="w-[150px] -rotate-3 rounded-sk-button bg-sk-surface p-2 pb-1 shadow-[0_12px_30px_-12px_rgb(17_18_18/0.35)]">
-        <Image
-          src={f.image.src}
-          alt={f.image.alt}
-          width={268}
-          height={268}
-          sizes="134px"
-          className="aspect-square w-full rounded-sk-pill object-cover"
-        />
-        <figcaption className="sk-small py-1.5 text-center">{f.name}</figcaption>
-      </figure>
-      <p className="sk-hand text-[20px] leading-none">{f.hand}</p>
-    </Reveal>
-  )
-}
-
 export function AboutIntro() {
   const a = aboutPage
   return (
-    <PageHeader label={a.intro.label} title={a.intro.title} lead={a.intro.lead} aside={<Polaroid />}>
+    <PageHeader label={a.intro.label} title={a.intro.title} lead={a.intro.lead}
+      aside={
+        <Reveal fade delay={0.4} className="flex flex-col gap-1">
+          <p className="sk-body">{blogPage.call.eyebrow}</p>
+          <a
+            href={blogPage.call.href}
+            className="w-fit text-[25px] leading-[1.4] font-semibold tracking-[-0.01em] decoration-1 underline-offset-4 transition-colors hover:text-sk-muted hover:underline"
+          >
+            {blogPage.call.label}
+          </a>
+        </Reveal>
+      }
+    >
       <ul aria-label="Scalr at a glance" className="mt-2 grid gap-6 min-[810px]:grid-cols-3 min-[810px]:gap-4 min-[1200px]:gap-8">
         {a.notes.map((n, i) => (
           <Reveal as="li" key={n.value} delay={0.3 + i * 0.1}>

@@ -3,7 +3,6 @@
  * overlay and grain; top row wordmark + avatar + button; big 80px heading; three glass stat
  * cards — here the founder, with facts from the live site only.
  */
-import Image from "next/image"
 
 import { team } from "@/content/v4/home"
 
@@ -29,14 +28,6 @@ export function Team() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Wordmark className="text-[40px]" />
             <div className="flex items-center gap-4">
-              <Image
-                src={team.avatar.src}
-                alt={team.avatar.alt}
-                width={52}
-                height={52}
-                sizes="52px"
-                className="size-[52px] rotate-3 rounded-sk-pill border-2 border-white object-cover"
-              />
               <Button href={team.button.href} label={team.button.label} variant="light" />
             </div>
           </div>

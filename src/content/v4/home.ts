@@ -309,7 +309,6 @@ export const team = {
     width: 2133,
     height: 1200,
   } satisfies ImageAsset,
-  avatar: hero.card.image,
   stats: [
     { value: "8+", title: "Years in digital marketing", body: "Campaigns, funnels and websites" },
     { value: "1", title: "Point of contact", body: "You deal with Karan directly" },
