@@ -24,7 +24,7 @@ faq:
     a: "Only with care. The Privacy Act 2020 applies to AI tools, and the Privacy Commissioner expects businesses to think about privacy before they deploy them. A good consultant uses business-grade accounts, maps where your data goes, and keeps customer personal information out of any tool that doesn't have a proper basis to hold it."
   - q: "Will an AI consultant replace my staff?"
     a: "That shouldn't be the aim. The useful work is removing the repetitive parts of jobs (sorting email, drafting quotes, re-typing data) so your people spend more time on customers and skilled work, with a person still checking anything that matters."
-status: published
+status: draft
 placeholder: false
 ---
 

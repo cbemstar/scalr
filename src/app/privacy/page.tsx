@@ -19,14 +19,14 @@ export default function PrivacyPage() {
     >
       <p>
         This policy explains what we collect when you use{" "}
-        <Link href="/">{siteConfig.url.replace(/^https?:\/\//, "")}</Link>, submit the project
-        brief form, or contact us. If anything is unclear, email{" "}
+        <Link href="/">{siteConfig.url.replace(/^https?:\/\//, "")}</Link>, fill in the contact
+        form or the Start here questionnaire, or contact us. If anything is unclear, email{" "}
         <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
       </p>
 
       <h2>Who we are</h2>
       <p>
-        <strong>{siteConfig.name}</strong> is a New Zealand website studio (based in{" "}
+        <strong>{siteConfig.name}</strong> is a New Zealand AI and digital marketing consultancy (based in{" "}
         {siteConfig.contact.location.split(",")[0]}). For privacy matters, contact{" "}
         <strong>{siteConfig.contact.email}</strong>.
       </p>
@@ -34,9 +34,14 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Project brief form:</strong> business type, package interest, platform and
-          content preferences, timeline, optional website URL, your name, email, optional phone,
-          and optional message. This is used only to respond to your inquiry and scope work.
+          <strong>Contact form:</strong> your name, email, optional business name, the topic and
+          your message. This is used only to reply to you.
+        </li>
+        <li>
+          <strong>Start here questionnaire:</strong> your answers about your business (type, team
+          size, where your time goes, the tools you use, your experience with AI, timing and a
+          rough budget), plus your name, email and optional business name, website and phone. This
+          is used only to prepare for a call with you and suggest what could help.
         </li>
         <li>
           <strong>Analytics:</strong> we use PostHog to understand how visitors use the site
@@ -56,8 +61,9 @@ export default function PrivacyPage() {
 
       <h2>Where data is stored</h2>
       <p>
-        Form submissions are stored in <strong>Airtable</strong> (United States) under our
-        account. Analytics may be processed in the region configured for our PostHog project.
+        Form and questionnaire submissions are emailed to us through <strong>Resend</strong> and
+        stored privately in <strong>Vercel Blob</strong> storage under our account (both in the
+        United States). We don&apos;t add you to a mailing list or share your answers. Analytics may be processed in the region configured for our PostHog project.
         We choose providers that meet reasonable security standards; cross-border disclosure is
         limited to what is needed to run the site and respond to you.
       </p>

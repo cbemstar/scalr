@@ -8,6 +8,7 @@ const V4_PAGES = [
   "/blog",
   "/blog/:slug",
   "/contact",
+  "/start",
   "/monthly-support",
   "/work",
   "/work/:slug",

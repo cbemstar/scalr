@@ -29,6 +29,7 @@ export const hero = {
       height: 460,
     } satisfies ImageAsset,
   },
+  primary: { label: "Start here — 4 minutes", href: v4Routes.start } satisfies NavLink,
   secondary: { label: "See monthly support", href: v4Routes.monthlySupport } satisfies NavLink,
 } as const
 

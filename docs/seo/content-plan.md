@@ -1,7 +1,11 @@
 # Scalr — SEO & discoverability content plan
 
-Source of truth for the article pipeline. The weekly content routine reads this file,
-picks the next `status: planned` brief, drafts it and opens a PR for Karan to review.
+> **Rules: [`CONTENT_STANDARDS.md`](./CONTENT_STANDARDS.md)** (people-first, max one a week, Karan's
+> original input, brief, independent fact-check, Karan approves before publishing). Keyword data
+> below helps choose topics; it never decides them on its own.
+
+Topic ideas for the article pipeline. The weekly routine improves existing articles first, then
+proposes the next topic with questions for Karan; it drafts only after he has answered.
 Keyword data: OpenSEO project "Scalr" (scalr.co.nz, market New Zealand), pulled 2026-12-06.
 
 ## What the data says
@@ -27,7 +31,7 @@ Noted, not pursued: "seo christchurch" (720 · KD 2 · $40) — high value, but 
 Each brief: target keyword · intent · angle · must include · internal links · CTA.
 Template + frontmatter: `docs/seo/ARTICLE_TEMPLATE.md` (articles live in `content/articles/*.md`).
 Rules for every article: NZ English; cite sources inline with links; no invented clients, results or quotes;
-no guaranteed outcomes; 1,200–1,800 words; one clear CTA ("Book a free AI audit call");
+no guaranteed outcomes; no word-count targets; one helpful CTA (the free intro call);
 title ≤ 60 chars, meta description ≤ 155 chars; FAQ block with 3–5 Q&As (also as FAQPage JSON-LD).
 
 1. **What does an AI consultant do for a small business? (NZ guide)** — status: drafted (awaiting Karan's review) · file: `content/articles/ai-consultant-small-business-nz.md`

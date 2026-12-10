@@ -31,6 +31,7 @@ export const v4Routes = {
   about: "/about",
   blog: "/blog",
   contact: "/contact",
+  start: "/start",
 } as const
 
 export const workHref = (slug: string) => `${v4Routes.work}/${slug}`
@@ -50,11 +51,14 @@ export const v4Contact = {
   nzbn: "9429051448363",
   nzbnUrl: "https://www.nzbn.govt.nz/mynzbn/nzbndetails/9429051448363",
   linkedin: siteConfig.social.linkedin,
+  /** Google Calendar appointment-schedule link. Empty = no booking calendar shown. */
+  booking: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2j7bC7QpisH-RVgPZSDTb-xDwMEBWLp0eeuk90SMx7cvK1SMYSJq2P4hTuenSjeEO9mEUeW1Y2" as string,
 } as const
 
 /** Primary navigation — the menu overlay. */
 export const menuLinks: NavLink[] = [
   { label: "Home", href: v4Routes.home },
+  { label: "Start here", href: v4Routes.start },
   { label: "Monthly support", href: v4Routes.monthlySupport },
   { label: "Work", href: v4Routes.work },
   { label: "Services", href: v4Routes.services },
@@ -65,6 +69,7 @@ export const menuLinks: NavLink[] = [
 
 /** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
 export const menuRows: NavLink[] = [
+  { label: "Start here: find your first wins", href: v4Routes.start },
   { label: "Book a free intro call", href: v4Routes.contact },
   { label: "Email Karan", href: v4Contact.mailto },
 ]
@@ -76,12 +81,13 @@ export const socialLinks: NavLink[] = [
 ]
 
 /** Header CTA (STORCK “Let’s talk”). */
-export const headerCta: NavLink = { label: "Let’s talk", href: v4Routes.contact }
+export const headerCta: NavLink = { label: "Start here", href: v4Routes.start }
 
 /** Shared contact block (STORCK CTA) — on every page above the footer. */
 export const contactBlock = {
   heading: "Let’s make your week easier to run",
   lead: "Tell me where the time goes — AI, your website, ads or email. I work remotely, NZ-wide and beyond, and reply within two business days.",
+  start: { label: "Not sure what to ask? Start here", note: "6 quick questions, about 4 minutes", href: v4Routes.start },
   points: [
     { icon: "key", label: "Remote, by video call" },
     { icon: "target", label: "Scope agreed up front" },
@@ -136,6 +142,7 @@ export const contactBlock = {
 export const footer = {
   navTitle: "Navigation",
   nav: [
+    { label: "Start here", href: v4Routes.start },
     { label: "Monthly support", href: v4Routes.monthlySupport },
     { label: "Work", href: v4Routes.work },
     { label: "Services", href: v4Routes.services },

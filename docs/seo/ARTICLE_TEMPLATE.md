@@ -1,4 +1,7 @@
-# Article template (v3 article pipeline)
+# Article template
+
+> **Read [`CONTENT_STANDARDS.md`](./CONTENT_STANDARDS.md) first.** Its rules (Karan's input, brief,
+> independent fact-check, draft-until-approved) override anything here.
 
 How to add an article to the Scalr site. Written for people and for the weekly content routine.
 The plan of what to write next lives in [`content-plan.md`](./content-plan.md).
@@ -8,15 +11,16 @@ The plan of what to write next lives in [`content-plan.md`](./content-plan.md).
 1. Create `content/articles/<slug>.md` (file name = slug; files starting with `_` are ignored).
 2. Fill in the frontmatter below and write the body in Markdown.
 3. With `status: published` the article automatically:
-   - appears first-in-date-order on `/v3/article` and in the home page "Articles" section,
-   - gets a static page at `/v3/article/<slug>` (built by `generateStaticParams`),
+   - appears first-in-date-order on `/blog` and in the home page articles section,
+   - gets a static page at `/blog/<slug>`,
    - outputs `Article`, `FAQPage` (from `faq`) and `BreadcrumbList` JSON-LD, a canonical URL
      and OpenGraph/Twitter tags.
 4. `status: draft` files are validated but never rendered. Use them for work in progress.
 5. Run `npx next build` (or open the page in `npx next dev`). The loader
    (`src/lib/v3/articles.ts`) throws a clear error for a bad date, a description over 155
    characters, a non-kebab-case slug, a duplicate slug or a malformed `faq`.
-6. Update the brief's status in `content-plan.md` and open a PR for Karan to review.
+6. Update the brief's status in `content-plan.md` and open a DRAFT PR for Karan to review.
+   New articles stay `status: draft` until Karan approves them.
 
 Template sample articles (`placeholder: true` in `src/content/v3/articles.ts`) fill the
 2-column grid until there are six real articles, then drop out on their own.
@@ -57,7 +61,7 @@ placeholder: false         # true only for template/sample content (never indexe
 ## Writing rules (from the content plan)
 
 - **NZ English**: organise, colour, programme, licence (noun); "Kiwi" businesses; NZ dates (6 December 2026).
-- **Length**: 1,200–1,800 words of body text (FAQ not counted).
+- **Length**: as long as the answer needs and no longer. Never write to a word count.
 - **Sources inline**: every statistic links to its source in the sentence that uses it, e.g.
   `[52% of NZ businesses use AI](https://www.mbie.govt.nz/...)`. Prefer independent and official
   sources (MBIE, Stats NZ, OECD, central banks, the Privacy Commissioner). Mark vendor research
@@ -76,24 +80,28 @@ placeholder: false         # true only for template/sample content (never indexe
 
 ## Links
 
-- **Internal (required)**: link to `/v3/ai-consulting` at least once with descriptive anchor text
-  (e.g. "AI consulting for NZ businesses"). Link to 1–2 related articles at
-  `/v3/article/<slug>` where relevant. Local web topics link to `/v3/web-design-christchurch`.
-- **CTA (exactly one)**: "Book a free AI audit call" linking to `/v3/contact`, in the final section.
+- **Internal**: link to the relevant service (`/#services` or `/monthly-support`) where it
+  genuinely helps the reader, and to 1–2 related articles at `/blog/<slug>`.
+- **CTA (exactly one, helpful not pushy)**: the free 30-minute intro call, linking to `/contact`,
+  in the final section.
+- **How (AI disclosure)**: end with one honest line on where AI tools helped and that Karan
+  reviewed and checked everything.
 - **External links** open in a new tab with `rel="noopener noreferrer"` automatically.
 
 ## Images
 
-Use a landscape image from `public/v3/` (or add one) at least 1200px wide. Write `coverAlt` as a
+Use a landscape image from `public/v4/` (or add one) at least 1200px wide. Write `coverAlt` as a
 description of the picture. Current covers are Luxina template images and are placeholders until
 Scalr has its own photography.
 
 ## Before publishing checklist
 
-- [ ] Title ≤ 60 characters, description ≤ 155 characters, slug contains the target keyword
-- [ ] Target keyword in the title, first paragraph and at least one `##` heading (naturally)
+- [ ] Brief in `docs/seo/briefs/<slug>.md`; Karan's original input is in the article
+- [ ] Independent fact-check saved in `docs/seo/fact-checks/<slug>.md`, nothing unsupported left
+- [ ] Self-assessment from CONTENT_STANDARDS.md rule 1 answered in the PR
+- [ ] Title ≤ 60 characters, descriptive, not exaggerated; description ≤ 155 characters
 - [ ] Every statistic has an inline source link; no flagged/conflicting figures presented as fact
-- [ ] Link to `/v3/ai-consulting` + one related article; one CTA to `/v3/contact`
+- [ ] Helpful internal links; one CTA to `/contact`; AI-use line at the end
 - [ ] FAQ has 3–5 questions; answers are plain text
-- [ ] 1,200–1,800 words; read aloud once for tone
-- [ ] `status: published`, `placeholder: false`
+- [ ] Read aloud once for tone
+- [ ] `status: draft` until Karan approves; then `published`, `placeholder: false`

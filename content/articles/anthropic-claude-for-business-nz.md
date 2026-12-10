@@ -24,7 +24,7 @@ faq:
     a: "Both are capable general-purpose AI assistants with business plans, file handling and connections to other tools. The better choice usually comes down to which one fits your existing tools, your team's preference and the data terms of the plan you pick. Many businesses trial both on the same real task before deciding."
   - q: "What are Claude Projects?"
     a: "Projects are workspaces inside Claude where you keep related chats together with reference documents and standing instructions, such as your price list, procedures and tone of voice. Every chat in the project can draw on that material, so you don't have to re-explain your business each time."
-status: published
+status: draft
 placeholder: false
 ---
 

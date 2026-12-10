@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: blogPage.meta.title,
   description: blogPage.meta.description,
   alternates: { canonical: v4Routes.blog },
+  // Nothing to index while every article is a draft awaiting Karan's review.
+  ...(getBlogCards().length === 0 && { robots: { index: false, follow: true } }),
 }
 
 export default function V4BlogPage() {

@@ -6,6 +6,7 @@ import { blogHref, v4Routes } from "@/content/v4/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url
+  const articleSlugs = getV4ArticleSlugs()
   const routes: {
     path: string
     changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"]
@@ -15,9 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: v4Routes.monthlySupport, changeFrequency: "monthly", priority: 0.9 },
     { path: v4Routes.work, changeFrequency: "monthly", priority: 0.8 },
     { path: v4Routes.about, changeFrequency: "monthly", priority: 0.7 },
-    { path: v4Routes.blog, changeFrequency: "weekly", priority: 0.7 },
+    // The blog index is listed only once at least one article is published.
+    ...(articleSlugs.length > 0 ? [{ path: v4Routes.blog, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
     { path: v4Routes.contact, changeFrequency: "yearly", priority: 0.6 },
-    ...getV4ArticleSlugs().map((slug) => ({
+    { path: v4Routes.start, changeFrequency: "monthly", priority: 0.7 },
+    ...articleSlugs.map((slug) => ({
       path: blogHref(slug),
       changeFrequency: "monthly" as const,
       priority: 0.6,

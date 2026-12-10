@@ -7,6 +7,7 @@ import Link from "next/link"
 
 import { formatDate } from "@/content/v4/articles"
 import { postPage } from "@/content/v4/blog"
+import { v4Routes } from "@/content/v4/site"
 import type { MarkdownArticle } from "@/lib/v3/articles"
 
 import { ArrowRight } from "../icons"
@@ -73,7 +74,9 @@ export function PostHeader({ article }: { article: MarkdownArticle }) {
           <p className="flex flex-col">
             <span className="sk-body">
               <span className="sr-only">By </span>
-              {a.name}
+              <Link href={v4Routes.about} rel="author" className="underline decoration-sk-line underline-offset-4 transition-colors hover:decoration-sk-ink">
+                {a.name}
+              </Link>
             </span>
             <span className="sk-body text-sk-muted">{a.role}</span>
           </p>

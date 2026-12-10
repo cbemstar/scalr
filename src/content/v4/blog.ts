@@ -20,6 +20,11 @@ export const blogPage = {
   allLabel: "All",
   giant: "Articles",
   gridTitle: "All articles",
+  empty: {
+    title: "New articles are on the way",
+    body: "Each one is written from my own client work, fact-checked against its sources and read by me before it goes up. In the meantime, the quickest way to get an answer is a free 30-minute intro call.",
+    cta: { label: "Find your first wins", href: "/start" },
+  },
 } as const
 
 export const postPage = {
