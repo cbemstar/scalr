@@ -34,14 +34,10 @@ Rules for every article: NZ English; cite sources inline with links; no invented
 no guaranteed outcomes; no word-count targets; one helpful CTA (the free intro call);
 title ≤ 60 chars, meta description ≤ 155 chars; FAQ block with 3–5 Q&As (also as FAQPage JSON-LD).
 
-1. **What does an AI consultant do for a small business? (NZ guide)** — status: drafted (awaiting Karan's review) · file: `content/articles/ai-consultant-small-business-nz.md`
-   kw: ai consultant, ai consulting, ai consultant services · commercial · Angle: plain-English breakdown of audit → automation → assistants → training, with realistic timelines and how to judge a consultant. Include MBIE 2025 "4 in 10 don't know where to start". Links: /ai-consulting. CTA: audit call.
-2. **How NZ small businesses are using AI in 2026 (and where to start)** — status: drafted (awaiting Karan's review) · file: `content/articles/how-nz-small-businesses-use-ai.md`
-   kw: ai for business, ai for small business, ai automation nz · informational→commercial · Angle: MBIE/Stats NZ 52% adoption, Xero 61% / 79% self-taught; 10 concrete use cases by industry. Links: /ai-consulting, article 1.
-3. **Anthropic's Claude for business: a practical guide for Kiwi teams** — status: drafted (awaiting Karan's review) · file: `content/articles/anthropic-claude-for-business-nz.md`
-   kw: anthropic ai, claude ai for business · informational · Angle: what Claude is, Projects, connectors (Google Workspace, Microsoft 365, HubSpot), privacy settings, 5 starter workflows. Links: /ai-consulting.
-4. **How to use AI at work without risking customer data (NZ Privacy Act)** — status: planned
-   kw: how to use ai, ai privacy nz, ai policy template · informational · Angle: Privacy Act 2020 + Privacy Commissioner guidance + MBIE Responsible AI guidance; a one-page AI use policy template. Strong trust piece.
+1. **What does an AI consultant do for a small business? (NZ guide)** — status: retired (draft kept, not published). Per the problem map it's a sales question; its useful parts belong on /monthly-support. · file: `content/articles/ai-consultant-small-business-nz.md`
+2. **The first admin jobs to hand to AI in an NZ small business** — status: redrafted 2026-12-10, fact-checked, awaiting Karan's input and approval · file: `content/articles/how-nz-small-businesses-use-ai.md` (problem map 1, 2, 3, 7)
+3. **Is client info safe in ChatGPT or Claude? An NZ guide** — status: redrafted 2026-12-10 (replaces the Claude article), fact-checked, awaiting Karan's input and approval · file: `content/articles/client-info-chatgpt-claude-safe-nz.md` (problem map 6)
+4. **Missed calls: AI receptionist or missed-call text-back?** — status: drafted 2026-12-10, fact-checked, awaiting Karan's input and approval · file: `content/articles/missed-calls-ai-receptionist-or-text-back.md` (problem map 2)
 5. **AI for tradies: 7 jobs to hand off this year** — status: planned
    kw: ai for tradies · commercial · Angle: quoting, job notes → invoices in Xero, review replies, scheduling. Niche page Canterbury trades.
 6. **Website design in Christchurch: what a good site costs and includes in 2026** — status: planned
