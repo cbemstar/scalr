@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * Preloader (STORCK): full-screen ink panel; “Scalr” appears letter by letter (from x 50,
+ * Preloader (STORCK): full-screen ink panel; “Scalr” (in the logo face, `font-logo`) appears letter by letter (from x 50,
  * rotateX 90, rotateY 20, opacity 0 — spring bounce .25 / .45s, .1s stagger), holds ~1s, then the
  * panel collapses (.7s, cubic-bezier(.7,0,.3,1)) while the word fades out moving up.
  *
@@ -64,7 +64,7 @@ export function Preloader() {
         transition={{ duration: skTiming.preloaderExit, ease: skEase.panel }}
       />
       <motion.p
-        className="relative flex text-[clamp(56px,10vw,120px)] leading-none font-medium tracking-[-0.04em] text-white [perspective:600px]"
+        className="relative flex text-[clamp(56px,10vw,120px)] font-logo leading-none tracking-tight text-white [perspective:600px]"
         initial={false}
         animate={phase === "out" ? { opacity: 0, y: -300 } : { opacity: 1, y: 0 }}
         transition={{ duration: skTiming.preloaderExit, ease: skEase.panel }}
