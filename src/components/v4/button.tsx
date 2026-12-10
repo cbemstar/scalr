@@ -78,15 +78,16 @@ export function Button(props: ButtonProps) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { label: _l, variant: _v, block: _b, className: _c, href, external, ...anchor } = props
     if (external || /^(https?:|mailto:|tel:)/.test(href)) {
+      const newTab = external || /^https?:/.test(href)
       return (
         <a
           href={href}
           className={classes}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           {...anchor}
         >
           <ButtonInner label={label} arrowClass={v.arrow} />
-          {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+          {newTab ? <span className="sr-only"> (opens in a new tab)</span> : null}
         </a>
       )
     }

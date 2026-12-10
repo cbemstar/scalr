@@ -52,6 +52,8 @@ export const v4Contact = {
   nzbnUrl: "https://www.nzbn.govt.nz/mynzbn/nzbndetails/9429051448363",
   linkedin: siteConfig.social.linkedin,
   /** Google Calendar appointment-schedule link. Empty = no booking calendar shown. */
+  /** Short public booking link for "Book a call" buttons (opens Google's booking page). */
+  bookingLink: "https://calendar.app.google/3A5A69R758LvCzzB8",
   booking: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2j7bC7QpisH-RVgPZSDTb-xDwMEBWLp0eeuk90SMx7cvK1SMYSJq2P4hTuenSjeEO9mEUeW1Y2" as string,
 } as const
 
@@ -70,7 +72,7 @@ export const menuLinks: NavLink[] = [
 /** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
 export const menuRows: NavLink[] = [
   { label: "Start here: find your first wins", href: v4Routes.start },
-  { label: "Book a free intro call", href: v4Routes.contact },
+  { label: "Book a free intro call", href: v4Contact.bookingLink },
   { label: "Email Karan", href: v4Contact.mailto },
 ]
 
