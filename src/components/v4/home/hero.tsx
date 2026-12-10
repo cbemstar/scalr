@@ -120,6 +120,7 @@ function BookCard() {
   return (
     <Link
       href={c.href}
+      {...(/^https?:/.test(c.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="group relative flex h-[132px] w-full min-[810px]:h-[159px] flex-col justify-between rounded-sk-panel bg-white p-4 text-sk-ink transition-colors duration-300 hover:bg-sk-ink hover:text-white focus-visible:bg-sk-ink focus-visible:text-white min-[810px]:w-[260px]"
     >
       <span className="flex items-start justify-between">

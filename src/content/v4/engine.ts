@@ -7,7 +7,7 @@
  * promises about time or turnaround, no lock-ins. Everything is remote. Scalr is deliberately
  * small, so the copy never over-commits. Prices are hidden while `price` is undefined.
  */
-import { v4Routes, type NavLink } from "./site"
+import { v4Contact, v4Routes, type NavLink } from "./site"
 import { experienceLabel } from "./strengths"
 
 export const engineRoute = v4Routes.monthlySupport
@@ -15,7 +15,7 @@ export const engineRoute = v4Routes.monthlySupport
 export const offerName = "Monthly AI & marketing support"
 export const offerShortName = "Monthly support"
 
-const auditCta: NavLink = { label: "Book a free intro call", href: v4Routes.contact }
+const auditCta: NavLink = { label: "Book a free intro call", href: v4Contact.bookingLink }
 
 export const engineHero = {
   eyebrow: offerName,

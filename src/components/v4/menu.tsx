@@ -189,7 +189,7 @@ function MenuOverlay() {
             return (
               <li key={row.href} className="border-b border-sk-line first:border-t">
                 {external ? (
-                  <a href={row.href} className={cls}>
+                  <a href={row.href} className={cls} {...(/^https?:/.test(row.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                     {inner}
                   </a>
                 ) : (

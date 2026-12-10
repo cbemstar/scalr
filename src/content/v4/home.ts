@@ -21,7 +21,7 @@ export const hero = {
   card: {
     eyebrow: "Free 30-minute video call",
     title: "Book a free intro call",
-    href: v4Routes.contact,
+    href: v4Contact.bookingLink,
     image: {
       src: "/v3/brand/karan.jpg",
       alt: "Karan, founder of Scalr",
@@ -221,7 +221,7 @@ export const howItWorks = {
   image: {
     step: "01 — Free call",
     title: "Every project starts with your week, not the tech.",
-    link: { label: "Book a free intro call", href: v4Routes.contact } satisfies NavLink,
+    link: { label: "Book a free intro call", href: v4Contact.bookingLink } satisfies NavLink,
     image: {
       src: "/v4/visuals/intro-call.png",
       alt: "A calendar with one day booked for a free 30-minute video call",
@@ -262,7 +262,7 @@ export const engage = {
       headlineMuted: "No pitch, no jargon.",
       slot: "Free",
       slotNote: "30 minutes",
-      cta: { label: "Book a call", href: v4Routes.contact } satisfies NavLink,
+      cta: { label: "Book a call", href: v4Contact.bookingLink } satisfies NavLink,
       quoteId: "jeremy-caird",
       quote: "Karan went above and beyond to deliver the required outcomes.",
       features: [
@@ -336,6 +336,6 @@ export const faq = {
   side: {
     title: "Questions before we start?",
     body: "Ask anything — you’ll get a straight answer from the person doing the work.",
-    cta: { label: "Book a call", href: v4Routes.contact } satisfies NavLink,
+    cta: { label: "Book a call", href: v4Contact.bookingLink } satisfies NavLink,
   },
 } as const

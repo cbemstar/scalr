@@ -62,6 +62,7 @@ export function HowItWorks() {
                 <h3 className="sk-h3 max-w-[460px]">{h.image.title}</h3>
                 <Link
                   href={h.image.link.href}
+                  {...(/^https?:/.test(h.image.link.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="sk-focus-light group sk-label inline-flex min-h-11 w-fit items-center gap-2 underline decoration-1 underline-offset-4"
                 >
                   {h.image.link.label}
