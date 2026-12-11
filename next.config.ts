@@ -56,6 +56,8 @@ const nextConfig: NextConfig = {
         ["/v3/projects", "/work"],
         ["/v3/projects/:slug", "/work"],
         ["/services/integrations", "/monthly-support"],
+        // Old Claude article draft, replaced by the client-info guide.
+        ["/blog/anthropic-claude-for-business-nz", "/blog/client-info-chatgpt-claude-safe-nz"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },

@@ -16,6 +16,9 @@ import { Testimonials } from "@/components/v4/home/testimonials"
 import { Tools } from "@/components/v4/home/tools"
 import { Work } from "@/components/v4/home/work"
 
+// Re-checked hourly so the Blog section picks up articles on their publish date.
+export const revalidate = 3600
+
 export default function V4HomePage() {
   return (
     <>

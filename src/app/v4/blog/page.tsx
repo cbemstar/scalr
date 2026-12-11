@@ -10,12 +10,17 @@ import { getBlogCards } from "@/content/v4/articles"
 import { blogPage } from "@/content/v4/blog"
 import { v4Routes } from "@/content/v4/site"
 
-export const metadata: Metadata = {
-  title: blogPage.meta.title,
-  description: blogPage.meta.description,
-  alternates: { canonical: v4Routes.blog },
-  // Nothing to index while every article is a draft awaiting Karan's review.
-  ...(getBlogCards().length === 0 && { robots: { index: false, follow: true } }),
+// Re-checked hourly so an article dated today appears without a new deploy.
+export const revalidate = 3600
+
+export function generateMetadata(): Metadata {
+  return {
+    title: blogPage.meta.title,
+    description: blogPage.meta.description,
+    alternates: { canonical: v4Routes.blog },
+    // Nothing to index until the first article is live.
+    ...(getBlogCards().length === 0 && { robots: { index: false, follow: true } }),
+  }
 }
 
 export default function V4BlogPage() {
