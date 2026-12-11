@@ -8,7 +8,7 @@
  */
 import { after, NextResponse } from "next/server"
 import { put } from "@vercel/blob"
-import { streamText } from "ai"
+import { generateText, streamText } from "ai"
 
 import { v4Contact } from "@/content/v4/site"
 import { allowIp, chatRequestSchema, findContact, LIMITS, type ChatMessage } from "@/lib/chat/guard"
@@ -103,6 +103,8 @@ export async function POST(request: Request) {
 
   const hasNewContact = Boolean(findContact(last.content))
 
+  const isProduction = process.env.VERCEL_ENV === "production"
+  let streamError: string | null = null
   const result = streamText({
     model: MODEL,
     instructions: buildInstructions(),
@@ -111,19 +113,89 @@ export async function POST(request: Request) {
     temperature: 0.3,
     maxRetries: 1,
     abortSignal: request.signal,
+    onError: ({ error }) => {
+      streamError = describeError(error)
+      console.error("[chat] model stream error:", streamError)
+    },
+  })
+
+  // Stream the reply ourselves so a model failure turns into a helpful message (and, outside
+  // production, the actual reason) instead of an empty response.
+  let reply = ""
+  let failure: string | null = null
+  const encoder = new TextEncoder()
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        for await (const delta of result.textStream) {
+          reply += delta
+          controller.enqueue(encoder.encode(delta))
+        }
+        if (!reply) failure = streamError ?? "The model returned no text."
+      } catch (err) {
+        failure = streamError ?? describeError(err)
+      }
+      if (failure) {
+        console.error("[chat] reply failed:", failure, "| auth:", authSummary(request))
+        if (!reply) {
+          const fallback = `Sorry, I can't answer right now. You can reach Karan directly at ${v4Contact.email} or book a call at ${v4Contact.bookingLink}.`
+          controller.enqueue(encoder.encode(isProduction ? fallback : `${fallback}\n\n[preview debug] ${failure}`))
+        }
+      }
+      controller.close()
+    },
   })
 
   after(async () => {
-    let reply = ""
-    try {
-      reply = await result.text
-    } catch (err) {
-      console.error("Chat model error", err)
-    }
     const full = reply ? [...messages, { role: "assistant" as const, content: reply }] : messages
     await saveChat(chatId, page, full)
     if (hasNewContact) await emailLead(chatId, page, full)
   })
 
-  return result.toTextStreamResponse()
+  return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } })
+}
+
+function describeError(err: unknown): string {
+  if (err instanceof Error) {
+    const cause = (err as { cause?: unknown }).cause
+    const status = (err as { statusCode?: number }).statusCode
+    return `${err.name}: ${err.message}${status ? ` (status ${status})` : ""}${
+      cause instanceof Error ? ` | cause: ${cause.message}` : ""
+    }`.slice(0, 600)
+  }
+  return String(err).slice(0, 600)
+}
+
+/** Which credentials this deployment can see (never their values). */
+function authSummary(request: Request) {
+  return {
+    apiKeyEnv: Boolean(process.env.AI_GATEWAY_API_KEY),
+    oidcHeader: Boolean(request.headers.get("x-vercel-oidc-token")),
+    oidcEnv: Boolean(process.env.VERCEL_OIDC_TOKEN),
+    blob: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+    resend: Boolean(process.env.RESEND_API_KEY),
+    env: process.env.VERCEL_ENV ?? "local",
+    model: MODEL,
+  }
+}
+
+/**
+ * Preview-only health check: GET /api/chat shows which credentials the deployment sees and
+ * makes one tiny model call, returning the real error if it fails. Off in production.
+ */
+export async function GET(request: Request) {
+  if (process.env.VERCEL_ENV === "production") return NextResponse.json({ error: "Not found" }, { status: 404 })
+  const auth = authSummary(request)
+  try {
+    const { text } = await generateText({
+      model: MODEL,
+      prompt: "Reply with the single word: ok",
+      maxOutputTokens: 5,
+      maxRetries: 0,
+    })
+    return NextResponse.json({ ok: true, auth, reply: text })
+  } catch (err) {
+    console.error("[chat] health check failed:", describeError(err))
+    return NextResponse.json({ ok: false, auth, error: describeError(err) })
+  }
 }
