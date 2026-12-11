@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           <strong>Chat assistant:</strong> the messages you type into the &ldquo;Ask about Scalr&rdquo;
           chat, the assistant&apos;s replies, the page you started on, and any contact details you
           choose to share. The assistant is AI: your messages are sent through Vercel&apos;s AI
-          Gateway to the AI model provider (Anthropic) to generate replies. Chats are saved so
+          Gateway to an AI model provider (such as Google, OpenAI or Anthropic) to generate replies. Chats are saved so
           Karan can read them and follow up, and if you leave an email address or phone number the
           conversation is emailed to him. Please don&apos;t share sensitive information in the chat.
         </li>
