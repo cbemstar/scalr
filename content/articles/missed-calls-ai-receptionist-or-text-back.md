@@ -104,7 +104,7 @@ If you try one, keep it narrow: let it take messages and book only what's safe, 
 
 ## Where Scalr fits
 
-I'm Karan, and I've spent more than eight years on Google Ads, SEO, websites, conversion tracking and CRM and email systems. Scalr's method is "AI drafts, you approve", and we don't put chatbots in front of your customers. For missed calls, that usually means setting up the text-back and enquiry replies described above around the phone and job app you already use, with you making the call-backs.
+I'm Karan, and I've spent more than eight years on Google Ads, SEO, websites, conversion tracking and CRM and email systems. Scalr's method is "AI drafts, you approve". We don't set up bots that pretend to be people or make promises on your behalf: anything AI writes to your customers is either checked by a person first, or clearly labelled as AI with a person following up. For missed calls, that usually means setting up the text-back and enquiry replies described above around the phone and job app you already use, with you making the call-backs.
 
 If missed calls or slow replies are costing you work, the 4-minute [Start here questionnaire](/start) shows your likely first wins straight away. If you'd rather talk it through, [book a free 30-minute intro call](https://calendar.app.google/3A5A69R758LvCzzB8) or [send a message](/contact).
 
