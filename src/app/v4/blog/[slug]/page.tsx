@@ -17,7 +17,10 @@ import "./prose.css"
 
 type Props = { params: Promise<{ slug: string }> }
 
-export const dynamicParams = false
+// Articles dated in the future are left out of the build; when their day comes they render on
+// first request (dynamicParams) and every post is re-checked hourly.
+export const dynamicParams = true
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return getV4ArticleSlugs().map((slug) => ({ slug }))

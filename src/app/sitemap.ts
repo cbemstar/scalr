@@ -4,6 +4,9 @@ import { getV4ArticleSlugs } from "@/content/v4/articles"
 import { projects } from "@/content/v4/projects"
 import { blogHref, v4Routes } from "@/content/v4/site"
 
+// Re-checked hourly so articles that go live on their date are listed.
+export const revalidate = 3600
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url
   const articleSlugs = getV4ArticleSlugs()

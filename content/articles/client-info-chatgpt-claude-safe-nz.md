@@ -143,6 +143,6 @@ Prices change often, so check each vendor's pricing page rather than relying on 
 
 You can do everything in this guide yourself in an afternoon: pick the plan, check the settings, and share the one-page rule with your team. If you'd also like AI doing real work behind the scenes, such as drafting quotes, replies and follow-ups for someone to approve, that's what Scalr sets up. For ideas on where to start, see [how NZ small businesses are using AI](/blog/how-nz-small-businesses-use-ai).
 
-If you'd like a second pair of eyes on your setup, [book a free 30-minute intro call](/contact). We'll look at which tools your team is using now and what to change first.
+Not sure where to start? The 4-minute [Start here questionnaire](/start) asks where your week goes and which tools you use, and suggests likely first jobs straight away. If you'd rather talk it through, [book a free 30-minute intro call](https://calendar.app.google/3A5A69R758LvCzzB8) or [send a message](/contact).
 
 *How this was written: AI tools helped research the vendor policies and draft this article. Karan reviewed and checked it, and every claim links to its source. Vendor settings change often, so it was checked on 10 December 2026.*

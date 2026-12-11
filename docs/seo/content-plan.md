@@ -64,3 +64,22 @@ Niche expansions after the first 10 (one article each, same template): AI for ac
 
 OpenSEO: rank tracking for the priority keywords; Search Console striking-distance queries (positions 4–20) → refresh briefs; AI visibility checks for "AI consultant Christchurch / NZ" prompts.
 Site: enquiries from `/ai-consulting` and articles (GA4 key event on the contact form).
+
+## Publishing schedule (paced, one a week)
+
+An article goes live only when its frontmatter has `status: published` **and** its `date` has
+arrived in NZ time. So once Karan approves an article, it can be given a future date and merged.
+The site picks it up within an hour of that day starting, with no new deploy; the blog, home page,
+article pages and sitemap re-check every hour.
+
+Proposed slots, Tuesdays, once each is approved:
+
+| Slot | Article | Why this order |
+| --- | --- | --- |
+| Tue 15 Dec 2026 | Missed calls: AI receptionist or missed-call text-back? | First-jobs links to it, so it goes first |
+| Tue 22 Dec 2026 | The first admin jobs to hand to AI | Links back to missed calls |
+| Tue 29 Dec 2026 | Is client info safe in ChatGPT or Claude? | Stands alone |
+
+When client-info goes live, add a redirect from `/blog/anthropic-claude-for-business-nz` to
+`/blog/client-info-chatgpt-claude-safe-nz`. Any slip in approval pushes the later slots back a
+week rather than doubling up.

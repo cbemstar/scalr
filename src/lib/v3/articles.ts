@@ -16,7 +16,6 @@ import type { Article } from "@/content/v3/articles"
 
 const ARTICLES_DIR = path.join(process.cwd(), "content", "articles")
 const ARTICLES_ROUTE = "/v3/article"
-const CONTACT_ROUTE = "/v3/contact"
 
 export type ArticleFaq = { q: string; a: string }
 
@@ -220,9 +219,19 @@ function loadAll(): MarkdownArticle[] {
   return all
 }
 
-/** Published markdown articles, newest first. */
+/** Today's date in New Zealand as "yyyy-mm-dd" (en-CA formats dates that way). */
+function todayInNz(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland" }).format(new Date())
+}
+
+/**
+ * Published markdown articles whose date has arrived (NZ time), newest first. An approved
+ * article can be given a future date and goes live on that day without a new deploy: the
+ * pages that list articles revalidate hourly (see `export const revalidate` on them).
+ */
 export function getPublishedArticles(): MarkdownArticle[] {
-  return loadAll().filter((a) => a.status === "published")
+  const today = todayInNz()
+  return loadAll().filter((a) => a.status === "published" && a.date <= today)
 }
 
 export function getPublishedArticle(slug: string): MarkdownArticle | undefined {
@@ -243,4 +252,3 @@ export function toArticleCard(a: MarkdownArticle): Article {
   }
 }
 
-export const articleCta = { label: "Book a free AI audit call", href: CONTACT_ROUTE } as const

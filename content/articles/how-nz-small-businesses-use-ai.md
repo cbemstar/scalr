@@ -151,6 +151,6 @@ Put together, the evidence fits the approach in this guide. AI helps most with n
 
 If customer information is involved, read the [Privacy Commissioner's guidance on generative AI](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/generative-artificial-intelligence/) first. It's short and practical.
 
-If you'd like a second pair of eyes, the 4-minute [Start here questionnaire](/start) asks where your week goes and which tools you use, and suggests likely first jobs straight away. If it's easier to talk it through, you can [book a free 30-minute intro call](/contact). Ongoing help setting these up is what [Monthly support](/monthly-support) covers.
+Not sure where to start? The 4-minute [Start here questionnaire](/start) asks where your week goes and which tools you use, and suggests likely first jobs straight away. If you'd rather talk it through, [book a free 30-minute intro call](https://calendar.app.google/3A5A69R758LvCzzB8) or [send a message](/contact). Ongoing help setting these up is what [Monthly support](/monthly-support) covers.
 
 *How this was written: AI tools helped find sources and write the first draft. Karan reviewed and edited it, and every figure was checked against its source before publishing.*
