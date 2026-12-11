@@ -16,7 +16,26 @@ import { buildInstructions, LIMIT_REPLY } from "@/lib/chat/prompt"
 
 export const maxDuration = 30
 
-const MODEL = process.env.CHAT_MODEL || "anthropic/claude-haiku-5.5"
+/**
+ * Models to try, best first. AI Gateway's free tier only allows some models and doesn't publish
+ * the list in its API, so the route falls through to the next one when a model is refused and
+ * remembers the first that works. CHAT_MODEL (e.g. after buying credits) goes to the front.
+ */
+const MODELS = [
+  ...(process.env.CHAT_MODEL ? [process.env.CHAT_MODEL] : []),
+  "google/gemini-3.5-flash-lite",
+  "google/gemini-3.1-flash-lite",
+  "openai/gpt-5.4-mini",
+  "deepseek/deepseek-v4.1-flash",
+  "google/gemini-2.5-flash-lite",
+  "anthropic/claude-haiku-4.5",
+  "anthropic/claude-haiku-5.5",
+]
+let workingModel: string | null = null
+const modelOrder = () => (workingModel ? [workingModel, ...MODELS.filter((m) => m !== workingModel)] : MODELS)
+
+/** A refusal that another model might not get (free tier, access, unknown model). */
+const isModelRefusal = (msg: string) => /free tier|do not have access|not available|not found|403|404/i.test(msg)
 
 const textResponse = (text: string, status = 200) =>
   new Response(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } })
@@ -104,36 +123,47 @@ export async function POST(request: Request) {
   const hasNewContact = Boolean(findContact(last.content))
 
   const isProduction = process.env.VERCEL_ENV === "production"
-  let streamError: string | null = null
-  const result = streamText({
-    model: MODEL,
-    instructions: buildInstructions(),
-    messages: messages.slice(-LIMITS.historyMessages),
-    maxOutputTokens: LIMITS.maxOutputTokens,
-    temperature: 0.3,
-    maxRetries: 1,
-    abortSignal: request.signal,
-    onError: ({ error }) => {
-      streamError = describeError(error)
-      console.error("[chat] model stream error:", streamError)
-    },
-  })
+  const instructions = buildInstructions()
+  const history = messages.slice(-LIMITS.historyMessages)
 
-  // Stream the reply ourselves so a model failure turns into a helpful message (and, outside
-  // production, the actual reason) instead of an empty response.
+  // Stream the reply ourselves so a refused model falls through to the next one, and a real
+  // failure turns into a helpful message (outside production, with the reason) instead of an
+  // empty response.
   let reply = ""
   let failure: string | null = null
   const encoder = new TextEncoder()
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      try {
-        for await (const delta of result.textStream) {
-          reply += delta
-          controller.enqueue(encoder.encode(delta))
+      for (const model of modelOrder()) {
+        let streamError: string | null = null
+        failure = null
+        const result = streamText({
+          model,
+          instructions,
+          messages: history,
+          maxOutputTokens: LIMITS.maxOutputTokens,
+          temperature: 0.3,
+          maxRetries: 1,
+          abortSignal: request.signal,
+          onError: ({ error }) => {
+            streamError = describeError(error)
+          },
+        })
+        try {
+          for await (const delta of result.textStream) {
+            reply += delta
+            controller.enqueue(encoder.encode(delta))
+          }
+          if (!reply) failure = streamError ?? "The model returned no text."
+        } catch (err) {
+          failure = streamError ?? describeError(err)
         }
-        if (!reply) failure = streamError ?? "The model returned no text."
-      } catch (err) {
-        failure = streamError ?? describeError(err)
+        if (!failure) {
+          workingModel = model
+          break
+        }
+        console.error(`[chat] ${model} failed:`, failure)
+        if (reply || !isModelRefusal(failure)) break
       }
       if (failure) {
         console.error("[chat] reply failed:", failure, "| auth:", authSummary(request))
@@ -175,27 +205,31 @@ function authSummary(request: Request) {
     blob: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
     resend: Boolean(process.env.RESEND_API_KEY),
     env: process.env.VERCEL_ENV ?? "local",
-    model: MODEL,
   }
 }
 
 /**
  * Preview-only health check: GET /api/chat shows which credentials the deployment sees and
- * makes one tiny model call, returning the real error if it fails. Off in production.
+ * tries one tiny call on every candidate model, with the real error for each. Off in production.
  */
 export async function GET(request: Request) {
   if (process.env.VERCEL_ENV === "production") return NextResponse.json({ error: "Not found" }, { status: 404 })
   const auth = authSummary(request)
-  try {
-    const { text } = await generateText({
-      model: MODEL,
-      prompt: "Reply with the single word: ok",
-      maxOutputTokens: 5,
-      maxRetries: 0,
+  const models = await Promise.all(
+    MODELS.map(async (model) => {
+      try {
+        const { text } = await generateText({
+          model,
+          prompt: "Reply with the single word: ok",
+          maxOutputTokens: 16,
+          maxRetries: 0,
+        })
+        return { model, ok: true, reply: text.slice(0, 40) }
+      } catch (err) {
+        return { model, ok: false, error: describeError(err).slice(0, 200) }
+      }
     })
-    return NextResponse.json({ ok: true, auth, reply: text })
-  } catch (err) {
-    console.error("[chat] health check failed:", describeError(err))
-    return NextResponse.json({ ok: false, auth, error: describeError(err) })
-  }
+  )
+  const first = models.find((m) => m.ok)?.model ?? null
+  return NextResponse.json({ ok: Boolean(first), willUse: first, auth, models })
 }
