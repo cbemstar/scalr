@@ -72,14 +72,14 @@ arrived in NZ time. So once Karan approves an article, it can be given a future 
 The site picks it up within an hour of that day starting, with no new deploy; the blog, home page,
 article pages and sitemap re-check every hour.
 
-Proposed slots, Tuesdays, once each is approved:
+Schedule (approved by Karan on 11 Dec 2026, published without the personal-input blocks), Fridays:
 
-| Slot | Article | Why this order |
+| Date | Article | Why this order |
 | --- | --- | --- |
-| Tue 15 Dec 2026 | Missed calls: AI receptionist or missed-call text-back? | First-jobs links to it, so it goes first |
-| Tue 22 Dec 2026 | The first admin jobs to hand to AI | Links back to missed calls |
-| Tue 29 Dec 2026 | Is client info safe in ChatGPT or Claude? | Stands alone |
+| Fri 11 Dec 2026 | Missed calls: AI receptionist or missed-call text-back? | First-jobs links to it, so it goes first |
+| Fri 18 Dec 2026 | The first admin jobs to hand to AI | Links back to missed calls |
+| Fri 25 Dec 2026 | Is client info safe in ChatGPT or Claude? | Links to first jobs |
 
-When client-info goes live, add a redirect from `/blog/anthropic-claude-for-business-nz` to
-`/blog/client-info-chatgpt-claude-safe-nz`. Any slip in approval pushes the later slots back a
+The redirect from `/blog/anthropic-claude-for-business-nz` to
+`/blog/client-info-chatgpt-claude-safe-nz` is in `next.config.ts`. Any slip in approval pushes the later slots back a
 week rather than doubling up.

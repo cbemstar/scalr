@@ -2,8 +2,8 @@
 title: "Is client info safe in ChatGPT or Claude? An NZ guide"
 slug: client-info-chatgpt-claude-safe-nz
 description: "Which ChatGPT, Claude, Copilot and Gemini plans train on your data, the settings to change, and what the NZ Privacy Act expects of your business."
-date: 2026-12-10
-updated: 2026-12-10
+date: 2026-12-25
+updated: 2026-12-25
 author: "Karan — Scalr"
 category: "AI tools"
 targetKeyword: "is chatgpt safe"
@@ -25,7 +25,7 @@ faq:
     a: "Not automatically. The Privacy Act 2020 applies to AI tools, so you need to keep the information secure, use it only for the purpose you collected it, and be careful about sending it to an overseas provider that uses it for its own purposes, such as training. The Privacy Commissioner says not to enter personal information unless you've confirmed the provider won't retain or disclose it."
   - q: "What should staff never paste into an AI tool?"
     a: "As a simple rule: bank and card details, IRD numbers, passwords, health information, anything about children, and anything a client told you in confidence. Use only the business account, take names out where you can, and have a person check everything before it goes to a client."
-status: draft
+status: published
 placeholder: false
 ---
 
@@ -63,8 +63,6 @@ If anyone in your business uses a personal account for work, these are the switc
 **Microsoft Copilot.** If you have Microsoft 365 for business, sign in to Copilot Chat with your **work** account and check for the [green shield next to New Chat](https://learn.microsoft.com/en-us/copilot/privacy-and-protections). The shield shows enterprise data protection is on. If you don't see it, you may not be signed in with your work account, so check before pasting anything.
 
 **Gemini (personal account).** Go to Settings, Gemini History and untick [**Chat content**](https://support.google.com/gemini/answer/13278892), or use a temporary chat. With Chat content off, Google says [future chats aren't used to train its AI models unless you send feedback](https://support.google.com/gemini/answer/13594961), but they can still be reviewed by people and used to improve its services in other ways. Temporary chats aren't used for training, but they're kept for around two months. On a Google Workspace business account, the Workspace protections in the table apply.
-
-> **[KARAN — your input needed]** When you set up AI for a business, which settings do you check or change first, and in what order? Is there one that people most often get wrong?
 
 ### A note on connectors
 
@@ -115,8 +113,6 @@ In practice, give the person approving a short checklist for each kind of draft:
 - Is there any client information that shouldn't be there?
 - Does it sound like us?
 
-> **[KARAN — your input needed]** Have you seen someone paste something into an AI tool they shouldn't have, or nearly send an AI draft that was wrong? What happened, and what changed afterwards? (Anonymised, and only if you're happy to share it.)
-
 ## How common is this worry?
 
 If you're uneasy, you're in good company. The best evidence agrees that privacy and security are among the main reasons businesses hold back on AI:
@@ -137,12 +133,10 @@ As a rule of thumb:
 
 Prices change often, so check each vendor's pricing page rather than relying on an article.
 
-> **[KARAN — your input needed]** Which plan do you actually put small NZ clients on (for example 3–10 staff), and why? Do you steer Microsoft 365 businesses to Copilot, or to ChatGPT or Claude anyway?
-
 ## Getting it set up properly
 
 You can do everything in this guide yourself in an afternoon: pick the plan, check the settings, and share the one-page rule with your team. If you'd also like AI doing real work behind the scenes, such as drafting quotes, replies and follow-ups for someone to approve, that's what Scalr sets up. For ideas on where to start, see [how NZ small businesses are using AI](/blog/how-nz-small-businesses-use-ai).
 
 Not sure where to start? The 4-minute [Start here questionnaire](/start) asks where your week goes and which tools you use, and suggests likely first jobs straight away. If you'd rather talk it through, [book a free 30-minute intro call](https://calendar.app.google/3A5A69R758LvCzzB8) or [send a message](/contact).
 
-*How this was written: AI tools helped research the vendor policies and draft this article. Karan reviewed and checked it, and every claim links to its source. Vendor settings change often, so it was checked on 10 December 2026.*
+*How this was written: AI tools helped research the vendor policies and draft this article. Every claim links to its source and was checked in a separate fact-check, and Karan approved it before it was published. Vendor settings change often, so it was checked on 10 December 2026.*

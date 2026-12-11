@@ -2,8 +2,8 @@
 title: "The first admin jobs to hand to AI in an NZ small business"
 slug: how-nz-small-businesses-use-ai
 description: "Quotes, enquiry replies and payment follow-ups: which admin to hand to AI first in a small NZ business, the tools you have, and why some setups fail."
-date: 2026-12-06
-updated: 2026-12-10
+date: 2026-12-18
+updated: 2026-12-18
 author: "Karan — Scalr"
 category: "AI for business"
 targetKeyword: "ai for small business"
@@ -26,7 +26,7 @@ faq:
     a: "Nobody can honestly promise a number. Studies found big gains on narrow writing and support tasks, while broad surveys of workers find much smaller average savings. Time one job before and after a change, and judge on that."
   - q: "Is it safe to put customer details into AI tools?"
     a: "The Privacy Act 2020 applies to AI tools like any other use of personal information. The Privacy Commissioner expects businesses to keep personal or confidential information out of tools unless the provider confirms it isn't retained or disclosed, and to have a person review output before acting on it. Use business-grade accounts and check each tool's data settings."
-status: draft
+status: published
 placeholder: false
 ---
 
@@ -35,8 +35,6 @@ If your evenings go on quotes, invoices, enquiry replies and chasing money, the 
 That's Scalr's method in one line: **AI drafts, you approve.** This guide covers four admin jobs that suit it, what a sensible setup looks like with tools many NZ businesses already pay for, what a person still needs to check, and why some AI attempts are quietly dropped after a few weeks.
 
 It's written for owners of businesses with roughly 1 to 20 people: trades, services, clinics and retail.
-
-> **[KARAN — your input needed]** If you had to pick one job for a typical 1–20 person NZ business to hand to AI first, which would it be, and why that one over the others? One or two sentences in your own words.
 
 ## The four jobs, at a glance
 
@@ -61,8 +59,6 @@ These are editorial picks, not survey results. They match what NZ businesses tha
 - If your job software doesn't do this, a business-grade AI assistant can turn your notes and photos into a structured draft that you then paste into your quote template. It's less tidy, but it still removes the blank page.
 
 **What a person still checks.** Every price, quantity and exclusion. AI can be good at structure and wording but unreliable on the details that cost you money. In a controlled study of 758 consultants, people using AI on a task outside what the AI handled well were [19 percentage points less likely to reach the right answer](https://pubsonline.informs.org/doi/full/10.1287/orsc.2025.21838) than those without it. A quote's numbers are exactly where you don't want to drift.
-
-> **[KARAN — your input needed]** Do you have a real before and after for a quote or invoice job, from your own work or a client's (anonymised, only with their OK)? What was the old way, what's the new way, and roughly how long did each take? If you don't have one yet, say so and we'll cut this block.
 
 ## 2. Instant replies to enquiries and missed calls, behind the scenes
 
@@ -106,8 +102,6 @@ Most business AI tools have a place to keep this so you don't paste it in every 
 
 **What a person still checks.** Anything factual about your business, and anything the AI "added". The government survey found [businesses consistently reported that AI outputs require validation and review](https://www.mbie.govt.nz/dmsdocument/32796-survey-of-business-operations-2026-summary-report-artificial-intelligence-pdf), and the Privacy Commissioner [expects a person to review AI output before you act on it](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/generative-artificial-intelligence/).
 
-> **[KARAN — your input needed]** You use AI heavily for automation and processes in your in-house role at an NZ new-build property agency. Without anything confidential, which kinds of job does it handle there, and what did you have to give it (past emails, templates, price lists) before the output sounded like the business? A generic-versus-tuned example would be ideal.
-
 ## Why some AI attempts don't stick
 
 When an AI setup gets dropped, these are the first things to check:
@@ -117,8 +111,6 @@ When an AI setup gets dropped, these are the first things to check:
 - **It had nothing to work from.** Generic output is what you get from generic input. See section 4.
 - **It was pointed at customers too early.** One awkward bot reply can cost more goodwill than the time it saved.
 - **Nobody owned it.** In Xero's 2026 research, [79% of SMEs using AI were learning by self-guided experimentation](https://www.xero.com/nz/media-releases/techweek-nz-barriers-preventing-kiwi-sme-ai-adoption). That's fine for trying things, but a setup that matters needs one person who knows how it works and checks it's still running.
-
-> **[KARAN — your input needed]** Have you seen an AI setup (yours, your team's or a client's) that was dropped after a few weeks? What was it, what went wrong, and what would you do differently? A short, honest story here is the part readers won't find anywhere else.
 
 ## What the evidence says, and doesn't
 
@@ -139,8 +131,6 @@ Here's the honest picture, with how much weight each source can carry.
 
 Put together, the evidence fits the approach in this guide. AI helps most with narrow drafting and reply jobs, with a person checking, and the average gain across a whole job is much smaller than the headline numbers. We couldn't find a reliable NZ figure for how many hours a week small-business owners spend on admin. The closest official number covers tax alone: Inland Revenue found small businesses spent a [median of 32 hours a year in-house on tax compliance in 2024, about a third of it recording information](https://www.ird.govt.nz/-/media/project/ir/home/documents/about-us/publications/research-and-evaluation-reports/small-and-medium-enterprises-compliance-costs/2024.pdf).
 
-> **[KARAN — your input needed]** Do you have a rough, honest number from your own work, such as hours a week saved on one job, or the number of drafts approved in a month? Even "about an hour a week on follow-ups" is useful. If not, we'll leave this out rather than estimate.
-
 ## Where to start this week
 
 1. **Pick one job from the four above** that happens every week and that you dread.
@@ -153,4 +143,4 @@ If customer information is involved, read the [Privacy Commissioner's guidance o
 
 Not sure where to start? The 4-minute [Start here questionnaire](/start) asks where your week goes and which tools you use, and suggests likely first jobs straight away. If you'd rather talk it through, [book a free 30-minute intro call](https://calendar.app.google/3A5A69R758LvCzzB8) or [send a message](/contact). Ongoing help setting these up is what [Monthly support](/monthly-support) covers.
 
-*How this was written: AI tools helped find sources and write the first draft. Karan reviewed and edited it, and every figure was checked against its source before publishing.*
+*How this was written: AI tools helped find sources and write the first draft. Every figure was checked against its source in a separate fact-check, and Karan approved it before it was published.*

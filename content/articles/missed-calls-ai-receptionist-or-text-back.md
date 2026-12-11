@@ -2,8 +2,8 @@
 title: "Missed calls: AI receptionist or missed-call text-back?"
 slug: missed-calls-ai-receptionist-or-text-back
 description: "Losing jobs to missed calls? An honest NZ comparison of voicemail, answering services, text-back and AI receptionists: costs, risks and a simple setup."
-date: 2026-12-10
-updated: 2026-12-10
+date: 2026-12-11
+updated: 2026-12-11
 author: "Karan — Scalr"
 category: "AI for business"
 targetKeyword: "ai receptionist nz"
@@ -23,7 +23,7 @@ faq:
     a: "The Unsolicited Electronic Messages Act covers commercial messages that market or promote something. A plain reply to someone who just rang you, which only deals with their enquiry, is unlikely to be one, but adding promotions or links to marketing can change that. If you're unsure, get advice, and never add callers to a marketing list without their consent."
   - q: "Is it legal for an AI to answer my business phone?"
     a: "We don't know of any NZ law against it, but you are responsible for what it says. The Commerce Commission says the Fair Trading Act applies whether information comes from a person or an AI agent, and the Privacy Act applies to any recordings and transcripts it keeps."
-status: draft
+status: published
 placeholder: false
 ---
 
@@ -40,8 +40,6 @@ The study almost everyone quotes is a short 2011 Harvard Business Review article
 That's useful, but be careful with it. It's 15 years old, American, about web forms rather than phone calls, it measured conversations rather than jobs won, and one of the authors ran a company selling lead-response software. It supports the direction (sooner is better), not a number you can plug into your business. We searched the peer-reviewed research for studies on reply speed and job wins in trades or home services and didn't find any, in New Zealand or elsewhere.
 
 One finding that is more practical: a 2023 study in the *Journal of Retailing* found [waiting less than people expected lifted satisfaction a lot, while waiting a bit longer than expected only dented it slightly](https://consensus.app/papers/details/w:f9cdc3a2-5032-4bce-a500-cd1f729dd2a2/). That cushion didn't hold when the expected time came from the business itself, or when the wait ran much longer than expected. It was about retail waits, not call-backs, but the lesson carries: if you tell people when you'll ring back, keep to it, and beat it if you can.
-
-> **[KARAN — your input needed]** From your own work (Google Ads, conversion tracking, CRM, or the property agency), have you seen what happens to enquiries that get a reply within minutes versus the next day? Even a rough, honest observation would give this section something no vendor page has. If you haven't measured it, say so and we'll leave it out.
 
 ## The five options, side by side
 
@@ -73,8 +71,6 @@ You can't solve this by hiding the bot, either. The Commerce Commission recommen
 
 A text-back sidesteps most of this. Nobody is pretending to be anyone: it's a message from your business, and the conversation that matters still happens with you.
 
-> **[KARAN — your input needed]** What's your own view on AI voice agents for a small Kiwi trades business? Would you ever recommend one, and for what kind of business? A clear opinion you're happy to stand behind is the most useful thing this article could add.
-
 ## The risks to check before you switch anything on
 
 **Wrong answers.** The Commerce Commission's AI guidance is blunt: [the Fair Trading Act applies whether information comes "from a person, an algorithm, an AI tool or an AI agent"](https://www.comcom.govt.nz/business/your-obligations-as-a-business/ai-guidance-for-businesses/ai-and-the-fair-trading-act), and businesses may be responsible if chatbot responses mislead consumers. Maximum penalties are up to $600,000 for a business. If an AI tells a caller "call-outs are free" or "we can be there today" and that isn't true, it's your representation. In Canada, Air Canada argued it couldn't be held liable for what its website chatbot told a customer, in effect treating the chatbot as responsible for its own actions; [the tribunal called that "a remarkable submission"](https://canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html). The lower-risk options (a text-back, a form reply) make no promises beyond "we'll call you".
@@ -96,8 +92,6 @@ A text-back sidesteps most of this. Nobody is pretending to be anyone: it's a me
 4. **You (or someone on your team) ring back.** The automation buys time. The person wins the job.
 5. **Check it after a month.** How many missed calls got a text, how many replied, how many became quotes. If nobody replies, the wording is probably the problem.
 
-> **[KARAN — your input needed]** Have you set up a missed-call text-back or instant enquiry reply for anyone (or for the agency)? If so: what tools did you use, what did the message say, and what happened in the first month? Anonymised is fine. Without a real example, this section stays as general guidance.
-
 ## When an AI voice agent might make sense
 
 There are businesses where it's a reasonable choice:
@@ -114,4 +108,4 @@ I'm Karan, and I've spent more than eight years on Google Ads, SEO, websites, co
 
 If missed calls or slow replies are costing you work, the 4-minute [Start here questionnaire](/start) shows your likely first wins straight away. If you'd rather talk it through, [book a free 30-minute intro call](https://calendar.app.google/3A5A69R758LvCzzB8) or [send a message](/contact).
 
-*How this was made: AI tools helped research sources and draft this article. Karan reviewed it, checked the facts and sources, and added his own experience before it was published.*
+*How this was made: AI tools helped research sources and draft this article. Every claim links to its source and was checked in a separate fact-check, and Karan approved it before it was published.*
