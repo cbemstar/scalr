@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <p>
         This policy explains what we collect when you use{" "}
         <Link href="/">{siteConfig.url.replace(/^https?:\/\//, "")}</Link>, fill in the contact
-        form or the Start here questionnaire, or contact us. If anything is unclear, email{" "}
+        form, the Start here questionnaire or the chat assistant, or contact us. If anything is unclear, email{" "}
         <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
       </p>
 
@@ -44,6 +44,14 @@ export default function PrivacyPage() {
           is used only to prepare for a call with you and suggest what could help.
         </li>
         <li>
+          <strong>Chat assistant:</strong> the messages you type into the &ldquo;Ask about Scalr&rdquo;
+          chat, the assistant&apos;s replies, the page you started on, and any contact details you
+          choose to share. The assistant is AI: your messages are sent through Vercel&apos;s AI
+          Gateway to the AI model provider (Anthropic) to generate replies. Chats are saved so
+          Karan can read them and follow up, and if you leave an email address or phone number the
+          conversation is emailed to him. Please don&apos;t share sensitive information in the chat.
+        </li>
+        <li>
           <strong>Analytics:</strong> we use PostHog to understand how visitors use the site
           (for example, which sections are helpful). Data is processed according to{" "}
           <a href="https://posthog.com/privacy" rel="noopener noreferrer">
@@ -61,8 +69,8 @@ export default function PrivacyPage() {
 
       <h2>Where data is stored</h2>
       <p>
-        Form and questionnaire submissions are emailed to us through <strong>Resend</strong> and
-        stored privately in <strong>Vercel Blob</strong> storage under our account (both in the
+        Form and questionnaire submissions, and chats where you leave contact details, are emailed to
+        us through <strong>Resend</strong>. These and all chats are stored privately in <strong>Vercel Blob</strong> storage under our account (both in the
         United States). We don&apos;t add you to a mailing list or share your answers. Analytics may be processed in the region configured for our PostHog project.
         We choose providers that meet reasonable security standards; cross-border disclosure is
         limited to what is needed to run the site and respond to you.
