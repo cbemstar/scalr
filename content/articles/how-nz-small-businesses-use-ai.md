@@ -53,6 +53,8 @@ These are editorial picks, not survey results. They match what NZ businesses tha
 
 **A sensible setup.** The aim is to get from "notes" to "draft quote in the system" without you typing it all out.
 
+![Site notes, photos and a voice memo flowing into AI, which produces a draft quote with every price boxed to check, and Edit and Approve buttons](/v4/visuals/posts/first-jobs-quote-draft.png)
+
 - **ServiceM8** has [Auto-Quote and Auto-Invoice](https://support.servicem8.com/help-center/servicem8-add-ons/faq/how-to-use-auto-quote-and-auto-invoice), which uses AI to read the job card (notes, checklists, transcribed video voiceovers) and what you charged on similar jobs, then drafts the work description and the materials and labour for you to review.
 - **Xero** users can use [JAX, Xero's AI assistant, to create a draft quote](https://central.xero.com/s/article/Use-Just-Ask-Xero-JAX) from a message in Xero, by SMS or WhatsApp, or by forwarding an email thread. Xero still labels JAX a beta, and it [can't read email attachments yet](https://central.xero.com/s/article/Use-Just-Ask-Xero-JAX), so photos need describing in words.
 - **Tradify**'s [SmartWrite](https://www.tradifyhq.com/features/quoting-software) can generate a customer-ready description from your line items and tidy spelling and tone.
@@ -66,6 +68,8 @@ These are editorial picks, not survey results. They match what NZ businesses tha
 
 **A sensible setup.** Two layers, and neither involves a robot pretending to be you.
 
+![Two cards: first, an automatic holding text sent straight away saying you'll call back after 3pm; second, your proper reply drafted and waiting for you to edit or approve](/v4/visuals/posts/first-jobs-two-layers.png)
+
 1. **An honest holding reply, straight away.** Tradify's enquiry form can [send an automatic reply you write yourself](https://help.tradifyhq.com/hc/en-us/articles/24661624926745-Personalise-your-Enquiries-Form-on-Tradify) to every web enquiry. For calls, several SMS and business-phone services sold in NZ offer a missed-call text-back: a short text such as "Sorry I missed you, I'm on a job. I'll call you back after 3pm, or reply with what you need." Check whether your phone provider or job software has one before buying another tool.
 2. **Your proper reply, drafted for you.** When you sit down, the first draft is already waiting. In Google Workspace, Gemini's [Help me write in Gmail is included in Business Starter, Standard and Plus](https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions), and Google says it can now [match the tone and style of your previous emails](https://workspaceupdates.googleblog.com/2026/05/improvements-to-help-me-write-in-gmail.html). In Microsoft 365, Copilot Chat in Outlook [can draft emails without an add-on licence](https://support.microsoft.com/en-us/microsoft-365-copilot/how-copilot-chat-works-in-microsoft-365-apps), with deeper features needing a paid Copilot licence.
 
@@ -78,6 +82,8 @@ These are editorial picks, not survey results. They match what NZ businesses tha
 **What the job looks like.** A quote you spent an evening on goes quiet and nobody chases it. An invoice slips past its due date and chasing it feels awkward. This isn't just a feeling: Xero's transaction data shows NZ small businesses [waited an average of 25.4 days to be paid in the September 2026 quarter, with payments 5.2 days late on average](https://www.xero.com/nz/resources/small-business-insights/latest-new-zealand/), up 0.9 days on the previous quarter.
 
 **A sensible setup.** This is mostly not AI at all. It's built into tools you may already pay for, and AI only helps you write the messages once.
+
+![Timeline of a quote follow-up: the quote is sent, a polite reminder goes after 7 days and another after 14 days, and the reminders stop when the quote is accepted](/v4/visuals/posts/first-jobs-follow-ups.png)
 
 - **Invoices in Xero:** [automatic invoice reminders](https://central.xero.com/s/article/Set-up-invoice-reminders), up to five, before or after the due date, with templates you can edit.
 - **Invoices in MYOB Business:** [smart invoice reminders](https://www.myob.com/nz/support/myob-business/sales/online-invoicing/send-smart-invoice-reminders) on a schedule you choose, with a Friendly, Neutral, Firm or Urgent tone for each.
@@ -99,6 +105,8 @@ These are editorial picks, not survey results. They match what NZ businesses tha
 - the facts it must never guess: service area, licences, warranty terms
 
 Most business AI tools have a place to keep this so you don't paste it in every time. For example, [Claude](https://support.claude.com/en/articles/9517075-what-are-projects) and [ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) both have projects, where you can keep files and standing instructions together. Gmail's Help me write now draws on your own sent emails, as noted above.
+
+![Past quotes and emails, a price list, notes on how you talk and facts not to guess, all going into one project folder, which produces a draft that sounds like you](/v4/visuals/posts/first-jobs-your-voice.png)
 
 **What a person still checks.** Anything factual about your business, and anything the AI "added". The government survey found [businesses consistently reported that AI outputs require validation and review](https://www.mbie.govt.nz/dmsdocument/32796-survey-of-business-operations-2026-summary-report-artificial-intelligence-pdf), and the Privacy Commissioner [expects a person to review AI output before you act on it](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/generative-artificial-intelligence/).
 

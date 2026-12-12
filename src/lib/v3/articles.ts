@@ -137,6 +137,30 @@ function isExternal(href: string): boolean {
   return /^https?:\/\//i.test(href)
 }
 
+/** Pixel size of a PNG under /public (from its IHDR header), so in-article images reserve space. */
+function publicImageSize(src: string): { width: number; height: number } | undefined {
+  if (!src.startsWith("/") || !src.toLowerCase().endsWith(".png")) return undefined
+  try {
+    const fd = fs.openSync(path.join(process.cwd(), "public", src), "r")
+    const buf = Buffer.alloc(24)
+    fs.readSync(fd, buf, 0, 24, 0)
+    fs.closeSync(fd)
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) }
+  } catch {
+    return undefined
+  }
+}
+
+const escapeAttr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
+
+/** A markdown image on its own line becomes a figure; the title (if any) is its caption. */
+function figure(token: Tokens.Image): string {
+  const size = publicImageSize(token.href)
+  const dims = size ? ` width="${size.width}" height="${size.height}"` : ""
+  const caption = token.title ? `<figcaption>${escapeAttr(token.title)}</figcaption>` : ""
+  return `<figure class="lx-prose__figure"><img src="${escapeAttr(token.href)}" alt="${escapeAttr(token.text)}"${dims} loading="lazy" decoding="async" />${caption}</figure>\n`
+}
+
 function renderMarkdown(source: string): { html: string; headings: ArticleHeading[] } {
   const headings: ArticleHeading[] = []
   const used = new Map<string, number>()
@@ -161,6 +185,11 @@ function renderMarkdown(source: string): { html: string; headings: ArticleHeadin
         }
         return `<a href="${href}"${titleAttr}>${inner}</a>`
       },
+      paragraph({ tokens }: Tokens.Paragraph) {
+        const only = tokens.filter((t) => !(t.type === "text" && !t.raw.trim()))
+        if (only.length === 1 && only[0].type === "image") return figure(only[0] as Tokens.Image)
+        return `<p>${this.parser.parseInline(tokens)}</p>\n`
+      },
       table(token: Tokens.Table) {
         // Wide tables scroll inside their own box instead of the page.
         const head = token.header.map((cell) => this.tablecell(cell)).join("")
@@ -177,6 +206,7 @@ function renderMarkdown(source: string): { html: string; headings: ArticleHeadin
 function countWords(markdown: string): number {
   const text = markdown
     .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[#>*_`|-]/g, " ")
   return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length

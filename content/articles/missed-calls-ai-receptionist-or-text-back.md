@@ -37,6 +37,8 @@ Probably, but the evidence is thinner than the sales pages suggest.
 
 The study almost everyone quotes is a short 2011 Harvard Business Review article. The authors sent test enquiries to 2,241 US companies and found [only 37% replied within an hour, and 23% never replied at all](https://hbr.org/2011/03/the-short-life-of-online-sales-leads). In a separate look at 1.25 million web leads at 42 US companies, firms that tried to make contact within an hour were "nearly seven times as likely" to have a meaningful conversation with the decision maker as firms that tried an hour later.
 
+![Bar chart of test enquiries to 2,241 US companies: 37% replied within an hour, 40% replied later and 23% never replied](/v4/visuals/posts/missed-calls-reply-speed.png)
+
 That's useful, but be careful with it. It's 15 years old, American, about web forms rather than phone calls, it measured conversations rather than jobs won, and one of the authors ran a company selling lead-response software. It supports the direction (sooner is better), not a number you can plug into your business. We searched the peer-reviewed research for studies on reply speed and job wins in trades or home services and didn't find any, in New Zealand or elsewhere.
 
 One finding that is more practical: a 2023 study in the *Journal of Retailing* found [waiting less than people expected lifted satisfaction a lot, while waiting a bit longer than expected only dented it slightly](https://consensus.app/papers/details/w:f9cdc3a2-5032-4bce-a500-cd1f729dd2a2/). That cushion didn't hold when the expected time came from the business itself, or when the wait ran much longer than expected. It was about retail waits, not call-backs, but the lesson carries: if you tell people when you'll ring back, keep to it, and beat it if you can.
@@ -71,9 +73,13 @@ You can't solve this by hiding the bot, either. The Commerce Commission recommen
 
 A text-back sidesteps most of this. Nobody is pretending to be anyone: it's a message from your business, and the conversation that matters still happens with you.
 
+![Phone showing a missed call at 2:14pm, an automatic text from Sam's Plumbing promising a call back by 4pm, and the caller's reply describing the job. Beside it, what the caller gets: a text within seconds, a real number to reply to and a call-back time you keep](/v4/visuals/posts/missed-calls-text-back.png)
+
 **From my own work:** For most small Kiwi trades businesses, I wouldn't start with an AI voice agent. A text-back that says you'll ring back, followed by you actually ringing back, keeps the conversation with a person and can't promise something you can't deliver.
 
 ## The risks to check before you switch anything on
+
+![Three cards: wrong answers, because what an AI tells a caller counts as coming from you; privacy, because callers should know what's recorded and why; and spam law, keep the text about their enquiry rather than a promotion](/v4/visuals/posts/missed-calls-risks.png)
 
 **Wrong answers.** The Commerce Commission's AI guidance is blunt: [the Fair Trading Act applies whether information comes "from a person, an algorithm, an AI tool or an AI agent"](https://www.comcom.govt.nz/business/your-obligations-as-a-business/ai-guidance-for-businesses/ai-and-the-fair-trading-act), and businesses may be responsible if chatbot responses mislead consumers. Maximum penalties are up to $600,000 for a business. If an AI tells a caller "call-outs are free" or "we can be there today" and that isn't true, it's your representation. In Canada, Air Canada argued it couldn't be held liable for what its website chatbot told a customer, in effect treating the chatbot as responsible for its own actions; [the tribunal called that "a remarkable submission"](https://canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html). The lower-risk options (a text-back, a form reply) make no promises beyond "we'll call you".
 
@@ -82,6 +88,8 @@ A text-back sidesteps most of this. Nobody is pretending to be anyone: it's a me
 **Spam law.** The Unsolicited Electronic Messages Act covers texts that [market or promote goods or services, or link to something that does](https://www.legislation.govt.nz/act/public/2007/0007/latest/DLM405198.html). A plain "sorry I missed you, what do you need?" doesn't promote anything, so in our reading it's unlikely to count. But the Department of Internal Affairs notes that [a single message can be spam, and even a link to your website can make a message commercial](https://www.dia.govt.nz/Spam-NZ-Spam-Law-for-Businesses). So keep the text about their enquiry, say who you are, stop straight away if someone asks you to, and don't add callers to a marketing list unless [they agree to receive your messages](https://www.dia.govt.nz/Spam---Commercial-electronic-messaging-in-New-Zealand). This is general information, not legal advice.
 
 ## A simple setup that suits most small trades businesses
+
+![Four steps in a row: a missed call, a text in seconds that the caller replies to, the number, job and time landing on your phone, and you ringing back when you said you would](/v4/visuals/posts/missed-calls-setup.png)
 
 1. **Missed-call text-back on your main number.** When a call rings out, the caller gets a text within seconds. For example (adjust to how you talk):
 
