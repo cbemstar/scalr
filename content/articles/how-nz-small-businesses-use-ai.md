@@ -102,6 +102,8 @@ Most business AI tools have a place to keep this so you don't paste it in every 
 
 **What a person still checks.** Anything factual about your business, and anything the AI "added". The government survey found [businesses consistently reported that AI outputs require validation and review](https://www.mbie.govt.nz/dmsdocument/32796-survey-of-business-operations-2026-summary-report-artificial-intelligence-pdf), and the Privacy Commissioner [expects a person to review AI output before you act on it](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/generative-artificial-intelligence/).
 
+**From my own work:** At the property agency where I work in-house, AI drafts the scripts for our Instagram Reels on new listings. To make them sound like us, I give it the listing details, our brand voice notes and a few of our past Reels as examples.
+
 ## Why some AI attempts don't stick
 
 When an AI setup gets dropped, these are the first things to check:
@@ -111,6 +113,8 @@ When an AI setup gets dropped, these are the first things to check:
 - **It had nothing to work from.** Generic output is what you get from generic input. See section 4.
 - **It was pointed at customers too early.** One awkward bot reply can cost more goodwill than the time it saved.
 - **Nobody owned it.** In Xero's 2026 research, [79% of SMEs using AI were learning by self-guided experimentation](https://www.xero.com/nz/media-releases/techweek-nz-barriers-preventing-kiwi-sme-ai-adoption). That's fine for trying things, but a setup that matters needs one person who knows how it works and checks it's still running.
+
+**From my own work:** For one Christchurch exterior cleaning client, we moved Google Ads to automated bidding that chases conversions while the account had fewer than 20 form leads a month. Within two days the cost per click more than doubled and clicks fell by more than half, so we switched it back. Automation needs enough history to learn from, and a small business often doesn't have it yet.
 
 ## What the evidence says, and doesn't
 
@@ -130,6 +134,8 @@ Here's the honest picture, with how much weight each source can carry.
 - Across the whole US workforce, workers report time savings [equal to about 1.6% of all work hours](https://www.stlouisfed.org/on-the-economy/2025/nov/state-generative-ai-adoption-2025), and a Danish study of workers in AI-exposed jobs, linking AI use to official records, found [no measurable effect yet on earnings or recorded hours](https://www.nber.org/papers/w33777). *Promising, and a useful reality check:* both are large, but the US figure is self-reported and the Danish study is a working paper.
 
 Put together, the evidence fits the approach in this guide. AI helps most with narrow drafting and reply jobs, with a person checking, and the average gain across a whole job is much smaller than the headline numbers. We couldn't find a reliable NZ figure for how many hours a week small-business owners spend on admin. The closest official number covers tax alone: Inland Revenue found small businesses spent a [median of 32 hours a year in-house on tax compliance in 2024, about a third of it recording information](https://www.ird.govt.nz/-/media/project/ir/home/documents/about-us/publications/research-and-evaluation-reports/small-and-medium-enterprises-compliance-costs/2024.pdf).
+
+**From my own work:** When AI reviewed 30 days of one client's Google Ads search terms, it found about $175 spent on how-to searches like "how do you get oil off a driveway" that never brought a lead. We blocked them the same day.
 
 ## Where to start this week
 

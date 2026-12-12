@@ -3,7 +3,7 @@ title: "Missed calls: AI receptionist or missed-call text-back?"
 slug: missed-calls-ai-receptionist-or-text-back
 description: "Losing jobs to missed calls? An honest NZ comparison of voicemail, answering services, text-back and AI receptionists: costs, risks and a simple setup."
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 author: "Karan — Scalr"
 category: "AI for business"
 targetKeyword: "ai receptionist nz"
@@ -71,6 +71,8 @@ You can't solve this by hiding the bot, either. The Commerce Commission recommen
 
 A text-back sidesteps most of this. Nobody is pretending to be anyone: it's a message from your business, and the conversation that matters still happens with you.
 
+**From my own work:** For most small Kiwi trades businesses, I wouldn't start with an AI voice agent. A text-back that says you'll ring back, followed by you actually ringing back, keeps the conversation with a person and can't promise something you can't deliver.
+
 ## The risks to check before you switch anything on
 
 **Wrong answers.** The Commerce Commission's AI guidance is blunt: [the Fair Trading Act applies whether information comes "from a person, an algorithm, an AI tool or an AI agent"](https://www.comcom.govt.nz/business/your-obligations-as-a-business/ai-guidance-for-businesses/ai-and-the-fair-trading-act), and businesses may be responsible if chatbot responses mislead consumers. Maximum penalties are up to $600,000 for a business. If an AI tells a caller "call-outs are free" or "we can be there today" and that isn't true, it's your representation. In Canada, Air Canada argued it couldn't be held liable for what its website chatbot told a customer, in effect treating the chatbot as responsible for its own actions; [the tribunal called that "a remarkable submission"](https://canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html). The lower-risk options (a text-back, a form reply) make no promises beyond "we'll call you".
@@ -91,6 +93,8 @@ A text-back sidesteps most of this. Nobody is pretending to be anyone: it's a me
 3. **Everything lands in one place you already check**, usually a text or notification to your phone with the caller's number, what they said and when they called, ideally in your job app as well.
 4. **You (or someone on your team) ring back.** The automation buys time. The person wins the job.
 5. **Check it after a month.** How many missed calls got a text, how many replied, how many became quotes. If nobody replies, the wording is probably the problem.
+
+**From my own work:** On my own site, an AI assistant answers visitors straight away, says plainly that it's AI, and emails me their details so I can follow up myself. It went live in December 2026, so I don't have a month of results yet.
 
 ## When an AI voice agent might make sense
 
