@@ -10,6 +10,7 @@ import { useId, useRef, useState } from "react"
 
 import { startPage as P, startQuestions as Q, wins, type Option } from "@/content/v4/start"
 import { v4Contact } from "@/content/v4/site"
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
@@ -189,6 +190,7 @@ export function StartForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...v, company: honeypot }),
       })
+      if (res.ok) track("generate_lead", { form: "start", budget: v.budget || undefined })
       setDone(res.ok ? "sent" : "fallback")
     } catch {
       setDone("fallback")

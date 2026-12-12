@@ -12,6 +12,7 @@
 import { useId, useRef, useState } from "react"
 
 import { contactBlock, v4Contact } from "@/content/v4/site"
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Button } from "./button"
@@ -87,7 +88,10 @@ export function ContactForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, website: honeypot }),
       })
-      if (res.ok) result = "sent"
+      if (res.ok) {
+        result = "sent"
+        track("generate_lead", { form: "contact", topic: values.topic || undefined })
+      }
     } catch {
       // network error → email fallback
     }

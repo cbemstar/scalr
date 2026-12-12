@@ -1,0 +1,29 @@
+/**
+ * Sends a lead-funnel event to Google Analytics (GA4, loaded in app/layout.tsx with gtag) and
+ * pushes the same event to the dataLayer so Google Tag Manager can use it as a trigger
+ * (for example a Google Ads or Meta conversion tag). Safe to call anywhere on the client:
+ * if a blocker stops either script, the call does nothing.
+ *
+ * Events in use:
+ * - generate_lead  { form: "contact" | "start" }  a form was sent successfully
+ * - chat_started   { page }                       first message in a chat this visit
+ */
+type Params = Record<string, string | number | boolean | undefined>
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[]
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
+export function track(event: string, params: Params = {}): void {
+  if (typeof window === "undefined") return
+  try {
+    window.gtag?.("event", event, params)
+    // Prefixed name so a GTM trigger on it never sends a second copy to GA4.
+    window.dataLayer?.push({ event: `scalr_${event}`, ...params })
+  } catch {
+    // never let analytics break the page
+  }
+}
