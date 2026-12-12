@@ -37,6 +37,8 @@ This guide shows which ChatGPT, Claude, Microsoft Copilot and Gemini plans train
 
 The question that matters isn't "ChatGPT or Claude?". It's **which plan, and which terms**. Every major provider has a personal tier, where your chats can be used to improve its models, and a business tier, where they aren't by default.
 
+![Two cards side by side: a personal plan, where your chats can be used to train models and which isn't for client files, and a business plan, where chats aren't used for training by default and which is safer for client work](/v4/visuals/posts/client-info-plans.png)
+
 | Tool | Personal plans | Business plans and work accounts |
 |---|---|---|
 | **ChatGPT** | Free, Plus and Pro: [data sharing is on by default](https://help.openai.com/en/articles/7730893-data-controls-faq). You can turn it off. | Business, Enterprise and the API: [not used to train OpenAI's models by default](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-impro). A [data processing addendum](https://openai.com/enterprise-privacy/) is available. |
@@ -53,6 +55,8 @@ Once text is used to train a model, it's hard to take back. Anthropic, for examp
 ## The settings to change today
 
 If anyone in your business uses a personal account for work, these are the switches to check. They take a couple of minutes each.
+
+![A data controls settings screen with the option to use chats to train models switched off, chat history left on, and a temporary chat option for one-off sensitive tasks](/v4/visuals/posts/client-info-settings.png)
 
 **ChatGPT (personal account).** Go to Settings, Data controls and turn off **Improve the model for everyone**. Your chat history stays. For a one-off sensitive task, use a [Temporary chat](https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt): it isn't used for training, but OpenAI may still keep a copy for up to 30 days for safety reasons.
 
@@ -102,6 +106,8 @@ Most problems won't come from the tool. They'll come from someone in a hurry pas
 5. **AI drafts, a person approves.** Nothing goes to a client, and no decision about a person is made, until someone has checked it.
 6. **If you slip up, say so straight away.** Tell the owner the same day so it can be dealt with. Nobody gets in trouble for reporting it.
 
+![A one-page AI rule for staff: never paste bank or card details, IRD numbers, passwords, health information, anything about children or client confidences; use the business account only, take names out, and have a person approve before anything goes](/v4/visuals/posts/client-info-staff-rule.png)
+
 ## AI drafts, a person approves (and make the check real)
 
 "A human reviews it" is the OPC's expectation and the core of how Scalr sets things up. But a quick glance isn't a review. People tend to go along with what a machine suggests, an effect called **automation bias**. In one [peer-reviewed experiment](https://pubs.rsna.org/doi/10.1148/radiol.222176), radiologists rated mammograms with help from what they were told was an AI system. The least experienced readers got about 80% right when the suggestion was correct, but under 20% when it was wrong. For the most experienced, it was 82% against 45.5%. That was 27 specialists on a very different task, so read it as a warning rather than a measure of what happens in your office. A [systematic review of 35 studies](https://doi.org/10.1007/s00146-025-02422-7) found the same tendency across fields, and concluded that getting reviewers actively engaged in checking is the most practical fix.
@@ -112,6 +118,8 @@ In practice, give the person approving a short checklist for each kind of draft:
 - Does it promise anything we haven't agreed to?
 - Is there any client information that shouldn't be there?
 - Does it sound like us?
+
+![An AI-drafted reply marked not sent yet, next to a checklist to tick before approving: names, numbers, dates and prices are right, it promises nothing you haven't agreed, no client info that shouldn't be there, and it sounds like you](/v4/visuals/posts/client-info-review-checklist.png)
 
 ## How common is this worry?
 
