@@ -9,6 +9,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import { MessageCircle, Send, X } from "lucide-react"
 
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 type Msg = { role: "user" | "assistant"; content: string }
@@ -131,6 +132,7 @@ export function ChatWidget() {
           setMessages([...history, { role: "assistant", content: reply }])
         }
         if (!reply.trim()) throw new Error("Empty reply")
+        if (!messages.some((m) => m.role === "user")) track("chat_started", { page: window.location.pathname })
       } catch {
         setMessages(history.slice(0, -1))
         setInput(content)
