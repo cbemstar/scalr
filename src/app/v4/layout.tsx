@@ -34,9 +34,9 @@ const coveredBy = Covered_By_Your_Grace({
 })
 
 export const metadata: Metadata = {
-  title: "Practical AI, Webflow & Google Ads for NZ small businesses",
+  title: "Websites, Google Ads & local SEO in Christchurch",
   description:
-    "Scalr is a small, founder-led studio based in Christchurch, working remotely. I put AI to work in the tools you already use, then look after the websites, ads and email that bring in work.",
+    "Scalr is a founder-led studio in Christchurch building websites, Google Ads and local SEO that bring in enquiries for NZ small businesses, with AI to handle the follow-up.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
 }

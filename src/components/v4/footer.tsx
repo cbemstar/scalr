@@ -67,6 +67,14 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <h2 className="sk-body mt-8 text-sk-muted">{footer.servicesTitle}</h2>
+          <ul className="mt-3 flex flex-col">
+            {footer.services.map((l) => (
+              <li key={l.href}>
+                <DotLink href={l.href} label={l.label} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

@@ -12,6 +12,10 @@ const V4_PAGES = [
   "/monthly-support",
   "/work",
   "/work/:slug",
+  "/web-design-christchurch",
+  "/seo-christchurch",
+  "/google-ads-christchurch",
+  "/websites-for-tradies",
 ];
 
 const nextConfig: NextConfig = {
@@ -50,7 +54,7 @@ const nextConfig: NextConfig = {
         ["/v3/about", "/about"],
         ["/v3/contact", "/contact"],
         ["/v3/ai-consulting", "/#services"],
-        ["/v3/web-design-christchurch", "/#services"],
+        ["/v3/web-design-christchurch", "/web-design-christchurch"],
         ["/v3/article", "/blog"],
         ["/v3/article/:slug", "/blog/:slug"],
         ["/v3/projects", "/work"],
