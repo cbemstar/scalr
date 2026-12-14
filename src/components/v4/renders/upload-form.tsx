@@ -11,6 +11,7 @@ import { upload } from "@vercel/blob/client"
 import { UploadIcon } from "lucide-react"
 
 import { rendersPacks, rendersUpload as u } from "@/content/v4/renders"
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
@@ -30,6 +31,29 @@ const packOptions: { id: Pack; label: string }[] = [
   { id: "unsure", label: "Not sure yet" },
 ]
 
+const SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"] as const
+
+/**
+ * Landing page and ad tags for this visit. The first tagged landing in the tab is kept in
+ * sessionStorage, so a visitor who clicks an ad and then browses still counts for that ad.
+ */
+function readSource(): Record<string, string> {
+  const q = new URLSearchParams(window.location.search)
+  const now: Record<string, string> = { page: window.location.pathname, referrer: document.referrer.slice(0, 300) }
+  for (const k of SOURCE_KEYS) {
+    const v = q.get(k)
+    if (v) now[k] = v.slice(0, 160)
+  }
+  try {
+    const saved = sessionStorage.getItem("scalr_render_source")
+    if (saved) return { ...JSON.parse(saved), page: now.page }
+    if (SOURCE_KEYS.some((k) => now[k])) sessionStorage.setItem("scalr_render_source", JSON.stringify(now))
+  } catch {
+    // Storage blocked: use this page's tags only.
+  }
+  return now
+}
+
 const safeName = (name: string) => name.replace(/[^\w.\-]+/g, "-").slice(-120) || "file"
 
 export function RendersUploadForm() {
@@ -43,8 +67,10 @@ export function RendersUploadForm() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
   const [formError, setFormError] = useState("")
   const successRef = useRef<HTMLHeadingElement>(null)
+  const trackedFiles = useRef(false)
 
   useEffect(() => {
+    readSource() // keeps the ad tags of the landing page for the rest of the visit
     const q = new URLSearchParams(window.location.search).get("pack")
     if (q && packOptions.some((p) => p.id === q)) setPack(q as Pack)
   }, [])
@@ -54,6 +80,10 @@ export function RendersUploadForm() {
   }, [state])
 
   async function onUpload(accepted: File[], { onProgress, onSuccess, onError }: FileUploadUploadOptions) {
+    if (!trackedFiles.current) {
+      trackedFiles.current = true
+      track("render_files_added", { count: accepted.length })
+    }
     setPending((n) => n + accepted.length)
     await Promise.all(
       accepted.map(async (file) => {
@@ -104,9 +134,10 @@ export function RendersUploadForm() {
       const res = await fetch("/api/renders/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, pack, files: ready }),
+        body: JSON.stringify({ ...values, pack, files: ready, source: readSource() }),
       })
       if (!res.ok) throw new Error(String(res.status))
+      track("generate_lead", { form: "renders", pack, files: ready.length, page: window.location.pathname })
       setState("done")
     } catch {
       setState("error")

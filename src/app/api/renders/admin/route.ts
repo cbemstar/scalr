@@ -21,6 +21,7 @@ import {
   geminiConfigured,
   loadJob,
   packLabel,
+  sourceLine,
   safeEqual,
   saveJob,
   sendEmail,
@@ -46,7 +47,7 @@ button{background:#111212;color:#fff;border:0;border-radius:12px;padding:12px 18
 <h1>${esc(job.client.business || job.client.name)}</h1>
 <p class="muted">${esc(job.id)} · ${esc(job.status)} · ${esc(packLabel[job.pack])} · ${esc(job.client.email)}</p>
 ${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
-<section><strong>Client notes</strong><p>${esc(job.notes || "(none)")}</p><strong>Files</strong><ul>${job.files.map((f) => `<li>${esc(f.name)}</li>`).join("")}</ul></section>
+<section><strong>Client notes</strong><p>${esc(job.notes || "(none)")}</p><strong>Came from</strong><p>${esc(sourceLine(job.source))}</p><strong>Files</strong><ul>${job.files.map((f) => `<li>${esc(f.name)}</li>`).join("")}</ul></section>
 <section><strong>Make AI drafts</strong>${geminiConfigured() ? "" : `<p class="flash">GEMINI_API_KEY isn't set yet, so drafting is off.</p>`}
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="draft">
 <label>Views, one per line</label><textarea name="views" rows="3">${esc(DEFAULT_VIEWS.join("\n"))}</textarea>

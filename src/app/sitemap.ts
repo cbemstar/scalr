@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 import { siteConfig } from "@/config/site"
 import { getV4ArticleSlugs } from "@/content/v4/articles"
 import { projects } from "@/content/v4/projects"
+import { renderLandingHref, renderLandings } from "@/content/v4/render-landings"
 import { blogHref, v4Routes } from "@/content/v4/site"
 
 // Re-checked hourly so articles that go live on their date are listed.
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: v4Routes.home, changeFrequency: "weekly", priority: 1 },
     { path: v4Routes.monthlySupport, changeFrequency: "monthly", priority: 0.9 },
     { path: v4Routes.aiRenders, changeFrequency: "monthly", priority: 0.9 },
+    ...renderLandings.map((l) => ({ path: renderLandingHref(l.slug), changeFrequency: "monthly" as const, priority: 0.8 })),
     { path: v4Routes.work, changeFrequency: "monthly", priority: 0.8 },
     { path: v4Routes.about, changeFrequency: "monthly", priority: 0.7 },
     // The blog index is listed only once at least one article is published.

@@ -9,7 +9,7 @@ import Image from "next/image"
 import { useState } from "react"
 import { motion } from "motion/react"
 
-import { readyExamples, rendersHero as h } from "@/content/v4/renders"
+import { readyExamples, rendersHero } from "@/content/v4/renders"
 
 import { Button } from "../button"
 import { FitText } from "../fit-text"
@@ -19,10 +19,16 @@ import { heroDelays, skEase, skSpring } from "../motion"
 import { isPreloading } from "../preloader"
 import { BracketLabel } from "../section-intro"
 
-/** The first example that has a render; photoreal pairs are listed first in the content. */
-const pair = readyExamples()[0]
+export type RendersHeroCopy = Omit<typeof rendersHero, "title"> & { title: string }
 
-export function RendersHero() {
+/**
+ * `copy` swaps the text for the focused landing pages. The visual is the example `pairId` when it
+ * has a render, else the first example with one (photoreal pairs are listed first).
+ */
+export function RendersHero({ copy = rendersHero, pairId }: { copy?: RendersHeroCopy; pairId?: string }) {
+  const h = copy
+  const ready = readyExamples()
+  const pair = ready.find((e) => e.id === pairId) ?? ready[0]
   const [d] = useState(() => (isPreloading() ? heroDelays.withPreloader : heroDelays.direct))
 
   return (

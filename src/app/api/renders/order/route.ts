@@ -17,6 +17,7 @@ import {
   saveJob,
   sendEmail,
   siteOrigin,
+  sourceLine,
   type RenderJob,
 } from "@/lib/v4/renders"
 
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
     pack: o.pack,
     notes: o.notes,
     files: o.files,
+    source: o.source,
     drafts: [],
     previews: [],
   }
@@ -65,6 +67,7 @@ export async function POST(request: Request) {
     `From: ${o.name}${o.business ? `, ${o.business}` : ""} <${o.email}>`,
     `Pack: ${packLabel[o.pack]}`,
     `Notes: ${o.notes || "(none)"}`,
+    `Came from: ${sourceLine(o.source)}`,
     `Files (${o.files.length}):`,
     ...o.files.map((f) => `- ${f.name} (${mb(f.size)})`),
     autoDraft ? "AI drafts are being made now; you'll get another email when they're ready." : "AI drafts: run them from the review page.",

@@ -7,9 +7,9 @@ import { Accordion } from "../accordion"
 import { Reveal } from "../reveal"
 import { BracketLabel } from "../section-intro"
 
-const items = rendersFaq.items.map((item, i) => ({ id: `renders-q${i + 1}`, question: item.q, answer: item.a }))
-
-export function RendersFaq() {
+/** `extra` questions (from a landing page) are shown before the general ones. */
+export function RendersFaq({ extra = [] }: { extra?: { q: string; a: string }[] } = {}) {
+  const items = [...extra, ...rendersFaq.items].map((item, i) => ({ id: `renders-q${i + 1}`, question: item.q, answer: item.a }))
   return (
     <section aria-labelledby="renders-faq-title" className="sk-container sk-section">
       <div className="grid gap-10 min-[1200px]:grid-cols-[minmax(0,560fr)_minmax(0,817fr)] min-[1200px]:gap-8">

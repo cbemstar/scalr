@@ -12,13 +12,14 @@ import { CheckCircle, Flag, Star } from "../icons"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
 
-export function RendersPacks() {
+/** `basePath` keeps the pack buttons on the page they're on; `featured` picks the highlighted pack. */
+export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?: string; featured?: string } = {}) {
   return (
     <section id="packs" aria-labelledby="packs-title" className="sk-container sk-section scroll-mt-24">
       <SectionIntro label={p.label} title={p.title} lead={p.lead} titleId="packs-title" />
       <ul className="mt-12 grid gap-4 min-[1200px]:mt-16 min-[1200px]:grid-cols-3 min-[1200px]:gap-6">
         {p.packs.map((pack, i) => {
-          const dark = pack.featured
+          const dark = featured ? pack.id === featured : pack.featured
           const Icon = dark ? Star : Flag
           return (
             <Reveal as="li" key={pack.id} delay={0.1 + i * 0.12}>
@@ -43,7 +44,7 @@ export function RendersPacks() {
                     <span className={cn("sk-body-l", dark ? "text-sk-muted-dark" : "text-sk-muted")}>{pack.priceNote}</span>
                   </p>
                   <Button
-                    href={`${rendersRoute}?pack=${pack.id}#upload`}
+                    href={`${basePath}?pack=${pack.id}#upload`}
                     label="Start with this pack"
                     variant={dark ? "light" : "dark"}
                     block

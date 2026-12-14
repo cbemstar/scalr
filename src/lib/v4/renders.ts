@@ -41,6 +41,20 @@ export const renderOrderSchema = z.object({
     )
     .min(1)
     .max(12),
+  /** Where the visitor came from: landing page and ad tags, so Karan can see which ads bring jobs. */
+  source: z
+    .object({
+      page: z.string().max(200),
+      referrer: z.string().max(300),
+      utm_source: z.string().max(120),
+      utm_medium: z.string().max(120),
+      utm_campaign: z.string().max(160),
+      utm_term: z.string().max(160),
+      utm_content: z.string().max(160),
+      gclid: z.string().max(200),
+    })
+    .partial()
+    .optional(),
   /** Honeypot: real people leave it empty. */
   company: z.string().optional().default(""),
 })
@@ -65,6 +79,8 @@ export type RenderJob = {
   pack: RenderOrder["pack"]
   notes: string
   files: RenderOrder["files"]
+  /** Landing page and ad tags the client arrived with. */
+  source?: RenderOrder["source"]
   /** AI drafts, private to Karan. */
   drafts: RenderImage[]
   /** Images Karan approved for the client's watermarked preview. */
@@ -75,6 +91,20 @@ export type RenderJob = {
   paymentUrl?: string
   /** Karan's message on the preview page. */
   message?: string
+}
+
+/** One line for emails, e.g. "/ai-renders/house-renders · google / cpc · nz-house-renders". */
+export const sourceLine = (src: RenderOrder["source"]) => {
+  if (!src) return "(unknown)"
+  const parts = [
+    src.page,
+    src.utm_source || src.utm_medium ? `${src.utm_source || "?"} / ${src.utm_medium || "?"}` : "",
+    src.utm_campaign,
+    src.utm_term ? `term: ${src.utm_term}` : "",
+    src.gclid ? "Google Ads click" : "",
+    !src.utm_source && src.referrer ? `from ${src.referrer}` : "",
+  ].filter(Boolean)
+  return parts.join(" · ") || "(direct)"
 }
 
 export const blobConfigured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN)

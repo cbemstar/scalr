@@ -8,6 +8,7 @@ import { RendersExamples } from "@/components/v4/renders/examples"
 import { RendersFaq } from "@/components/v4/renders/faq"
 import { RendersFinalCta } from "@/components/v4/renders/final-cta"
 import { RendersHero } from "@/components/v4/renders/hero"
+import { RendersLandingLinks } from "@/components/v4/renders/landing-links"
 import { RendersPacks } from "@/components/v4/renders/packs"
 import { RendersReview } from "@/components/v4/renders/review"
 import { RendersSteps } from "@/components/v4/renders/steps"
@@ -76,6 +77,7 @@ export default function V4RendersPage() {
       <RendersPacks />
       <RendersUploadForm />
       <RendersFaq />
+      <RendersLandingLinks />
       <RendersFinalCta />
     </>
   )
