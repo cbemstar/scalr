@@ -36,7 +36,16 @@ US$0.11 per 4K image. Use the paid tier: on the free tier Google may use uploads
 
 ## Examples
 
-`public/v4/renders/example-floor-plan.svg` and `example-3d-model.svg` are generated from the same
-room layout (a 14 × 10 m three-bedroom plan) so the before/after match. Add photoreal pairs to
-`rendersExamples.items` once real jobs (with the client's permission) or your own sample plans
-have been through the flow.
+The before/after pairs live in `src/content/v4/render-examples.json`, written the way off-plan
+marketing works: the drawings a builder already has (elevation, site plan, floor plan) next to
+the images buyers see. The drawings in `public/v4/renders/` are sample drawings, not client work.
+
+The photoreal "after" images are made with Gemini, then checked by eye:
+
+```bash
+GEMINI_API_KEY=... node scripts/render-examples.mjs
+```
+
+That fills in `after` for each pending pair and puts the photoreal pairs first (the hero uses the
+first one). Until then, pending pairs are hidden on the live site and shown as "pending" on preview
+deployments. Swap in real client work only with the client's permission.

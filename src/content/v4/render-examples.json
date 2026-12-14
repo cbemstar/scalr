@@ -1,0 +1,45 @@
+[
+  {
+    "id": "elevation-to-street",
+    "title": "Elevation to street view",
+    "caption": "A 1:100 elevation becomes the listing's hero image: street level, real materials, planting and light.",
+    "before": {
+      "src": "/v4/renders/example-elevation.svg",
+      "alt": "Architect's front elevation drawing of four two-storey gabled townhouses"
+    },
+    "beforeLabel": "Elevation",
+    "afterLabel": "Render",
+    "brief": "Photorealistic street-level marketing render of this terrace of four two-storey gabled townhouses, exactly as drawn: same gables, window positions, garage doors and front doors. Light grey brick ground floor, dark vertical shiplap cladding above, dark long-run roof, black aluminium joinery. New Zealand suburban street, young street trees, low planting, a parked car, a person walking, afternoon sun, blue sky. No text or labels.",
+    "output": "v4/renders/example-street-render.jpg",
+    "afterAlt": "Photoreal street-level render of the same four townhouses, finished and landscaped"
+  },
+  {
+    "id": "site-to-aerial",
+    "title": "Site plan to aerial view",
+    "caption": "A site plan becomes an aerial that shows the whole development, the driveway and the street in one image.",
+    "before": {
+      "src": "/v4/renders/example-site-plan.svg",
+      "alt": "Site plan of four townhouses on an 812 square metre section with a shared driveway"
+    },
+    "beforeLabel": "Site plan",
+    "afterLabel": "Aerial render",
+    "brief": "Photorealistic aerial drone-view marketing render of this development: four two-storey gabled townhouses in a row, a shared driveway in front and private landscaped courtyards behind, laid out exactly as in the site plan. Light grey brick and dark cladding, dark roofs. New Zealand suburban neighbourhood around it, street trees, late afternoon light. No text or labels.",
+    "output": "v4/renders/example-aerial-render.jpg",
+    "afterAlt": "Photoreal aerial render of the four-townhouse development with driveway and courtyards"
+  },
+  {
+    "id": "plan-to-3d",
+    "title": "Floor plan to 3D view",
+    "caption": "A 2D plan becomes a furnished 3D view built from the plan's own wall lengths, so buyers can read the layout at a glance.",
+    "before": {
+      "src": "/v4/renders/example-floor-plan.svg",
+      "alt": "2D floor plan of a three-bedroom single-level home, 14 by 10 metres"
+    },
+    "after": {
+      "src": "/v4/renders/example-3d-model.svg",
+      "alt": "3D cut-away model of the same three-bedroom home, furnished"
+    },
+    "beforeLabel": "Floor plan",
+    "afterLabel": "3D view"
+  }
+]

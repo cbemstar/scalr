@@ -1,55 +1,71 @@
 /**
- * /ai-renders — done-for-you AI architectural renders. All page copy lives here.
+ * /ai-renders — done-for-you off-plan renders. All page copy lives here.
  *
- * Positioning (research doc, Dec 2026): builders and developers upload plans and files, Google's
- * image models make the drafts, and Karan checks every image against the plans before the client
- * sees a watermarked preview. Clients pay online to unlock the full files.
+ * Positioning (research doc, Dec 2026, and Karan's steer): developers and builders sell homes
+ * before they're built, so listings lead with photoreal renders of the finished development.
+ * Clients send what exists today (elevations, plans, site plans, photos of the empty section);
+ * Google's image models make the drafts, and Karan checks every image against the drawings before
+ * the client sees a watermarked preview. Clients pay online to unlock the full files.
  */
+import renderExamplesData from "./render-examples.json"
 import { v4Contact } from "./site"
 
 export const rendersRoute = "/ai-renders"
 export const rendersPreviewHref = (id: string, key: string) => `${rendersRoute}/preview/${id}?k=${encodeURIComponent(key)}`
 
 export const rendersHero = {
-  eyebrow: "AI renders for builders & developers",
-  title: "Turn floor plans into renders buyers can picture themselves in",
-  lead: "Drop in your plans, sketches or CAD files. I turn them into photoreal renders, a 3D view and a walkthrough, and check every image against your plans before you see it.",
+  eyebrow: "Off-plan renders for builders & developers",
+  title: "Show buyers the finished development before it's built",
+  lead: "Send what you have today: elevations, floor plans, a site plan or a photo of the empty section. I turn it into photoreal renders, a walkthrough and a 3D view, and check every image against your drawings before you see it.",
   cta: { label: "Upload your plans", href: "#upload" },
-  secondary: { label: "See examples", href: "#examples" },
+  secondary: { label: "See before & after", href: "#examples" },
   reassurance: ["Checked by a person, not just AI", "Watermarked previews before you pay", "First still free for NZ builders"],
-  word: "Renders",
+  word: "Off-plan",
 }
 
-export const rendersExamples = {
-  label: "Before & after",
-  title: "From a flat plan to something people can feel",
-  lead: "Drag the handle to compare. Every job starts from what you already have: a plan, an elevation, a site photo or a model export.",
-  items: [
-    {
-      id: "plan-to-3d",
-      title: "Floor plan to 3D model",
-      caption: "A 2D plan becomes a furnished 3D view, built from the plan's own wall lengths.",
-      before: { src: "/v4/renders/example-floor-plan.svg", alt: "2D floor plan of a three-bedroom single-level home, 14 by 10 metres" },
-      after: { src: "/v4/renders/example-3d-model.svg", alt: "3D cut-away model of the same three-bedroom home, furnished, with deck and garden" },
-      beforeLabel: "Your plan",
-      afterLabel: "3D view",
-    },
-  ],
-  /** Shown until the first photoreal pair is added (see docs/renders/SETUP.md). */
-  note: "Photoreal exterior and interior examples are added here from real jobs, with the client's permission.",
+export type RenderExample = {
+  id: string
+  title: string
+  caption: string
+  /** What the client sends. */
+  before: { src: string; alt: string }
+  /** The render. Left out until a real render exists; the pair then isn't shown. */
+  after?: { src: string; alt: string }
+  beforeLabel: string
+  afterLabel: string
+  /** Gemini brief that scripts/render-examples.mjs uses to make the `after` image. */
+  brief?: string
+  /** File that script writes, under public/. */
+  output?: string
+  /** Alt text the script gives the render once it exists. */
+  afterAlt?: string
 }
+
+export const rendersExamples: { label: string; title: string; lead: string; items: RenderExample[]; note: string } = {
+  label: "Before & after",
+  title: "What you have now, and what buyers will see",
+  lead: "Off-plan homes sell on renders. Drag the handle to compare the drawings a builder already has with the images that go on the listing, the signboard and the brochure.",
+  items: renderExamplesData as RenderExample[],
+  note: "These examples use sample drawings. Client work is added here only with the client's permission.",
+}
+
+/** Examples with a render to compare. */
+export const readyExamples = () => rendersExamples.items.filter((e) => e.after)
+
+/** Examples still waiting for their render (scripts/render-examples.mjs makes them). */
+export const pendingExamples = () => rendersExamples.items.filter((e) => !e.after)
 
 export const rendersSteps = {
   label: "How it works",
   title: "Four steps, and you only do the first one",
   steps: [
     {
-      title: "Drop in your files",
-      body: "Floor plans, elevations, sketches, site photos, maps, PDF, DWG, IFC or SketchUp. Add a note about the look you want.",
+      title: "Send what you have",
+      body: "Elevations, floor plans, a site plan, a photo or drone shot of the section, your colour schedule. PDF, DWG, IFC or SketchUp all work.",
     },
     {
       title: "AI drafts, I check",
-      body: "Google's latest image model makes the drafts. I compare each one against your plans: windows, rooflines, room sizes.",
+      body: "Google's latest image model makes the drafts. I compare each one against your drawings: rooflines, windows, cladding and site layout.",
     },
     {
       title: "Preview online",
@@ -57,21 +73,21 @@ export const rendersSteps = {
     },
     {
       title: "Pay and download",
-      body: "Pay by secure card link and the full-resolution files unlock. Use them on listings, signage and socials.",
+      body: "Pay by secure card link and the full-resolution files unlock, ready for listings, signboards, brochures and ads.",
     },
   ],
 }
 
 export const rendersReview = {
   label: "A person in the loop",
-  title: "AI is fast. It also moves windows. That's why I check every image.",
-  body: "Most AI render tools hand you the raw output and leave the fixing to you. Here, nothing reaches you until I've held it against your plans. If something's off, I fix it or redo it, and you have one person to talk to the whole way through.",
+  title: "Buyers commit off the plan. The renders have to match it.",
+  body: "Most AI render tools hand you the raw output and leave the fixing to you, and AI likes to move windows and change rooflines. Here, nothing reaches you until I've held it against your drawings. If something's off, I fix it or redo it, and you have one person to talk to the whole way through.",
   points: [
-    "Checked against your plan's walls, openings and rooflines",
-    "Local look: NZ cladding, rooflines, light and landscaping",
+    "Checked against your elevations, plans and site layout",
+    "Your cladding, colours and joinery, taken from your schedule",
     "Your files stay private and are never used to train AI",
   ],
-  note: "I look at every render myself before it goes out. If it wouldn't sell the house, you won't see it.",
+  note: "I look at every render myself before it goes out. If it wouldn't help sell the home off the plan, you won't see it.",
 }
 
 export type RenderPack = {
@@ -87,23 +103,23 @@ export type RenderPack = {
 export const rendersPacks: { label: string; title: string; lead: string; packs: RenderPack[]; footnote: string } = {
   label: "Packs",
   title: "Priced per project, not per prompt",
-  lead: "Studio renders and walkthroughs often cost thousands. These packs cover what a typical project needs.",
+  lead: "A medium off-plan campaign usually needs 8–10 renders. Studios charge thousands for that; these packs cover it per project.",
   packs: [
     {
       id: "single",
       name: "Single home",
       price: "$690",
       priceNote: "+ GST",
-      for: "One-off builds and renovations",
-      includes: ["4 stills, exterior and interior", "4K files", "1 round of changes", "Preview within 48 hours"],
+      for: "One home, sold off the plan",
+      includes: ["Street-view hero render", "2 interiors and 1 outdoor view", "4K files, 1 round of changes", "Preview within 48 hours"],
     },
     {
       id: "builder",
       name: "Builder plan",
       price: "$1,290",
       priceNote: "+ GST",
-      for: "House designs you build again and again",
-      includes: ["6–8 stills", "30–45 second walkthrough", "3D floor plan", "Reuse on every build of that plan"],
+      for: "Townhouse blocks and repeat designs",
+      includes: ["6–8 stills, street and interiors", "30–45 second walkthrough", "3D floor plan per house type", "Reuse on every build of that plan"],
       featured: true,
     },
     {
@@ -111,8 +127,8 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       name: "Developer campaign",
       price: "From $3,500",
       priceNote: "+ GST",
-      for: "Multi-unit and off-plan projects",
-      includes: ["10–15 stills", "60 second walkthrough", "Aerial and site context", "3D model, 2 rounds of changes"],
+      for: "Multi-unit developments",
+      includes: ["10–15 stills including an aerial", "60 second walkthrough", "Your site photo or drone shot, built on", "3D model, 2 rounds of changes"],
     },
   ],
   footnote: "Extra stills $120 each once the pack exists. Your first still is free if you're a NZ builder or developer.",
@@ -121,13 +137,13 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
 export const rendersUpload = {
   label: "Start a job",
   title: "Upload your plans",
-  lead: "Drag your files in, tell me what you're after, and I'll email you when the previews are ready.",
+  lead: "Drag in your drawings and any site photos, tell me which views you need, and I'll email you when the previews are ready.",
   accept: ".pdf,.png,.jpg,.jpeg,.webp,.heic,.dwg,.dxf,.ifc,.skp,.rvt,.zip",
   acceptLabel: "PDF, JPG, PNG, DWG, DXF, IFC, SketchUp, Revit or ZIP",
   maxFiles: 12,
   maxSizeMb: 100,
   notePlaceholder:
-    "e.g. Single-level 3 bed in Rolleston. Dark weatherboard, timber soffits, late-afternoon light. Need 2 exteriors and the open-plan living.",
+    "e.g. 4 townhouses in Addington, consent pending. Grey brick and black shiplap per the attached schedule. Need a street view, an aerial and the open-plan living.",
   privacy: "Your files are stored privately and only used for your job. They're never used to train AI.",
   success: {
     title: "Got it, thanks.",
@@ -141,15 +157,19 @@ export const rendersFaq = {
   items: [
     {
       q: "Can't I just do this myself with an AI app?",
-      a: "You can, and some people do. The catch is time: prompting, fixing windows that moved, matching your cladding and getting a walkthrough out of it. Here you send the files and get back images that match your plans, checked by a person.",
+      a: "You can, and some people do. The catch is time: prompting, fixing windows that moved, matching your cladding and getting a walkthrough out of it. Here you send the files and get back images that match your drawings, checked by a person.",
     },
     {
-      q: "Which files can I send?",
-      a: "Floor plans, elevations, sections and site plans as PDF or images, sketches, site photos, maps, and CAD or BIM files: DWG, DXF, IFC, SketchUp and Revit. If it's in something else, zip it up and send it anyway.",
+      q: "What do I need to send?",
+      a: "Whatever exists today: elevations, floor plans, sections and site plans as PDF or images, photos or drone shots of the empty section, and your colour and material schedule. CAD and BIM files (DWG, DXF, IFC, SketchUp, Revit) work too. If it's in something else, zip it up and send it anyway.",
     },
     {
-      q: "How accurate are the renders to my plans?",
-      a: "I check each image against your plan's walls, openings and rooflines before you see it. Renders are an artist's impression for marketing, so finishes and landscaping are styled, but the building itself should match your drawings.",
+      q: "How accurate are the renders to my drawings?",
+      a: "I check each image before you see it: rooflines, openings, cladding and site layout. Like any off-plan render it's an artist's impression, so planting and styling are shown grown in, but the building itself should match your drawings.",
+    },
+    {
+      q: "Can you put the development into a photo of the real site?",
+      a: "Yes. Send a photo or drone shot of the section and I'll place the finished development into it, so buyers see it in its real street.",
     },
     {
       q: "Do I pay before I see anything?",
@@ -157,7 +177,7 @@ export const rendersFaq = {
     },
     {
       q: "Who owns the images?",
-      a: "Once paid, you can use them on listings, signage, brochures and socials for that project. Your plans stay yours, and they're never used to train AI models.",
+      a: "Once paid, you can use them on listings, signboards, brochures and ads for that project. Your drawings stay yours, and they're never used to train AI models.",
     },
     {
       q: "Do you work outside Christchurch?",
@@ -167,14 +187,14 @@ export const rendersFaq = {
 }
 
 export const rendersFinalCta = {
-  title: "Got a plan sitting in a folder? Let's see it.",
-  body: "Send one plan and get your first still free. No account, no prompts, no call needed.",
+  title: "Selling off the plan? Let buyers see the finished thing.",
+  body: "Send one elevation or plan and get your first still free. No account, no prompts, no call needed.",
   cta: { label: "Upload your plans", href: "#upload" },
   secondary: { label: "Email Karan", href: v4Contact.mailto },
 }
 
 export const rendersSeo = {
-  title: "AI architectural renders from floor plans, NZ | Scalr",
+  title: "Off-plan renders for NZ builders & developers | Scalr",
   description:
-    "Done-for-you AI renders for NZ builders and developers. Upload floor plans or CAD files, get photoreal renders, a 3D view and a walkthrough, checked by a person before you pay.",
+    "Done-for-you AI renders for off-plan developments in NZ. Send elevations, plans or site photos and get photoreal street, aerial and interior renders and a walkthrough, checked by a person before you pay.",
 }

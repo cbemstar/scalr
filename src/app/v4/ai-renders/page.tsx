@@ -69,7 +69,8 @@ export default function V4RendersPage() {
         <JsonLd key={i} data={node} />
       ))}
       <RendersHero />
-      <RendersExamples />
+      {/* Pending example pairs show on preview deployments only. */}
+      <RendersExamples showPending={process.env.VERCEL_ENV !== "production"} />
       <RendersSteps />
       <RendersReview />
       <RendersPacks />

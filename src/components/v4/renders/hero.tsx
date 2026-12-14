@@ -9,7 +9,7 @@ import Image from "next/image"
 import { useState } from "react"
 import { motion } from "motion/react"
 
-import { rendersExamples, rendersHero as h } from "@/content/v4/renders"
+import { readyExamples, rendersHero as h } from "@/content/v4/renders"
 
 import { Button } from "../button"
 import { FitText } from "../fit-text"
@@ -19,7 +19,8 @@ import { heroDelays, skEase, skSpring } from "../motion"
 import { isPreloading } from "../preloader"
 import { BracketLabel } from "../section-intro"
 
-const pair = rendersExamples.items[0]
+/** The first example that has a render; photoreal pairs are listed first in the content. */
+const pair = readyExamples()[0]
 
 export function RendersHero() {
   const [d] = useState(() => (isPreloading() ? heroDelays.withPreloader : heroDelays.direct))
@@ -91,8 +92,8 @@ export function RendersHero() {
               <Image
                 src={pair.before.src}
                 alt={pair.before.alt}
-                width={960}
-                height={740}
+                width={1400}
+                height={900}
                 unoptimized
                 loading="eager"
                 fetchPriority="high"
@@ -103,8 +104,8 @@ export function RendersHero() {
             <div className="absolute right-0 bottom-0 w-[70%]">
               <div className="sk-float relative rounded-sk-large bg-white p-2 shadow-[0_12px_40px_rgb(0_0_0/0.45)] ring-4 ring-sk-ink">
                 <Image
-                  src={pair.after.src}
-                  alt={pair.after.alt}
+                  src={pair.after!.src}
+                  alt={pair.after!.alt}
                   width={1474}
                   height={1052}
                   unoptimized
