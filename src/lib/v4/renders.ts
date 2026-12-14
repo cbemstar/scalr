@@ -11,7 +11,7 @@
  */
 import { randomBytes } from "node:crypto"
 
-import { get, put } from "@vercel/blob"
+import { get, head, list, put } from "@vercel/blob"
 import { z } from "zod"
 
 export const RENDER_UPLOAD_PREFIX = "renders/uploads/"
@@ -22,6 +22,9 @@ export const RENDER_MAX_BYTES = 100 * 1024 * 1024
  * vendor or empty types, so whole families are allowed and the size cap does the limiting.
  */
 export const RENDER_CONTENT_TYPES = ["image/*", "application/*", "model/*"]
+
+/** Tracking values are cut to length rather than rejected, so an odd ad tag never blocks an order. */
+const clip = (n: number) => z.string().transform((v) => v.slice(0, n))
 
 export const renderOrderSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -44,17 +47,20 @@ export const renderOrderSchema = z.object({
   /** Where the visitor came from: landing page and ad tags, so Karan can see which ads bring jobs. */
   source: z
     .object({
-      page: z.string().max(200),
-      referrer: z.string().max(300),
-      utm_source: z.string().max(120),
-      utm_medium: z.string().max(120),
-      utm_campaign: z.string().max(160),
-      utm_term: z.string().max(160),
-      utm_content: z.string().max(160),
-      gclid: z.string().max(200),
+      page: clip(200),
+      referrer: clip(300),
+      utm_source: clip(160),
+      utm_medium: clip(160),
+      utm_campaign: clip(160),
+      utm_term: clip(160),
+      utm_content: clip(160),
+      gclid: clip(200),
     })
     .partial()
-    .optional(),
+    .optional()
+    .catch(undefined),
+  /** Cloudflare Turnstile token; checked only when TURNSTILE_SECRET_KEY is set. */
+  turnstileToken: z.string().max(4000).optional().default(""),
   /** Honeypot: real people leave it empty. */
   company: z.string().optional().default(""),
 })
@@ -91,6 +97,55 @@ export type RenderJob = {
   paymentUrl?: string
   /** Karan's message on the preview page. */
   message?: string
+  /** Set when Karan marks the job paid. Downloads stay unlocked from then on, whatever the status. */
+  paidAt?: string
+}
+
+export const isPaid = (job: RenderJob) => Boolean(job.paidAt) || job.status === "paid" || job.status === "delivered"
+
+/**
+ * Workflow status change that never takes a paid job back to an unpaid state (making revision
+ * drafts or republishing after payment keeps the client's downloads).
+ */
+export function setStatus(job: RenderJob, status: RenderJobStatus) {
+  if (isPaid(job) && status !== "paid" && status !== "delivered") return
+  job.status = status
+}
+
+/** First name for greetings: letters only, so a form field can't put links in our emails. */
+export const firstName = (name: string) =>
+  (name.trim().split(/\s+/)[0] || "").replace(/[^\p{L}'-]/gu, "").slice(0, 40) || "there"
+
+/** HttpOnly cookies that replace secrets in URLs (so they never reach analytics or logs). */
+export const ADMIN_COOKIE = "scalr_render_admin"
+export const previewCookie = (id: string) => `scalr_rk_${id}`
+
+/** Reads one cookie from a request. */
+export function cookieFrom(request: Request, name: string) {
+  const raw = request.headers.get("cookie") || ""
+  for (const part of raw.split(";")) {
+    const i = part.indexOf("=")
+    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim())
+  }
+  return ""
+}
+
+/** The uploaded file as storage has it, or null if it isn't there. */
+export async function uploadedFile(pathname: string) {
+  try {
+    const b = await head(pathname)
+    return { size: b.size, contentType: b.contentType }
+  } catch {
+    return null
+  }
+}
+
+/** Newest jobs first, for the review page's job list. */
+export async function listJobs(limit = 50): Promise<RenderJob[]> {
+  const { blobs } = await list({ prefix: "renders/jobs/", limit: 1000 })
+  const newest = blobs.sort((a, b) => +new Date(b.uploadedAt) - +new Date(a.uploadedAt)).slice(0, limit)
+  const jobs = await Promise.all(newest.map((b) => loadJob(b.pathname.replace(/^renders\/jobs\/|\.json$/g, ""))))
+  return jobs.filter((j): j is RenderJob => Boolean(j))
 }
 
 /** One line for emails, e.g. "/ai-renders/house-renders · google / cpc · nz-house-renders". */

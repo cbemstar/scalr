@@ -11,7 +11,12 @@ import renderExamplesData from "./render-examples.json"
 import { v4Contact } from "./site"
 
 export const rendersRoute = "/ai-renders"
-export const rendersPreviewHref = (id: string, key: string) => `${rendersRoute}/preview/${id}?k=${encodeURIComponent(key)}`
+/**
+ * The link emailed to a client. It sets the job's key as a private cookie and redirects to the
+ * clean preview URL, so the key never shows up in analytics, logs or referrers.
+ */
+export const rendersPreviewHref = (id: string, key: string) => `/api/renders/open?job=${id}&k=${encodeURIComponent(key)}`
+export const rendersPreviewPage = (id: string) => `${rendersRoute}/preview/${id}`
 
 export const rendersHero = {
   eyebrow: "Off-plan renders for builders & developers",

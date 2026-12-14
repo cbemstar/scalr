@@ -1,16 +1,22 @@
 /**
- * /ai-renders/preview/<id>?k=<key> — a client's private preview page: Karan's message, the
- * watermarked previews he approved, the price and the pay button. Once the job is marked paid,
- * the same page offers the full-resolution downloads. Not indexed; wrong keys show a 404.
+ * /ai-renders/preview/<id> — a client's private preview page: Karan's message, the watermarked
+ * previews he approved, the price and the pay button. Once the job is marked paid, the same page
+ * offers the full-resolution downloads. Not indexed; without the job's key cookie it's a 404.
+ *
+ * The key arrives as an HttpOnly cookie set by /api/renders/open (the emailed link), so it never
+ * sits in this page's URL where analytics would record it. Older ?k= links are sent through
+ * /api/renders/open first.
  */
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { cookies } from "next/headers"
+import { notFound, redirect } from "next/navigation"
 
 import { Button } from "@/components/v4/button"
 import { CheckCircle } from "@/components/v4/icons"
 import { BracketLabel } from "@/components/v4/section-intro"
 import { v4Contact } from "@/content/v4/site"
-import { loadJob, safeEqual } from "@/lib/v4/renders"
+import { rendersPreviewHref } from "@/content/v4/renders"
+import { firstName, isPaid, loadJob, previewCookie, safeEqual } from "@/lib/v4/renders"
 
 export const dynamic = "force-dynamic"
 
@@ -23,14 +29,15 @@ type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ k?: stri
 
 export default async function RenderPreviewPage({ params, searchParams }: Props) {
   const { id } = await params
-  const { k = "" } = await searchParams
+  const { k } = await searchParams
+  if (k && /^[0-9]{8}-[0-9a-f]{8}$/.test(id)) redirect(rendersPreviewHref(id, k))
+  const key = (await cookies()).get(previewCookie(id))?.value || ""
   const job = await loadJob(id)
-  if (!job || !safeEqual(k, job.key) || job.previews.length === 0) notFound()
+  if (!job || !safeEqual(key, job.key) || job.previews.length === 0) notFound()
 
-  const paid = job.status === "paid" || job.status === "delivered"
-  const src = (i: number, full = false) =>
-    `/api/renders/file?job=${job.id}&i=${i}&k=${encodeURIComponent(k)}${full ? "&full=1" : ""}`
-  const first = job.client.name.split(" ")[0]
+  const paid = isPaid(job)
+  const src = (i: number, full = false) => `/api/renders/file?job=${job.id}&i=${i}${full ? "&full=1" : ""}`
+  const first = firstName(job.client.name)
 
   return (
     <div className="sk-container pt-[124px] pb-16 min-[810px]:pt-[150px]">
@@ -51,7 +58,16 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
               <span className="sk-body text-sk-muted">
                 {i + 1}. {p.label}
               </span>
-              {paid ? <Button href={src(i, true)} label="Download" className="min-w-[160px]" /> : null}
+              {paid ? (
+                // A plain link, not next/link, so the full-size file isn't prefetched.
+                <a
+                  href={src(i, true)}
+                  download
+                  className="sk-label inline-flex min-h-[50px] min-w-[160px] items-center justify-center rounded-sk-button bg-sk-ink px-4 text-sk-paper transition-opacity hover:opacity-90 focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+                >
+                  Download
+                </a>
+              ) : null}
             </div>
           </li>
         ))}

@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react"
 import { upload } from "@vercel/blob/client"
 import { UploadIcon } from "lucide-react"
 
+import { TurnstileField } from "@/components/common/turnstile-field"
 import { rendersPacks, rendersUpload as u } from "@/content/v4/renders"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
@@ -54,6 +55,17 @@ function readSource(): Record<string, string> {
   return now
 }
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""
+
+/** What to tell the visitor when the server names a field it couldn't accept. */
+const FIELD_MESSAGES: Record<string, string> = {
+  name: "Please check your name.",
+  email: "Please check your email address.",
+  notes: "Your notes are too long. Keep them under 4,000 characters, or attach them as a file.",
+  files: "Your files didn't arrive. Please add them again.",
+  turnstile: "The spam check didn't pass. Please try again.",
+}
+
 const safeName = (name: string) => name.replace(/[^\w.\-]+/g, "-").slice(-120) || "file"
 
 export function RendersUploadForm() {
@@ -68,6 +80,7 @@ export function RendersUploadForm() {
   const [formError, setFormError] = useState("")
   const successRef = useRef<HTMLHeadingElement>(null)
   const trackedFiles = useRef(false)
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
 
   useEffect(() => {
     readSource() // keeps the ad tags of the landing page for the rest of the visit
@@ -123,6 +136,7 @@ export function RendersUploadForm() {
     if (!values.name.trim()) next.name = "Please add your name."
     if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = "Please add an email I can send previews to."
     const ready = files.map((f) => uploaded.current.get(f)).filter((x): x is Uploaded => Boolean(x))
+    if (TURNSTILE_SITE_KEY && !turnstileToken) next.turnstile = "Please wait a moment for the spam check."
     if (ready.length === 0) next.files = "Add at least one plan, sketch or photo."
     else if (pending > 0) next.files = "Wait for your files to finish uploading."
     setErrors(next)
@@ -134,9 +148,18 @@ export function RendersUploadForm() {
       const res = await fetch("/api/renders/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, pack, files: ready, source: readSource() }),
+        body: JSON.stringify({ ...values, pack, files: ready, source: readSource(), turnstileToken: turnstileToken ?? "" }),
       })
-      if (!res.ok) throw new Error(String(res.status))
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { fields?: string[] }
+        const named = (data.fields ?? []).map((f) => FIELD_MESSAGES[f]).filter(Boolean)
+        if (named.length > 0) {
+          setState("error")
+          setFormError(named.join(" "))
+          return
+        }
+        throw new Error(String(res.status))
+      }
       track("generate_lead", { form: "renders", pack, files: ready.length, page: window.location.pathname })
       setState("done")
     } catch {
@@ -297,6 +320,7 @@ export function RendersUploadForm() {
                     className={cn(fieldCls, "min-h-[140px] resize-y")}
                     placeholder={u.notePlaceholder}
                     value={values.notes}
+                    maxLength={4000}
                     onChange={(e) => set("notes", e.target.value)}
                   />
                 </div>
@@ -310,6 +334,12 @@ export function RendersUploadForm() {
                     onChange={(e) => set("company", e.target.value)}
                   />
                 </div>
+                {TURNSTILE_SITE_KEY ? <TurnstileField siteKey={TURNSTILE_SITE_KEY} onToken={setTurnstileToken} /> : null}
+                {errors.turnstile ? (
+                  <p role="alert" className="sk-small text-sk-error">
+                    {errors.turnstile}
+                  </p>
+                ) : null}
                 {formError ? (
                   <p role="alert" className="sk-small text-sk-error">
                     {formError}

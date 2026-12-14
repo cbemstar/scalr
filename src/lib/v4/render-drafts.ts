@@ -5,7 +5,22 @@
 import { put } from "@vercel/blob"
 
 import { buildRenderPrompt, draftRender, GEMINI_INPUT_TYPES, type ReferenceFile } from "./gemini-render"
-import { esc, loadJob, readPrivateBlob, saveJob, sendEmail, siteOrigin, type RenderJob } from "./renders"
+import { esc, loadJob, readPrivateBlob, saveJob, sendEmail, setStatus, siteOrigin, type RenderImage, type RenderJob } from "./renders"
+
+/** Gemini takes about 100 MB of inline data per request, and base64 adds a third, so cap the raw total. */
+const MAX_REFERENCE_BYTES = 60 * 1024 * 1024
+
+/**
+ * Re-reads the job, applies a change and saves it, so a publish or "Paid" made while drafts are
+ * running isn't overwritten by an old copy of the job.
+ */
+async function updateJob(id: string, change: (job: RenderJob) => void) {
+  const fresh = await loadJob(id)
+  if (!fresh) return null
+  change(fresh)
+  await saveJob(fresh)
+  return fresh
+}
 
 export const DEFAULT_VIEWS = ["front exterior view from the street", "interior view of the main living area"]
 
@@ -21,19 +36,25 @@ export async function makeDrafts(jobId: string, views: string[] = DEFAULT_VIEWS,
   const errors: string[] = []
 
   const refs: ReferenceFile[] = []
+  let total = 0
   for (const f of job.files) {
     const contentType = guessType(f.name, f.contentType)
     if (!GEMINI_INPUT_TYPES.includes(contentType)) continue
-    if (f.size > 20 * 1024 * 1024) {
+    const file = await readPrivateBlob(f.pathname).catch(() => null)
+    if (!file) continue
+    if (file.bytes.length > 20 * 1024 * 1024) {
       errors.push(`${f.name}: too large to send as a reference (over 20 MB)`)
       continue
     }
-    const file = await readPrivateBlob(f.pathname).catch(() => null)
-    if (file) refs.push({ bytes: file.bytes, contentType, name: f.name })
+    if (total + file.bytes.length > MAX_REFERENCE_BYTES) {
+      errors.push(`${f.name}: left out, the references were already at the size limit`)
+      continue
+    }
+    total += file.bytes.length
+    refs.push({ bytes: file.bytes, contentType, name: f.name })
   }
 
-  job.status = "drafting"
-  await saveJob(job)
+  await updateJob(job.id, (j) => setStatus(j, "drafting"))
 
   let made = 0
   const notes = [job.notes, extraNote].filter(Boolean).join("\n")
@@ -44,21 +65,21 @@ export async function makeDrafts(jobId: string, views: string[] = DEFAULT_VIEWS,
       continue
     }
     for (const img of result.images) {
-      const n = job.drafts.length + 1
       const ext = img.contentType.includes("jpeg") ? "jpg" : "png"
-      const saved = await put(`renders/drafts/${job.id}/${String(n).padStart(2, "0")}.${ext}`, img.bytes, {
+      const saved = await put(`renders/drafts/${job.id}/draft.${ext}`, img.bytes, {
         access: "private",
         addRandomSuffix: true,
         contentType: img.contentType,
       })
-      job.drafts.push({ pathname: saved.pathname, label: view })
+      const draft: RenderImage = { pathname: saved.pathname, label: view }
+      // Saved one at a time, so drafts made before a timeout or error aren't lost.
+      await updateJob(job.id, (j) => j.drafts.push(draft))
       made++
     }
   }
 
-  job.status = "in-review"
-  await saveJob(job)
-  await notifyDrafts(job, made, errors)
+  const final = (await updateJob(job.id, (j) => setStatus(j, "in-review"))) ?? job
+  await notifyDrafts(final, made, errors)
   return { made, errors }
 }
 
@@ -68,7 +89,7 @@ async function notifyDrafts(job: RenderJob, made: number, errors: string[]) {
   const lines = [
     `${made} draft${made === 1 ? "" : "s"} ready for ${job.client.name}${job.client.business ? ` (${job.client.business})` : ""}.`,
     ...errors.map((e) => `Problem: ${e}`),
-    `Review: ${reviewUrl} (needs your admin token)`,
+    `Review: ${reviewUrl}`,
   ]
   await sendEmail({
     to,

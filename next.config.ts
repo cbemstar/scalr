@@ -98,6 +98,12 @@ const nextConfig: NextConfig = {
       },
     ] as const;
 
+    // Render previews and the review tools: never pass the page address on to another site.
+    const noReferrer = ["/ai-renders/preview/:path*", "/v4/ai-renders/preview/:path*", "/api/renders/:path*"].map((source) => ({
+      source,
+      headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+    }));
+
     if (process.env.NODE_ENV === "production") {
       return [
         {
@@ -110,10 +116,11 @@ const nextConfig: NextConfig = {
             },
           ],
         },
+        ...noReferrer,
       ];
     }
 
-    return [{ source: "/:path*", headers: [...security] }];
+    return [{ source: "/:path*", headers: [...security] }, ...noReferrer];
   },
   skipTrailingSlashRedirect: true,
 };

@@ -6,9 +6,11 @@
 import { after, NextResponse } from "next/server"
 
 import { makeDrafts } from "@/lib/v4/render-drafts"
+import { verifyTurnstileToken } from "@/lib/verify-turnstile"
 import {
   blobConfigured,
   esc,
+  firstName,
   geminiConfigured,
   newJobId,
   newJobKey,
@@ -18,10 +20,17 @@ import {
   sendEmail,
   siteOrigin,
   sourceLine,
+  uploadedFile,
   type RenderJob,
 } from "@/lib/v4/renders"
 
 export const maxDuration = 300
+
+function clientIp(request: Request) {
+  const cf = request.headers.get("cf-connecting-ip")?.trim()
+  if (cf) return cf
+  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+}
 
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`
 
@@ -34,9 +43,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 })
   }
   const parsed = renderOrderSchema.safeParse(body)
-  if (!parsed.success) return NextResponse.json({ error: "Validation failed" }, { status: 422 })
+  if (!parsed.success) {
+    // Name the fields so the form can say what to fix.
+    const fields = [...new Set(parsed.error.issues.map((i) => String(i.path[0] ?? "")))].filter(Boolean)
+    return NextResponse.json({ error: "Validation failed", fields }, { status: 422 })
+  }
   const o = parsed.data
   if (o.company) return NextResponse.json({ ok: true })
+
+  // Spam check, only when Turnstile is set up (same keys as the contact form).
+  if (process.env.TURNSTILE_SECRET_KEY) {
+    const ok = o.turnstileToken ? await verifyTurnstileToken(o.turnstileToken, clientIp(request)) : false
+    if (!ok) return NextResponse.json({ error: "Spam check failed", fields: ["turnstile"] }, { status: 400 })
+  }
+
+  // Trust storage, not the browser, for which files exist and how big they are.
+  const files: typeof o.files = []
+  for (const f of o.files) {
+    const stored = await uploadedFile(f.pathname)
+    if (stored) files.push({ ...f, size: stored.size, contentType: stored.contentType || f.contentType })
+  }
+  if (files.length === 0) return NextResponse.json({ error: "No uploaded files found", fields: ["files"] }, { status: 422 })
 
   const now = new Date().toISOString()
   const job: RenderJob = {
@@ -48,7 +75,7 @@ export async function POST(request: Request) {
     client: { name: o.name, email: o.email, business: o.business },
     pack: o.pack,
     notes: o.notes,
-    files: o.files,
+    files,
     source: o.source,
     drafts: [],
     previews: [],
@@ -68,19 +95,23 @@ export async function POST(request: Request) {
     `Pack: ${packLabel[o.pack]}`,
     `Notes: ${o.notes || "(none)"}`,
     `Came from: ${sourceLine(o.source)}`,
-    `Files (${o.files.length}):`,
-    ...o.files.map((f) => `- ${f.name} (${mb(f.size)})`),
+    `Files (${files.length}):`,
+    ...files.map((f) => `- ${f.name} (${mb(f.size)})`),
     autoDraft ? "AI drafts are being made now; you'll get another email when they're ready." : "AI drafts: run them from the review page.",
-    `Review: ${reviewUrl}&token=YOUR_ADMIN_TOKEN`,
+    `Review: ${reviewUrl}`,
   ]
-  await sendEmail({
+  const notified = await sendEmail({
     to,
     replyTo: o.email,
     subject: `New render job: ${o.business || o.name} (${job.id})`,
     text: lines.join("\n"),
     html: `<div style="font:14px/1.55 -apple-system,Segoe UI,sans-serif;color:#111">${lines.map((l) => `<p style="margin:3px 0">${esc(l)}</p>`).join("")}</div>`,
   })
-  const first = o.name.split(" ")[0]
+  if (!notified) {
+    // The email is how Karan hears about a job; the job list on the review page is the backup.
+    console.error(`RENDER JOB ${job.id} SAVED BUT KARAN WAS NOT EMAILED. Check RESEND_API_KEY. Client: ${o.email}`)
+  }
+  const first = firstName(o.name)
   await sendEmail({
     to: o.email,
     replyTo: to,
