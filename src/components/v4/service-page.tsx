@@ -150,7 +150,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
       {/* Related work */}
       {work.length > 0 ? (
         <section aria-labelledby={`${page.slug}-work`} className="sk-container sk-section">
-          <SectionIntro label="Work" title="Recent websites" titleId={`${page.slug}-work`} />
+          <SectionIntro label="Work" title="Recent work" titleId={`${page.slug}-work`} />
           <ul className="mt-12 grid gap-2.5 min-[810px]:grid-cols-2 min-[1200px]:mt-16">
             {work.map((project) => (
               <li key={project.slug}>

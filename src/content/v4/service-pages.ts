@@ -139,7 +139,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Launch and handover", body: "Tracking, Search Console and Business Profile are connected, and you get a short walkthrough." },
       ],
     },
-    work: ["signature-homes", "ask-for-licensed", "made-of-gold"],
+    work: ["jetmaxx", "signature-homes", "ask-for-licensed", "made-of-gold"],
     faq: {
       label: "FAQs",
       title: "Website design questions",
@@ -234,7 +234,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Report and adjust", body: "A monthly report and catch-up, and the plan changes based on what’s working." },
       ],
     },
-    work: ["ask-for-licensed", "signature-homes"],
+    work: ["jetmaxx", "ask-for-licensed"],
     faq: {
       label: "FAQs",
       title: "Local SEO questions",
@@ -329,7 +329,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Monthly review", body: "Search terms, budget and pages adjusted each month, with a short report." },
       ],
     },
-    work: ["ask-for-licensed", "signature-homes"],
+    work: ["jetmaxx", "ask-for-licensed"],
     faq: {
       label: "FAQs",
       title: "Google Ads questions",
@@ -428,7 +428,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Go live and get found", body: "Business Profile, tracking and Search Console are connected on launch day." },
       ],
     },
-    work: ["ask-for-licensed", "signature-homes"],
+    work: ["jetmaxx", "ask-for-licensed"],
     faq: {
       label: "FAQs",
       title: "Questions from tradies",
