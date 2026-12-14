@@ -9,6 +9,7 @@ Scalr (scalr.co.nz) is a Christchurch-based website studio serving businesses ac
 ## Primary pages
 
 - https://www.scalr.co.nz/ — Homepage, pricing, FAQ, portfolio, contact
+- https://www.scalr.co.nz/ai-renders — Done-for-you AI architectural renders for NZ builders and developers: upload floor plans or CAD files, get renders, a 3D view and a walkthrough, checked by a person; packs from NZ$690 + GST
 - https://www.scalr.co.nz/services/integrations — Add-ons, booking tools, and integration pricing
 - https://www.scalr.co.nz/privacy — Privacy policy
 - https://www.scalr.co.nz/terms — Terms of service

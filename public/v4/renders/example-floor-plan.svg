@@ -91,8 +91,8 @@
 <rect x="550" y="370" width="180" height="150.0" fill="#ffffff"/>
 <rect x="730" y="370" width="180" height="150.0" fill="#ffffff"/>
 <rect x="70" y="430" width="300" height="240" fill="#ffffff"/>
-<rect x="370" y="430" width="240" height="240" fill="#ffffff"/>
-<rect x="610" y="520.0" width="300" height="150.0" fill="#ffffff"/>
+<rect x="370" y="430" width="180" height="240" fill="#ffffff"/>
+<rect x="550" y="520.0" width="360" height="150.0" fill="#ffffff"/>
 <line x1="70" y1="70" x2="70" y2="430" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
 <line x1="70" y1="70" x2="550" y2="70" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
 <line x1="70" y1="430" x2="70" y2="670" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
@@ -100,19 +100,19 @@
 <line x1="70" y1="430" x2="550" y2="430" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="70" y1="670" x2="370" y2="670" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
 <line x1="370" y1="430" x2="370" y2="670" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
-<line x1="370" y1="430" x2="610" y2="430" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
-<line x1="370" y1="670" x2="610" y2="670" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
+<line x1="370" y1="430" x2="550" y2="430" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
+<line x1="370" y1="670" x2="550" y2="670" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
 <line x1="550" y1="70" x2="550" y2="370" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="550" y1="70" x2="550" y2="430" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="550" y1="70" x2="910" y2="70" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
 <line x1="550" y1="370" x2="550" y2="520.0" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="550" y1="370" x2="730" y2="370" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="550" y1="370" x2="910" y2="370" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
+<line x1="550" y1="430" x2="550" y2="670" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
+<line x1="550" y1="520.0" x2="550" y2="670" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="550" y1="520.0" x2="730" y2="520.0" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
-<line x1="610" y1="430" x2="610" y2="670" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
-<line x1="610" y1="520.0" x2="610" y2="670" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
-<line x1="610" y1="520.0" x2="910" y2="520.0" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
-<line x1="610" y1="670" x2="910" y2="670" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
+<line x1="550" y1="520.0" x2="910" y2="520.0" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
+<line x1="550" y1="670" x2="910" y2="670" stroke="#111212" stroke-width="10" stroke-linecap="square"/>
 <line x1="730" y1="370" x2="730" y2="520.0" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="730" y1="370" x2="910" y2="370" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
 <line x1="730" y1="520.0" x2="910" y2="520.0" stroke="#111212" stroke-width="5" stroke-linecap="square"/>
@@ -129,20 +129,22 @@
 <line x1="70" y1="160.0" x2="70" y2="340.0" stroke="#4a5f86" stroke-width="2"/>
 <line x1="130" y1="670" x2="310" y2="670" stroke="#ffffff" stroke-width="6"/>
 <line x1="130" y1="670" x2="310" y2="670" stroke="#4a5f86" stroke-width="2"/>
-<line x1="430" y1="670" x2="550" y2="670" stroke="#ffffff" stroke-width="6"/>
-<line x1="430" y1="670" x2="550" y2="670" stroke="#4a5f86" stroke-width="2"/>
-<line x1="700.0" y1="670" x2="760.0" y2="670" stroke="#ffffff" stroke-width="12"/>
-<path d="M700.0 670 L700.0 610.0 A60.0 60.0 0 0 1 760.0 670" fill="none" stroke="#636363" stroke-width="1.5"/>
+<line x1="418.0" y1="670" x2="514.0" y2="670" stroke="#ffffff" stroke-width="6"/>
+<line x1="418.0" y1="670" x2="514.0" y2="670" stroke="#4a5f86" stroke-width="2"/>
+<line x1="814.0" y1="670" x2="874.0" y2="670" stroke="#ffffff" stroke-width="12"/>
+<path d="M814.0 670 L814.0 610.0 A60.0 60.0 0 0 1 874.0 670" fill="none" stroke="#636363" stroke-width="1.5"/>
 <line x1="550" y1="190" x2="550" y2="250" stroke="#ffffff" stroke-width="12"/>
 <path d="M550 190 L610 190 A60 60 0 0 1 550 250" fill="none" stroke="#636363" stroke-width="1.5"/>
 <line x1="400.0" y1="430" x2="460.0" y2="430" stroke="#ffffff" stroke-width="12"/>
 <path d="M400.0 430 L400.0 370.0 A60.0 60.0 0 0 1 460.0 430" fill="none" stroke="#636363" stroke-width="1.5"/>
 <line x1="190" y1="430" x2="250" y2="430" stroke="#ffffff" stroke-width="12"/>
 <path d="M190 430 L190 370 A60 60 0 0 1 250 430" fill="none" stroke="#636363" stroke-width="1.5"/>
-<line x1="610" y1="562.0" x2="610" y2="622.0" stroke="#ffffff" stroke-width="12"/>
-<path d="M610 562.0 L670.0 562.0 A60.0 60.0 0 0 1 610 622.0" fill="none" stroke="#636363" stroke-width="1.5"/>
+<line x1="550" y1="562.0" x2="550" y2="622.0" stroke="#ffffff" stroke-width="12"/>
+<path d="M550 562.0 L610.0 562.0 A60.0 60.0 0 0 1 550 622.0" fill="none" stroke="#636363" stroke-width="1.5"/>
 <line x1="622.0" y1="370" x2="682.0" y2="370" stroke="#ffffff" stroke-width="12"/>
 <path d="M622.0 370 L622.0 310.0 A60.0 60.0 0 0 1 682.0 370" fill="none" stroke="#636363" stroke-width="1.5"/>
+<line x1="850" y1="520.0" x2="898.0" y2="520.0" stroke="#ffffff" stroke-width="12"/>
+<path d="M850 520.0 L850 472.0 A48.0 48.0 0 0 1 898.0 520.0" fill="none" stroke="#636363" stroke-width="1.5"/>
 <text x="310.0" y="246.0" text-anchor="middle" font-size="17" fill="#111212">LIVING / KITCHEN</text>
 <text x="310.0" y="268.0" text-anchor="middle" font-size="14" fill="#636363">48 m²</text>
 <text x="730.0" y="216.0" text-anchor="middle" font-size="17" fill="#111212">BEDROOM 1</text>
@@ -153,10 +155,10 @@
 <text x="820.0" y="463.0" text-anchor="middle" font-size="14" fill="#636363">7.5 m²</text>
 <text x="220.0" y="546.0" text-anchor="middle" font-size="17" fill="#111212">BEDROOM 2</text>
 <text x="220.0" y="568.0" text-anchor="middle" font-size="14" fill="#636363">20 m²</text>
-<text x="490.0" y="546.0" text-anchor="middle" font-size="17" fill="#111212">BEDROOM 3</text>
-<text x="490.0" y="568.0" text-anchor="middle" font-size="14" fill="#636363">16 m²</text>
-<text x="760.0" y="591.0" text-anchor="middle" font-size="17" fill="#111212">ENTRY / STUDY</text>
-<text x="760.0" y="613.0" text-anchor="middle" font-size="14" fill="#636363">12.5 m²</text>
+<text x="460.0" y="546.0" text-anchor="middle" font-size="17" fill="#111212">BEDROOM 3</text>
+<text x="460.0" y="568.0" text-anchor="middle" font-size="14" fill="#636363">12 m²</text>
+<text x="730.0" y="591.0" text-anchor="middle" font-size="17" fill="#111212">ENTRY / STUDY</text>
+<text x="730.0" y="613.0" text-anchor="middle" font-size="14" fill="#636363">15 m²</text>
 <line x1="70" y1="35" x2="910" y2="35" stroke="#636363"/><text x="490.0" y="26" text-anchor="middle" font-size="15" fill="#636363">14 000</text>
 <line x1="35" y1="70" x2="35" y2="670" stroke="#636363"/><text x="26" y="370.0" text-anchor="middle" font-size="15" fill="#636363" transform="rotate(-90 26 370.0)">10 000</text>
 </svg>
