@@ -2,6 +2,35 @@
 
 Page: `/ai-renders` (src/app/v4/ai-renders). Copy: `src/content/v4/renders.ts`.
 
+Landing pages for search and ads (same sections, own hero, points, featured pack and questions;
+copy in `src/content/v4/render-landings.ts`):
+
+- `/ai-renders/off-plan-marketing` for developers (featured: Developer campaign)
+- `/ai-renders/house-renders` for builders (featured: Builder plan)
+- `/ai-renders/3d-floor-plans` for 3D floor plan searches (featured: Builder plan)
+
+## Launch checklist
+
+1. Add `RENDER_ADMIN_TOKEN` and `GEMINI_API_KEY` (paid tier) in Vercel, Production and Preview.
+2. Run the example script (below) so the before/after pairs have photoreal renders.
+3. Make three Stripe Payment Links (Single home, Builder plan, Developer campaign). Paste the
+   right one per job on the review page, or set `RENDERS_DEFAULT_PAYMENT_URL` as a fallback.
+   When Stripe emails you a payment, mark the job Paid on the review page to unlock downloads.
+4. Send a test job through the live form with your own email and a PDF, then delete it.
+5. In GTM, add a Google Ads conversion tag on the custom event `scalr_generate_lead` with the
+   trigger condition `form equals renders` (Data Layer Variable `form`). Optional micro
+   conversion: `scalr_render_files_added`.
+6. Ads: use the landing pages above as final URLs, with auto-tagging on. Each job's email and
+   review page show the landing page and ad tags it came with ("Came from").
+
+## Tracking
+
+- `generate_lead` with `{ form: "renders", pack, files, page }` when a job is sent.
+- `render_files_added` with `{ count }` the first time files are dropped in.
+- Both go to GA4 (gtag) and the data layer as `scalr_<event>` for GTM, via `src/lib/track.ts`.
+- The order saves `source` (landing page, referrer, utm_*, gclid). The first tagged landing in a
+  browser tab is kept for the rest of the visit.
+
 ## The flow
 
 1. **Client uploads.** Files go straight from the browser to private Vercel Blob storage
