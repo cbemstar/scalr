@@ -1,0 +1,169 @@
+/**
+ * AI renders service — shared server helpers: the order schema, the job record kept in private
+ * Vercel Blob storage, and the environment switches.
+ *
+ * Storage layout (all private):
+ *   renders/uploads/<random>/<file>      files the client dropped in (client upload)
+ *   renders/jobs/<id>.json               the job record (this file's RenderJob)
+ *   renders/drafts/<id>/<n>.png          AI drafts, for Karan's review only
+ *
+ * Nothing reaches the client until Karan publishes previews through /api/renders/admin.
+ */
+import { randomBytes } from "node:crypto"
+
+import { get, put } from "@vercel/blob"
+import { z } from "zod"
+
+export const RENDER_UPLOAD_PREFIX = "renders/uploads/"
+export const RENDER_MAX_BYTES = 100 * 1024 * 1024
+
+/**
+ * Content types the upload token accepts. CAD and BIM files (DWG, IFC, SKP, RVT) arrive with
+ * vendor or empty types, so whole families are allowed and the size cap does the limiting.
+ */
+export const RENDER_CONTENT_TYPES = ["image/*", "application/*", "model/*"]
+
+export const renderOrderSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: z.email().max(200),
+  business: z.string().trim().max(160).optional().default(""),
+  pack: z.enum(["single", "builder", "developer", "unsure"]).default("unsure"),
+  notes: z.string().trim().max(4000).optional().default(""),
+  files: z
+    .array(
+      z.object({
+        url: z.url(),
+        pathname: z.string().startsWith(RENDER_UPLOAD_PREFIX),
+        name: z.string().max(260),
+        size: z.number().int().nonnegative(),
+        contentType: z.string().max(120).optional().default(""),
+      })
+    )
+    .min(1)
+    .max(12),
+  /** Honeypot: real people leave it empty. */
+  company: z.string().optional().default(""),
+})
+
+export type RenderOrder = z.infer<typeof renderOrderSchema>
+
+export type RenderJobStatus = "received" | "drafting" | "in-review" | "preview-sent" | "paid" | "delivered"
+
+export type RenderImage = {
+  pathname: string
+  label: string
+}
+
+export type RenderJob = {
+  id: string
+  /** Secret in the client's preview link. */
+  key: string
+  createdAt: string
+  updatedAt: string
+  status: RenderJobStatus
+  client: { name: string; email: string; business: string }
+  pack: RenderOrder["pack"]
+  notes: string
+  files: RenderOrder["files"]
+  /** AI drafts, private to Karan. */
+  drafts: RenderImage[]
+  /** Images Karan approved for the client's watermarked preview. */
+  previews: RenderImage[]
+  /** Price shown on the preview page, e.g. "$690 + GST". */
+  price?: string
+  /** Stripe Payment Link (or Checkout URL) for this job. */
+  paymentUrl?: string
+  /** Karan's message on the preview page. */
+  message?: string
+}
+
+export const blobConfigured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN)
+export const geminiConfigured = () => Boolean(process.env.GEMINI_API_KEY)
+export const adminToken = () => process.env.RENDER_ADMIN_TOKEN || ""
+
+export function newJobId() {
+  const day = new Date().toISOString().slice(0, 10).replaceAll("-", "")
+  return `${day}-${randomBytes(4).toString("hex")}`
+}
+
+export function newJobKey() {
+  return randomBytes(18).toString("base64url")
+}
+
+const jobPath = (id: string) => `renders/jobs/${id}.json`
+
+export async function saveJob(job: RenderJob) {
+  job.updatedAt = new Date().toISOString()
+  await put(jobPath(job.id), JSON.stringify(job, null, 2), {
+    access: "private",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+  })
+}
+
+export async function readPrivateBlob(pathname: string): Promise<{ bytes: Buffer; contentType: string } | null> {
+  const res = await get(pathname, { access: "private", useCache: false })
+  if (!res || res.statusCode !== 200 || !res.stream) return null
+  const bytes = Buffer.from(await new Response(res.stream).arrayBuffer())
+  return { bytes, contentType: res.blob.contentType || "application/octet-stream" }
+}
+
+export async function loadJob(id: string): Promise<RenderJob | null> {
+  if (!/^[0-9]{8}-[0-9a-f]{8}$/.test(id)) return null
+  try {
+    const file = await readPrivateBlob(jobPath(id))
+    return file ? (JSON.parse(file.bytes.toString("utf8")) as RenderJob) : null
+  } catch (err) {
+    console.error("Render job load error", err)
+    return null
+  }
+}
+
+/** Constant-time-ish comparison for the preview key and admin token. */
+export function safeEqual(a: string, b: string) {
+  if (!a || !b || a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return diff === 0
+}
+
+export const packLabel: Record<RenderOrder["pack"], string> = {
+  single: "Single home ($690 + GST)",
+  builder: "Builder plan ($1,290 + GST)",
+  developer: "Developer campaign (from $3,500 + GST)",
+  unsure: "Not sure yet",
+}
+
+export const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
+
+/** Sends one email through Resend. Returns false when Resend isn't configured or fails. */
+export async function sendEmail(opts: { to: string; subject: string; text: string; html: string; replyTo?: string }) {
+  const key = process.env.RESEND_API_KEY
+  if (!key) return false
+  const from = process.env.RENDERS_FROM_EMAIL || process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.colouringnest.com>"
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: [opts.to],
+        ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
+        subject: opts.subject,
+        text: opts.text,
+        html: opts.html,
+      }),
+    })
+    if (!res.ok) console.error("Resend send failed", res.status, await res.text().catch(() => ""))
+    return res.ok
+  } catch (err) {
+    console.error("Resend send error", err)
+    return false
+  }
+}
+
+export function siteOrigin() {
+  return process.env.NEXT_PUBLIC_SITE_URL || "https://www.scalr.co.nz"
+}

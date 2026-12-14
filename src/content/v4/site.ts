@@ -25,6 +25,7 @@ export type Source = { name: string; year: number; url: string }
 export const v4Routes = {
   home: "/",
   monthlySupport: "/monthly-support",
+  aiRenders: "/ai-renders",
   work: "/work",
   services: "/#services",
   strengths: "/#strengths",
@@ -62,6 +63,7 @@ export const menuLinks: NavLink[] = [
   { label: "Home", href: v4Routes.home },
   { label: "Start here", href: v4Routes.start },
   { label: "Monthly support", href: v4Routes.monthlySupport },
+  { label: "AI renders", href: v4Routes.aiRenders },
   { label: "Work", href: v4Routes.work },
   { label: "Services", href: v4Routes.services },
   { label: "About", href: v4Routes.about },
@@ -146,6 +148,7 @@ export const footer = {
   nav: [
     { label: "Start here", href: v4Routes.start },
     { label: "Monthly support", href: v4Routes.monthlySupport },
+    { label: "AI renders", href: v4Routes.aiRenders },
     { label: "Work", href: v4Routes.work },
     { label: "Services", href: v4Routes.services },
     { label: "About", href: v4Routes.about },

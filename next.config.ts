@@ -10,6 +10,8 @@ const V4_PAGES = [
   "/contact",
   "/start",
   "/monthly-support",
+  "/ai-renders",
+  "/ai-renders/preview/:id",
   "/work",
   "/work/:slug",
 ];

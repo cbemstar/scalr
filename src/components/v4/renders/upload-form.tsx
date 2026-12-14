@@ -1,0 +1,302 @@
+"use client"
+
+/**
+ * /ai-renders — 6. Upload: drag-and-drop dropzone (Craftwork File Upload, adapted in
+ * src/components/v4/craftwork/file-upload.tsx) beside the job details. Files upload straight to
+ * private Vercel Blob storage as they're dropped (token from /api/renders/upload); the form then
+ * posts the job to /api/renders/order. A ?pack= query (from the pack cards) preselects a pack.
+ */
+import { useEffect, useRef, useState } from "react"
+import { upload } from "@vercel/blob/client"
+import { UploadIcon } from "lucide-react"
+
+import { rendersPacks, rendersUpload as u } from "@/content/v4/renders"
+import { cn } from "@/lib/utils"
+
+import { Button } from "../button"
+import { FileUpload, FileUploadDropzone, FileUploadList, type FileUploadUploadOptions } from "../craftwork/file-upload"
+import { CheckCircle } from "../icons"
+import { Reveal } from "../reveal"
+import { SectionIntro } from "../section-intro"
+
+const fieldCls =
+  "w-full min-w-0 rounded-sk-pill bg-sk-bg px-4 py-3.5 text-[16px] leading-[1.4] text-sk-ink outline-none transition-shadow placeholder:text-sk-muted focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none aria-[invalid=true]:shadow-[inset_0_0_0_2px_var(--sk-error)]"
+
+type Uploaded = { url: string; pathname: string; name: string; size: number; contentType: string }
+type Pack = "single" | "builder" | "developer" | "unsure"
+
+const packOptions: { id: Pack; label: string }[] = [
+  ...rendersPacks.packs.map((p) => ({ id: p.id, label: `${p.name} · ${p.price}` })),
+  { id: "unsure", label: "Not sure yet" },
+]
+
+const safeName = (name: string) => name.replace(/[^\w.\-]+/g, "-").slice(-120) || "file"
+
+export function RendersUploadForm() {
+  const [files, setFiles] = useState<File[]>([])
+  const uploaded = useRef(new Map<File, Uploaded>())
+  const [pending, setPending] = useState(0)
+  const [rejects, setRejects] = useState<string[]>([])
+  const [pack, setPack] = useState<Pack>("unsure")
+  const [values, setValues] = useState({ name: "", email: "", business: "", notes: "", company: "" })
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
+  const [formError, setFormError] = useState("")
+  const successRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("pack")
+    if (q && packOptions.some((p) => p.id === q)) setPack(q as Pack)
+  }, [])
+
+  useEffect(() => {
+    if (state === "done") successRef.current?.focus()
+  }, [state])
+
+  async function onUpload(accepted: File[], { onProgress, onSuccess, onError }: FileUploadUploadOptions) {
+    setPending((n) => n + accepted.length)
+    await Promise.all(
+      accepted.map(async (file) => {
+        try {
+          const folder = crypto.randomUUID().slice(0, 8)
+          const blob = await upload(`renders/uploads/${folder}/${safeName(file.name)}`, file, {
+            access: "private",
+            handleUploadUrl: "/api/renders/upload",
+            multipart: file.size > 8 * 1024 * 1024,
+            onUploadProgress: (e) => onProgress(file, e.percentage),
+          })
+          uploaded.current.set(file, {
+            url: blob.url,
+            pathname: blob.pathname,
+            name: file.name,
+            size: file.size,
+            contentType: file.type || blob.contentType || "",
+          })
+          onSuccess(file)
+        } catch (err) {
+          onError(file, err instanceof Error ? err : new Error("Upload failed"))
+        } finally {
+          setPending((n) => n - 1)
+        }
+      })
+    )
+  }
+
+  function set<K extends keyof typeof values>(k: K, v: string) {
+    setValues((s) => ({ ...s, [k]: v }))
+    if (errors[k]) setErrors((e) => ({ ...e, [k]: "" }))
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const next: Record<string, string> = {}
+    if (!values.name.trim()) next.name = "Please add your name."
+    if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = "Please add an email I can send previews to."
+    const ready = files.map((f) => uploaded.current.get(f)).filter((x): x is Uploaded => Boolean(x))
+    if (ready.length === 0) next.files = "Add at least one plan, sketch or photo."
+    else if (pending > 0) next.files = "Wait for your files to finish uploading."
+    setErrors(next)
+    if (Object.values(next).some(Boolean)) return
+
+    setState("sending")
+    setFormError("")
+    try {
+      const res = await fetch("/api/renders/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, pack, files: ready }),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      setState("done")
+    } catch {
+      setState("error")
+      setFormError("That didn't go through. Try again, or email karan@scalr.co.nz with your files.")
+    }
+  }
+
+  return (
+    <section id="upload" aria-labelledby="upload-title" className="sk-container sk-section scroll-mt-24">
+      <SectionIntro label={u.label} title={u.title} lead={u.lead} titleId="upload-title" />
+      <Reveal className="mt-12 min-[1200px]:mt-16">
+        <div className="rounded-sk-hero bg-sk-surface p-2">
+          {state === "done" ? (
+            <div role="status" className="flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-8 min-[810px]:p-12">
+              <CheckCircle className="size-8 text-sk-accent" />
+              <h3 ref={successRef} tabIndex={-1} className="sk-h3 outline-none">
+                {u.success.title}
+              </h3>
+              <p className="sk-body-l max-w-[620px] text-sk-muted">{u.success.body}</p>
+            </div>
+          ) : (
+            <form noValidate onSubmit={onSubmit} className="grid gap-2 min-[1200px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+              {/* Files */}
+              <div className="flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-4 min-[810px]:p-6">
+                <FileUpload
+                  multiple
+                  value={files}
+                  onValueChange={setFiles}
+                  maxFiles={u.maxFiles}
+                  maxSize={u.maxSizeMb * 1024 * 1024}
+                  accept={u.accept}
+                  onFileReject={(file, message) => setRejects((r) => [...r, `${file.name}: ${message}`])}
+                  onUpload={onUpload}
+                >
+                  <FileUploadDropzone
+                    aria-describedby="upload-hint"
+                    aria-invalid={errors.files ? true : undefined}
+                    onClick={() => setRejects([])}
+                    onDragEnter={() => setRejects([])}
+                    className={cn(
+                      "min-h-[280px] gap-3 rounded-sk-large border-2 bg-sk-surface px-6 py-10 min-[810px]:min-h-[340px]",
+                      errors.files && "border-sk-error"
+                    )}
+                  >
+                    <span className="flex size-14 items-center justify-center rounded-full bg-sk-ink text-white">
+                      <UploadIcon className="size-6" aria-hidden="true" />
+                    </span>
+                    <p className="sk-h5 text-sk-ink">Drop your plans here</p>
+                    <p className="sk-body">or click to browse</p>
+                    <p id="upload-hint" className="sk-small max-w-[360px]">
+                      {u.acceptLabel}. Up to {u.maxFiles} files, {u.maxSizeMb} MB each.
+                    </p>
+                  </FileUploadDropzone>
+                  <FileUploadList className="max-h-[320px] overflow-y-auto" />
+                </FileUpload>
+                {errors.files ? (
+                  <p role="alert" className="sk-small text-sk-error">
+                    {errors.files}
+                  </p>
+                ) : null}
+                {rejects.length > 0 ? (
+                  <ul role="alert" className="sk-small flex flex-col gap-1 text-sk-error">
+                    {rejects.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                <p className="sk-small text-sk-muted">{u.privacy}</p>
+              </div>
+
+              {/* Details */}
+              <div className="relative flex flex-col gap-5 p-4 min-[810px]:p-8">
+                <div className="grid gap-5 min-[810px]:grid-cols-2">
+                  <div>
+                    <label htmlFor="r-name" className="sk-body mb-2 block">
+                      Your name
+                    </label>
+                    <input
+                      id="r-name"
+                      autoComplete="name"
+                      className={fieldCls}
+                      value={values.name}
+                      onChange={(e) => set("name", e.target.value)}
+                      aria-invalid={errors.name ? true : undefined}
+                      aria-describedby={errors.name ? "r-name-error" : undefined}
+                    />
+                    {errors.name ? (
+                      <p id="r-name-error" className="sk-small mt-1.5 text-sk-error">
+                        {errors.name}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div>
+                    <label htmlFor="r-email" className="sk-body mb-2 block">
+                      Email
+                    </label>
+                    <input
+                      id="r-email"
+                      type="email"
+                      autoComplete="email"
+                      className={fieldCls}
+                      value={values.email}
+                      onChange={(e) => set("email", e.target.value)}
+                      aria-invalid={errors.email ? true : undefined}
+                      aria-describedby={errors.email ? "r-email-error" : undefined}
+                    />
+                    {errors.email ? (
+                      <p id="r-email-error" className="sk-small mt-1.5 text-sk-error">
+                        {errors.email}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="r-business" className="sk-body mb-2 block">
+                    Business <span className="text-sk-muted">(optional)</span>
+                  </label>
+                  <input
+                    id="r-business"
+                    autoComplete="organization"
+                    className={fieldCls}
+                    value={values.business}
+                    onChange={(e) => set("business", e.target.value)}
+                  />
+                </div>
+                <fieldset>
+                  <legend className="sk-body mb-2">Pack</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {packOptions.map((p) => (
+                      <label
+                        key={p.id}
+                        className={cn(
+                          "sk-small cursor-pointer rounded-sk-pill px-3 py-2.5 transition-colors has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--sk-accent)]",
+                          pack === p.id ? "bg-sk-ink text-white" : "bg-sk-bg text-sk-ink hover:bg-sk-line"
+                        )}
+                      >
+                        <input
+                          type="radio"
+                          name="pack"
+                          value={p.id}
+                          checked={pack === p.id}
+                          onChange={() => setPack(p.id)}
+                          className="sr-only"
+                        />
+                        {p.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <div>
+                  <label htmlFor="r-notes" className="sk-body mb-2 block">
+                    What are you after?
+                  </label>
+                  <textarea
+                    id="r-notes"
+                    rows={5}
+                    className={cn(fieldCls, "min-h-[140px] resize-y")}
+                    placeholder={u.notePlaceholder}
+                    value={values.notes}
+                    onChange={(e) => set("notes", e.target.value)}
+                  />
+                </div>
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="r-company">Company website</label>
+                  <input
+                    id="r-company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={values.company}
+                    onChange={(e) => set("company", e.target.value)}
+                  />
+                </div>
+                {formError ? (
+                  <p role="alert" className="sk-small text-sk-error">
+                    {formError}
+                  </p>
+                ) : null}
+                <Button
+                  type="submit"
+                  label={state === "sending" ? "Sending…" : pending > 0 ? "Uploading files…" : "Send for previews"}
+                  disabled={state === "sending"}
+                  block
+                  className="justify-center disabled:opacity-60"
+                />
+                <p className="sk-small text-sk-muted">No payment now. You only pay once you&apos;ve seen and liked the previews.</p>
+              </div>
+            </form>
+          )}
+        </div>
+      </Reveal>
+    </section>
+  )
+}
