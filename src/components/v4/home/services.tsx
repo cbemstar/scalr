@@ -4,6 +4,7 @@
  * Each card: a floating Scalr mockup (y 0↔−30, 3.5s) left, H2 + body middle, mono pills right.
  */
 import Image from "next/image"
+import Link from "next/link"
 
 import { services } from "@/content/v4/home"
 
@@ -54,6 +55,14 @@ export function Services() {
                         </li>
                       ))}
                     </ol>
+                  ) : null}
+                  {"link" in s && s.link ? (
+                    <Link
+                      href={s.link.href}
+                      className="sk-label mt-2 w-fit text-sk-paper underline decoration-1 underline-offset-4 transition-colors hover:text-sk-muted-dark"
+                    >
+                      {s.link.label} →
+                    </Link>
                   ) : null}
                 </div>
                 <ul aria-label={`${s.title} includes`} className="flex flex-wrap gap-2 min-[810px]:col-start-2 min-[1200px]:col-start-auto">

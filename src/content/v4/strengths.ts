@@ -82,6 +82,7 @@ export const brandsWorkedOn = {
   label: "Brands I’ve worked on",
   note: "Some as an agency or in-house team member, some directly.",
   names: [
+    "Jetmaxx",
     "Signature Homes",
     "Harcourts Grenadier",
     "Environment Canterbury",
