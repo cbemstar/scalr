@@ -1,5 +1,7 @@
 /**
  * /ai-renders — 3. How it works: four numbered cards, the first (the client's only step) in ink.
+ * Titles and text start at the same height on every card; titles keep two lines of room on wide
+ * screens so the text under them lines up too.
  */
 import { rendersSteps as s } from "@/content/v4/renders"
 import { cn } from "@/lib/utils"
@@ -21,10 +23,10 @@ export function RendersSteps() {
               )}
             >
               <span className={cn("sk-label", i === 0 ? "text-sk-note" : "text-sk-muted")}>
-                {String(i + 1).padStart(2, "0")} {i === 0 ? "· You" : "· Me"}
+                {String(i + 1).padStart(2, "0")} {i === 0 ? "· You" : "· Scalr"}
               </span>
-              <div className="mt-auto flex flex-col gap-3">
-                <h3 className="sk-h4">{step.title}</h3>
+              <div className="flex flex-col gap-3">
+                <h3 className="sk-h4 min-[1200px]:min-h-[2lh]">{step.title}</h3>
                 <p className={cn("sk-body-l", i === 0 ? "text-sk-paper/80" : "text-sk-muted")}>{step.body}</p>
               </div>
             </article>
