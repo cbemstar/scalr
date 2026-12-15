@@ -30,7 +30,8 @@ export function RendersExamples({ showPending = false }: { showPending?: boolean
               <CompareSlider
                 defaultValue={50}
                 aria-label={`${item.title}: drag to compare`}
-                className="aspect-[4/3] bg-[#f6f6f4] min-[810px]:aspect-[16/10]"
+                className="bg-[#f6f6f4]"
+                style={{ aspectRatio: item.aspect ?? "16 / 9" }}
               >
                 <CompareSliderAfter>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -43,7 +44,12 @@ export function RendersExamples({ showPending = false }: { showPending?: boolean
                 </CompareSliderAfter>
                 <CompareSliderBefore className="bg-[#f6f6f4]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.before.src} alt={item.before.alt} draggable={false} className="!object-contain p-4" />
+                  <img
+                    src={item.before.src}
+                    alt={item.before.alt}
+                    draggable={false}
+                    className={item.aligned ? undefined : "!object-contain p-4"}
+                  />
                 </CompareSliderBefore>
                 <CompareSliderHandle />
                 <CompareSliderLabel side="before">{item.beforeLabel}</CompareSliderLabel>

@@ -36,6 +36,12 @@ export type RenderExample = {
   before: { src: string; alt: string }
   /** The render. Left out until a real render exists; the pair then isn't shown. */
   after?: { src: string; alt: string }
+  /** A second render for the hero's floating card (e.g. an angled view), when it differs from `after`. */
+  heroAfter?: { src: string; alt: string }
+  /** True when `before` is lined up with `after` pixel for pixel, so both fill the slider. */
+  aligned?: boolean
+  /** CSS aspect ratio of the slider, e.g. "1800 / 1286". Renders default to 16 / 9. */
+  aspect?: string
   beforeLabel: string
   afterLabel: string
   /** Gemini brief that scripts/render-examples.mjs uses to make the `after` image. */
@@ -51,7 +57,7 @@ export const rendersExamples: { label: string; title: string; lead: string; item
   title: "What you have now, and what buyers will see",
   lead: "Off-plan homes sell on renders. Drag the handle to compare the drawings a builder already has with the images that go on the listing, the signboard and the brochure.",
   items: renderExamplesData as RenderExample[],
-  note: "These examples use sample drawings. Client work is added here only with the client's permission.",
+  note: "These examples use sample drawings, rendered with the same AI tools and checks as client work. Client work is added here only with the client's permission.",
 }
 
 /** Examples with a render to compare. */

@@ -29,6 +29,7 @@ export function RendersHero({ copy = rendersHero, pairId }: { copy?: RendersHero
   const h = copy
   const ready = readyExamples()
   const pair = ready.find((e) => e.id === pairId) ?? ready[0]
+  const after = pair.heroAfter ?? pair.after!
   const [d] = useState(() => (isPreloading() ? heroDelays.withPreloader : heroDelays.direct))
 
   return (
@@ -110,10 +111,10 @@ export function RendersHero({ copy = rendersHero, pairId }: { copy?: RendersHero
             <div className="absolute right-0 bottom-0 w-[70%]">
               <div className="sk-float relative rounded-sk-large bg-white p-2 shadow-[0_12px_40px_rgb(0_0_0/0.45)] ring-4 ring-sk-ink">
                 <Image
-                  src={pair.after!.src}
-                  alt={pair.after!.alt}
-                  width={1474}
-                  height={1052}
+                  src={after.src}
+                  alt={after.alt}
+                  width={1800}
+                  height={1012}
                   unoptimized
                   loading="eager"
                   className="h-auto w-full rounded-sk-panel"

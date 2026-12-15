@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: rendersSeo.title,
     description: rendersSeo.description,
     url: rendersRoute,
-    images: [{ url: "/v4/renders/example-3d-model.svg" }],
+    images: [{ url: "/v4/renders/example-inside-out-angle.webp", width: 1800, height: 1012 }],
   },
 }
 

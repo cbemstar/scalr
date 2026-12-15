@@ -120,7 +120,7 @@ export const renderLandings: RenderLanding[] = [
       cta: { label: "Upload your floor plan", href: "#upload" },
       word: "3D plan",
     },
-    pairId: "plan-to-3d",
+    pairId: "plan-to-inside-out",
     points: {
       label: "From plan to 3D",
       title: "Every wall and opening from your plan",
