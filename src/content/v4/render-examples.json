@@ -20,6 +20,21 @@
     "afterLabel": "Inside-out render"
   },
   {
+    "id": "plan-to-interior",
+    "title": "Floor plan to interior view",
+    "caption": "The same plan, from inside: an eye-level render of the open-plan living and kitchen that buyers can picture themselves in.",
+    "before": {
+      "src": "/v4/renders/example-floor-plan-interior.svg",
+      "alt": "The same floor plan with a marker in the living room showing where the interior view is taken from"
+    },
+    "after": {
+      "src": "/v4/renders/example-interior-render.webp",
+      "alt": "Eye-level render of the open-plan living, dining and kitchen with timber floors, a stone island and sliding doors to the garden"
+    },
+    "beforeLabel": "Floor plan",
+    "afterLabel": "Interior render"
+  },
+  {
     "id": "elevation-to-street",
     "title": "Elevation to street view",
     "caption": "A front elevation becomes the listing's hero image: street level, real materials, planting and light.",
