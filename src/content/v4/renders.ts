@@ -40,8 +40,6 @@ export type RenderExample = {
   heroAfter?: { src: string; alt: string }
   /** True when `before` is lined up with `after` pixel for pixel, so both fill the slider. */
   aligned?: boolean
-  /** CSS aspect ratio of the slider, e.g. "1800 / 1286". Renders default to 16 / 9. */
-  aspect?: string
   beforeLabel: string
   afterLabel: string
   /** Gemini brief that scripts/render-examples.mjs uses to make the `after` image. */

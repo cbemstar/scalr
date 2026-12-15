@@ -20,48 +20,59 @@ import { SectionIntro } from "../section-intro"
 
 export function RendersExamples({ showPending = false }: { showPending?: boolean }) {
   const pending = showPending ? pendingExamples() : []
+  const ready = readyExamples()
   return (
     <section id="examples" aria-labelledby="examples-title" className="sk-container sk-section scroll-mt-24">
       <SectionIntro label={e.label} title={e.title} lead={e.lead} titleId="examples-title" />
       <div className="mt-12 flex flex-col gap-6 min-[1200px]:mt-16">
-        {readyExamples().map((item) => (
-          <Reveal key={item.id}>
-            <figure className="rounded-sk-hero bg-sk-surface p-2">
-              <CompareSlider
-                defaultValue={50}
-                aria-label={`${item.title}: drag to compare`}
-                className="bg-[#f6f6f4]"
-                style={{ aspectRatio: item.aspect ?? "16 / 9" }}
-              >
-                <CompareSliderAfter>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.after!.src}
-                    alt={item.after!.alt}
-                    draggable={false}
-                    className={item.after!.src.endsWith(".svg") ? "!object-contain" : undefined}
-                  />
-                </CompareSliderAfter>
-                <CompareSliderBefore className="bg-[#f6f6f4]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.before.src}
-                    alt={item.before.alt}
-                    draggable={false}
-                    className={item.aligned ? undefined : "!object-contain p-4"}
-                  />
-                </CompareSliderBefore>
-                <CompareSliderHandle />
-                <CompareSliderLabel side="before">{item.beforeLabel}</CompareSliderLabel>
-                <CompareSliderLabel side="after">{item.afterLabel}</CompareSliderLabel>
-              </CompareSlider>
-              <figcaption className="flex flex-col gap-1 px-4 pt-5 pb-3 min-[810px]:flex-row min-[810px]:items-baseline min-[810px]:justify-between min-[810px]:gap-8 min-[810px]:px-6">
-                <span className="sk-h5 shrink-0">{item.title}</span>
-                <span className="sk-body text-sk-muted">{item.caption}</span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
+        {/* Two per row from 1024px so a laptop screen shows a pair at once; an odd last one sits centred. */}
+        <div className="grid gap-6 min-[1024px]:grid-cols-2">
+          {ready.map((item, i) => (
+            <Reveal
+              key={item.id}
+              className={
+                ready.length % 2 === 1 && i === ready.length - 1
+                  ? "min-[1024px]:col-span-2 min-[1024px]:mx-auto min-[1024px]:w-[calc(50%-12px)]"
+                  : undefined
+              }
+            >
+              <figure className="flex h-full flex-col rounded-sk-hero bg-sk-surface p-2">
+                <CompareSlider
+                  defaultValue={50}
+                  aria-label={`${item.title}: drag to compare`}
+                  className="bg-[#f6f6f4]"
+                  style={{ aspectRatio: "3 / 2" }}
+                >
+                  <CompareSliderAfter>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.after!.src}
+                      alt={item.after!.alt}
+                      draggable={false}
+                      className={item.after!.src.endsWith(".svg") ? "!object-contain" : undefined}
+                    />
+                  </CompareSliderAfter>
+                  <CompareSliderBefore className="bg-[#f6f6f4]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.before.src}
+                      alt={item.before.alt}
+                      draggable={false}
+                      className={item.aligned ? undefined : "!object-contain p-4"}
+                    />
+                  </CompareSliderBefore>
+                  <CompareSliderHandle />
+                  <CompareSliderLabel side="before">{item.beforeLabel}</CompareSliderLabel>
+                  <CompareSliderLabel side="after">{item.afterLabel}</CompareSliderLabel>
+                </CompareSlider>
+                <figcaption className="flex flex-col gap-1 px-4 pt-5 pb-3">
+                  <span className="sk-h5">{item.title}</span>
+                  <span className="sk-body text-sk-muted">{item.caption}</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
 
         {pending.length > 0 ? (
           <div className="grid gap-6 min-[1200px]:grid-cols-2">
