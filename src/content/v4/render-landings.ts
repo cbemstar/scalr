@@ -71,7 +71,7 @@ export const renderLandings: RenderLanding[] = [
     seo: {
       title: "House renders for NZ builders, from your plans | Scalr",
       description:
-        "Photoreal house renders from your elevations and floor plan: street view, interiors and a 3D floor plan for new builds and repeat designs. NZ builders get the first still free.",
+        "Photoreal house renders from your elevations and floor plan: street view, interiors and a 3D floor plan for new builds and repeat designs, checked against your drawings before you pay.",
     },
     hero: {
       ...rendersHero,

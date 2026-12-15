@@ -24,7 +24,7 @@ export const rendersHero = {
   lead: "Send what you have today: elevations, floor plans, a site plan or a photo of the empty section. I turn it into photoreal renders, a walkthrough and a 3D view, and check every image against your drawings before you see it.",
   cta: { label: "Upload your plans", href: "#upload" },
   secondary: { label: "See before & after", href: "#examples" },
-  reassurance: ["Checked by a person, not just AI", "Watermarked previews before you pay", "First still free for NZ builders"],
+  reassurance: ["Checked by a person, not just AI", "Watermarked previews before you pay", "Previews within 48 hours on weekdays"],
   word: "Off-plan",
 }
 
@@ -140,7 +140,7 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       includes: ["10–15 stills including an aerial", "60 second walkthrough", "Your site photo or drone shot, built on", "3D model, 2 rounds of changes"],
     },
   ],
-  footnote: "Extra stills $120 each once the pack exists. Your first still is free if you're a NZ builder or developer.",
+  footnote: "Extra stills $120 each once the pack exists.",
 }
 
 export const rendersUpload = {
@@ -197,7 +197,7 @@ export const rendersFaq = {
 
 export const rendersFinalCta = {
   title: "Selling off the plan? Let buyers see the finished thing.",
-  body: "Send one elevation or plan and get your first still free. No account, no prompts, no call needed.",
+  body: "Send your plans and see watermarked previews before you pay anything. No account, no prompts, no call needed.",
   cta: { label: "Upload your plans", href: "#upload" },
   secondary: { label: "Email Karan", href: v4Contact.mailto },
 }
