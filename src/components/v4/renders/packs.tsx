@@ -41,7 +41,9 @@ export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?:
                   </h3>
                   <p className="flex items-baseline gap-3">
                     <span className="sk-stat">{pack.price}</span>
-                    <span className={cn("sk-body-l", dark ? "text-sk-muted-dark" : "text-sk-muted")}>{pack.priceNote}</span>
+                    {pack.priceNote ? (
+                      <span className={cn("sk-body-l", dark ? "text-sk-muted-dark" : "text-sk-muted")}>{pack.priceNote}</span>
+                    ) : null}
                   </p>
                   <Button
                     href={`${basePath}?pack=${pack.id}#upload`}

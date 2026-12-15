@@ -2,7 +2,7 @@
 
 /**
  * /ai-renders — 1. Hero: the monthly-support hero panel (8px inset, ink, navy glow, grain) with the
- * plan-to-3D pair as the visual: the floor plan card, the 3D model floating over its corner, and
+ * before/after pair as the visual: the floor plan card, the render floating over its corner, and
  * a giant decorative word fading into the bottom edge.
  */
 import Image from "next/image"

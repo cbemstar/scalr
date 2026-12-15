@@ -91,7 +91,7 @@ export type RenderJob = {
   drafts: RenderImage[]
   /** Images Karan approved for the client's watermarked preview. */
   previews: RenderImage[]
-  /** Price shown on the preview page, e.g. "$690 + GST". */
+  /** Price shown on the preview page, e.g. "$1,190". */
   price?: string
   /** Stripe Payment Link (or Checkout URL) for this job. */
   paymentUrl?: string
@@ -214,9 +214,9 @@ export function safeEqual(a: string, b: string) {
 }
 
 export const packLabel: Record<RenderOrder["pack"], string> = {
-  single: "Single home ($690 + GST)",
-  builder: "Builder plan ($1,290 + GST)",
-  developer: "Developer campaign (from $3,500 + GST)",
+  single: "Single home ($1,190)",
+  builder: "Builder plan ($2,490)",
+  developer: "Developer campaign (from $5,500)",
   unsure: "Not sure yet",
 }
 

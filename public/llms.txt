@@ -9,7 +9,7 @@ Scalr (scalr.co.nz) is a Christchurch-based website studio serving businesses ac
 ## Primary pages
 
 - https://www.scalr.co.nz/ — Homepage, pricing, FAQ, portfolio, contact
-- https://www.scalr.co.nz/ai-renders — Done-for-you off-plan renders for NZ builders and developers: send elevations, plans, a site plan or site photos, get photoreal street, aerial and interior renders, a walkthrough and a 3D floor plan, checked by a person before you pay; packs from NZ$690 + GST
+- https://www.scalr.co.nz/ai-renders — Done-for-you off-plan renders for NZ builders and developers: send elevations, plans, a site plan or site photos, get photoreal street, aerial and interior renders, a walkthrough and a 3D floor plan, checked by a person before you pay; packs from NZ$1,190
 - https://www.scalr.co.nz/ai-renders/off-plan-marketing — Off-plan marketing renders and walkthroughs for multi-unit developments
 - https://www.scalr.co.nz/ai-renders/house-renders — House renders for builders' new homes and repeat designs
 - https://www.scalr.co.nz/ai-renders/3d-floor-plans — Furnished 3D floor plans from PDF or CAD floor plans

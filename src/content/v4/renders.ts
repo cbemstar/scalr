@@ -103,7 +103,7 @@ export type RenderPack = {
   id: "single" | "builder" | "developer"
   name: string
   price: string
-  priceNote: string
+  priceNote?: string
   for: string
   includes: string[]
   featured?: boolean
@@ -117,30 +117,27 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
     {
       id: "single",
       name: "Single home",
-      price: "$690",
-      priceNote: "+ GST",
+      price: "$1,190",
       for: "One home, sold off the plan",
-      includes: ["Street-view hero render", "2 interiors and 1 outdoor view", "4K files, 1 round of changes", "Preview within 48 hours"],
+      includes: ["Street-view hero render", "2 interiors and 1 outdoor view", "4K files, 2 rounds of changes", "Preview within 48 hours"],
     },
     {
       id: "builder",
       name: "Builder plan",
-      price: "$1,290",
-      priceNote: "+ GST",
+      price: "$2,490",
       for: "Townhouse blocks and repeat designs",
-      includes: ["6–8 stills, street and interiors", "30–45 second walkthrough", "3D floor plan per house type", "Reuse on every build of that plan"],
+      includes: ["6–8 stills, street and interiors", "30–45 second walkthrough", "3D floor plan per house type", "Reuse on every build, 2 rounds of changes"],
       featured: true,
     },
     {
       id: "developer",
       name: "Developer campaign",
-      price: "From $3,500",
-      priceNote: "+ GST",
+      price: "From $5,500",
       for: "Multi-unit developments",
-      includes: ["10–15 stills including an aerial", "60 second walkthrough", "Your site photo or drone shot, built on", "3D model, 2 rounds of changes"],
+      includes: ["10–15 stills including an aerial", "60 second walkthrough", "Your site photo or drone shot, built on", "3D floor plans, 2 rounds of changes"],
     },
   ],
-  footnote: "Extra stills $120 each once the pack exists.",
+  footnote: "Extra stills $220 each once the pack exists.",
 }
 
 export const rendersUpload = {
