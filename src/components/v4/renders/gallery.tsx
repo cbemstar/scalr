@@ -24,7 +24,17 @@ import { SectionIntro } from "../section-intro"
 /** The full-resolution file kept beside each gallery image. */
 const full = (src: string) => src.replace(/\.webp$/, "-full.webp")
 
-type View = "render" | "drawing" | "both"
+export type View = "render" | "drawing" | "both"
+
+type ViewerImage = { src: string; alt: string }
+/** One example in the viewer: a drawing, its render if made, and optional names for the two. */
+export type ViewerItem = {
+  title: string
+  drawing: ViewerImage
+  render?: ViewerImage | null
+  drawingLabel?: string
+  renderLabel?: string
+}
 
 function Card({ item, onOpen }: { item: RenderGalleryItem; onOpen: (view: View) => void }) {
   const [drawing, setDrawing] = useState(false)
@@ -83,26 +93,35 @@ function Card({ item, onOpen }: { item: RenderGalleryItem; onOpen: (view: View) 
 
 const ZOOMS = [1, 1.5, 2, 3]
 
-function Viewer({
+/**
+ * Full-screen viewer shared by the gallery and the before-and-after examples. `fullSrc` maps an
+ * image to the larger file to show (the gallery keeps `-full.webp` copies; the examples show
+ * their own files).
+ */
+export function Viewer({
   items,
   index,
   view,
   onIndex,
   onView,
   onClose,
+  fullSrc = full,
 }: {
-  items: RenderGalleryItem[]
+  items: ViewerItem[]
   index: number
   view: View
   onIndex: (i: number) => void
   onView: (v: View) => void
   onClose: () => void
+  fullSrc?: (src: string) => string
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [zoom, setZoom] = useState(0)
   const drag = useRef<{ x: number; y: number; left: number; top: number; el: HTMLElement } | null>(null)
   const item = items[index]
   const hasRender = Boolean(item.render)
+  const drawingLabel = item.drawingLabel ?? "Drawing"
+  const renderLabel = item.renderLabel ?? "Render"
   const shown: View = hasRender ? view : "drawing"
   // Each new example or view opens at its normal size.
   const step = useCallback(
@@ -169,10 +188,10 @@ function Viewer({
             {hasRender ? (
               <div role="group" aria-label="What to show" className="flex gap-1">
                 <button type="button" className={tab(shown === "render")} aria-pressed={shown === "render"} onClick={() => changeView("render")}>
-                  Render
+                  {renderLabel}
                 </button>
                 <button type="button" className={tab(shown === "drawing")} aria-pressed={shown === "drawing"} onClick={() => changeView("drawing")}>
-                  Drawing
+                  {drawingLabel}
                 </button>
                 <button type="button" className={cn(tab(shown === "both"), "max-[809px]:hidden")} aria-pressed={shown === "both"} onClick={() => changeView("both")}>
                   Side by side
@@ -218,14 +237,14 @@ function Viewer({
               >
                 {shown === "both" ? (
                   <span className="sk-label absolute top-3 left-3 z-10 rounded-sk-pill bg-sk-ink/75 px-3 py-2 text-white">
-                    {p === "render" ? "Render" : "Drawing"}
+                    {p === "render" ? renderLabel : drawingLabel}
                   </span>
                 ) : null}
                 <div className="flex h-full w-full items-center justify-center" style={{ width: `${scale * 100}%`, height: `${scale * 100}%` }}>
                   {/* A plain img: the full-resolution file, loaded only when the viewer opens. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={full(img.src)}
+                    src={fullSrc(img.src)}
                     alt={img.alt}
                     draggable={false}
                     onClick={() => scale === 1 && setZoom(2)}
