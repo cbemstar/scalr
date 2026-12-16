@@ -125,6 +125,8 @@ export type RenderJob = {
   /** How the job was paid, and Stripe's record of it. */
   paidVia?: "stripe" | "manual"
   payment?: { sessionId: string; paymentIntent: string; amount: number; currency: string; livemode: boolean }
+  /** When the "paid" emails went out (sent once, from the Stripe webhook). */
+  paidNotifiedAt?: string
 }
 
 /** "$1,190" from 119000 cents. */
@@ -217,7 +219,27 @@ export function newJobKey() {
 
 const jobPath = (id: string) => `renders/jobs/${id}.json`
 
+/**
+ * Saves the job. Jobs are read, changed and written whole, so two writers (the Stripe webhook,
+ * Karan's review page, a client comment) can overlap. Before writing, carry forward what another
+ * writer may have added since this copy was read: a payment, and comments (merged by id).
+ */
 export async function saveJob(job: RenderJob) {
+  const stored = await loadJob(job.id)
+  if (stored) {
+    if (stored.paidAt && !job.paidAt) {
+      job.paidAt = stored.paidAt
+      job.paidVia = stored.paidVia
+      job.payment = stored.payment
+      job.status = stored.status
+    }
+    if (stored.paidNotifiedAt && !job.paidNotifiedAt) job.paidNotifiedAt = stored.paidNotifiedAt
+    if (stored.comments?.length) {
+      const ids = new Set((job.comments ?? []).map((c) => c.id))
+      const missing = stored.comments.filter((c) => !ids.has(c.id))
+      if (missing.length) job.comments = [...(job.comments ?? []), ...missing].sort((a, b) => a.at.localeCompare(b.at))
+    }
+  }
   job.updatedAt = new Date().toISOString()
   await put(jobPath(job.id), JSON.stringify(job, null, 2), {
     access: "private",

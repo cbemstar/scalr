@@ -84,6 +84,16 @@ export async function createCheckout(job: RenderJob) {
   return session
 }
 
+/** Closes an open Checkout Session so it can't be paid any more. Errors are ignored (it may be done). */
+export async function expireSession(id: string | undefined) {
+  if (!id || !stripeConfigured() || !/^cs_[A-Za-z0-9_]+$/.test(id)) return
+  try {
+    await stripe(`/checkout/sessions/${id}/expire`, { method: "POST", form: {} })
+  } catch {
+    /* already complete or expired */
+  }
+}
+
 export const retrieveSession = (id: string) =>
   /^cs_[A-Za-z0-9_]+$/.test(id) ? stripe<StripeSession>(`/checkout/sessions/${id}`) : Promise.reject(new Error("Bad session id"))
 
@@ -113,19 +123,36 @@ export function verifyWebhook(body: string, header: string | null, secret = proc
 /**
  * Marks the job paid from a Checkout Session, once. Every check runs against what Stripe says:
  * paid, this job, NZD, the job's exact amount. Returns the job and whether this call paid it.
+ * `notify` (the webhook) sends the "paid" emails once; the client's return visit only unlocks.
+ * A paid session that doesn't match (old price, or a second payment) emails Karan to sort out.
  */
-export async function confirmSession(session: StripeSession): Promise<{ job: RenderJob | null; newlyPaid: boolean }> {
+export async function confirmSession(
+  session: StripeSession,
+  { notify = false }: { notify?: boolean } = {}
+): Promise<{ job: RenderJob | null; newlyPaid: boolean }> {
   const id = session.metadata?.job_id || session.client_reference_id || ""
   const job = await loadJob(id)
   if (!job) return { job: null, newlyPaid: false }
-  if (isPaid(job)) return { job, newlyPaid: false }
+  if (isPaid(job)) {
+    if (session.payment_status === "paid" && job.payment?.sessionId !== session.id) {
+      if (notify) await mismatchEmail(job, session, "This job was already paid, so this is a second payment.")
+    } else if (notify && job.payment?.sessionId === session.id && !job.paidNotifiedAt) {
+      job.paidNotifiedAt = new Date().toISOString()
+      await saveJob(job)
+      await paidEmails(job)
+    }
+    return { job, newlyPaid: false }
+  }
   const matches =
     session.payment_status === "paid" &&
     session.currency === "nzd" &&
     typeof job.amount === "number" &&
     session.amount_total === job.amount
   if (!matches) {
-    if (session.payment_status === "paid") console.error("Render payment did not match job", job.id, session.id)
+    if (session.payment_status === "paid") {
+      console.error("Render payment did not match job", job.id, session.id)
+      if (notify) await mismatchEmail(job, session, `The job's price is ${formatNzd(job.amount ?? 0)}, so the files stayed locked.`)
+    }
     return { job, newlyPaid: false }
   }
   const pi = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id || ""
@@ -133,9 +160,22 @@ export async function confirmSession(session: StripeSession): Promise<{ job: Ren
   job.paidVia = "stripe"
   job.payment = { sessionId: session.id, paymentIntent: pi, amount: session.amount_total ?? 0, currency: "nzd", livemode: session.livemode }
   setStatus(job, "paid")
+  if (notify) job.paidNotifiedAt = new Date().toISOString()
   await saveJob(job)
-  await paidEmails(job)
+  if (notify) await paidEmails(job)
   return { job, newlyPaid: true }
+}
+
+async function mismatchEmail(job: RenderJob, session: StripeSession, why: string) {
+  const karan = process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz"
+  const paid = `${formatNzd(session.amount_total ?? 0)} ${(session.currency || "").toUpperCase()}`
+  const admin = `${siteOrigin()}/api/renders/admin?job=${job.id}`
+  await sendEmail({
+    to: karan,
+    subject: `Check this payment: ${job.client.business || job.client.name}`,
+    text: `Stripe took ${paid} for job ${job.id} (session ${session.id}). ${why}\nRefund it in Stripe, or mark the job paid on the review page: ${admin}`,
+    html: `<p>Stripe took ${esc(paid)} for job ${esc(job.id)} (session ${esc(session.id)}). ${esc(why)}</p><p>Refund it in Stripe, or mark the job paid on the <a href="${esc(admin)}">review page</a>.</p>`,
+  })
 }
 
 async function paidEmails(job: RenderJob) {

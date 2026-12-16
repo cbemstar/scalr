@@ -20,7 +20,7 @@
 import { NextResponse } from "next/server"
 
 import { rendersPreviewHref, rendersRoute } from "@/content/v4/renders"
-import { stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
+import { expireSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
 import { DEFAULT_VIEWS, makeDrafts } from "@/lib/v4/render-drafts"
 import {
   ADMIN_COOKIE,
@@ -207,9 +207,16 @@ export async function POST(request: Request) {
     job.previews = picks.map((n) => job.drafts[n])
     const dollars = Number(String(form.get("amount") || "").replace(/[$,\s]/g, ""))
     if (!isPaid(job)) {
+      const amountBefore = job.amount
       job.amount = Number.isFinite(dollars) && dollars >= 1 && dollars <= 100000 ? Math.round(dollars * 100) : undefined
+      const imagesChanged = job.previews.map((p) => p.pathname).join("|") !== before
       // New or different images need a fresh approval before checkout.
-      if (job.previews.map((p) => p.pathname).join("|") !== before) job.approvedAt = undefined
+      if (imagesChanged) job.approvedAt = undefined
+      // An open checkout for the old price or images can't be paid any more.
+      if (imagesChanged || job.amount !== amountBefore) {
+        await expireSession(job.checkoutSessionId)
+        job.checkoutSessionId = undefined
+      }
     }
     job.price = job.amount ? formatNzd(job.amount) : undefined
     const paymentUrl = String(form.get("paymentUrl") || "").trim()

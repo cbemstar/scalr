@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const session = event.data.object
     if (session.metadata?.job_id) {
       try {
-        await confirmSession(session)
+        await confirmSession(session, { notify: true })
       } catch (err) {
         console.error("Render webhook error", event.id, err)
         // A 500 makes Stripe retry later.

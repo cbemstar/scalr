@@ -7,7 +7,7 @@
 import { NextResponse } from "next/server"
 
 import { rendersPreviewPage } from "@/content/v4/renders"
-import { createCheckout, stripeConfigured } from "@/lib/v4/render-stripe"
+import { createCheckout, expireSession, stripeConfigured } from "@/lib/v4/render-stripe"
 import { cookieFrom, isPaid, loadJob, previewCookie, safeEqual, saveJob } from "@/lib/v4/renders"
 
 export async function POST(request: Request) {
@@ -20,6 +20,8 @@ export async function POST(request: Request) {
   if (isPaid(job)) return back("")
   if (!job.approvedAt || !job.amount || job.amount < 100 || !stripeConfigured()) return back("?checkout=unavailable")
   try {
+    // Only the newest checkout can be paid, so an old tab can't charge an old price.
+    await expireSession(job.checkoutSessionId)
     const session = await createCheckout(job)
     job.checkoutSessionId = session.id
     await saveJob(job)
