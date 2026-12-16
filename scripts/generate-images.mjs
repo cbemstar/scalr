@@ -36,9 +36,12 @@ const PRICE = {
   "gemini-3.1-flash-image": { "1K": 0.067, "2K": 0.101, "4K": 0.151 },
 }
 
-if (!key) {
-  console.error("GEMINI_API_KEY isn't set. Add it as a repository secret (Settings → Secrets and variables → Actions).")
-  process.exit(1)
+// A job with no images (like actions-check.json) only checks that Actions can start, so it needs no key.
+function requireKey() {
+  if (!key) {
+    console.error("GEMINI_API_KEY isn't set. Add it as a repository secret (Settings → Secrets and variables → Actions).")
+    process.exit(1)
+  }
 }
 
 const mime = (p) => ({ ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" })[path.extname(p).toLowerCase()]
@@ -103,6 +106,7 @@ for (const file of files) {
       summary.push(`- ${jobName}/${name}: not made, over the ${MAX_IMAGES}-image limit for one run`)
       continue
     }
+    requireKey()
     try {
       const parts = [{ text: String(item.prompt || "").slice(0, 8000) }, ...(item.inputs ?? []).slice(0, 4).map(inputPart)]
       const img = await generate(model, parts, size, ratio)
