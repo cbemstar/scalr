@@ -23,7 +23,9 @@ export function FooterWordmark() {
   const y = useTransform(p, [0, 1], ["-65%", "0%"])
 
   return (
-    <div ref={ref} aria-hidden="true" className="relative py-10 min-[1200px]:py-16">
+    // pointer-events-none: while it slides up into place the wordmark overlaps the last footer
+    // links (Contact), and it must never take their hover or clicks.
+    <div ref={ref} aria-hidden="true" className="pointer-events-none relative py-10 select-none min-[1200px]:py-16">
       <motion.div data-sk-parallax="" style={reduced ? undefined : { opacity, scale, y }} className="origin-bottom">
         <FitText className="font-logo leading-[0.8] tracking-tight text-sk-ink" estimate={2.6}>
           {v4Brand.name}
