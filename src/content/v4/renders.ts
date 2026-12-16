@@ -136,6 +136,8 @@ export type RenderPack = {
   for: string
   includes: string[]
   featured?: boolean
+  /** An example board of what the pack includes; a `-full.webp` copy sits beside it for the viewer. */
+  image?: { src: string; alt: string }
 }
 
 export const rendersPacks: { label: string; title: string; lead: string; packs: RenderPack[]; footnote: string } = {
@@ -149,6 +151,10 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       price: "$1,190",
       for: "One home, sold off the plan",
       includes: ["Street-view hero render", "2 interiors and 1 outdoor view", "4K files, 2 rounds of changes", "Preview within 48 hours"],
+      image: {
+        src: "/v4/render-examples/packs/single.webp",
+        alt: "Example single home pack: a street view of a new brick and weatherboard home, with kitchen and living, main bedroom and outdoor renders",
+      },
     },
     {
       id: "builder",
@@ -157,6 +163,10 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       for: "Townhouse blocks and repeat designs",
       includes: ["6–8 stills, street and interiors", "30–45 second walkthrough", "3D floor plan per house type", "Reuse on every build, 2 rounds of changes"],
       featured: true,
+      image: {
+        src: "/v4/render-examples/packs/builder.webp",
+        alt: "Example builder plan: morning and dusk street views, kitchen, living, bedroom, bathroom and courtyard renders, a 3D floor plan and a walkthrough strip",
+      },
     },
     {
       id: "developer",
@@ -164,6 +174,10 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       price: "From $5,500",
       for: "Multi-unit developments",
       includes: ["10–15 stills including an aerial", "60 second walkthrough", "Your site photo or drone shot, built on", "3D floor plans, 2 rounds of changes"],
+      image: {
+        src: "/v4/render-examples/packs/developer.webp",
+        alt: "Example developer campaign: an aerial of twelve townhouses on a suburban site, before and after drone views, a dusk street view, interiors, a balcony view and a 3D floor plan",
+      },
     },
   ],
   footnote: "Extra stills $220 each once the pack exists.",

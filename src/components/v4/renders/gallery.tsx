@@ -106,6 +106,7 @@ export function Viewer({
   onView,
   onClose,
   fullSrc = full,
+  caption = "Made from a sample drawing",
 }: {
   items: ViewerItem[]
   index: number
@@ -114,6 +115,7 @@ export function Viewer({
   onView: (v: View) => void
   onClose: () => void
   fullSrc?: (src: string) => string
+  caption?: string
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [zoom, setZoom] = useState(0)
@@ -181,7 +183,7 @@ export function Viewer({
           <div className="min-w-0">
             <p className="sk-h5 truncate">{item.title}</p>
             <p className="sk-small text-white/60">
-              {index + 1} of {items.length} · Made from a sample drawing
+              {items.length > 1 ? `${index + 1} of ${items.length} · ` : ""}{caption}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

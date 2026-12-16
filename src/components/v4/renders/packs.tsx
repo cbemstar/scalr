@@ -1,8 +1,15 @@
+"use client"
+
 /**
  * /renders — 5. Packs: three cards in the monthly-support tier style; the builder pack is the
  * featured ink card with the Craftwork/Magic UI Border Beam. Each card's button jumps to the
- * upload form with that pack picked (?pack= is read by the form).
+ * upload form with that pack picked (?pack= is read by the form). A pack with an example board
+ * shows it at the top of the card; tapping it opens the shared full-screen viewer with zoom.
  */
+import { useState } from "react"
+import Image from "next/image"
+import { Maximize2 } from "lucide-react"
+
 import { rendersPacks as p, rendersRoute } from "@/content/v4/renders"
 import { cn } from "@/lib/utils"
 
@@ -11,9 +18,12 @@ import { BorderBeam } from "../craftwork/border-beam"
 import { CheckCircle, Flag, Star } from "../icons"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
+import { Viewer, type View } from "./gallery"
 
 /** `basePath` keeps the pack buttons on the page they're on; `featured` picks the highlighted pack. */
 export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?: string; featured?: string } = {}) {
+  const withImage = p.packs.filter((pack) => pack.image)
+  const [open, setOpen] = useState<{ index: number; view: View } | null>(null)
   return (
     <section id="packs" aria-labelledby="packs-title" className="sk-container sk-section scroll-mt-24">
       <SectionIntro label={p.label} title={p.title} lead={p.lead} titleId="packs-title" />
@@ -31,6 +41,25 @@ export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?:
                 )}
               >
                 {dark ? <BorderBeam size={140} duration={9} borderWidth={2} /> : null}
+                {pack.image ? (
+                  <button
+                    type="button"
+                    onClick={() => setOpen({ index: withImage.indexOf(pack), view: "drawing" })}
+                    aria-label={`View the example ${pack.name} pack full size`}
+                    className="group relative mb-2 block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-sk-panel bg-[#f5f5f5] focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+                  >
+                    <Image
+                      src={pack.image.src}
+                      alt={pack.image.alt}
+                      fill
+                      sizes="(min-width: 1200px) 33vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)]">
+                      <Maximize2 className="size-4" aria-hidden="true" />
+                    </span>
+                  </button>
+                ) : null}
                 <div className={cn("flex flex-col gap-6 rounded-sk-panel p-6 min-[810px]:p-8", dark ? "bg-sk-dark-2" : "bg-sk-surface-2")}>
                   <p className={cn("sk-label flex items-center gap-3 leading-[1.35]", dark && "text-sk-note")}>
                     <Icon className="h-6 w-5 shrink-0" />
@@ -66,6 +95,17 @@ export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?:
         })}
       </ul>
       <p className="sk-body mt-6 max-w-[820px] text-sk-muted">{p.footnote}</p>
+      {open && withImage.length > 0 ? (
+        <Viewer
+          items={withImage.map((pack) => ({ title: `${pack.name} pack`, drawing: pack.image!, drawingLabel: pack.name }))}
+          index={Math.min(open.index, withImage.length - 1)}
+          view={open.view}
+          onIndex={(index) => setOpen((o) => (o ? { ...o, index } : o))}
+          onView={(view) => setOpen((o) => (o ? { ...o, view } : o))}
+          onClose={() => setOpen(null)}
+          caption="Example of what the pack includes"
+        />
+      ) : null}
     </section>
   )
 }
