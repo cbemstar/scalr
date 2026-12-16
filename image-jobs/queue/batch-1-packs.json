@@ -1,5 +1,5 @@
 {
-  "note": "Batch 1: pack boards and resource images for scalr.co.nz/renders. Approved by Karan on 17 Dec 2026. 8 images at 2K on gemini-3-pro-image, about US$1.07.",
+  "note": "Batch 1: pack boards and resource images for scalr.co.nz/renders. Approved by Karan on 17 Dec 2026. 8 images at 2K on gemini-3-pro-image, about US$1.07. Re-run 17 Dec after Karan added credit to the AI Studio project.",
   "model": "gemini-3-pro-image",
   "size": "2K",
   "aspectRatio": "3:2",
