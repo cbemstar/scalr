@@ -80,10 +80,12 @@ function NavPill({ inverted }: { inverted: boolean }) {
 export function Header() {
   const pathname = useSitePath()
   // Pages that open on a dark hero panel get the light logo.
-  // That includes /renders and its landing pages, but not the client preview pages.
+  // That includes /renders and its landing pages, but not the client review or studio pages.
   const onRendersHero =
     pathname === v4Routes.aiRenders ||
-    (pathname.startsWith(`${v4Routes.aiRenders}/`) && !pathname.startsWith(`${v4Routes.aiRenders}/preview`))
+    (pathname.startsWith(`${v4Routes.aiRenders}/`) &&
+      !pathname.startsWith(`${v4Routes.aiRenders}/preview`) &&
+      !pathname.startsWith(`${v4Routes.aiRenders}/studio`))
   const onHero = pathname === v4Routes.home || pathname === v4Routes.monthlySupport || onRendersHero
   const { scrollY } = useScroll()
   const [shown, setShown] = useState(false)

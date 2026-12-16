@@ -183,8 +183,8 @@ export function RendersUploadForm() {
             </div>
           ) : (
             <form noValidate onSubmit={onSubmit} className="grid gap-2 min-[1200px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-              {/* Files */}
-              <div className="flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-4 min-[810px]:p-6">
+              {/* Files: on desktop the dropzone stays in view while the details beside it scroll */}
+              <div className="flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-4 min-[810px]:p-6 min-[1200px]:sticky min-[1200px]:top-[112px] min-[1200px]:self-start">
                 <FileUpload
                   multiple
                   value={files}
@@ -201,20 +201,20 @@ export function RendersUploadForm() {
                     onClick={() => setRejects([])}
                     onDragEnter={() => setRejects([])}
                     className={cn(
-                      "min-h-[280px] gap-3 rounded-sk-large border-2 bg-sk-surface px-6 py-10 min-[810px]:min-h-[340px]",
+                      "min-h-[280px] gap-3 rounded-sk-large border-2 bg-sk-surface px-6 py-10 min-[810px]:min-h-[340px] min-[1200px]:min-h-[460px] min-[1200px]:gap-4",
                       errors.files && "border-sk-error"
                     )}
                   >
-                    <span className="flex size-14 items-center justify-center rounded-full bg-sk-ink text-white">
-                      <UploadIcon className="size-6" aria-hidden="true" />
+                    <span className="flex size-14 items-center justify-center rounded-full bg-sk-ink text-white min-[1200px]:size-20">
+                      <UploadIcon className="size-6 min-[1200px]:size-8" aria-hidden="true" />
                     </span>
-                    <p className="sk-h5 text-sk-ink">Drop your plans here</p>
+                    <p className="sk-h5 text-sk-ink min-[1200px]:text-[28px]">Drop your plans here</p>
                     <p className="sk-body">or click to browse</p>
                     <p id="upload-hint" className="sk-small max-w-[360px]">
                       {u.acceptLabel}. Up to {u.maxFiles} files, {u.maxSizeMb} MB each.
                     </p>
                   </FileUploadDropzone>
-                  <FileUploadList className="max-h-[320px] overflow-y-auto" />
+                  <FileUploadList className="max-h-[320px] overflow-y-auto min-[1200px]:max-h-[220px]" />
                 </FileUpload>
                 {errors.files ? (
                   <p role="alert" className="sk-small text-sk-error">

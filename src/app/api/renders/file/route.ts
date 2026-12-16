@@ -52,7 +52,7 @@ export async function GET(request: Request) {
 
   // Paid jobs get the original file, no watermark.
   if (url.searchParams.get("full") === "1" && isPaid(job)) {
-    const ext = file.contentType.includes("jpeg") ? "jpg" : "png"
+    const ext = file.contentType.includes("jpeg") ? "jpg" : file.contentType.includes("webp") ? "webp" : "png"
     return new NextResponse(new Uint8Array(file.bytes), {
       headers: {
         "Content-Type": file.contentType,

@@ -15,6 +15,8 @@ import { get, head, list, put } from "@vercel/blob"
 import { z } from "zod"
 
 export const RENDER_UPLOAD_PREFIX = "renders/uploads/"
+/** Karan's own finished renders, uploaded from the studio page: renders/finals/<job>/<file>. */
+export const renderFinalsPrefix = (id: string) => `renders/finals/${id}/`
 export const RENDER_MAX_BYTES = 100 * 1024 * 1024
 
 /**
@@ -67,7 +69,20 @@ export const renderOrderSchema = z.object({
 
 export type RenderOrder = z.infer<typeof renderOrderSchema>
 
-export type RenderJobStatus = "received" | "drafting" | "in-review" | "preview-sent" | "paid" | "delivered"
+export type RenderJobStatus = "received" | "drafting" | "in-review" | "preview-sent" | "approved" | "paid" | "delivered"
+
+/** One comment on the client's review page, from the client or from Karan. */
+export type RenderComment = {
+  id: string
+  at: string
+  from: "client" | "scalr"
+  /** Pathname of the preview it's about; empty for a general comment. */
+  image: string
+  text: string
+}
+
+export const RENDER_COMMENT_MAX = 2000
+export const RENDER_COMMENTS_PER_JOB = 300
 
 export type RenderImage = {
   pathname: string
@@ -97,9 +112,34 @@ export type RenderJob = {
   paymentUrl?: string
   /** Karan's message on the preview page. */
   message?: string
-  /** Set when Karan marks the job paid. Downloads stay unlocked from then on, whatever the status. */
+  /** Set when the job is paid (Stripe or marked by Karan). Downloads stay unlocked from then on. */
   paidAt?: string
+  /** Price in NZD cents that Stripe Checkout charges. */
+  amount?: number
+  /** Client comments and Karan's replies, oldest first. */
+  comments?: RenderComment[]
+  /** When the client approved the current previews. Cleared when Karan republishes. */
+  approvedAt?: string
+  /** Latest Stripe Checkout session made for this job. */
+  checkoutSessionId?: string
+  /** How the job was paid, and Stripe's record of it. */
+  paidVia?: "stripe" | "manual"
+  payment?: { sessionId: string; paymentIntent: string; amount: number; currency: string; livemode: boolean }
 }
+
+/** "$1,190" from 119000 cents. */
+export const formatNzd = (cents: number) =>
+  `$${(cents / 100).toLocaleString("en-NZ", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
+
+/** Default price per pack, in NZD cents (developer is a starting price; Karan sets the real one). */
+export const packAmount: Record<RenderOrder["pack"], number | undefined> = {
+  single: 119000,
+  builder: 249000,
+  developer: 550000,
+  unsure: undefined,
+}
+
+export const newCommentId = () => randomBytes(6).toString("hex")
 
 export const isPaid = (job: RenderJob) => Boolean(job.paidAt) || job.status === "paid" || job.status === "delivered"
 

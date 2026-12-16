@@ -12,6 +12,7 @@ const V4_PAGES = [
   "/monthly-support",
   "/renders",
   "/renders/preview/:id",
+  "/renders/studio/:id",
   "/renders/:slug",
   "/work",
   "/work/:slug",
@@ -102,7 +103,7 @@ const nextConfig: NextConfig = {
     ] as const;
 
     // Render previews and the review tools: never pass the page address on to another site.
-    const noReferrer = ["/renders/preview/:path*", "/v4/renders/preview/:path*", "/ai-renders/preview/:path*", "/api/renders/:path*"].map((source) => ({
+    const noReferrer = ["/renders/preview/:path*", "/v4/renders/preview/:path*", "/renders/studio/:path*", "/ai-renders/preview/:path*", "/api/renders/:path*"].map((source) => ({
       source,
       headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
     }));
