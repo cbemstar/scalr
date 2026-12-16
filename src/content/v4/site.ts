@@ -25,7 +25,7 @@ export type Source = { name: string; year: number; url: string }
 export const v4Routes = {
   home: "/",
   monthlySupport: "/monthly-support",
-  aiRenders: "/ai-renders",
+  aiRenders: "/renders",
   work: "/work",
   services: "/#services",
   strengths: "/#strengths",

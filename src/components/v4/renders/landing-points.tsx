@@ -1,5 +1,5 @@
 /**
- * /ai-renders/[slug] — who the page is for: the section header beside a white card of checks.
+ * /renders/[slug] — who the page is for: the section header beside a white card of checks.
  */
 import type { RenderLanding } from "@/content/v4/render-landings"
 

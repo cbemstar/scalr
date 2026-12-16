@@ -1,5 +1,5 @@
 /**
- * /ai-renders — done-for-you AI architectural renders for builders and developers. Copy lives in
+ * /renders — done-for-you AI architectural renders for builders and developers. Copy lives in
  * src/content/v4/renders.ts; the upload and review flow is described in docs/renders/SETUP.md.
  */
 import type { Metadata } from "next"
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: rendersSeo.title,
     description: rendersSeo.description,
     url: rendersRoute,
-    images: [{ url: "/v4/renders/example-inside-out-angle.webp", width: 1800, height: 1012 }],
+    images: [{ url: "/v4/render-examples/example-inside-out-angle.webp", width: 1800, height: 1012 }],
   },
 }
 

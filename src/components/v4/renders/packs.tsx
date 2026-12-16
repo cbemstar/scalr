@@ -1,5 +1,5 @@
 /**
- * /ai-renders — 5. Packs: three cards in the monthly-support tier style; the builder pack is the
+ * /renders — 5. Packs: three cards in the monthly-support tier style; the builder pack is the
  * featured ink card with the Craftwork/Magic UI Border Beam. Each card's button jumps to the
  * upload form with that pack picked (?pack= is read by the form).
  */

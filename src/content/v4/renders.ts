@@ -1,5 +1,5 @@
 /**
- * /ai-renders — done-for-you off-plan renders. All page copy lives here.
+ * /renders — done-for-you off-plan renders. All page copy lives here.
  *
  * Positioning (research doc, Dec 2026, and Karan's steer): developers and builders sell homes
  * before they're built, so listings lead with photoreal renders of the finished development.
@@ -10,7 +10,7 @@
 import renderExamplesData from "./render-examples.json"
 import { v4Contact } from "./site"
 
-export const rendersRoute = "/ai-renders"
+export const rendersRoute = "/renders"
 /**
  * The link emailed to a client. It sets the job's key as a private cookie and redirects to the
  * clean preview URL, so the key never shows up in analytics, logs or referrers.

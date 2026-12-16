@@ -1,6 +1,6 @@
 /**
- * /ai-renders/[slug] — focused landing pages for search and ad traffic. Each page reuses the main
- * /ai-renders sections (examples, steps, packs, upload form, FAQ) and swaps the hero, the
+ * /renders/[slug] — focused landing pages for search and ad traffic. Each page reuses the main
+ * /renders sections (examples, steps, packs, upload form, FAQ) and swaps the hero, the
  * "who it's for" points, the featured pack and a few page-specific questions.
  *
  * Keywords come from the traffic and SEO plan in the research doc (OpenSEO, Dec 2026). Keep each

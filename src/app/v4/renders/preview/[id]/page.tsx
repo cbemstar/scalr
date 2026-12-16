@@ -1,5 +1,5 @@
 /**
- * /ai-renders/preview/<id> — a client's private preview page: Karan's message, the watermarked
+ * /renders/preview/<id> — a client's private preview page: Karan's message, the watermarked
  * previews he approved, the price and the pay button. Once the job is marked paid, the same page
  * offers the full-resolution downloads. Not indexed; without the job's key cookie it's a 404.
  *

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Makes the photoreal "after" images for the /ai-renders before/after examples.
+ * Makes the photoreal "after" images for the /renders before/after examples.
  *
  *   GEMINI_API_KEY=... node scripts/render-examples.mjs            # every pending pair
  *   GEMINI_API_KEY=... node scripts/render-examples.mjs street      # ids containing "street"

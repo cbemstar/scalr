@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * /ai-renders — 2. Before & after: the Craftwork compare slider (src/components/v4/craftwork/
+ * /renders — 2. Before & after: the Craftwork compare slider (src/components/v4/craftwork/
  * compare-slider.tsx) on a white card per example. Pairs are in src/content/v4/render-examples.json.
  * A pair without a render yet is hidden on the live site; on preview deployments it shows its
  * drawing with a "render pending" panel so the layout can be reviewed (see docs/renders/SETUP.md).

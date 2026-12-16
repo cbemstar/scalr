@@ -1,5 +1,5 @@
 /**
- * /ai-renders — 7. FAQ: the shared FAQ layout (sticky label + H2, single-open accordion).
+ * /renders — 7. FAQ: the shared FAQ layout (sticky label + H2, single-open accordion).
  */
 import { rendersFaq } from "@/content/v4/renders"
 

@@ -1,5 +1,5 @@
 /**
- * Client-upload token route for the /ai-renders dropzone (@vercel/blob/client `upload`).
+ * Client-upload token route for the /renders dropzone (@vercel/blob/client `upload`).
  * Files go straight from the browser to private Blob storage under renders/uploads/, so large
  * CAD files never pass through this function. Needs BLOB_READ_WRITE_TOKEN.
  */

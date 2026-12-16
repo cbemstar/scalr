@@ -1,6 +1,6 @@
 /**
- * /ai-renders/[slug] — focused landing pages for search and ads (copy in
- * src/content/v4/render-landings.ts). Same sections as /ai-renders, with the page's own hero,
+ * /renders/[slug] — focused landing pages for search and ads (copy in
+ * src/content/v4/render-landings.ts). Same sections as /renders, with the page's own hero,
  * "who it's for" points, featured pack and questions. The upload form is on every page so ad
  * clicks never need a second page load to start a job.
  */

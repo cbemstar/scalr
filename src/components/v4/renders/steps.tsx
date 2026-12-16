@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * /ai-renders — 3. How it works: four numbered cards, the first (the client's only step) in ink.
+ * /renders — 3. How it works: four numbered cards, the first (the client's only step) in ink.
  * The flow from step to step is shown two ways:
  * - 1200px and up: a rail above the cards, one icon per step, joined by arrows with the Magic UI
  *   Animated Beam (src/components/v4/craftwork/animated-beam.tsx) running 1 → 2 → 3 → 4, in the

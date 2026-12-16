@@ -1,5 +1,5 @@
 /**
- * /ai-renders order: saves the job privately, emails Karan the brief, emails the client a
+ * /renders order: saves the job privately, emails Karan the brief, emails the client a
  * receipt, and (when GEMINI_API_KEY and RENDER_AUTO_DRAFT=1 are set) starts AI drafts after the
  * response. Drafts go to Karan only; the client sees nothing until he publishes previews.
  */

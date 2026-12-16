@@ -1,5 +1,5 @@
 /**
- * Links between /ai-renders and its focused pages (src/content/v4/render-landings.ts), so search
+ * Links between /renders and its focused pages (src/content/v4/render-landings.ts), so search
  * engines and visitors can reach each one. `current` leaves out the page it's on.
  */
 import Link from "next/link"

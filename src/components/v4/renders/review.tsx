@@ -1,5 +1,5 @@
 /**
- * /ai-renders — 4. Human in the loop: a dark panel with the promise and three checks, and Karan's
+ * /renders — 4. Human in the loop: a dark panel with the promise and three checks, and Karan's
  * handwritten note on the sticky-note card (same note style as the monthly-support CTA).
  */
 import { rendersReview as r } from "@/content/v4/renders"

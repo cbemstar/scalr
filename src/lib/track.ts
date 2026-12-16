@@ -6,7 +6,7 @@
  *
  * Events in use:
  * - generate_lead  { form: "contact" | "start" | "renders", pack?, files? }  a form was sent successfully
- * - render_files_added { count }                  first files dropped on the /ai-renders upload this visit
+ * - render_files_added { count }                  first files dropped on the /renders upload this visit
  * - chat_started   { page }                       first message in a chat this visit
  */
 type Params = Record<string, string | number | boolean | undefined>

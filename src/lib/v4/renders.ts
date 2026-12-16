@@ -148,7 +148,7 @@ export async function listJobs(limit = 50): Promise<RenderJob[]> {
   return jobs.filter((j): j is RenderJob => Boolean(j))
 }
 
-/** One line for emails, e.g. "/ai-renders/house-renders · google / cpc · nz-house-renders". */
+/** One line for emails, e.g. "/renders/house-renders · google / cpc · nz-house-renders". */
 export const sourceLine = (src: RenderOrder["source"]) => {
   if (!src) return "(unknown)"
   const parts = [

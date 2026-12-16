@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * /ai-renders — 1. Hero: the monthly-support hero panel (8px inset, ink, navy glow, grain) with the
+ * /renders — 1. Hero: the monthly-support hero panel (8px inset, ink, navy glow, grain) with the
  * before/after pair as the visual: the floor plan card, the render floating over its corner, and
  * a giant decorative word fading into the bottom edge.
  */

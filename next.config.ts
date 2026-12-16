@@ -10,9 +10,9 @@ const V4_PAGES = [
   "/contact",
   "/start",
   "/monthly-support",
-  "/ai-renders",
-  "/ai-renders/preview/:id",
-  "/ai-renders/:slug",
+  "/renders",
+  "/renders/preview/:id",
+  "/renders/:slug",
   "/work",
   "/work/:slug",
 ];
@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
         ["/v3/projects", "/work"],
         ["/v3/projects/:slug", "/work"],
         ["/services/integrations", "/monthly-support"],
+        // The render service moved to a shorter address that's easy to type from an ad.
+        ["/ai-renders", "/renders"],
+        ["/ai-renders/:path*", "/renders/:path*"],
         // Old Claude article draft, replaced by the client-info guide.
         ["/blog/anthropic-claude-for-business-nz", "/blog/client-info-chatgpt-claude-safe-nz"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
@@ -99,7 +102,7 @@ const nextConfig: NextConfig = {
     ] as const;
 
     // Render previews and the review tools: never pass the page address on to another site.
-    const noReferrer = ["/ai-renders/preview/:path*", "/v4/ai-renders/preview/:path*", "/api/renders/:path*"].map((source) => ({
+    const noReferrer = ["/renders/preview/:path*", "/v4/renders/preview/:path*", "/ai-renders/preview/:path*", "/api/renders/:path*"].map((source) => ({
       source,
       headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
     }));

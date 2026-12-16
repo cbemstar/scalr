@@ -1,13 +1,13 @@
 # AI renders: how it works and what to switch on
 
-Page: `/ai-renders` (src/app/v4/ai-renders). Copy: `src/content/v4/renders.ts`.
+Page: `/renders` (src/app/v4/renders). Copy: `src/content/v4/renders.ts`.
 
 Landing pages for search and ads (same sections, own hero, points, featured pack and questions;
 copy in `src/content/v4/render-landings.ts`):
 
-- `/ai-renders/off-plan-marketing` for developers (featured: Developer campaign)
-- `/ai-renders/house-renders` for builders (featured: Builder plan)
-- `/ai-renders/3d-floor-plans` for 3D floor plan searches (featured: Builder plan)
+- `/renders/off-plan-marketing` for developers (featured: Developer campaign)
+- `/renders/house-renders` for builders (featured: Builder plan)
+- `/renders/3d-floor-plans` for 3D floor plan searches (featured: Builder plan)
 
 ## Launch checklist
 
@@ -46,7 +46,7 @@ copy in `src/content/v4/render-landings.ts`):
    lists recent jobs; open one to see drafts, make more with extra direction, tick the ones to
    show, set price and payment link, and publish. That emails the client a private link
    (`/api/renders/open?job=<id>&k=<key>`), which stores their key in a cookie and opens the clean
-   page `/ai-renders/preview/<id>`, so keys never reach analytics or other sites.
+   page `/renders/preview/<id>`, so keys never reach analytics or other sites.
 5. **Preview and pay.** The client sees watermarked, downscaled previews and a Pay button (the
    job's Stripe Payment Link). Nothing is charged by the site itself.
 6. **Unlock.** Mark the job **Paid** on the review page; the preview page then shows full-size
@@ -73,7 +73,7 @@ US$0.11 per 4K image. Use the paid tier: on the free tier Google may use uploads
 
 The before/after pairs live in `src/content/v4/render-examples.json`, written the way off-plan
 marketing works: the drawings a builder already has (elevation, site plan, floor plan) next to
-the images buyers see. The drawings in `public/v4/renders/` are sample drawings, not client work.
+the images buyers see. The drawings in `public/v4/render-examples/` are sample drawings, not client work.
 
 The photoreal "after" images are made with Gemini, then checked by eye:
 

@@ -1,5 +1,5 @@
 /**
- * /ai-renders — 8. Final CTA: the large white card from the monthly-support close.
+ * /renders — 8. Final CTA: the large white card from the monthly-support close.
  */
 import { rendersFinalCta as f } from "@/content/v4/renders"
 

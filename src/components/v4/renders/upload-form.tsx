@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * /ai-renders — 6. Upload: drag-and-drop dropzone (Craftwork File Upload, adapted in
+ * /renders — 6. Upload: drag-and-drop dropzone (Craftwork File Upload, adapted in
  * src/components/v4/craftwork/file-upload.tsx) beside the job details. Files upload straight to
  * private Vercel Blob storage as they're dropped (token from /api/renders/upload); the form then
  * posts the job to /api/renders/order. A ?pack= query (from the pack cards) preselects a pack.
