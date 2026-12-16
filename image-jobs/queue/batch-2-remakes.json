@@ -1,0 +1,23 @@
+{
+  "note": "Batch 2: remakes of three batch 1 images, approved by Karan on 17 Dec 2026. 3 images at 2K, about US$0.40.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspectRatio": "3:2",
+  "images": [
+    {
+      "name": "pack-builder-reuse-v2",
+      "prompt": "A photoreal drone photo looking down at a New Zealand subdivision street where the same modern two-storey townhouse design is built on three neighbouring sections, each in a different cladding: one in dark vertical weatherboard, one in white weatherboard, one in natural cedar. Same shape, same windows, same roofline on all three, dark Colorsteel roofs. Clear midday Canterbury light, young native planting, new concrete footpaths, a few parked cars. This is a plain photograph: no text, no letters, no labels, no callout lines, no arrows, no circles, no icons, no graphics or overlays of any kind."
+    },
+    {
+      "name": "house-from-plan-v2",
+      "inputs": [
+        "image-jobs/in/floor-plan.jpg"
+      ],
+      "prompt": "Using the attached floor plan as the exact layout, make a photoreal street-view render of this single-level New Zealand home as built. Keep the footprint, the room positions and every window and door where the plan puts them, and a simple low-pitch gable roof over the rectangular plan. White weatherboard cladding, dark Colorsteel roof, timber front door, native planting, a concrete path, clear Canterbury morning light, eye-level view from the footpath. No text, no labels, no people."
+    },
+    {
+      "name": "resource-where-used-v2",
+      "prompt": "A clean mockup scene on an off-white #f5f5f5 background showing one photoreal render of a new two-storey New Zealand townhouse (dark vertical cladding, timber entry, native planting, soft evening light) used in four places, left to right: on a phone screen as a property listing, on a printed A4 brochure cover, on a second phone as a square social post, and on a small A-frame signboard. Every screen, page and sign shows only the render plus plain grey placeholder bars where text would go. Under the four items, exactly four small ink #111212 labels: \"Listing\", \"Brochure\", \"Social\", \"Signboard\", and one small \"Example\" tag in the bottom right. Strictly no other words, letters or numbers anywhere: no prices, no phone numbers, no website addresses, no usernames, no hashtags, no headings, no logos. Soft shadows, minimal, premium. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background."
+    }
+  ]
+}
