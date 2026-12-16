@@ -13,9 +13,8 @@ copy in `src/content/v4/render-landings.ts`):
 
 1. Add `RENDER_ADMIN_TOKEN` and `GEMINI_API_KEY` (paid tier) in Vercel, Production and Preview.
 2. Run the example script (below) so the before/after pairs have photoreal renders.
-3. Make three Stripe Payment Links (Single home, Builder plan, Developer campaign). Paste the
-   right one per job on the review page, or set `RENDERS_DEFAULT_PAYMENT_URL` as a fallback.
-   When Stripe emails you a payment, mark the job Paid on the review page to unlock downloads.
+3. Stripe Checkout (see "Stripe" below): add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`.
+   Test with test keys first; switch to live keys only when you're ready to take real money.
 4. Send a test job through the live form with your own email and a PDF, then delete it.
 5. In GTM, add a Google Ads conversion tag on the custom event `scalr_generate_lead` with the
    trigger condition `form equals renders` (Data Layer Variable `form`). Optional micro
@@ -43,15 +42,39 @@ copy in `src/content/v4/render-landings.ts`):
    Drafts are private to Karan.
 4. **Review.** Sign in once per browser at `/api/renders/admin?token=<RENDER_ADMIN_TOKEN>`. The
    token moves into a private cookie and drops out of the address bar. `/api/renders/admin` then
-   lists recent jobs; open one to see drafts, make more with extra direction, tick the ones to
-   show, set price and payment link, and publish. That emails the client a private link
+   lists recent jobs; open one to see drafts, make more with extra direction, or upload your own
+   finished renders ("Upload renders" opens `/renders/studio/<id>`; clients download exactly
+   those files). Tick the ones to show, set the price in NZD, and publish. That emails the client a private link
    (`/api/renders/open?job=<id>&k=<key>`), which stores their key in a cookie and opens the clean
    page `/renders/preview/<id>`, so keys never reach analytics or other sites.
-5. **Preview and pay.** The client sees watermarked, downscaled previews and a Pay button (the
-   job's Stripe Payment Link). Nothing is charged by the site itself.
-6. **Unlock.** Mark the job **Paid** on the review page; the preview page then shows full-size
-   downloads without watermarks. Making more drafts or republishing later keeps it paid.
-   (A Stripe webhook can automate this later.)
+5. **Review.** The client sees watermarked, downscaled previews and a comment panel (per image or
+   general). Each comment emails Karan; he replies on the review page (optionally emailing them).
+   Republishing different images or a new price asks the client to approve again.
+6. **Approve and pay.** Approving opens a Pay button: a Stripe Checkout Session for the job's
+   price in NZD (no GST). Each new checkout closes the previous one.
+7. **Unlock.** The job is marked paid only from Stripe: the signed webhook, or the session read
+   back from Stripe when the client returns. It must be paid, for this job, in NZD, for the exact
+   price. The page then offers the full-size files without watermarks. The webhook emails the
+   client and Karan once. A payment that doesn't match (old price, second payment) emails Karan
+   to refund or unlock by hand. "Paid" on the review page is for payments made outside Stripe.
+
+## Stripe
+
+Testing (no real money):
+1. Stripe dashboard → switch to **Test mode** → Developers → API keys → copy the secret key
+   (`sk_test_…`) into Vercel as `STRIPE_SECRET_KEY`, for Preview only.
+2. Run a job on the preview site: order, publish with a price, open the client link, comment,
+   approve, pay with card `4242 4242 4242 4242`, any future date and any CVC.
+3. Preview deployments sit behind Vercel's login, so Stripe's webhook can't reach them. The
+   return from checkout still confirms the payment by reading it from Stripe, so files unlock;
+   only the "paid" emails need the webhook.
+
+Going live (when ready):
+1. Live secret key (`sk_live_…`) as `STRIPE_SECRET_KEY` for Production.
+2. Developers → Webhooks → add endpoint `https://www.scalr.co.nz/api/renders/stripe-webhook`,
+   events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Put its
+   signing secret (`whsec_…`) in `STRIPE_WEBHOOK_SECRET` for Production.
+3. Set Stripe's payout bank account to the one your freelance income goes to (e.g. Hnry).
 
 ## Accounts and keys
 
@@ -62,7 +85,9 @@ copy in `src/content/v4/render-landings.ts`):
 | `RENDER_ADMIN_TOKEN` | Make one: `openssl rand -hex 32`, add in Vercel env | Review page |
 | `GEMINI_API_KEY` | Google AI Studio → Get API key, on a Google Cloud project with billing on | AI drafts |
 | `GEMINI_IMAGE_MODEL` | Optional; check the exact Nano Banana model id in AI Studio | AI drafts |
-| Stripe Payment Links | Stripe → Payment Links, one per pack (or per job) | Pay button |
+| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys (test key while testing) | Checkout |
+| `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → your endpoint's signing secret | Paid emails, and unlocking if the client closes the tab |
+| `RENDERS_DEFAULT_PAYMENT_URL` | Optional Stripe Payment Link | Pay button only when Stripe keys aren't set |
 | `RENDERS_FROM_EMAIL` | A sender on a domain verified in Resend, e.g. `Karan at Scalr <karan@mail.scalr.co.nz>` | Client emails come from Scalr. Without it they use the contact form's sender, which today is on mail.colouringnest.com |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile, same keys as the contact form | Spam check on orders (on whenever both are set) |
 
