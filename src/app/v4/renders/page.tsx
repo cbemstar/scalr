@@ -5,6 +5,7 @@
 import type { Metadata } from "next"
 
 import { RendersExamples } from "@/components/v4/renders/examples"
+import { RendersGallery } from "@/components/v4/renders/gallery"
 import { RendersFaq } from "@/components/v4/renders/faq"
 import { RendersFinalCta } from "@/components/v4/renders/final-cta"
 import { RendersHero } from "@/components/v4/renders/hero"
@@ -72,6 +73,7 @@ export default function V4RendersPage() {
       <RendersHero />
       {/* Pending example pairs show on preview deployments only. */}
       <RendersExamples showPending={process.env.VERCEL_ENV !== "production"} />
+      <RendersGallery showPending={process.env.VERCEL_ENV !== "production"} />
       <RendersSteps />
       <RendersReview />
       <RendersPacks />

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "family-home-street",
+    "type": "street",
+    "title": "Family home, street view",
+    "caption": "A single-level weatherboard home with a brick base and double garage, from its front elevation.",
+    "drawing": { "src": "/v4/render-examples/gallery/g1-family-home-elevation.svg", "alt": "Front elevation of a single-level gabled family home with a double garage" },
+    "renderAlt": "Street-level render of the single-level family home with warm white weatherboards, red-brown brick base and a charcoal roof"
+  },
+  {
+    "id": "modern-townhouses-street",
+    "type": "street",
+    "title": "Modern townhouses, street view",
+    "caption": "Three flat-roof townhouses with cedar screens, from a street elevation.",
+    "drawing": { "src": "/v4/render-examples/gallery/g2-modern-townhouses-elevation.svg", "alt": "Street elevation of three two-storey flat-roof townhouses with vertical timber screens" },
+    "renderAlt": "Street-level render of three modern townhouses with off-white panels, cedar screens and black battens"
+  },
+  {
+    "id": "kitchen-living-interior",
+    "type": "interior",
+    "title": "Open-plan kitchen and living",
+    "caption": "An eye-level view of the island kitchen and dining, from the spot marked on the plan.",
+    "drawing": { "src": "/v4/render-examples/gallery/g3-kitchen-living-plan.svg", "alt": "Plan of an open-plan kitchen, dining and living room with a marker showing the camera position" },
+    "renderAlt": "Interior render of an open-plan island kitchen and dining area with light coming through sliding doors"
+  },
+  {
+    "id": "main-suite-interior",
+    "type": "interior",
+    "title": "Main bedroom suite",
+    "caption": "The main bedroom with ensuite and walk-in robe, seen from the doorway.",
+    "drawing": { "src": "/v4/render-examples/gallery/g4-main-suite-plan.svg", "alt": "Plan of a main bedroom with ensuite and walk-in robe, with a marker showing the camera position" },
+    "renderAlt": "Interior render of a calm main bedroom with a king bed, soft linen and the ensuite door"
+  },
+  {
+    "id": "six-townhouses-aerial",
+    "type": "aerial",
+    "title": "Six townhouses, aerial view",
+    "caption": "A rear-site development of six townhouses on a shared lane, from its site plan.",
+    "drawing": { "src": "/v4/render-examples/gallery/g5-six-townhouses-site-plan.svg", "alt": "Site plan of six townhouses either side of a shared lane with private courtyards" },
+    "renderAlt": "Aerial render of six two-storey townhouses on a shared lane with landscaped courtyards"
+  },
+  {
+    "id": "lifestyle-block-aerial",
+    "type": "aerial",
+    "title": "Lifestyle block, aerial view",
+    "caption": "A single-level home on a lifestyle block with deck, shed, orchard and paddock.",
+    "drawing": { "src": "/v4/render-examples/gallery/g6-lifestyle-block-site-plan.svg", "alt": "Site plan of a lifestyle block with an L-shaped house, deck, shed, orchard and paddock" },
+    "renderAlt": "Aerial render of an L-shaped home on a rural lifestyle block with a curving driveway, shed and orchard"
+  },
+  {
+    "id": "three-bed-floor-plan",
+    "type": "floor-plan",
+    "title": "3 bed home, 3D floor plan",
+    "caption": "A single-level three-bedroom plan, furnished and seen from above.",
+    "drawing": { "src": "/v4/render-examples/gallery/g7-three-bed-plan.svg", "alt": "Floor plan of a three-bedroom single-level home with a double garage" },
+    "renderAlt": "Furnished 3D floor plan of the three-bedroom home seen from above at an angle"
+  },
+  {
+    "id": "apartment-floor-plan",
+    "type": "floor-plan",
+    "title": "2 bed apartment, 3D floor plan",
+    "caption": "A two-bedroom apartment with a balcony, furnished and seen from above.",
+    "drawing": { "src": "/v4/render-examples/gallery/g8-apartment-plan.svg", "alt": "Floor plan of a two-bedroom apartment with a balcony and study" },
+    "renderAlt": "Furnished 3D floor plan of the two-bedroom apartment and balcony seen from above"
+  }
+]

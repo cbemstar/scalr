@@ -8,6 +8,7 @@
  * the client sees a watermarked preview. Clients pay online to unlock the full files.
  */
 import renderExamplesData from "./render-examples.json"
+import renderGalleryData from "./render-gallery.json"
 import { v4Contact } from "./site"
 
 export const rendersRoute = "/renders"
@@ -56,6 +57,34 @@ export const rendersExamples: { label: string; title: string; lead: string; item
   lead: "Off-plan homes sell on renders. Drag the handle to compare the drawings a builder already has with the images that go on the listing, the signboard and the brochure.",
   items: renderExamplesData as RenderExample[],
   note: "These examples use sample drawings, rendered with the same AI tools and checks as client work. Client work is added here only with the client's permission.",
+}
+
+export type RenderGalleryType = "street" | "interior" | "aerial" | "floor-plan"
+
+/** A gallery item: a sample drawing and, once it exists, its render (same name, .webp). */
+export type RenderGalleryItem = {
+  id: string
+  type: RenderGalleryType
+  title: string
+  caption: string
+  drawing: { src: string; alt: string }
+  /** Set when the render file is in public/v4/render-examples/gallery/. */
+  render?: { src: string; alt: string }
+  renderAlt: string
+}
+
+export const rendersGallery = {
+  label: "Gallery",
+  title: "More examples to browse",
+  lead: "Street views, interiors, aerials and 3D floor plans, each next to the drawing it came from.",
+  note: "All made from sample drawings, with the same tools and checks as client work.",
+  types: [
+    { id: "street", label: "Street views" },
+    { id: "interior", label: "Interiors" },
+    { id: "aerial", label: "Aerials" },
+    { id: "floor-plan", label: "3D floor plans" },
+  ] as { id: RenderGalleryType; label: string }[],
+  items: renderGalleryData as RenderGalleryItem[],
 }
 
 /** Examples with a render to compare. */
