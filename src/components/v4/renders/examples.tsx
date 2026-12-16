@@ -127,6 +127,29 @@ export function RendersExamples({ showPending = false }: { showPending?: boolean
             ))}
           </div>
         ) : null}
+        {e.walkthrough ? (
+          <Reveal>
+            <figure className="rounded-sk-hero bg-sk-surface p-2">
+              {/* Muted, looping and inline so it can autoplay; controls give pause, sound and full screen. */}
+              <video
+                src={e.walkthrough.src}
+                poster={e.walkthrough.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                aria-label={`${e.walkthrough.title}: ${e.walkthrough.caption}`}
+                className="aspect-video w-full rounded-sk-large bg-sk-ink object-cover"
+              />
+              <figcaption className="flex flex-col gap-1 px-4 pt-5 pb-3">
+                <span className="sk-h5">{e.walkthrough.title}</span>
+                <span className="sk-body text-sk-muted">{e.walkthrough.caption}</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        ) : null}
         <p className="sk-body max-w-[720px] text-sk-muted">{e.note} Tap the corner button on any example to zoom in.</p>
       </div>
       {open && viewerItems.length > 0 ? (

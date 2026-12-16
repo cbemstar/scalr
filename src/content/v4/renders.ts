@@ -51,12 +51,25 @@ export type RenderExample = {
   afterAlt?: string
 }
 
-export const rendersExamples: { label: string; title: string; lead: string; items: RenderExample[]; note: string } = {
+export const rendersExamples: {
+  label: string
+  title: string
+  lead: string
+  items: RenderExample[]
+  note: string
+  walkthrough?: { src: string; poster: string; title: string; caption: string }
+} = {
   label: "Before & after",
   title: "What you have now, and what buyers will see",
   lead: "Off-plan homes sell on renders. Drag the handle to compare the drawings a builder already has with the images that go on the listing, the signboard and the brochure.",
   items: renderExamplesData as RenderExample[],
   note: "These examples use sample drawings, rendered with the same AI tools and checks as client work. Client work is added here only with the client's permission.",
+  walkthrough: {
+    src: "/v4/render-examples/walkthrough/walkthrough.mp4",
+    poster: "/v4/render-examples/walkthrough/walkthrough-poster.webp",
+    title: "Video walkthrough",
+    caption: "A short walkthrough of the finished interior: kitchen, living and out to the deck. Builder plan and developer packs include one. Made with AI from a sample design.",
+  },
 }
 
 export type RenderGalleryType = "street" | "interior" | "aerial" | "floor-plan"
@@ -98,8 +111,8 @@ export const rendersSteps = {
   title: "Four steps, and you only do the first one",
   example: {
     src: "/v4/render-examples/how-it-works/send-get.webp",
-    alt: "A floor plan of a three-bedroom single-level home on the left, an arrow, and on the right a photoreal street-view render of the same home in white weatherboard with a dark Colorsteel roof",
-    caption: "You send a floor plan, you get the finished home from the street. Made from a sample drawing.",
+    alt: "A pencil elevation drawing of a modern two-storey home on the left, an arrow, and on the right a photoreal render of the same home in concrete and timber with a double garage and planting",
+    caption: "You send an elevation drawing, you get the finished home from the street. Made from a sample drawing.",
   },
   steps: [
     {
