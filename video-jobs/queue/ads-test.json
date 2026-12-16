@@ -1,0 +1,11 @@
+{
+  "note": "Test clip for the Scalr Reels: the elevation drawing turns into the street render. 8 s at 720p, about US$0.56.",
+  "model": "gemini-omni-1.2-flash",
+  "resolution": "720p",
+  "aspectRatio": "16:9",
+  "clips": [
+    { "name": "elevation-to-street", "seconds": 8,
+      "firstFrame": "video-jobs/in/elevation.jpg", "lastFrame": "video-jobs/in/street-render.jpg",
+      "prompt": "A clean black line drawing of four two-storey townhouses on grid paper slowly comes to life: the linework fills in with dark vertical cladding, light grey brick, glass, landscaping and soft late afternoon daylight, becoming the photoreal street view. Locked-off camera with a very slow push-in. The buildings keep the same shape, rooflines and window positions throughout. No people, no text, no logos. Quiet ambient sound only, no music, no speech." }
+  ]
+}
