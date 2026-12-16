@@ -1,0 +1,44 @@
+# Makes images with Gemini (Nano Banana) from job files in image-jobs/queue/ and commits them to
+# image-jobs/out/. The API key comes from the GEMINI_API_KEY repository secret and never leaves
+# GitHub. Runs only when a job file changes on a branch other than main, or when started by hand.
+# Images that already exist are skipped, so a re-run doesn't pay twice. See image-jobs/README.md.
+name: Generate images
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["image-jobs/queue/**.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_IMAGES: "12"
+        run: node scripts/generate-images.mjs
+      - name: Commit new images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add image-jobs/out
+          if git diff --cached --quiet; then
+            echo "No new images."
+          else
+            git commit -m "Generated images"
+            git push
+          fi
