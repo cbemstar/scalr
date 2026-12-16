@@ -1,0 +1,106 @@
+/**
+ * /renders/preview/<id> — a client's private review page: Karan's message, the watermarked
+ * previews he published, comments per image, approval, Stripe checkout and, once paid, the
+ * full-resolution downloads. Not indexed; without the job's key cookie it's a 404.
+ *
+ * The key arrives as an HttpOnly cookie set by /api/renders/open (the emailed link), so it never
+ * sits in this page's URL where analytics would record it. Older ?k= links go through
+ * /api/renders/open first.
+ *
+ * Back from Stripe (?session_id=…), the page reads that session from Stripe and marks the job
+ * paid only if Stripe says it's paid for this job and amount. The webhook does the same, so
+ * whichever comes first unlocks the files.
+ */
+import type { Metadata } from "next"
+import { cookies } from "next/headers"
+import { notFound, redirect } from "next/navigation"
+
+import { RendersReviewBoard } from "@/components/v4/renders/review-board"
+import { BracketLabel } from "@/components/v4/section-intro"
+import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
+import { confirmSession, retrieveSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
+import { firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderJob } from "@/lib/v4/renders"
+
+export const dynamic = "force-dynamic"
+
+export const metadata: Metadata = {
+  title: { absolute: "Your render previews | Scalr" },
+  robots: { index: false, follow: false },
+}
+
+type Props = {
+  params: Promise<{ id: string }>
+  searchParams: Promise<{ k?: string; session_id?: string; checkout?: string }>
+}
+
+const NOTICES: Record<string, string> = {
+  processing: "Stripe is still confirming your payment. Refresh this page in a minute and your downloads will be here.",
+  cancelled: "Checkout was cancelled, so nothing was charged. You can pay whenever you're ready.",
+  error: "Stripe checkout didn't open. Try again in a moment, or reply to Karan's email.",
+  unavailable: "Online payment isn't open for these renders yet. Karan will send the payment details.",
+}
+
+const when = (iso: string) =>
+  new Date(iso).toLocaleString("en-NZ", { timeZone: "Pacific/Auckland", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })
+
+async function confirmReturn(job: RenderJob, sessionId: string) {
+  if (isPaid(job) || !stripeConfigured()) return isPaid(job)
+  try {
+    const session = await retrieveSession(sessionId)
+    if ((session.metadata?.job_id || session.client_reference_id) !== job.id) return false
+    const { job: updated } = await confirmSession(session)
+    return Boolean(updated && isPaid(updated))
+  } catch (err) {
+    console.error("Render checkout return error", err)
+    return false
+  }
+}
+
+export default async function RenderPreviewPage({ params, searchParams }: Props) {
+  const { id } = await params
+  const { k, session_id, checkout } = await searchParams
+  if (k && /^[0-9]{8}-[0-9a-f]{8}$/.test(id)) redirect(rendersPreviewHref(id, k))
+  const key = (await cookies()).get(previewCookie(id))?.value || ""
+  const job = await loadJob(id)
+  if (!job || !safeEqual(key, job.key) || job.previews.length === 0) notFound()
+
+  if (session_id) {
+    const paid = await confirmReturn(job, session_id)
+    redirect(`${rendersPreviewPage(job.id)}${paid ? "" : "?checkout=processing"}`)
+  }
+
+  const paid = isPaid(job)
+  const src = (i: number, full = false) => `/api/renders/file?job=${job.id}&i=${i}${full ? "&full=1" : ""}`
+  const first = firstName(job.client.name)
+  const notice = !paid && checkout ? NOTICES[checkout] : undefined
+
+  return (
+    <div className="sk-container pt-[124px] pb-16 min-[810px]:pt-[150px]">
+      <div className="flex flex-col gap-6">
+        <BracketLabel>{paid ? "Your renders" : "Review"}</BracketLabel>
+        <h1 className="sk-h1 max-w-[900px]">
+          {paid ? `Thanks ${first}, your files are ready` : `${first}, here are your render previews`}
+        </h1>
+        {job.message && !paid ? <p className="sk-lead max-w-[760px] text-sk-muted">{job.message}</p> : null}
+        {notice ? (
+          <p role="status" className="sk-body max-w-[760px] rounded-sk-panel bg-sk-note px-5 py-4 text-sk-ink">
+            {notice}
+          </p>
+        ) : null}
+      </div>
+
+      <RendersReviewBoard
+        jobId={job.id}
+        clientName={first}
+        images={job.previews.map((p, i) => ({ key: p.pathname, label: p.label, src: src(i), full: src(i, true) }))}
+        comments={(job.comments ?? []).map((c) => ({ id: c.id, when: when(c.at), from: c.from, image: c.image, text: c.text }))}
+        approved={Boolean(job.approvedAt)}
+        paid={paid}
+        priceLabel={job.amount ? formatNzd(job.amount) : null}
+        canCheckout={stripeConfigured() && Boolean(job.amount)}
+        fallbackPayUrl={job.paymentUrl ?? null}
+        testMode={stripeTestMode()}
+      />
+    </div>
+  )
+}

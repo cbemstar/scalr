@@ -26,7 +26,7 @@ fi
 # Skip when every changed file is documentation or tooling that never reaches the site.
 # (content/articles/*.md is site content, so it always builds.)
 CHANGED=$(git diff --name-only "$PREV" HEAD)
-SITE_CHANGES=$(printf '%s\n' "$CHANGED" | grep -vE '^(docs/|scripts/|\.github/|\.claude/|README\.md$|AGENTS\.md$|CLAUDE\.md$|LICENSE)' | grep -v '^$')
+SITE_CHANGES=$(printf '%s\n' "$CHANGED" | grep -vE '^(docs/|scripts/|image-jobs/|\.github/|\.claude/|README\.md$|AGENTS\.md$|CLAUDE\.md$|LICENSE)' | grep -v '^$')
 if [ -z "$SITE_CHANGES" ]; then
   echo "Only docs/tooling changed since $PREV — skipping build"
   exit 0

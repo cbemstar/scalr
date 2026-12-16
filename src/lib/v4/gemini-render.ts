@@ -1,0 +1,88 @@
+/**
+ * Draft renders with Google's Gemini image model ("Nano Banana") through the Gemini API.
+ *
+ * Env:
+ *   GEMINI_API_KEY       — paid-tier key from Google AI Studio (aistudio.google.com/apikey).
+ *                          Use a paid (billing-enabled) project: on the free tier Google may use
+ *                          uploads to improve its models, which isn't OK for clients' plans.
+ *   GEMINI_IMAGE_MODEL   — model id; defaults to the Nano Banana 3 id below. Check the id in
+ *                          AI Studio's model list before going live.
+ *   GEMINI_IMAGE_SIZE    — "1K" | "2K" | "4K" (default "2K": about US$0.05 an image).
+ *
+ * Only images (PNG, JPEG, WEBP) and PDFs are sent as references. CAD/BIM files are kept for
+ * Karan to export to an image or PDF first.
+ */
+
+const API = "https://generativelanguage.googleapis.com/v1beta/models"
+const DEFAULT_MODEL = "gemini-nano-banana-3"
+
+export const GEMINI_INPUT_TYPES = ["image/png", "image/jpeg", "image/webp", "application/pdf"]
+
+export type ReferenceFile = { bytes: Buffer; contentType: string; name: string }
+
+export type DraftResult = { ok: true; images: { bytes: Buffer; contentType: string }[]; text: string } | { ok: false; error: string }
+
+/** The standing brief every draft gets, before the client's own note. */
+export function buildRenderPrompt(clientNotes: string, view: string) {
+  return [
+    "You are an architectural visualiser making a marketing render for a New Zealand builder.",
+    `Create one photorealistic ${view} of the building shown in the attached plans and images.`,
+    "Follow the drawings exactly: keep every wall, window, door, roofline and room proportion as drawn. Do not add, remove or move openings.",
+    "Use believable New Zealand materials, planting and light. Natural camera lens, eye level unless asked otherwise. No text, labels, logos or watermarks in the image.",
+    clientNotes ? `Client brief: ${clientNotes}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n")
+}
+
+export async function draftRender(refs: ReferenceFile[], prompt: string, aspectRatio = "16:9"): Promise<DraftResult> {
+  const key = process.env.GEMINI_API_KEY
+  if (!key) return { ok: false, error: "GEMINI_API_KEY is not set" }
+  const model = process.env.GEMINI_IMAGE_MODEL || DEFAULT_MODEL
+  const imageSize = process.env.GEMINI_IMAGE_SIZE || "2K"
+  const usable = refs.filter((r) => GEMINI_INPUT_TYPES.includes(r.contentType)).slice(0, 6)
+  if (usable.length === 0) return { ok: false, error: "No image or PDF reference to send (CAD files need exporting first)" }
+
+  const body = {
+    contents: [
+      {
+        role: "user",
+        parts: [
+          { text: prompt },
+          ...usable.map((r) => ({ inline_data: { mime_type: r.contentType, data: r.bytes.toString("base64") } })),
+        ],
+      },
+    ],
+    generationConfig: {
+      responseModalities: ["IMAGE", "TEXT"],
+      imageConfig: { aspectRatio, imageSize },
+    },
+  }
+
+  try {
+    const res = await fetch(`${API}/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify(body),
+    })
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "")
+      return { ok: false, error: `Gemini ${res.status}: ${detail.slice(0, 400)}` }
+    }
+    const data = (await res.json()) as {
+      candidates?: { content?: { parts?: { text?: string; inlineData?: { mimeType: string; data: string } }[] } }[]
+    }
+    const parts = data.candidates?.[0]?.content?.parts ?? []
+    const images = parts
+      .filter((p) => p.inlineData?.data)
+      .map((p) => ({ bytes: Buffer.from(p.inlineData!.data, "base64"), contentType: p.inlineData!.mimeType || "image/png" }))
+    const text = parts
+      .map((p) => p.text)
+      .filter(Boolean)
+      .join("\n")
+    if (images.length === 0) return { ok: false, error: `No image returned${text ? `: ${text.slice(0, 300)}` : ""}` }
+    return { ok: true, images, text }
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}

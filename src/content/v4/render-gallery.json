@@ -1,0 +1,122 @@
+[
+  {
+    "id": "subdivision-new-build-street",
+    "type": "street",
+    "title": "New-build home, street view",
+    "caption": "A single-level new build in a Christchurch subdivision: brick and weatherboard, Colorsteel roof and a double garage, from its front elevation.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g1-drawing.webp",
+      "alt": "Front elevation of a single-level new-build home with brick veneer, weatherboard gable and double garage"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g1-render.webp",
+      "alt": "Street photo of the new-build home with light grey brick, white weatherboard gable, dark Colorsteel roof, a ute in the driveway and a fenced lawn"
+    },
+    "renderAlt": "Street photo of the new-build home with light grey brick, white weatherboard gable, dark Colorsteel roof, a ute in the driveway and a fenced lawn"
+  },
+  {
+    "id": "brick-and-tile-street",
+    "type": "street",
+    "title": "1970s brick-and-tile, street view",
+    "caption": "A classic Kiwi brick-and-tile home with a ranch slider and single garage, from its front elevation.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g2-drawing.webp",
+      "alt": "Front elevation of a 1970s brick-and-tile home with a hip roof and single garage"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g2-render.webp",
+      "alt": "Street photo of the red-brown brick home with a tiled roof, clipped hedge, letterbox and an older car in the driveway"
+    },
+    "renderAlt": "Street photo of the red-brown brick home with a tiled roof, clipped hedge, letterbox and an older car in the driveway"
+  },
+  {
+    "id": "new-build-kitchen-interior",
+    "type": "interior",
+    "title": "New-build kitchen and living",
+    "caption": "An eye-level view of the open-plan kitchen, dining and living, from the spot marked on the plan.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g3-drawing.webp",
+      "alt": "Plan of an open-plan kitchen, dining and living room with a scullery, covered patio and a marker showing the camera position"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g3-render.webp",
+      "alt": "Interior render of the open-plan kitchen with oak floors, white island, grey sofa, heat pump and sliders open to the patio"
+    },
+    "renderAlt": "Interior render of the open-plan kitchen with oak floors, white island, grey sofa, heat pump and sliders open to the patio"
+  },
+  {
+    "id": "bach-living-interior",
+    "type": "interior",
+    "title": "Bach living room",
+    "caption": "The living room of a Kiwi bach, looking out to the deck and the beach from the spot marked on the plan.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g4-drawing.webp",
+      "alt": "Plan of a two-bedroom bach with a marker in the living room looking toward the deck"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g4-render.webp",
+      "alt": "Interior render of a pine-lined bach living room with a wood burner, sliders open to the deck and a beach view"
+    },
+    "renderAlt": "Interior render of a pine-lined bach living room with a wood burner, sliders open to the deck and a beach view"
+  },
+  {
+    "id": "townhouse-block-aerial",
+    "type": "aerial",
+    "title": "Six townhouses, aerial view",
+    "caption": "A block of six townhouses on a shared driveway, placed exactly as on the site plan.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g5-drawing.webp",
+      "alt": "Site plan of six townhouses either side of a shared driveway with fenced courtyards"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g5-render.webp",
+      "alt": "Aerial render of six dark-clad townhouses with cedar accents on a shared driveway among older suburban houses"
+    },
+    "renderAlt": "Aerial render of six dark-clad townhouses with cedar accents on a shared driveway among older suburban houses"
+  },
+  {
+    "id": "lifestyle-block-aerial",
+    "type": "aerial",
+    "title": "Canterbury lifestyle block, aerial view",
+    "caption": "A home, shed, vege garden, orchard and paddocks on a lifestyle block, laid out as the site plan.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g6-drawing.webp",
+      "alt": "Site plan of a lifestyle block with a house, implement shed, orchard, vegetable garden, paddocks and shelterbelt"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g6-render.webp",
+      "alt": "Aerial render of a dark-clad home and shed on a Canterbury lifestyle block with a gravel drive, shelterbelt and the Southern Alps behind"
+    },
+    "renderAlt": "Aerial render of a dark-clad home and shed on a Canterbury lifestyle block with a gravel drive, shelterbelt and the Southern Alps behind"
+  },
+  {
+    "id": "bungalow-3d-floor-plan",
+    "type": "floor-plan",
+    "title": "1930s bungalow, 3D floor plan",
+    "caption": "A renovated weatherboard bungalow: period front rooms, a new kitchen and family room at the back, furnished and seen from above.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g7-drawing.webp",
+      "alt": "Floor plan of a renovated three-bedroom bungalow with a deck, carport and bay-windowed lounge"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g7-render.webp",
+      "alt": "Furnished 3D floor plan of the bungalow seen from above, with timber floors, a bay-window lounge and a deck"
+    },
+    "renderAlt": "Furnished 3D floor plan of the bungalow seen from above, with timber floors, a bay-window lounge and a deck"
+  },
+  {
+    "id": "bach-3d-floor-plan",
+    "type": "floor-plan",
+    "title": "Two-bed bach, 3D floor plan",
+    "caption": "A two-bedroom bach with a bunk room, outdoor shower and deck, furnished and seen from above.",
+    "drawing": {
+      "src": "/v4/render-examples/gallery/g8-drawing.webp",
+      "alt": "Floor plan of a two-bedroom bach with a bunk room, outdoor shower and a wide deck"
+    },
+    "render": {
+      "src": "/v4/render-examples/gallery/g8-render.webp",
+      "alt": "Furnished 3D floor plan of the bach from above with bunk beds, a wood burner and a deck with beanbags and surfboards"
+    },
+    "renderAlt": "Furnished 3D floor plan of the bach from above with bunk beds, a wood burner and a deck with beanbags and surfboards"
+  }
+]

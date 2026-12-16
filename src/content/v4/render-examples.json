@@ -1,0 +1,67 @@
+[
+  {
+    "id": "plan-to-inside-out",
+    "title": "Floor plan to inside-out view",
+    "caption": "A flat floor plan becomes a see-through view of the finished home: every room furnished and lit, laid out exactly as drawn.",
+    "before": {
+      "src": "/v4/render-examples/example-floor-plan-aligned.webp",
+      "alt": "2D floor plan of a three-bedroom single-level home, 14 by 10 metres"
+    },
+    "after": {
+      "src": "/v4/render-examples/example-inside-out.webp",
+      "alt": "Top-down render of the same home with a see-through roof, every room furnished"
+    },
+    "heroAfter": {
+      "src": "/v4/render-examples/example-inside-out-angle.webp",
+      "alt": "Angled render of the same home with a see-through roof, showing the furnished rooms like a cut-away model"
+    },
+    "aligned": true,
+    "beforeLabel": "Floor plan",
+    "afterLabel": "Inside-out render"
+  },
+  {
+    "id": "plan-to-interior",
+    "title": "Floor plan to interior view",
+    "caption": "The same plan, from inside: an eye-level render of the open-plan living and kitchen that buyers can picture themselves in.",
+    "before": {
+      "src": "/v4/render-examples/example-floor-plan-interior.svg",
+      "alt": "The same floor plan with a marker in the living room showing where the interior view is taken from"
+    },
+    "after": {
+      "src": "/v4/render-examples/example-interior-render.webp",
+      "alt": "Eye-level render of the open-plan living, dining and kitchen with timber floors, a stone island and sliding doors to the garden"
+    },
+    "beforeLabel": "Floor plan",
+    "afterLabel": "Interior render"
+  },
+  {
+    "id": "elevation-to-street",
+    "title": "Elevation to street view",
+    "caption": "A front elevation becomes the listing's hero image: street level, real materials, planting and light.",
+    "before": {
+      "src": "/v4/render-examples/example-elevation.svg",
+      "alt": "Architect's front elevation drawing of four two-storey gabled townhouses"
+    },
+    "after": {
+      "src": "/v4/render-examples/example-street-render.webp",
+      "alt": "Street-level render of the same four townhouses in grey brick and dark vertical cladding, finished and landscaped"
+    },
+    "beforeLabel": "Elevation",
+    "afterLabel": "Render"
+  },
+  {
+    "id": "site-to-aerial",
+    "title": "Site plan to aerial view",
+    "caption": "A site plan becomes an aerial that shows the whole development, the driveways and the neighbourhood in one image.",
+    "before": {
+      "src": "/v4/render-examples/example-site-plan.svg",
+      "alt": "Site plan of four townhouses on an 812 square metre section with a shared driveway"
+    },
+    "after": {
+      "src": "/v4/render-examples/example-aerial-render.webp",
+      "alt": "Aerial render of the four-townhouse development with driveways, courtyards and the surrounding street"
+    },
+    "beforeLabel": "Site plan",
+    "afterLabel": "Aerial render"
+  }
+]
