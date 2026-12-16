@@ -8,9 +8,11 @@
  *   light-page colours (navy beam on a faint ink line).
  * - Below that: the cards stack, with a down arrow between each.
  * Titles and text start at the same height on every card.
+ * Under the cards, an example image ("You send, you get") opens in the shared zoom viewer.
  */
-import { createRef, useMemo, useRef } from "react"
-import { ArrowDown, ArrowRight, Download, Eye, Sparkles, Upload, type LucideIcon } from "lucide-react"
+import { createRef, useMemo, useRef, useState } from "react"
+import Image from "next/image"
+import { ArrowDown, ArrowRight, Download, Eye, Maximize2, Sparkles, Upload, type LucideIcon } from "lucide-react"
 
 import { rendersSteps as s } from "@/content/v4/renders"
 import { cn } from "@/lib/utils"
@@ -19,6 +21,7 @@ import { AnimatedBeam } from "../craftwork/animated-beam"
 import { SK_DESKTOP_QUERY, useMediaQuery } from "../motion"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
+import { Viewer } from "./gallery"
 
 const stepIcons: LucideIcon[] = [Upload, Sparkles, Eye, Download]
 
@@ -32,6 +35,7 @@ export function RendersSteps() {
   const arrows = useMemo(() => Array.from({ length: count }, () => createRef<HTMLSpanElement>()), [count])
   const wide = useMediaQuery(SK_DESKTOP_QUERY)
   const pause = BEAM_DURATION * (count - 2) + 1.2
+  const [zoom, setZoom] = useState(false)
 
   return (
     <section aria-labelledby="steps-title" className="sk-container sk-section">
@@ -112,6 +116,36 @@ export function RendersSteps() {
           </Reveal>
         ))}
       </ol>
+
+      {s.example ? (
+        <Reveal className="mx-auto mt-12 max-w-[1100px] min-[1200px]:mt-16">
+          <figure className="flex flex-col gap-4">
+            <button
+              type="button"
+              onClick={() => setZoom(true)}
+              aria-label="View the example full size"
+              className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-sk-large bg-[#f5f5f5] ring-1 ring-sk-line focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+            >
+              <Image src={s.example.src} alt={s.example.alt} fill sizes="(min-width: 1200px) 1100px, 100vw" className="object-contain" />
+              <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)]">
+                <Maximize2 className="size-4" aria-hidden="true" />
+              </span>
+            </button>
+            <figcaption className="sk-body text-center text-sk-muted">{s.example.caption}</figcaption>
+          </figure>
+        </Reveal>
+      ) : null}
+      {zoom && s.example ? (
+        <Viewer
+          items={[{ title: "You send, you get", drawing: s.example }]}
+          index={0}
+          view="drawing"
+          onIndex={() => {}}
+          onView={() => {}}
+          onClose={() => setZoom(false)}
+          caption="Made from a sample drawing"
+        />
+      ) : null}
     </section>
   )
 }
