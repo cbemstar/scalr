@@ -96,6 +96,11 @@ export const pendingExamples = () => rendersExamples.items.filter((e) => !e.afte
 export const rendersSteps = {
   label: "How it works",
   title: "Four steps, and you only do the first one",
+  example: {
+    src: "/v4/render-examples/how-it-works/send-get.webp",
+    alt: "A floor plan of a three-bedroom single-level home on the left, an arrow, and on the right a photoreal street-view render of the same home in white weatherboard with a dark Colorsteel roof",
+    caption: "You send a floor plan, you get the finished home from the street. Made from a sample drawing.",
+  },
   steps: [
     {
       title: "Send what you have",
