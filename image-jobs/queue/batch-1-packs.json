@@ -1,0 +1,54 @@
+{
+  "note": "Batch 1: pack boards and resource images for scalr.co.nz/renders. Approved by Karan on 17 Dec 2026. 8 images at 2K on gemini-3-pro-image, about US$1.07.",
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspectRatio": "3:2",
+  "images": [
+    {
+      "name": "pack-single-home",
+      "prompt": "A clean presentation board on an off-white #f5f5f5 background showing four photoreal renders of the same new single-level New Zealand home (use the attached house), laid out as a neat grid with thin white borders and soft shadows. The large image on the left is a street-view hero (brick and white weatherboard, dark Colorsteel roof, double garage, native planting, clear Canterbury light). On the right, stacked, are two interiors (an open-plan kitchen and living, then the main bedroom) and one outdoor view (a covered patio and fenced lawn). Small ink #111212 labels under each: \"Street view\", \"Kitchen & living\", \"Main bedroom\", \"Outdoor\". A thin navy #4a5f86 line and the title \"Single home pack\" top left. A small \"Example\" tag in the bottom right. Minimal, premium, lots of white space. No logos, no prices. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "inputs": [
+        "image-jobs/in/g1-render.jpg"
+      ],
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "pack-builder-plan",
+      "prompt": "A presentation board on off-white #f5f5f5 for a New Zealand builder's townhouse design. Show eight photoreal renders of the same two-storey modern townhouse type in a tidy grid: two street views (morning and dusk), a kitchen, a living room, a main bedroom, a bathroom, a back courtyard, and a furnished 3D floor plan seen from above. Along the bottom, a filmstrip of five frames labelled \"Walkthrough\" with a small navy #4a5f86 play icon. Ink #111212 labels under each image. Title top left: \"Builder plan\". A small soft-yellow #fdebb4 note reading \"Reuse on every build\" pinned at an angle. A small \"Example\" tag bottom right. No logos, no prices. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "pack-builder-reuse",
+      "prompt": "A photoreal aerial view of a New Zealand subdivision street where the same modern two-storey townhouse design appears on three different sections, each with slightly different cladding colours (dark, white, cedar), showing one design reused across several builds. Clear midday light, young native planting, new footpaths. No text. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "pack-developer-campaign",
+      "prompt": "A large presentation board on off-white #f5f5f5 for a New Zealand off-plan development of twelve townhouses. The hero is a photoreal aerial render of the finished development placed into a real suburban site, top left and large. Around it: a street view at dusk, two interiors, a balcony view, a furnished 3D floor plan, and a \"before\" drone photo of the empty section next to the \"after\" with the buildings placed into it. A filmstrip strip labelled \"60 second walkthrough\". Ink #111212 labels, thin navy #4a5f86 dividers, title \"Developer campaign\" top left, and a small \"Example\" tag bottom right. No logos, no prices. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "pack-developer-signboard",
+      "prompt": "A photoreal photo of a large real-estate signboard on a fenced, empty building site in a New Zealand suburb. The sign shows a photoreal aerial render of a finished development of twelve modern townhouses, the words \"Coming soon · 12 townhouses\" and an empty white space where an agency logo would go. Overcast light, construction fencing, a footpath and a kerb in the foreground. No real brand names, no other text. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "resource-what-to-send",
+      "prompt": "A top-down photo of a wooden desk with neatly laid-out drawings for a New Zealand house: a printed front elevation, a floor plan, a site plan with a north arrow, and a phone showing a photo of an empty grassy section. Each has a small ink #111212 label tag: \"Elevation\", \"Floor plan\", \"Site plan\", \"Site photo\". Off-white paper, soft daylight, a pencil and a scale ruler beside them. A small \"Example\" tag in one corner. Clean and calm, no logos. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "resource-drawing-to-render",
+      "prompt": "A split image. On the left is the attached floor plan, shown flat and clean on white. On the right is a photoreal render of the same single-level house from the street, in Kiwi materials (white weatherboard, dark Colorsteel roof, native planting, clear Canterbury light), matching the plan's shape. A thin navy #4a5f86 arrow runs from left to right between them. Small ink #111212 labels \"You send\" under the plan and \"You get\" under the render. No other text. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "inputs": [
+        "image-jobs/in/floor-plan.jpg"
+      ],
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "resource-where-used",
+      "prompt": "A clean mockup scene on off-white #f5f5f5 showing one photoreal render of a new New Zealand townhouse used in four places: on a phone showing a property listing, on a printed A4 brochure, on an Instagram-style post on a second phone, and on a small on-site signboard. Arranged neatly with soft shadows. Ink #111212 labels: \"Listing\", \"Brochure\", \"Social\", \"Signboard\". A small \"Example\" tag. Generic layouts only, no real brand names or logos. Scalr colours for graphic parts: ink #111212 for text and lines, navy #4a5f86 for accents, off-white #f5f5f5 background, soft yellow #fdebb4 for one highlight at most. Plain modern sans-serif. Spell every label exactly as given and add no other text.",
+      "aspectRatio": "3:2"
+    }
+  ]
+}
