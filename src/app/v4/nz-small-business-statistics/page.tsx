@@ -8,6 +8,8 @@ import Link from "next/link"
 
 import { JsonLd } from "@/components/seo/json-ld"
 import { BracketLabel } from "@/components/v4/section-intro"
+import { StatChart } from "@/components/v4/stats/charts"
+import { HeroIllustration, sectionIllustrations } from "@/components/v4/stats/illustrations"
 import { siteConfig } from "@/config/site"
 import {
   nzStatsPage,
@@ -37,6 +39,15 @@ export const metadata: Metadata = {
 const sourceById = new Map(statSources.map((s) => [s.id, s]))
 const abs = (path: string) => `${siteConfig.url}${path}`
 const statCount = statSections.reduce((n, s) => n + s.stats.length, 0)
+const chartCount = statSections.reduce((n, s) => n + (s.charts?.length ?? 0), 0)
+
+/** Four headline figures for the dark strip under the title (each also appears in its section). */
+const headline = [
+  { figure: "97.2%", text: "of NZ enterprises are small businesses.", sourceLabel: "MBIE, Stats NZ data" },
+  { figure: "47%", text: "of NZ businesses don't have a website.", sourceLabel: "InternetNZ, 2025" },
+  { figure: "52%", text: "of businesses with 6+ staff use AI.", sourceLabel: "MBIE and Stats NZ, 2026" },
+  { figure: "Almost 1 in 4", text: "retail dollars is now spent online.", sourceLabel: "NZ Post, 2026" },
+]
 
 function jsonLd() {
   const url = abs(nzStatsRoute)
@@ -73,6 +84,11 @@ function jsonLd() {
   ]
 }
 
+function SectionArt({ id }: { id: string }) {
+  const Art = sectionIllustrations[id as keyof typeof sectionIllustrations]
+  return Art ? <Art className="hidden w-[180px] shrink-0 min-[810px]:block" /> : null
+}
+
 function SourceLink({ source }: { source: StatSource }) {
   return (
     <a href={source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-sk-ink">
@@ -88,19 +104,32 @@ export default function NzSmallBusinessStatisticsPage() {
         <JsonLd key={i} data={node} />
       ))}
       <div className="sk-container pt-[124px] pb-24 min-[810px]:pt-[150px]">
-        <header className="flex max-w-[880px] flex-col gap-6">
-          <BracketLabel>{nzStatsPage.label}</BracketLabel>
-          <h1 className="sk-h1">{nzStatsPage.h1}</h1>
-          <p className="sk-lead text-sk-muted">{nzStatsPage.lead}</p>
-          <p className="sk-small text-sk-muted">
-            {statCount} statistics from {statSources.length} sources. Last updated{" "}
-            <time dateTime={UPDATED_ISO}>{UPDATED}</time>. By{" "}
-            <Link href={v4Routes.about} className="underline underline-offset-2">
-              Karan, Scalr
-            </Link>
-            .
-          </p>
+        <header className="grid items-center gap-10 min-[1200px]:grid-cols-[minmax(0,1fr)_420px]">
+          <div className="flex flex-col gap-6">
+            <BracketLabel>{nzStatsPage.label}</BracketLabel>
+            <h1 className="sk-h1">{nzStatsPage.h1}</h1>
+            <p className="sk-lead text-sk-muted">{nzStatsPage.lead}</p>
+            <p className="sk-small text-sk-muted">
+              {statCount} statistics and {chartCount} charts from {statSources.length} sources. Last updated{" "}
+              <time dateTime={UPDATED_ISO}>{UPDATED}</time>. By{" "}
+              <Link href={v4Routes.about} className="underline underline-offset-2">
+                Karan, Scalr
+              </Link>
+              .
+            </p>
+          </div>
+          <HeroIllustration className="hidden w-full min-[810px]:block" />
         </header>
+
+        <ul className="mt-12 grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-4" aria-label="Headline figures">
+          {headline.map((h) => (
+            <li key={h.figure} className="flex flex-col gap-2 rounded-sk-large bg-sk-ink p-6 text-sk-paper">
+              <p className="sk-stat">{h.figure}</p>
+              <p className="sk-body text-sk-paper">{h.text}</p>
+              <p className="sk-small mt-auto pt-2 text-sk-muted-dark">{h.sourceLabel}</p>
+            </li>
+          ))}
+        </ul>
 
         <nav aria-label="On this page" className="mt-10 max-w-[880px] rounded-sk-panel bg-sk-surface p-6">
           <p className="sk-label">On this page</p>
@@ -127,13 +156,24 @@ export default function NzSmallBusinessStatisticsPage() {
 
         {statSections.map((section) => (
           <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="mt-16 scroll-mt-28">
-            <div className="flex max-w-[880px] flex-col gap-3">
-              <h2 id={`${section.id}-title`} className="sk-h3">
-                {section.title}
-              </h2>
-              <p className="sk-body-l text-sk-muted">{section.intro}</p>
+            <div className="flex items-center justify-between gap-8">
+              <div className="flex max-w-[880px] flex-col gap-3">
+                <h2 id={`${section.id}-title`} className="sk-h3">
+                  {section.title}
+                </h2>
+                <p className="sk-body-l text-sk-muted">{section.intro}</p>
+              </div>
+              <SectionArt id={section.id} />
             </div>
-            <ul className="mt-8 grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3">
+            {section.charts?.length ? (
+              <div className="mt-8 grid items-start gap-4 min-[1200px]:grid-cols-2">
+                {section.charts.map((c) => (
+                  <StatChart key={c.id} spec={c} source={sourceById.get(c.source)} />
+                ))}
+              </div>
+            ) : null}
+            <h3 className="sk-label mt-10 text-sk-muted">Key figures</h3>
+            <ul className="mt-4 grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3">
               {section.stats.map((stat) => {
                 const source = sourceById.get(stat.source)
                 return (

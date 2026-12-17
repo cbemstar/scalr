@@ -40,11 +40,43 @@ export type Stat = {
   source: string
 }
 
+
+export type ChartDatum = {
+  label: string
+  value: number
+  /** Shown instead of value + "%". */
+  display?: string
+  /** "context" = neutral grey (None, Don't know). */
+  tone?: "main" | "context"
+  /** Split bars: don't print a number for this part (the source doesn't state it). */
+  hideValue?: boolean
+}
+
+type ChartBase = {
+  id: string
+  title: string
+  subtitle?: string
+  /** Who was asked, in a line. */
+  base?: string
+  source: string
+}
+
+export type ChartSpec = ChartBase &
+  (
+    | { kind: "bars"; data: ChartDatum[]; max?: number }
+    | { kind: "columns"; data: ChartDatum[] }
+    | { kind: "split"; data: ChartDatum[] }
+    | { kind: "compare"; series: [string, string]; unit: string; data: { label: string; a: number; b: number }[]; max?: number }
+    | { kind: "change"; from: { label: string; value: number; display: string }; to: { label: string; value: number; display: string } }
+    | { kind: "coins"; of: number; filled: number; display: string; label: string }
+  )
+
 export type StatSection = {
   id: string
   title: string
   intro: string
   stats: Stat[]
+  charts?: ChartSpec[]
   note?: string
 }
 
@@ -140,6 +172,23 @@ export const statSections: StatSection[] = [
     id: "landscape",
     title: "How many small businesses New Zealand has",
     intro: "Most New Zealand businesses are small, and most have no employees at all.",
+    charts: [
+      {
+        id: "size-bands",
+        kind: "columns",
+        title: "NZ enterprises by number of employees, 2025",
+        subtitle: "Most New Zealand businesses have no employees at all.",
+        base: "617,334 enterprises in total. Stats NZ Business Demography data.",
+        source: "mbie-factsheet",
+        data: [
+          { label: "None", value: 455730 },
+          { label: "1–5", value: 101253 },
+          { label: "6–19", value: 43068 },
+          { label: "20–49", value: 11100 },
+          { label: "50+", value: 6180 },
+        ],
+      },
+    ],
     stats: [
       {
         figure: "97.2%",
@@ -162,6 +211,37 @@ export const statSections: StatSection[] = [
     id: "websites",
     title: "Websites and online presence",
     intro: "Nearly half of NZ businesses still have no website, while customers rate a website as the most important way to engage with a business.",
+    charts: [
+      {
+        id: "has-website",
+        kind: "split",
+        title: "Does the business have a website?",
+        base: "750 NZ businesses, July to August 2025.",
+        source: "internetnz-summary",
+        data: [
+          { label: "Have a website", value: 53 },
+          { label: "Don't have a website", value: 47, tone: "context" },
+        ],
+      },
+      {
+        id: "essential-tools",
+        kind: "bars",
+        title: "Digital tools businesses use and consider essential for selling or marketing",
+        subtitle: "Businesses could choose more than one.",
+        base: "2,350 NZ business owners and senior managers, October to November 2025.",
+        source: "mbie-digital",
+        data: [
+          { label: "Social media", value: 48 },
+          { label: "A website with no payment facility", value: 45 },
+          { label: "Search engine optimisation (SEO)", value: 27 },
+          { label: "Online advertising or targeting", value: 26 },
+          { label: "A website with a payment facility", value: 17 },
+          { label: "Digital marketing tools", value: 16 },
+          { label: "Online booking or application system", value: 15 },
+          { label: "None of these", value: 27, tone: "context" },
+        ],
+      },
+    ],
     stats: [
       {
         figure: "53%",
@@ -204,6 +284,57 @@ export const statSections: StatSection[] = [
     id: "marketing",
     title: "Digital marketing and selling online",
     intro: "Social media is the most used marketing tool, and use of online advertising has grown since 2023. Many businesses still earn nothing online.",
+    charts: [
+      {
+        id: "tools-2023-2025",
+        kind: "compare",
+        title: "Selling and marketing tools businesses use and consider essential, 2023 and 2025",
+        subtitle: "Every tool MBIE compared grew between the two surveys.",
+        base: "MBIE's 2023 survey compared with its survey of October to November 2025 (published May 2026). MBIE notes the 2023 question was asked differently.",
+        source: "mbie-digital",
+        series: ["2023 survey", "2025 survey"],
+        unit: "%",
+        max: 60,
+        data: [
+          { label: "Social media", a: 37, b: 48 },
+          { label: "Online advertising or targeting", a: 18, b: 26 },
+          { label: "Digital marketing tools", a: 12, b: 16 },
+        ],
+      },
+      {
+        id: "revenue-online",
+        kind: "bars",
+        title: "How much of their revenue businesses generate online",
+        subtitle: "Selected answers.",
+        base: "2,340 NZ business owners and senior managers, October to November 2025.",
+        source: "mbie-digital",
+        data: [
+          { label: "None of it", value: 44 },
+          { label: "Up to 10%", value: 16 },
+          { label: "More than half", value: 16 },
+        ],
+      },
+      {
+        id: "digital-barriers",
+        kind: "bars",
+        title: "Why businesses don't use more digital and online tools",
+        subtitle: "Businesses could choose more than one reason.",
+        base: "2,235 NZ business owners and senior managers, October to November 2025.",
+        source: "mbie-digital",
+        data: [
+          { label: "The return isn't worth the cost", value: 25 },
+          { label: "Can't afford it now", value: 22 },
+          { label: "Lack of skills", value: 21 },
+          { label: "It's difficult to choose the right tools", value: 21 },
+          { label: "Digital tools aren't relevant to us", value: 17 },
+          { label: "Don't have time to learn", value: 16 },
+          { label: "Concerns about information security or fraud", value: 16 },
+          { label: "Don't know what tools are available", value: 13 },
+          { label: "Poor connectivity or slow internet", value: 7 },
+          { label: "None of the above", value: 24, tone: "context" },
+        ],
+      },
+    ],
     stats: [
       {
         figure: "48%",
@@ -251,6 +382,71 @@ export const statSections: StatSection[] = [
     id: "ai",
     title: "AI use in NZ businesses",
     intro: "Figures on AI use vary a lot between surveys because they ask different businesses different questions. Check which businesses each one covers before quoting it.",
+    charts: [
+      {
+        id: "ai-adoption",
+        kind: "split",
+        title: "AI adoption in NZ businesses with 6 or more staff, 2026",
+        base: "9,900 businesses with 6 or more employees, June to July 2026.",
+        source: "sobo-ai",
+        data: [
+          { label: "Using AI", value: 52 },
+          { label: "Planning to use AI", value: 18 },
+          { label: "Not adopting AI", value: 30, tone: "context" },
+        ],
+      },
+      {
+        id: "ai-by-size",
+        kind: "bars",
+        title: "SMEs proactively using AI, by number of employees, 2026",
+        base: "MYOB Business Monitor 2026 (vendor survey; sample size not published).",
+        source: "myob",
+        data: [
+          { label: "1 to 5 employees", value: 30 },
+          { label: "All SMEs", value: 36 },
+          { label: "20 or more employees", value: 64 },
+        ],
+      },
+      {
+        id: "ai-barriers",
+        kind: "bars",
+        title: "Barriers to adopting AI",
+        subtitle: "Businesses could choose more than one.",
+        base: "Businesses with 6 or more employees, June to July 2026.",
+        source: "sobo-ai",
+        data: [
+          { label: "Lack of skills, knowledge or training", value: 44 },
+          { label: "Security concerns", value: 28 },
+          { label: "Ethical concerns and safety", value: 20 },
+          { label: "High costs", value: 17 },
+          { label: "Not convinced by the technology", value: 13 },
+          { label: "Other barriers", value: 7 },
+          { label: "Government regulation", value: 4 },
+          { label: "Don't know", value: 11, tone: "context" },
+          { label: "No barriers", value: 25, tone: "context" },
+        ],
+      },
+      {
+        id: "ai-outcomes",
+        kind: "bars",
+        title: "What AI-using businesses say AI achieved",
+        subtitle: "Businesses could choose more than one.",
+        base: "6,020 AI-using businesses with 6 or more employees, June to July 2026.",
+        source: "sobo-ai",
+        data: [
+          { label: "Faster access to accurate data for decisions", value: 68 },
+          { label: "Better resource optimisation and productivity", value: 52 },
+          { label: "Improved employee experience or engagement", value: 45 },
+          { label: "Improved customer experience or engagement", value: 39 },
+          { label: "Better engagement with and response to marketing", value: 36 },
+          { label: "Improved quality control", value: 33 },
+          { label: "More agile product and service innovation", value: 32 },
+          { label: "Increased revenue, profit or cashflow", value: 21 },
+          { label: "Stronger security, data protection and fraud detection", value: 18 },
+          { label: "More effective supply chain and supplier management", value: 17 },
+        ],
+      },
+    ],
     stats: [
       {
         figure: "52%",
@@ -294,6 +490,28 @@ export const statSections: StatSection[] = [
     id: "shopping",
     title: "How Kiwis shop online",
     intro: "Online shopping is growing faster than in-store spending, and most online spending goes to New Zealand retailers.",
+    charts: [
+      {
+        id: "online-share",
+        kind: "coins",
+        title: "How much retail spending is online, 2025",
+        source: "nzpost",
+        of: 4,
+        filled: 1,
+        display: "Almost 1 in 4",
+        label: "dollars of total retail spend is now online.",
+      },
+      {
+        id: "nz-retailers",
+        kind: "split",
+        title: "Where Kiwis' online spending went, 2025",
+        source: "nzpost",
+        data: [
+          { label: "New Zealand retailers", value: 79.6 },
+          { label: "The rest", value: 20.4, tone: "context", hideValue: true },
+        ],
+      },
+    ],
     stats: [
       {
         figure: "Almost 1 in 4",
@@ -321,6 +539,24 @@ export const statSections: StatSection[] = [
     id: "security",
     title: "Online security",
     intro: "Reports of cyber incidents and losses rose sharply in the third quarter of 2026, led by phishing.",
+    charts: [
+      {
+        id: "ncsc-reports",
+        kind: "change",
+        title: "Incident reports to the NCSC, 2026",
+        source: "ncsc",
+        from: { label: "Apr to Jun", value: 1129, display: "1,129" },
+        to: { label: "Jul to Sep", value: 1694, display: "1,694" },
+      },
+      {
+        id: "ncsc-loss",
+        kind: "change",
+        title: "Direct financial loss reported to the NCSC, 2026",
+        source: "ncsc",
+        from: { label: "Apr to Jun", value: 2.7, display: "$2.7 million" },
+        to: { label: "Jul to Sep", value: 5.9, display: "$5.9 million" },
+      },
+    ],
     stats: [
       {
         figure: "1,694",
