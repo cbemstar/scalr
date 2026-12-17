@@ -17,6 +17,7 @@ const V4_PAGES = [
   "/renders/:slug",
   "/work",
   "/work/:slug",
+  "/nz-small-business-statistics",
 ];
 
 const nextConfig: NextConfig = {

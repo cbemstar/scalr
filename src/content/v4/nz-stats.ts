@@ -1,0 +1,365 @@
+/**
+ * /nz-small-business-statistics — sourced statistics on NZ small businesses online: websites,
+ * digital marketing, AI, online shopping and cyber security. Built for reporters and writers to
+ * cite (Qwoted answers link here).
+ *
+ * Rules (docs/seo/CONTENT_STANDARDS.md): every figure is quoted as its source reports it, with
+ * the source and its date beside it. Never round, combine or restate a figure beyond what the
+ * source says. No client numbers unless Karan supplies them. Check against
+ * docs/seo/fact-checks/nz-small-business-statistics.md before changing a figure, and update
+ * UPDATED only when the figures change.
+ */
+
+import { v4Routes } from "./site"
+
+export const nzStatsRoute = v4Routes.nzStats
+
+export const UPDATED_ISO = "2026-12-18"
+export const UPDATED = "18 December 2026"
+export const PUBLISHED_ISO = "2026-12-18"
+
+export type StatSource = {
+  id: string
+  /** Who published it. */
+  publisher: string
+  title: string
+  url: string
+  /** When the source was published. */
+  published: string
+  /** Who was asked or measured, and when. */
+  method: string
+  /** Honest grade of the evidence. */
+  grade: "Official statistics" | "Representative survey" | "Vendor survey" | "Official reports" | "Company data"
+}
+
+export type Stat = {
+  /** The headline figure, exactly as the source gives it. */
+  figure: string
+  /** What it means, in the source's terms. */
+  text: string
+  source: string
+}
+
+export type StatSection = {
+  id: string
+  title: string
+  intro: string
+  stats: Stat[]
+  note?: string
+}
+
+export const statSources: StatSource[] = [
+  {
+    id: "mbie-digital",
+    publisher: "MBIE and Research New Zealand",
+    title: "Business Digital Capability: Annual Report",
+    url: "https://www.mbie.govt.nz/dmsdocument/32326-business-digital-capability-may-2026-pdf",
+    published: "May 2026",
+    method:
+      "Online survey of 2,508 NZ business owners and senior managers, October to November 2025, weighted by business size and industry. Maximum margin of error ±2.8%.",
+    grade: "Representative survey",
+  },
+  {
+    id: "internetnz",
+    publisher: "InternetNZ (research by Yabble)",
+    title: "2025 .nz consumers and businesses research",
+    url: "https://internetnz.nz/dotnz-research/2025-nz-consumers-and-businesses-research/",
+    published: "November 2025",
+    method:
+      "Online survey of 750 NZ businesses (±3.6%) and 500 consumers aged 18+ (±4.4%), 31 July to 21 August 2025.",
+    grade: "Representative survey",
+  },
+  {
+    id: "internetnz-summary",
+    publisher: "InternetNZ (research by Yabble)",
+    title: "2025 .nz consumers and businesses research: summary report",
+    url: "https://internetnz.nz/assets/DotNZ-Research-2025-Summary.pdf",
+    published: "November 2025",
+    method: "Summary of the 2025 .nz research above (750 businesses, 500 consumers).",
+    grade: "Representative survey",
+  },
+  {
+    id: "internetnz-release",
+    publisher: "InternetNZ",
+    title: "NZ business embracing AI but missing customer connections",
+    url: "https://internetnz.nz/news-and-articles/nz-business-embracing-ai-but-missing-customer-connections/",
+    published: "27 November 2025",
+    method: "Media release on the 2025 .nz research above.",
+    grade: "Representative survey",
+  },
+  {
+    id: "mbie-factsheet",
+    publisher: "MBIE, using Stats NZ data",
+    title: "Small business in New Zealand 2025 factsheet",
+    url: "https://www.mbie.govt.nz/dmsdocument/32448-small-business-and-manufacturing-fact-sheets-2026-pdf",
+    published: "2026 (2025 data)",
+    method: "Stats NZ Business Demography Survey.",
+    grade: "Official statistics",
+  },
+  {
+    id: "sobo-ai",
+    publisher: "MBIE, Stats NZ and Ipsos",
+    title: "Survey of Business Operations 2026: Artificial Intelligence summary report",
+    url: "https://www.mbie.govt.nz/dmsdocument/32796-survey-of-business-operations-2026-summary-report-artificial-intelligence-pdf",
+    published: "26 November 2026",
+    method:
+      "9,900 completed surveys from businesses with 6 or more employees (about 49% response), 8 June to 26 July 2026, weighted. Businesses with fewer than 6 staff are not included.",
+    grade: "Official statistics",
+  },
+  {
+    id: "myob",
+    publisher: "MYOB",
+    title: "AI uptake rises among New Zealand's SMEs, but maturity gap emerges",
+    url: "https://www.myob.com/nz/press-releases/ai-uptake-rises-among-new-zealands-smes-but-maturity-gap-emerges",
+    published: "29 July 2026",
+    method: "MYOB Business Monitor 2026. The release does not give the sample size or fieldwork dates.",
+    grade: "Vendor survey",
+  },
+  {
+    id: "nzpost",
+    publisher: "NZ Post",
+    title: "Retail spend online fuelled by strong domestic spending",
+    url: "https://www.nzpost.co.nz/about-us/media-centre/media-release/retail-spend-online-fuelled-by-strong-domestic-spending",
+    published: "11 July 2026",
+    method: "NZ Post eCommerce Market Sentiments Report, 2025 compared with 2024.",
+    grade: "Company data",
+  },
+  {
+    id: "ncsc",
+    publisher: "National Cyber Security Centre (NCSC)",
+    title: "Quarter Three Cyber Security Insights 2026",
+    url: "https://www.ncsc.govt.nz/insights-and-research/insights-reports/quarter-three-cyber-security-insights-2026/",
+    published: "Covers July to September 2026",
+    method: "Incidents affecting New Zealanders reported to and recorded by the NCSC.",
+    grade: "Official reports",
+  },
+]
+
+export const statSections: StatSection[] = [
+  {
+    id: "landscape",
+    title: "How many small businesses New Zealand has",
+    intro: "Most New Zealand businesses are small, and most have no employees at all.",
+    stats: [
+      {
+        figure: "97.2%",
+        text: "of all New Zealand enterprises are small businesses.",
+        source: "mbie-factsheet",
+      },
+      {
+        figure: "455,000+",
+        text: "businesses in New Zealand are sole trader businesses, more than 73% of all businesses.",
+        source: "mbie-factsheet",
+      },
+      {
+        figure: "846,000+",
+        text: "people are employed by small businesses.",
+        source: "mbie-factsheet",
+      },
+    ],
+  },
+  {
+    id: "websites",
+    title: "Websites and online presence",
+    intro: "Nearly half of NZ businesses still have no website, while customers rate a website as the most important way to engage with a business.",
+    stats: [
+      {
+        figure: "53%",
+        text: "of NZ businesses have a website, the same share as in InternetNZ's 2022 survey. That means 47% don't.",
+        source: "internetnz-summary",
+      },
+      {
+        figure: "Nearly 3 in 4",
+        text: "consumers said a business or organisation's website is the most important tool for engagement.",
+        source: "internetnz-release",
+      },
+      {
+        figure: "Half vs a third",
+        text: "Half of consumers see a website's main purpose as a way to buy products, but just over a third of businesses see it that way.",
+        source: "internetnz",
+      },
+      {
+        figure: "7 in 10",
+        text: "businesses with a website use a .nz domain name.",
+        source: "internetnz",
+      },
+      {
+        figure: "74% / 62%",
+        text: "of businesses and of consumers agree a .nz domain name is more trustworthy than other domains, such as .com.",
+        source: "internetnz-release",
+      },
+      {
+        figure: "45% / 17%",
+        text: "of businesses use, and consider essential for selling or marketing, a website with no payment facility (45%) or a website that includes a payment facility (17%).",
+        source: "mbie-digital",
+      },
+      {
+        figure: "15%",
+        text: "use, and consider essential for selling or marketing, an online booking or application system.",
+        source: "mbie-digital",
+      },
+    ],
+  },
+  {
+    id: "marketing",
+    title: "Digital marketing and selling online",
+    intro: "Social media is the most used marketing tool, and use of online advertising has grown since 2023. Many businesses still earn nothing online.",
+    stats: [
+      {
+        figure: "48%",
+        text: "of businesses use social media for selling or marketing and consider it essential, up from 37% in 2023. It was the most common tool.",
+        source: "mbie-digital",
+      },
+      {
+        figure: "26%",
+        text: "use, and consider essential, online advertising or targeting, up from 18% in 2023.",
+        source: "mbie-digital",
+      },
+      {
+        figure: "27%",
+        text: "use, and consider essential, search engine optimisation (SEO). Another 27% use none of the listed digital selling or marketing tools.",
+        source: "mbie-digital",
+      },
+      {
+        figure: "16%",
+        text: "use, and consider essential, digital marketing tools, up from 12% in 2023.",
+        source: "mbie-digital",
+      },
+      {
+        figure: "44%",
+        text: "of businesses say none of their revenue is generated online. 16% say more than half of it is.",
+        source: "mbie-digital",
+      },
+      {
+        figure: "51%",
+        text: "agree their business would benefit from using more digital and online tools. 16% disagree.",
+        source: "mbie-digital",
+      },
+      {
+        figure: "27% / 25%",
+        text: "Of businesses that agreed they'd benefit from more digital tools, the tools most often named as beneficial were SEO (27%) and online advertising or targeting (25%), then a website with payments (18%) and a digital marketing or social media management tool (18%).",
+        source: "mbie-digital",
+      },
+      {
+        figure: "25%",
+        text: "say the return isn't worth the cost, the most common answer when asked what stops them using more digital tools. Next: can't afford it now (22%), lack of skills (21%), hard to choose the right tools (21%) and no time to learn (16%).",
+        source: "mbie-digital",
+      },
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI use in NZ businesses",
+    intro: "Figures on AI use vary a lot between surveys because they ask different businesses different questions. Check which businesses each one covers before quoting it.",
+    stats: [
+      {
+        figure: "52%",
+        text: "of businesses with 6 or more employees use AI, and a further 18% plan to. 30% are not adopting it.",
+        source: "sobo-ai",
+      },
+      {
+        figure: "44%",
+        text: "of businesses name a lack of skills, knowledge or training as a barrier to AI, the top barrier. Security concerns follow at 28%. 25% report no barriers.",
+        source: "sobo-ai",
+      },
+      {
+        figure: "57%",
+        text: "of businesses using or planning to use AI describe their AI knowledge as beginner or novice. 7% say advanced or expert.",
+        source: "sobo-ai",
+      },
+      {
+        figure: "68% vs 21%",
+        text: "of AI-using businesses report faster access to accurate data for decisions (68%). Only 21% report increased revenue, profit or cashflow.",
+        source: "sobo-ai",
+      },
+      {
+        figure: "88%",
+        text: "of AI-using businesses say AI had no effect on their overall employment.",
+        source: "sobo-ai",
+      },
+      {
+        figure: "30%",
+        text: "of SMEs with one to five employees are proactively using AI, against 64% of those with 20 or more and 36% of SMEs overall (up from 32% in 2025).",
+        source: "myob",
+      },
+      {
+        figure: "68%",
+        text: "of businesses told InternetNZ they are using AI, in a survey of businesses of all sizes.",
+        source: "internetnz-summary",
+      },
+    ],
+    note: "Stats NZ's survey covers businesses with 6 or more staff only. MYOB's is a vendor survey without a published method. For micro businesses, MYOB's 30% is the only size-specific figure we found. MBIE's digital capability survey also reports AI use, but we couldn't confirm its figure against the report's chart, so it isn't listed.",
+  },
+  {
+    id: "shopping",
+    title: "How Kiwis shop online",
+    intro: "Online shopping is growing faster than in-store spending, and most online spending goes to New Zealand retailers.",
+    stats: [
+      {
+        figure: "Almost 1 in 4",
+        text: "dollars of total retail spend is now online (2025).",
+        source: "nzpost",
+      },
+      {
+        figure: "6% vs 2%",
+        text: "Online transactions grew 6% in 2025 compared with 2024 (nearly six million more), outstripping a 2% rise in traditional in-store spending.",
+        source: "nzpost",
+      },
+      {
+        figure: "79.6%",
+        text: "of all online spending went to New Zealand retailers.",
+        source: "nzpost",
+      },
+      {
+        figure: "$120",
+        text: "was the average online transaction value, up 4%.",
+        source: "nzpost",
+      },
+    ],
+  },
+  {
+    id: "security",
+    title: "Online security",
+    intro: "Reports of cyber incidents and losses rose sharply in the third quarter of 2026, led by phishing.",
+    stats: [
+      {
+        figure: "1,694",
+        text: "incident reports were made to the NCSC from July to September 2026, up 50% from 1,129 the quarter before.",
+        source: "ncsc",
+      },
+      {
+        figure: "$5.9 million",
+        text: "in direct financial loss was reported in the same quarter, up 118% from $2.7 million.",
+        source: "ncsc",
+      },
+      {
+        figure: "511",
+        text: "phishing and credential harvesting incidents, the most common category, up 56%.",
+        source: "ncsc",
+      },
+    ],
+  },
+]
+
+/** Things reporters often ask about that we couldn't find a reliable NZ figure for. */
+export const statGaps: string[] = [
+  "How quickly NZ small businesses reply to enquiries, calls or online messages.",
+  "What share of NZ small business websites work well on phones, or load quickly.",
+  "How many sole traders have a website. InternetNZ's 2025 research page says four in 10 and its media release says one in four, so we've left it out.",
+  "AI use among NZ businesses with 1 to 5 staff from an official survey. Stats NZ's survey starts at 6 staff.",
+]
+
+export const nzStatsPage = {
+  meta: {
+    title: "NZ small business statistics 2026: websites, digital and AI",
+    description:
+      "Sourced statistics on NZ small businesses online: websites, digital marketing, AI use, online shopping and cyber security, each linked to its original source.",
+  },
+  label: "NZ statistics",
+  h1: "NZ small business statistics: websites, digital marketing and AI",
+  lead: "Figures on how New Zealand small businesses work online, gathered from official statistics and published surveys. Each one is quoted as its source reports it, with a link to the source and its date.",
+  howToCite:
+    "Please cite the original source linked beside each figure. If this page helped you find it, a link to scalr.co.nz/nz-small-business-statistics is appreciated.",
+  method:
+    "Compiled by Karan at Scalr, a Christchurch web design and digital marketing studio, with help from AI research tools. Every figure was checked against its original source before publishing. We use official and representative surveys first, and label vendor surveys as such. Spotted an error or a newer figure? Email karan@scalr.co.nz.",
+} as const

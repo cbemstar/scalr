@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(articleSlugs.length > 0 ? [{ path: v4Routes.blog, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
     { path: v4Routes.contact, changeFrequency: "yearly", priority: 0.6 },
     { path: v4Routes.start, changeFrequency: "monthly", priority: 0.7 },
+    { path: v4Routes.nzStats, changeFrequency: "monthly", priority: 0.7 },
     ...articleSlugs.map((slug) => ({
       path: blogHref(slug),
       changeFrequency: "monthly" as const,
