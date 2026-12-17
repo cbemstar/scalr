@@ -50,6 +50,8 @@ export type ChartDatum = {
   tone?: "main" | "context"
   /** Split bars: don't print a number for this part (the source doesn't state it). */
   hideValue?: boolean
+  /** Bars: the ink bar, the point of the chart (default: the first row). */
+  highlight?: boolean
 }
 
 type ChartBase = {
