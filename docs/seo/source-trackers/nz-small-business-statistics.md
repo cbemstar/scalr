@@ -1,6 +1,6 @@
 # Source tracker: /nz-small-business-statistics
 
-Used by the monthly refresh. Each run checks every source below for a newer edition, updates
+Used by the monthly refresh (routine "Scalr NZ stats page refresh (monthly)", 3rd of each month, 10:51 AM NZ, first run 3 Jan 2027). Each run checks every source below for a newer edition, updates
 `src/content/v4/nz-stats.ts` on a branch, gets an independent fact-check, and opens a preview PR.
 Nothing merges without Karan's "put it live".
 
