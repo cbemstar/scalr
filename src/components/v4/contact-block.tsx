@@ -42,7 +42,7 @@ export function ContactBlock({ id = "contact" }: { id?: string }) {
               <Reveal delay={0.4}>
                 <Link
                   href={c.start.href}
-                  className="group inline-flex w-fit max-w-full items-center gap-3 rounded-sk-pill bg-white px-5 py-3 text-sk-ink transition-colors hover:bg-sk-surface"
+                  className="group inline-flex w-fit max-w-full items-center gap-3 rounded-sk-pill bg-white px-5 py-3 text-sk-ink transition-colors hover:bg-sk-surface-2"
                 >
                   <span className="flex flex-col leading-[1.3]">
                     <span className="text-[17px] font-semibold">{c.start.label}</span>

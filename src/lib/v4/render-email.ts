@@ -4,7 +4,12 @@
  * alongside by `sendEmail`. Colours match the site: ink #111212, page #f5f5f5, surface #ffffff,
  * line #d9d9d9, muted #636363, navy #4a5f86, note #fdebb4.
  */
+import { siteConfig } from "@/config/site"
 import { esc, siteOrigin } from "@/lib/v4/renders"
+
+/** The Scalr wordmark (brand typeface) as a PNG, always from the live site so preview-deployment
+ * emails don't point at a password-protected host. Alt text keeps it readable with images off. */
+const LOGO = `${siteConfig.url.replace(/\/$/, "")}/v4/email/scalr-logo.png`
 
 const INK = "#111212"
 const PAGE = "#f5f5f5"
@@ -63,7 +68,7 @@ export function brandEmail(e: BrandEmail) {
 ${e.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(e.preheader)}</div>` : ""}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAGE}"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-<tr><td style="padding:0 8px 20px"><a href="${esc(origin)}" style="font:600 28px/1 ${SANS};letter-spacing:-.02em;color:${INK};text-decoration:none">Scalr</a></td></tr>
+<tr><td style="padding:0 8px 20px"><a href="${esc(origin)}" style="text-decoration:none;color:${INK}"><img src="${LOGO}" width="132" height="35" alt="Scalr" style="display:block;border:0;outline:none;width:132px;height:35px;font:600 28px/1 ${SANS};color:${INK}"></a></td></tr>
 <tr><td style="background:#ffffff;border-radius:24px;padding:36px 32px">
 <p style="margin:0 0 14px;font:500 12px/1.4 ${MONO};letter-spacing:.06em;text-transform:uppercase;color:${MUTED}">[ ${esc(e.label)} ]</p>
 <h1 style="margin:0 0 20px;font:600 26px/1.2 ${SANS};letter-spacing:-.02em;color:${INK}">${esc(e.title)}</h1>

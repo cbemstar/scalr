@@ -42,7 +42,7 @@ function Card({ item, onOpen }: { item: RenderGalleryItem; onOpen: (view: View) 
   const main = showDrawing ? item.drawing : item.render!
   return (
     <figure className="flex h-full flex-col rounded-sk-hero bg-sk-surface p-2">
-      <div className="relative aspect-[3/2] overflow-hidden rounded-sk-large bg-white ring-1 ring-sk-line">
+      <div className="relative isolate aspect-[3/2] overflow-hidden rounded-sk-large bg-white ring-1 ring-sk-line [transform:translateZ(0)]">
         <button
           type="button"
           onClick={() => onOpen(showDrawing ? "drawing" : "render")}
@@ -54,9 +54,9 @@ function Card({ item, onOpen }: { item: RenderGalleryItem; onOpen: (view: View) 
             alt={main.alt}
             fill
             sizes="(min-width: 1200px) 33vw, (min-width: 810px) 50vw, 100vw"
-            className={cn("transition-transform duration-500 group-hover:scale-[1.03]", showDrawing ? "object-contain p-3" : "object-cover")}
+            className={cn("transition-transform duration-500 ease-[var(--sk-ease-out)] will-change-transform group-hover:scale-[1.03]", showDrawing ? "object-contain p-3" : "object-cover")}
           />
-          <span className="absolute top-3 right-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)]">
+          <span className="absolute top-3 right-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)] transition-[background-color,transform] duration-200 group-hover:scale-105 group-hover:bg-white">
             <Maximize2 className="size-4" aria-hidden="true" />
           </span>
         </button>
@@ -65,7 +65,7 @@ function Card({ item, onOpen }: { item: RenderGalleryItem; onOpen: (view: View) 
             type="button"
             onClick={() => setDrawing((d) => !d)}
             aria-pressed={drawing}
-            className="absolute bottom-3 left-3 flex items-center gap-2 rounded-sk-panel bg-white/95 p-1.5 pr-3 shadow-[0_6px_20px_rgb(0_0_0/0.18)] focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+            className="absolute bottom-3 left-3 flex items-center gap-2 rounded-sk-panel bg-white/95 p-1.5 pr-3 shadow-[0_6px_20px_rgb(0_0_0/0.18)] transition-colors duration-200 hover:bg-white focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
           >
             <span className="relative block h-12 w-[72px] overflow-hidden rounded-[8px] bg-white ring-1 ring-sk-line">
               <Image
@@ -164,6 +164,10 @@ export function Viewer({
   const scale = ZOOMS[zoom]
   const btn =
     "flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 disabled:opacity-40 focus-visible:shadow-[inset_0_0_0_2px_#ffffff] focus-visible:outline-none"
+  // Prev/next sit over the image, so they keep a dark fill (and white ring) on hover rather than
+  // turning see-through like the toolbar buttons, which would hide the white chevron on a light image.
+  const arrow =
+    "absolute top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-sk-ink/80 text-white shadow-[0_6px_20px_rgb(0_0_0/0.35)] ring-1 ring-white/25 transition-[background-color,box-shadow] duration-200 hover:bg-sk-ink hover:ring-white/60 active:bg-sk-dark-2 focus-visible:shadow-[inset_0_0_0_2px_#ffffff] focus-visible:outline-none"
   const tab = (active: boolean) =>
     cn(
       "sk-small rounded-sk-pill px-4 py-2.5 transition-colors focus-visible:shadow-[inset_0_0_0_2px_#ffffff] focus-visible:outline-none",
@@ -176,7 +180,7 @@ export function Viewer({
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && onClose()}
       aria-label={`${item.title}, larger view`}
-      className="m-0 h-dvh max-h-none w-screen max-w-none bg-sk-ink/95 p-0 text-white backdrop:bg-black/60"
+      className="m-0 h-dvh max-h-none w-screen max-w-none bg-sk-ink p-0 text-white backdrop:bg-black/60"
     >
       <div className="flex h-full flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 min-[810px]:px-6">
@@ -258,10 +262,10 @@ export function Viewer({
           })}
           {items.length > 1 ? (
             <>
-              <button type="button" className={cn(btn, "absolute top-1/2 left-4 -translate-y-1/2 bg-sk-ink/70 min-[810px]:left-8")} onClick={() => step(-1)} aria-label="Previous example">
+              <button type="button" className={cn(arrow, "left-4 min-[810px]:left-8")} onClick={() => step(-1)} aria-label="Previous example">
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
-              <button type="button" className={cn(btn, "absolute top-1/2 right-4 -translate-y-1/2 bg-sk-ink/70 min-[810px]:right-8")} onClick={() => step(1)} aria-label="Next example">
+              <button type="button" className={cn(arrow, "right-4 min-[810px]:right-8")} onClick={() => step(1)} aria-label="Next example">
                 <ChevronRight className="size-5" aria-hidden="true" />
               </button>
             </>

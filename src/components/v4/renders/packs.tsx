@@ -46,16 +46,16 @@ export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?:
                     type="button"
                     onClick={() => setOpen({ index: withImage.indexOf(pack), view: "drawing" })}
                     aria-label={`View the example ${pack.name} pack full size`}
-                    className="group relative mb-2 block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-sk-panel bg-[#f5f5f5] focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+                    className="group relative isolate mb-2 block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-sk-panel bg-[#f5f5f5] [transform:translateZ(0)] focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
                   >
                     <Image
                       src={pack.image.src}
                       alt={pack.image.alt}
                       fill
                       sizes="(min-width: 1200px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-500 ease-[var(--sk-ease-out)] will-change-transform group-hover:scale-[1.03]"
                     />
-                    <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)]">
+                    <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)] transition-[background-color,transform] duration-200 group-hover:scale-105 group-hover:bg-white">
                       <Maximize2 className="size-4" aria-hidden="true" />
                     </span>
                   </button>

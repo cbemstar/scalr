@@ -127,7 +127,7 @@ export function RendersSteps() {
               className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-sk-large bg-[#f5f5f5] ring-1 ring-sk-line focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
             >
               <Image src={s.example.src} alt={s.example.alt} fill sizes="(min-width: 1200px) 1100px, 100vw" className="object-contain" />
-              <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)]">
+              <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-white/95 text-sk-ink shadow-[0_6px_20px_rgb(0_0_0/0.18)] transition-[background-color,transform] duration-200 group-hover:scale-105 group-hover:bg-white">
                 <Maximize2 className="size-4" aria-hidden="true" />
               </span>
             </button>
