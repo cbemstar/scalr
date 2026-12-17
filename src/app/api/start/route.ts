@@ -8,6 +8,7 @@
 import { NextResponse } from "next/server"
 import { put } from "@vercel/blob"
 
+import { blockBots } from "@/lib/bot-check"
 import { v4Contact } from "@/content/v4/site"
 import { buildBrief, startSchema, type StartAnswers } from "@/lib/v4/start-brief"
 
@@ -103,6 +104,8 @@ async function sendBrief(
 }
 
 export async function POST(request: Request) {
+  const bot = await blockBots()
+  if (bot) return bot
   const key = process.env.RESEND_API_KEY
   if (!key && !process.env.BLOB_READ_WRITE_TOKEN) {
     return NextResponse.json({ error: "Lead delivery is not configured" }, { status: 503 })
