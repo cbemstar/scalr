@@ -65,7 +65,7 @@ async function emailLead(chatId: string, page: string | undefined, messages: Cha
   const key = process.env.RESEND_API_KEY
   if (!key) return
   const contact = findContact(messages.filter((m) => m.role === "user").at(-1)?.content ?? "")
-  const from = process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.colouringnest.com>"
+  const from = process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.scalr.co.nz>"
   const to = process.env.CONTACT_TO_EMAIL || v4Contact.email
   const lines = messages.map((m) => `${m.role === "user" ? "Visitor" : "Assistant"}: ${m.content}`)
   const subject = `Website chat lead: ${contact?.email ?? contact?.phone ?? "contact details left"}`

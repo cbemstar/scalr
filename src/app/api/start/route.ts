@@ -59,7 +59,7 @@ async function sendBrief(
   brief: ReturnType<typeof buildBrief>,
   storageNote: string | null
 ) {
-  const from = process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.colouringnest.com>"
+  const from = process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.scalr.co.nz>"
   const to = process.env.CONTACT_TO_EMAIL || v4Contact.email
   const sections = [
     {
