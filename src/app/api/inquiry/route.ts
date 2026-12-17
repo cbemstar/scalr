@@ -6,6 +6,7 @@ import {
 } from "@/lib/airtable-inquiry"
 import { blockBots } from "@/lib/bot-check"
 import { siteConfig } from "@/config/site"
+import { turnstileSecret } from "@/lib/turnstile-keys"
 import { verifyTurnstileToken } from "@/lib/verify-turnstile"
 
 const inquirySchema = z.object({
@@ -103,8 +104,7 @@ export async function POST(request: Request) {
     )
   }
 
-  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
-  if (turnstileSecret) {
+  if (turnstileSecret()) {
     const token = (parsed.data.turnstileToken ?? "").trim()
     if (!token) {
       return NextResponse.json(

@@ -13,13 +13,15 @@ import { UploadIcon } from "lucide-react"
 import { TurnstileField } from "@/components/common/turnstile-field"
 import { rendersPacks, rendersUpload as u } from "@/content/v4/renders"
 import { track } from "@/lib/track"
+import { turnstileSiteKey } from "@/lib/turnstile-keys"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
 import { FileUpload, FileUploadDropzone, FileUploadList, type FileUploadUploadOptions } from "../craftwork/file-upload"
-import { CheckCircle } from "../icons"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
+import { OrderConfirmed } from "./order-confirmed"
+import { SubmitProgress } from "./submit-progress"
 
 const fieldCls =
   "w-full min-w-0 rounded-sk-pill bg-sk-bg px-4 py-3.5 text-[16px] leading-[1.4] text-sk-ink outline-none transition-shadow placeholder:text-sk-muted focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none aria-[invalid=true]:shadow-[inset_0_0_0_2px_var(--sk-error)]"
@@ -55,7 +57,7 @@ function readSource(): Record<string, string> {
   return now
 }
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""
+const TURNSTILE_SITE_KEY = turnstileSiteKey()
 
 /** What to tell the visitor when the server names a field it couldn't accept. */
 const FIELD_MESSAGES: Record<string, string> = {
@@ -79,10 +81,15 @@ export function RendersUploadForm() {
   const [terms, setTerms] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
+  /** Which progress step is showing while the order is sent (see rendersUpload.progress). */
+  const [step, setStep] = useState(0)
+  /** What went through, for the thank-you panel. */
+  const [receipt, setReceipt] = useState<{ files: number; pack: string; email: string; reference?: string } | null>(null)
   const [formError, setFormError] = useState("")
   const successRef = useRef<HTMLHeadingElement>(null)
   const trackedFiles = useRef(false)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [turnstileFailed, setTurnstileFailed] = useState(false)
 
   useEffect(() => {
     readSource() // keeps the ad tags of the landing page for the rest of the visit
@@ -92,6 +99,11 @@ export function RendersUploadForm() {
 
   useEffect(() => {
     if (state === "done") successRef.current?.focus()
+    // The progress panel is shorter than the form, so bring it into view from the Send button.
+    if (state === "sending") {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      document.getElementById("upload")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
+    }
   }, [state])
 
   async function onUpload(accepted: File[], { onProgress, onSuccess, onError }: FileUploadUploadOptions) {
@@ -138,7 +150,10 @@ export function RendersUploadForm() {
     if (!values.name.trim()) next.name = "Please add your name."
     if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = "Please add an email I can send previews to."
     const ready = files.map((f) => uploaded.current.get(f)).filter((x): x is Uploaded => Boolean(x))
-    if (TURNSTILE_SITE_KEY && !turnstileToken) next.turnstile = "Please wait a moment for the spam check."
+    if (TURNSTILE_SITE_KEY && !turnstileToken)
+      next.turnstile = turnstileFailed
+        ? "The spam check couldn't load. Refresh the page and try again, or email your plans to karan@scalr.co.nz."
+        : "Please wait a moment for the spam check."
     if (!terms) next.terms = FIELD_MESSAGES.terms
     if (ready.length === 0) next.files = "Add at least one plan, sketch or photo."
     else if (pending > 0) next.files = "Wait for your files to finish uploading."
@@ -146,7 +161,12 @@ export function RendersUploadForm() {
     if (Object.values(next).some(Boolean)) return
 
     setState("sending")
+    setStep(0)
     setFormError("")
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const stepMs = reduced ? 350 : u.progress.stepMs
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+    const started = Date.now()
     try {
       const res = await fetch("/api/renders/order", {
         method: "POST",
@@ -164,6 +184,19 @@ export function RendersUploadForm() {
         throw new Error(String(res.status))
       }
       track("generate_lead", { form: "renders", pack, files: ready.length, page: window.location.pathname })
+      const data = (await res.json().catch(() => ({}))) as { id?: string }
+      setReceipt({
+        files: ready.length,
+        pack: packOptions.find((p) => p.id === pack)?.label.split(" · ")[0] ?? "Not sure yet",
+        email: values.email.trim(),
+        reference: data.id,
+      })
+      // The order is in. Let step 1 show for a moment, then tick through the rest.
+      await wait(Math.max(stepMs - (Date.now() - started), 0))
+      for (let i = 1; i <= u.progress.steps.length; i++) {
+        setStep(i)
+        await wait(i === u.progress.steps.length ? stepMs * 0.6 : stepMs)
+      }
       setState("done")
     } catch {
       setState("error")
@@ -176,14 +209,19 @@ export function RendersUploadForm() {
       <SectionIntro label={u.label} title={u.title} lead={u.lead} titleId="upload-title" />
       <Reveal className="mt-12 min-[1200px]:mt-16">
         <div className="rounded-sk-hero bg-sk-surface p-2">
-          {state === "done" ? (
-            <div role="status" className="flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-8 min-[810px]:p-12">
-              <CheckCircle className="size-8 text-sk-accent" />
-              <h3 ref={successRef} tabIndex={-1} className="sk-h3 outline-none">
-                {u.success.title}
-              </h3>
-              <p className="sk-body-l max-w-[620px] text-sk-muted">{u.success.body}</p>
-            </div>
+          {state === "sending" ? (
+            <SubmitProgress title={u.progress.title} steps={u.progress.steps} active={step} />
+          ) : state === "done" ? (
+            <OrderConfirmed
+              ref={successRef}
+              title={u.success.title}
+              body={u.success.body}
+              next={u.success.next}
+              email={receipt?.email ?? values.email.trim()}
+              files={receipt?.files ?? files.length}
+              pack={receipt?.pack ?? "Not sure yet"}
+              reference={receipt?.reference}
+            />
           ) : (
             <form noValidate onSubmit={onSubmit} className="grid gap-2 min-[1200px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
               {/* Files: on desktop the dropzone stays in view while the details beside it scroll */}
@@ -365,7 +403,14 @@ export function RendersUploadForm() {
                     </p>
                   ) : null}
                 </div>
-                {TURNSTILE_SITE_KEY ? <TurnstileField siteKey={TURNSTILE_SITE_KEY} onToken={setTurnstileToken} /> : null}
+                {TURNSTILE_SITE_KEY ? <TurnstileField
+                    siteKey={TURNSTILE_SITE_KEY}
+                    onToken={(t) => {
+                      setTurnstileToken(t)
+                      if (t) setTurnstileFailed(false)
+                    }}
+                    onError={() => setTurnstileFailed(true)}
+                  /> : null}
                 {errors.turnstile ? (
                   <p role="alert" className="sk-small text-sk-error">
                     {errors.turnstile}
@@ -378,8 +423,7 @@ export function RendersUploadForm() {
                 ) : null}
                 <Button
                   type="submit"
-                  label={state === "sending" ? "Sending…" : pending > 0 ? "Uploading files…" : "Send for previews"}
-                  disabled={state === "sending"}
+                  label={pending > 0 ? "Uploading files…" : "Send for previews"}
                   block
                   className="justify-center disabled:opacity-60"
                 />

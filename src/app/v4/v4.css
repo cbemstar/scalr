@@ -268,7 +268,7 @@ html.sk-preload .sk-preloader {
   .sk-roll > span + span {
     position: absolute;
     inset: 0;
-    transform: translate(-50%, 110%);
+    transform: translateY(110%);
     opacity: 0;
   }
   @media (hover: hover) {
@@ -298,12 +298,14 @@ html.sk-preload .sk-preloader {
       transform var(--sk-duration-roll) var(--sk-ease-spring),
       opacity var(--sk-duration-roll) var(--sk-ease-out);
   }
+  /* Starts just left of its spot and fades in as it lands, so the filled circle never sweeps
+   * across the label (the old 60px slide showed a dark disc passing over the text). */
   .sk-btn-arrow {
-    transform: translateX(-60px);
+    transform: translateX(-14px) scale(0.6);
     opacity: 0;
     transition:
       transform var(--sk-duration-roll) var(--sk-ease-spring),
-      opacity var(--sk-duration-roll) var(--sk-ease-out);
+      opacity calc(var(--sk-duration-roll) * 0.6) var(--sk-ease-out) calc(var(--sk-duration-roll) * 0.15);
   }
   @media (hover: hover) {
     .sk-roll-trigger:hover .sk-btn-dot {

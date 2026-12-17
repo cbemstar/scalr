@@ -212,9 +212,21 @@ export const rendersUpload = {
   notePlaceholder:
     "e.g. 4 townhouses in Addington, consent pending. Grey brick and black shiplap per the attached schedule. Need a street view, an aerial and the open-plan living.",
   privacy: "Your files are stored privately and only used for your job. They're never used to train AI.",
+  /** Shown after "Send for previews": step 1 lasts as long as the real send, the rest tick through. */
+  progress: {
+    title: "Setting up your project",
+    steps: ["Submitting your files", "Creating your custom dashboard", "Setting up email for Karan", "Creating workflows and sequences"],
+    /** Milliseconds per step once the order has landed; step 1 shows for at least this long too. */
+    stepMs: 1300,
+  },
   success: {
-    title: "Got it, thanks.",
-    body: "Your files are in. I'll look them over and email you a private preview link, usually within 48 hours on weekdays.",
+    title: "You're all set. Your plans are with me.",
+    body: "Your order went through and nothing else is needed from you right now. I'll email your private preview link, usually within 48 hours on weekdays.",
+    next: [
+      { title: "Check your inbox", body: "A confirmation email is on its way now, from Karan at Scalr." },
+      { title: "I review your plans", body: "I check every drawing and make the drafts, then hold each one against your plans." },
+      { title: "Your private preview", body: "You get a link to watermarked previews. Approve them or ask for changes." },
+    ],
   },
 }
 

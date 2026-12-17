@@ -27,6 +27,8 @@ import {
   ADMIN_COOKIE,
   balanceDue,
   adminToken,
+  DEPOSIT_PACKS,
+  depositPaid,
   cookieFrom,
   esc,
   firstName,
@@ -95,6 +97,68 @@ const pill = (j: RenderJob) => {
   return `<span class="pill ${tone}">${esc(label)}</span>`
 }
 
+/** Numbered step badge; a tick once that step is done. */
+const step = (n: number, done: boolean) => `<span class="step${done ? " done" : ""}"><span>${n}</span></span>`
+
+type Tone = "act" | "alert" | "wait" | "done"
+/** What the job needs next, who it's waiting on, and which section of the job page does it. */
+function nextStep(j: RenderJob): { text: string; anchor: string; tone: Tone } {
+  if (j.status === "delivered") return { text: "Delivered, nothing left to do", anchor: "activity", tone: "done" }
+  if (unanswered(j)) return { text: "Reply to the client's comment", anchor: "comments", tone: "alert" }
+  if (isPaid(j)) return { text: "Paid: send the files and mark it delivered", anchor: "finish", tone: "act" }
+  if (j.approvedAt) return { text: "Approved, waiting on the client to pay", anchor: "finish", tone: "wait" }
+  if (j.deposit && !j.deposit.paidAt) return { text: "Waiting on the client's deposit", anchor: "deposit", tone: "wait" }
+  if (!j.deposit && DEPOSIT_PACKS.includes(j.pack) && j.previews.length === 0)
+    return { text: "Confirm the brief and ask for the deposit", anchor: "deposit", tone: "act" }
+  if (j.drafts.length === 0) return { text: "Make drafts or upload your renders", anchor: "drafts", tone: "act" }
+  if (j.previews.length === 0 || j.status === "in-review") return { text: "Pick and publish the previews", anchor: "publish", tone: "act" }
+  if (j.status === "preview-sent") return { text: "Waiting on the client's review", anchor: "comments", tone: "wait" }
+  return { text: "Open the job", anchor: "brief", tone: "act" }
+}
+const needsYou = (j: RenderJob) => ["act", "alert"].includes(nextStep(j).tone)
+
+/** Price for the job in cents: what Karan set, else the pack price. */
+const totalOf = (j: RenderJob) => j.amount ?? packAmount[j.pack]
+/** Money actually received, in cents, and whether any of it was a Stripe test payment. */
+function received(j: RenderJob) {
+  const dep = depositPaid(j)
+  const final = j.paidAt ? (j.paidVia === "stripe" ? (j.payment?.amount ?? 0) : Math.max((totalOf(j) ?? 0) - dep, 0)) : 0
+  const test = j.deposit?.livemode === false || j.payment?.livemode === false
+  return { amount: dep + final, test }
+}
+
+const monthKey = (d: Date) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland", year: "numeric", month: "2-digit" }).format(d)
+
+/** Live money in this NZ calendar month (deposits and final payments), in cents. */
+function paidThisMonth(jobs: RenderJob[]) {
+  const now = monthKey(new Date())
+  let live = 0
+  let test = 0
+  for (const j of jobs) {
+    const d = j.deposit
+    if (d?.paidAt && monthKey(new Date(d.paidAt)) === now) {
+      if (d.livemode === false) test += d.amount
+      else live += d.amount
+    }
+    if (j.paidAt && monthKey(new Date(j.paidAt)) === now) {
+      const amt = j.paidVia === "stripe" ? (j.payment?.amount ?? 0) : Math.max((totalOf(j) ?? 0) - depositPaid(j), 0)
+      if (j.payment?.livemode === false) test += amt
+      else live += amt
+    }
+  }
+  return { live, test }
+}
+
+const ago = (iso: string) => {
+  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000)
+  if (mins < 60) return mins <= 1 ? "just now" : `${mins} min ago`
+  const hrs = Math.round(mins / 60)
+  if (hrs < 36) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`
+  const days = Math.round(hrs / 24)
+  return days < 14 ? `${days} days ago` : when(iso)
+}
+
 /** Scalr brand for the admin pages: same fonts, colours and radii as scalr.co.nz. */
 const STYLE = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -124,6 +188,25 @@ button:hover,.btn:hover{opacity:.85}button.ghost,.btn.ghost{background:transpare
 table{width:100%;border-collapse:collapse}th{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 10px}
 td{padding:14px;border-top:1px solid var(--line);vertical-align:middle}td a{font-weight:600;text-decoration:none}tr:hover td{background:#fafafa}
 .money{font-variant-numeric:tabular-nums}.link{word-break:break-all}
+.step.done{background:#1f7a3d}.step.done::before{content:"✓"}.step.done span{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0 8px}
+.tile{background:var(--surface);border-radius:20px;padding:18px 20px;text-decoration:none;display:block;border:1px solid transparent;transition:border-color .2s}
+a.tile:hover{border-color:var(--line)}.tile b{display:block;font:600 30px/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px}.tile .label{margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:24px 0 4px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tab{font:500 13px/1 var(--sans);padding:10px 14px;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;transition:background .2s}
+.tab:hover{background:#ebebeb}.tab.on{background:var(--ink);color:#fff}.tab.on:hover{background:#272727}.tab span{opacity:.6;margin-left:4px}
+.search{display:flex;gap:6px}.search input{width:240px;min-height:40px;padding:8px 14px;border-radius:999px}.search button{margin:0;min-height:40px;border-radius:999px}
+.next{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:18px;padding:16px 20px;margin:16px 0;text-decoration:none;font-weight:600;transition:filter .2s}
+.next:hover{filter:brightness(.97)}.next.act{background:#e8edf6;color:var(--navy)}.next.alert{background:#fde2e2;color:#8a1c1c}.next.wait{background:#efeae0}.next.done{background:#d6f5dd;color:#1f5a32}
+.next small{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .btn,.actions button{margin:0;min-height:40px;padding:0 14px}
+.nextcell{font-weight:500}.nextcell.alert{color:#8a1c1c}.nextcell.wait,.nextcell.done{color:var(--muted)}
+.client{display:flex;align-items:center;gap:12px}.thumb{width:56px;height:38px;border-radius:8px;object-fit:cover;background:var(--bg);flex:none}
+.thumb.empty{display:inline-flex;align-items:center;justify-content:center;font:500 10px/1 var(--mono);color:var(--muted)}
+tr.go{cursor:pointer}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:10px}.timeline li{display:grid;grid-template-columns:120px 1fr;gap:12px}.timeline time{font:500 12px/1.6 var(--mono);color:var(--muted)}
+.copied{background:#1f7a3d!important;color:#fff!important}
+@media(max-width:700px){table,tbody,tr,td{display:block}tr:first-child{display:none}td{border:0;padding:4px 0}tr{border-top:1px solid var(--line);padding:12px 0}.search input{width:100%}.timeline li{grid-template-columns:1fr}}
 </style>`
 
 function shell(title: string, body: string, back = false) {
@@ -144,7 +227,7 @@ function commentsSection(job: RenderJob, q: (extra: string) => string) {
     )
     .join("")
   const options = [`<option value="">General</option>`, ...job.previews.map((p, i) => `<option value="${esc(p.pathname)}">Image ${i + 1}: ${esc(p.label)}</option>`)].join("")
-  return `<section class="card"><p class="label"><span class="step">5</span>Client comments ${job.approvedAt ? `<span class="pill done">Approved ${esc(when(job.approvedAt))}</span>` : ""}${unanswered(job) ? `<span class="pill alert">Needs a reply</span>` : ""}</p>
+  return `<section class="card" id="comments"><p class="label">${step(5, Boolean(job.approvedAt) || isPaid(job))}Client comments ${job.approvedAt ? `<span class="pill done">Approved ${esc(when(job.approvedAt))}</span>` : ""}${unanswered(job) ? `<span class="pill alert">Needs a reply</span>` : ""}</p>
 <ul class="thread">${list || `<li class="muted">No comments yet.</li>`}</ul>
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="reply">
 <div class="row"><div><label>Reply about</label><select name="image">${options}</select></div><div></div></div>
@@ -153,28 +236,85 @@ function commentsSection(job: RenderJob, q: (extra: string) => string) {
 <button>Post reply</button></form></section>`
 }
 
-function jobList(jobs: RenderJob[]) {
-  const due = jobs.filter((j) => unanswered(j) || j.status === "received" || j.status === "in-review").length
-  const rows = jobs
+const VIEWS = [
+  ["needs", "Needs you"],
+  ["waiting", "Waiting on client"],
+  ["done", "Paid and delivered"],
+  ["all", "All"],
+] as const
+type ListView = (typeof VIEWS)[number][0]
+const inView = (j: RenderJob, v: ListView) =>
+  v === "all" ? true : v === "needs" ? needsYou(j) : v === "done" ? nextStep(j).tone === "done" : nextStep(j).tone === "wait"
+
+function moneyCell(j: RenderJob) {
+  const total = totalOf(j)
+  const got = received(j)
+  const state = j.paidAt
+    ? `<span class="pill done">Paid${got.test ? " · test" : ""}</span>`
+    : j.deposit?.paidAt
+      ? `<span class="pill done">Deposit in${j.deposit.livemode === false ? " · test" : ""}</span>`
+      : j.deposit
+        ? `<span class="pill wait">Deposit asked</span>`
+        : ""
+  return `<span class="money">${total ? esc(formatNzd(total)) : `<span class="muted">No price</span>`}</span>${state ? `<div>${state}</div>` : ""}`
+}
+
+function jobList(jobs: RenderJob[], url: URL) {
+  const q = (url.searchParams.get("q") || "").trim().toLowerCase()
+  const asked = url.searchParams.get("view") as ListView | null
+  const counts = Object.fromEntries(VIEWS.map(([v]) => [v, jobs.filter((j) => inView(j, v)).length])) as Record<ListView, number>
+  const view: ListView = asked && VIEWS.some(([v]) => v === asked) ? asked : counts.needs ? "needs" : "all"
+  const matches = (j: RenderJob) =>
+    !q || [j.id, j.client.name, j.client.business, j.client.email, packLabel[j.pack]].some((f) => (f || "").toLowerCase().includes(q))
+  const shown = jobs
+    .filter((j) => inView(j, view) && matches(j))
+    .sort((a, b) => Number(needsYou(b)) - Number(needsYou(a)) || +new Date(b.updatedAt) - +new Date(a.updatedAt))
+
+  const month = paidThisMonth(jobs)
+  const openValue = jobs.filter((j) => !isPaid(j)).reduce((sum, j) => sum + Math.max((totalOf(j) ?? 0) - depositPaid(j), 0), 0)
+  const tiles = `<div class="tiles">
+<a class="tile" href="?view=needs"><p class="label">Needs you</p><b>${counts.needs}</b></a>
+<a class="tile" href="?view=waiting"><p class="label">Waiting on clients</p><b>${counts.waiting}</b></a>
+<div class="tile"><p class="label">Paid this month</p><b class="money">${esc(formatNzd(month.live))}</b>${month.test ? `<span class="muted small">plus ${esc(formatNzd(month.test))} in test payments</span>` : ""}</div>
+<div class="tile"><p class="label">Still to collect</p><b class="money">${esc(formatNzd(openValue))}</b><span class="muted small">across open jobs</span></div>
+</div>`
+
+  const tabs = VIEWS.map(
+    ([v, label]) => `<a class="tab${v === view ? " on" : ""}" href="?view=${v}${q ? `&q=${encodeURIComponent(q)}` : ""}">${label}<span>${counts[v]}</span></a>`
+  ).join("")
+
+  const rows = shown
     .map((j) => {
-      const money = j.paidAt
-        ? `<span class="pill done">Paid${j.payment?.livemode === false ? " · test" : ""}</span>`
-        : j.deposit?.paidAt
-          ? `<span class="pill done">Deposit paid</span>`
-          : j.deposit
-            ? `<span class="pill wait">Deposit asked</span>`
-            : j.amount
-              ? `<span class="money">${esc(formatNzd(j.amount))}</span>`
-              : `<span class="muted">No price</span>`
-      return `<tr><td><a href="/api/renders/admin?job=${esc(j.id)}">${esc(j.client.business || j.client.name)}</a><div class="muted small">${esc(j.client.email)}</div></td><td>${pill(j)}${unanswered(j) ? ` <span class="pill alert">Comment</span>` : ""}</td><td>${esc(packLabel[j.pack])}</td><td>${money}</td><td class="muted">${esc(when(j.createdAt))}</td></tr>`
+      const n = nextStep(j)
+      const href = `/api/renders/admin?job=${esc(j.id)}`
+      const thumbIndex = j.previews.length ? j.drafts.findIndex((d) => d.pathname === j.previews[0].pathname) : j.drafts.length ? 0 : -1
+      const thumb =
+        thumbIndex >= 0
+          ? `<img class="thumb" src="/api/renders/file?job=${esc(j.id)}&d=${thumbIndex}" alt="" loading="lazy">`
+          : `<span class="thumb empty">${j.files.length} file${j.files.length === 1 ? "" : "s"}</span>`
+      return `<tr class="go" data-href="${href}"><td><div class="client">${thumb}<div><a href="${href}">${esc(j.client.business || j.client.name)}</a><div class="muted small">${esc(j.client.business ? j.client.name : j.client.email)}</div></div></div></td>
+<td><span class="nextcell ${n.tone}">${esc(n.text)}</span><div>${pill(j)}</div></td><td>${esc(packLabel[j.pack])}</td><td>${moneyCell(j)}</td><td class="muted small" title="${esc(when(j.updatedAt))}">${esc(ago(j.updatedAt))}</td></tr>`
     })
     .join("")
+
+  const empty = q
+    ? `No jobs match "${esc(q)}". <a href="?view=all">Clear the search</a>.`
+    : view === "needs"
+      ? "Nothing needs you right now."
+      : jobs.length
+        ? "No jobs here."
+        : "No jobs yet. They appear here when someone sends plans from scalr.co.nz/renders."
+
   return html(
     shell(
       "Render jobs",
-      `<p class="label">[ Render jobs ]</p><h1>${jobs.length} job${jobs.length === 1 ? "" : "s"}</h1>
-<p class="meta">${due ? `${due} need${due === 1 ? "s" : ""} you` : "Nothing waiting on you"} · Payments: ${stripeConfigured() ? `Stripe${stripeTestMode() ? ` <span class="pill test">Test mode</span>` : ` <span class="pill done">Live</span>`}` : "Stripe not set up"}</p>
-<section class="card">${rows ? `<table><tr><th>Client</th><th>Status</th><th>Pack</th><th>Money</th><th>Received</th></tr>${rows}</table>` : `<p class="muted">No jobs yet.</p>`}</section>`
+      `<p class="label">[ Render jobs ]</p><h1>${counts.needs ? `${counts.needs} job${counts.needs === 1 ? "" : "s"} need${counts.needs === 1 ? "s" : ""} you` : "You're all caught up"}</h1>
+<p class="meta">${jobs.length} job${jobs.length === 1 ? "" : "s"} in total · Payments: ${stripeConfigured() ? `Stripe${stripeTestMode() ? ` <span class="pill test">Test mode</span>` : ` <span class="pill done">Live</span>`}` : "Stripe not set up"}</p>
+${tiles}
+<div class="toolbar"><nav class="tabs" aria-label="Filter jobs">${tabs}</nav>
+<form class="search" method="get"><input type="hidden" name="view" value="all"><input type="text" name="q" value="${esc(q)}" placeholder="Search name, email or job" aria-label="Search jobs"><button>Search</button></form></div>
+<section class="card">${rows ? `<table><tr><th>Client</th><th>Next step</th><th>Pack</th><th>Price</th><th>Updated</th></tr>${rows}</table>` : `<p class="muted">${empty}</p>`}</section>
+<script>document.querySelectorAll("tr.go").forEach(function(r){r.addEventListener("click",function(e){if(e.target.closest("a"))return;location.href=r.dataset.href})})</script>`
     )
   )
 }
@@ -193,37 +333,69 @@ function page(job: RenderJob, flash = "") {
   const depositCard = paid
     ? ""
     : d?.paidAt
-      ? `<section class="card"><p class="label"><span class="step">2</span>Deposit</p><h2>${esc(formatNzd(d.amount))} deposit paid</h2><p class="muted">${esc(when(d.paidAt))}${d.livemode === false ? " · Stripe test payment" : ""}. The client pays the balance of ${esc(formatNzd(balanceDue(job) ?? 0))} when they approve.</p></section>`
-      : `<section class="card"><p class="label"><span class="step">2</span>Deposit ${d ? `<span class="pill wait">Asked ${esc(when(d.requestedAt))}</span>` : ""}</p>
+      ? `<section class="card" id="deposit"><p class="label">${step(2, true)}Deposit</p><h2>${esc(formatNzd(d.amount))} deposit paid</h2><p class="muted">${esc(when(d.paidAt))}${d.livemode === false ? " · Stripe test payment" : ""}. The client pays the balance of ${esc(formatNzd(balanceDue(job) ?? 0))} when they approve.</p></section>`
+      : `<section class="card" id="deposit"><p class="label">${step(2, false)}Deposit ${d ? `<span class="pill wait">Asked ${esc(when(d.requestedAt))}</span>` : ""}</p>
 <h2>${d ? `Waiting on a ${esc(formatNzd(d.amount))} deposit` : "Ask for a deposit before you start"}</h2>
-<p class="muted">Your terms: Builder plan and Developer campaign take 50% up front. Single home pays everything on approval, so you can skip this step.</p>
+<p class="muted">${DEPOSIT_PACKS.includes(job.pack) ? "Your terms take 50% up front on this pack. Confirm the brief with the client first, then ask for it here." : "Single home pays everything on approval, so you can skip this step unless you've agreed a deposit."}</p>
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="deposit">
 <div class="row"><div><label>Total price, NZD</label><input type="text" name="total" inputmode="decimal" value="${esc(dollarsField(total))}" placeholder="2490"></div>
 <div><label>Deposit, NZD</label><input type="text" name="deposit" inputmode="decimal" value="${esc(dollarsField(d?.amount ?? (total ? Math.round(total / 2) : undefined)))}" placeholder="1245"></div></div>
 <label class="check"><input type="checkbox" name="notify" value="1" checked> Email the client a link to pay the deposit</label>
 <button>${d ? "Update the deposit" : "Ask for the deposit"}</button></form></section>`
 
+  const n = nextStep(job)
+  const got = received(job)
+  const bal = balanceDue(job)
+  const events: [string, string][] = [
+    [job.createdAt, `Plans received (${job.files.length} file${job.files.length === 1 ? "" : "s"})`],
+    ...(job.deposit ? ([[job.deposit.requestedAt, `Deposit of ${formatNzd(job.deposit.amount)} asked for`]] as [string, string][]) : []),
+    ...(job.deposit?.paidAt ? ([[job.deposit.paidAt, `Deposit paid${job.deposit.livemode === false ? " (test)" : ""}`]] as [string, string][]) : []),
+    ...(job.comments ?? []).map((c) => [c.at, c.from === "client" ? `${firstName(job.client.name)} commented` : "You replied"] as [string, string]),
+    ...(job.approvedAt ? ([[job.approvedAt, "Client approved the previews"]] as [string, string][]) : []),
+    ...(job.paidAt ? ([[job.paidAt, job.paidVia === "stripe" ? `Paid by card${job.payment?.livemode === false ? " (test)" : ""}` : "Marked paid by you"]] as [string, string][]) : []),
+  ]
+  events.sort((a, b) => +new Date(b[0]) - +new Date(a[0]))
+  const timeline = events
+    .slice(0, 12)
+    .map(([at, text]) => `<li><time datetime="${esc(at)}">${esc(when(at))}</time><span>${esc(text)}</span></li>`)
+    .join("")
+
   const body = `<p class="label">[ ${esc(packLabel[job.pack])} ]</p>
 <h1>${esc(job.client.business || job.client.name)}</h1>
-<p class="meta">${pill(job)} ${payState} ${unanswered(job) ? `<span class="pill alert">Needs a reply</span>` : ""} <span>${esc(job.id)}</span></p>
-<p class="meta small">Payments: ${stripeConfigured() ? `Stripe Checkout${stripeTestMode() ? ` <span class="pill test">Test mode</span>` : ` <span class="pill done">Live</span>`}` : "Stripe isn't set up (STRIPE_SECRET_KEY), so the fallback link below is used"}</p>
+<p class="meta">${pill(job)} ${payState} ${unanswered(job) ? `<span class="pill alert">Needs a reply</span>` : ""} <span class="small">Job ${esc(job.id)} · updated ${esc(ago(job.updatedAt))}</span></p>
 ${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
-<section class="card"><p class="label"><span class="step">1</span>Brief</p>
+<a class="next ${n.tone}" href="#${n.anchor}"><span><small>${n.tone === "wait" ? "Waiting" : n.tone === "done" ? "All done" : "Next step"}</small>${esc(n.text)}</span><span aria-hidden="true">&darr;</span></a>
+<div class="actions">
+<a class="btn" href="${esc(previewUrl)}" target="_blank" rel="noopener">Open client page</a>
+<button type="button" class="ghost" data-copy="${esc(previewUrl)}">Copy client link</button>
+<a class="btn ghost" href="mailto:${esc(job.client.email)}?subject=${encodeURIComponent(`Your ${packLabel[job.pack]} renders`)}">Email ${esc(firstName(job.client.name))}</a>
+</div>
+<div class="cols">
+<section class="card" id="brief"><p class="label">${step(1, true)}Brief</p>
 <dl class="facts"><dt>Client</dt><dd>${esc(job.client.name)}${job.client.business ? `, ${esc(job.client.business)}` : ""}<br><a href="mailto:${esc(job.client.email)}">${esc(job.client.email)}</a></dd>
 <dt>Notes</dt><dd>${esc(job.notes || "(none)").replace(/\n/g, "<br>")}</dd>
-<dt>Files</dt><dd>${job.files.map((f) => esc(f.name)).join("<br>")}</dd>
+<dt>Files</dt><dd>${job.files.map((f) => esc(f.name)).join("<br>") || "(none)"}</dd>
 <dt>Came from</dt><dd>${esc(sourceLine(job.source))}</dd>
-<dt>Terms</dt><dd>${job.termsAcceptedAt ? `Agreed ${esc(when(job.termsAcceptedAt))} (version ${esc(job.termsVersion || "")}), buying for a business` : `<span class="muted">Ordered before the terms tick box</span>`}</dd>
-<dt>Received</dt><dd>${esc(when(job.createdAt))}</dd></dl></section>
+<dt>Terms</dt><dd>${job.termsAcceptedAt ? `Agreed ${esc(when(job.termsAcceptedAt))} (version ${esc(job.termsVersion || "")}), buying for a business` : `<span class="muted">Ordered before the terms tick box</span>`}</dd></dl></section>
+<div>
+<section class="card" id="money"><p class="label">Money</p>
+<dl class="facts"><dt>Price</dt><dd class="money">${total ? esc(formatNzd(total)) : `<span class="muted">Not set</span>`}</dd>
+<dt>Deposit</dt><dd>${d ? `${esc(formatNzd(d.amount))} · ${d.paidAt ? `paid ${esc(when(d.paidAt))}` : "not paid yet"}` : `<span class="muted">None</span>`}</dd>
+<dt>Balance</dt><dd class="money">${isPaid(job) ? "Nothing owing" : esc(formatNzd(bal ?? 0))}</dd>
+<dt>Received</dt><dd class="money">${esc(formatNzd(got.amount))}${got.test ? ` <span class="pill test">Includes test</span>` : ""}</dd>
+<dt>Payments</dt><dd class="small">${stripeConfigured() ? `Stripe Checkout${stripeTestMode() ? ` <span class="pill test">Test mode</span>` : ` <span class="pill done">Live</span>`}` : "Stripe isn't set up, so the fallback link is used"}</dd></dl></section>
+<section class="card" id="activity"><p class="label">Activity</p><ul class="timeline">${timeline}</ul></section>
+</div>
+</div>
 ${depositCard}
-<div class="cols"><section class="card"><p class="label"><span class="step">3</span>Make AI drafts</p>${geminiConfigured() ? "" : `<p class="flash">GEMINI_API_KEY isn't set yet, so drafting is off.</p>`}
+<div class="cols" id="drafts"><section class="card"><p class="label">${step(3, job.drafts.length > 0)}Make AI drafts</p>${geminiConfigured() ? "" : `<p class="flash">GEMINI_API_KEY isn't set yet, so drafting is off.</p>`}
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="draft">
 <label>Views, one per line</label><textarea name="views" rows="3">${esc(DEFAULT_VIEWS.join("\n"))}</textarea>
 <label>Extra direction (optional)</label><input type="text" name="note" placeholder="e.g. dusk light, darker cladding">
 <button>Make drafts</button></form></section>
-<section class="card"><p class="label"><span class="step">3</span>Or upload your own</p><h2>Made the finals yourself?</h2><p class="muted">Upload full-resolution files from AI Studio or anywhere else. They appear below as drafts you can publish, and clients download exactly what you upload.</p>
+<section class="card"><p class="label">${step(3, job.drafts.length > 0)}Or upload your own</p><h2>Made the finals yourself?</h2><p class="muted">Upload full-resolution files from AI Studio or anywhere else. They appear below as drafts you can publish, and clients download exactly what you upload.</p>
 <a class="btn" href="${esc(`${rendersRoute}/studio/${job.id}`)}">Upload renders</a></section></div>
-<section class="card"><p class="label"><span class="step">4</span>Pick and publish previews <span class="muted">(${job.drafts.length} draft${job.drafts.length === 1 ? "" : "s"})</span></p>
+<section class="card" id="publish"><p class="label">${step(4, job.previews.length > 0 && job.status !== "in-review")}Pick and publish previews <span class="muted">(${job.drafts.length} draft${job.drafts.length === 1 ? "" : "s"})</span></p>
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="publish"><div class="grid">
 ${job.drafts.map((dr, i) => `<figure><img src="${img(i)}" alt="Draft ${i + 1}"><label class="check"><input type="checkbox" name="pick" value="${i}" ${job.previews.some((p) => p.pathname === dr.pathname) ? "checked" : ""}> ${i + 1}. ${esc(dr.label)}</label></figure>`).join("") || `<p class="muted">No drafts yet.</p>`}
 </div>
@@ -235,8 +407,12 @@ ${d?.paidAt ? `<p class="muted small">The client pays this less their ${esc(form
 <button>Publish previews</button></form>
 <p class="muted small">Client's review page: <a class="link" href="${esc(previewUrl)}">${esc(previewUrl)}</a></p></section>
 ${commentsSection(job, q)}
-<section class="card"><p class="label"><span class="step">6</span>Finish</p><p class="muted">Use Paid only for money that came in outside Stripe, such as a bank transfer.</p>
-<form method="post" action="${q("")}"><input type="hidden" name="action" value="status"><button name="status" value="paid" class="ghost">Mark paid</button> <button name="status" value="delivered">Mark delivered</button></form></section>`
+<section class="card" id="finish"><p class="label">${step(6, job.status === "delivered")}Finish</p><p class="muted">Use Mark paid only for money that came in outside Stripe, such as a bank transfer. Card payments mark themselves.</p>
+<form method="post" action="${q("")}"><input type="hidden" name="action" value="status">${isPaid(job) ? "" : `<button name="status" value="paid" class="ghost" data-confirm="Mark this job paid? Only do this for money that came in outside Stripe.">Mark paid</button> `}<button name="status" value="delivered" ${job.status === "delivered" ? "disabled" : ""} data-confirm="Mark this job delivered?">${job.status === "delivered" ? "Delivered" : "Mark delivered"}</button></form></section>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){navigator.clipboard.writeText(b.dataset.copy).then(function(){var t=b.textContent;b.textContent="Copied";b.classList.add("copied");setTimeout(function(){b.textContent=t;b.classList.remove("copied")},1600)})})});
+document.querySelectorAll("[data-confirm]").forEach(function(b){b.addEventListener("click",function(e){if(!confirm(b.dataset.confirm))e.preventDefault()})});
+</script>`
   return html(shell(`Render job ${job.id}`, body, true))
 }
 
@@ -262,7 +438,7 @@ export async function GET(request: Request) {
   }
   if (!signedIn(request)) return deny()
   const id = url.searchParams.get("job")
-  if (!id) return jobList(await listJobs())
+  if (!id) return jobList(await listJobs(), url)
   const job = await loadJob(id)
   return job ? page(job) : deny()
 }

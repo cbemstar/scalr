@@ -88,7 +88,7 @@ Going live (when ready):
 | `STRIPE_SECRET_KEY` | Stripe → Developers → API keys (test key while testing) | Checkout |
 | `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → your endpoint's signing secret | Paid emails, and unlocking if the client closes the tab |
 | `RENDERS_DEFAULT_PAYMENT_URL` | Optional Stripe Payment Link | Pay button only when Stripe keys aren't set |
-| `RENDERS_FROM_EMAIL` | A sender on a domain verified in Resend, e.g. `Karan at Scalr <karan@mail.scalr.co.nz>` | Client emails come from Scalr. Without it they use the contact form's sender, which today is on mail.colouringnest.com |
+| `RENDERS_FROM_EMAIL` | Optional. A sender on a domain verified in Resend | Defaults to `Karan at Scalr <karan@mail.scalr.co.nz>`. mail.scalr.co.nz must show Verified in Resend before this goes live. Replies go to RENDERS_TO_EMAIL, CONTACT_TO_EMAIL or karan@scalr.co.nz |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile, same keys as the contact form | Spam check on orders (on whenever both are set) |
 
 Costs (Google's pricing page, Dec 2026): Nano Banana 3 is about US$0.05 per 2K image and

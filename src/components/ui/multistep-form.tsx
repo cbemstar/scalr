@@ -6,6 +6,7 @@ import posthog from "posthog-js"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react"
 import { TurnstileField } from "@/components/common/turnstile-field"
+import { turnstileSiteKey } from "@/lib/turnstile-keys"
 import {
   Accordion,
   AccordionContent,
@@ -313,7 +314,7 @@ function IntegrationModuleChecklist({
   )
 }
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""
+const TURNSTILE_SITE_KEY = turnstileSiteKey()
 
 function StepIndicator({ current, total }: { current: number; total: number }) {
   return (

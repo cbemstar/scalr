@@ -322,7 +322,7 @@ export const esc = (s: string) =>
 export async function sendEmail(opts: { to: string; subject: string; text: string; html: string; replyTo?: string }) {
   const key = process.env.RESEND_API_KEY
   if (!key) return false
-  const from = process.env.RENDERS_FROM_EMAIL || process.env.CONTACT_FROM_EMAIL || "Scalr website <website@mail.colouringnest.com>"
+  const from = process.env.RENDERS_FROM_EMAIL || process.env.CONTACT_FROM_EMAIL || "Karan at Scalr <karan@mail.scalr.co.nz>"
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -330,7 +330,8 @@ export async function sendEmail(opts: { to: string; subject: string; text: strin
       body: JSON.stringify({
         from,
         to: [opts.to],
-        ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
+        // mail.scalr.co.nz only sends, so replies always go to an inbox Karan reads.
+        reply_to: opts.replyTo || process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz",
         subject: opts.subject,
         text: opts.text,
         html: opts.html,

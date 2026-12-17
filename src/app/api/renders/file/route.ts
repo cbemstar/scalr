@@ -8,24 +8,12 @@
  * the review page), so neither sits in an image URL.
  */
 import { NextResponse } from "next/server"
-import sharp from "sharp"
+import sharp, { type OverlayOptions } from "sharp"
 
 import { ADMIN_COOKIE, adminToken, cookieFrom, isPaid, loadJob, previewCookie, readPrivateBlob, safeEqual } from "@/lib/v4/renders"
+import { WATERMARK_BADGE_PNG, WATERMARK_BADGE_SIZE, WATERMARK_TILE_PNG } from "@/lib/v4/watermark-assets"
 
 const PREVIEW_WIDTH = 1400
-
-function watermarkSvg(width: number, height: number) {
-  const rows: string[] = []
-  const step = 220
-  for (let y = -height; y < height * 2; y += step) {
-    for (let x = -width; x < width * 2; x += step * 2.2) {
-      rows.push(`<text x="${x}" y="${y}" transform="rotate(-24 ${x} ${y})">PREVIEW · SCALR</text>`)
-    }
-  }
-  return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><g font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" fill-opacity="0.32" stroke="#000000" stroke-opacity="0.12" stroke-width="1">${rows.join("")}</g></svg>`
-  )
-}
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
@@ -65,10 +53,17 @@ export async function GET(request: Request) {
 
   const resized = sharp(file.bytes).resize({ width: PREVIEW_WIDTH, withoutEnlargement: true })
   const { data, info } = await resized.toBuffer({ resolveWithObject: true })
-  const out = await sharp(data)
-    .composite([{ input: watermarkSvg(info.width, info.height), top: 0, left: 0 }])
-    .jpeg({ quality: 72 })
-    .toBuffer()
+  // Branded marks across the whole image, plus a corner badge, baked into the pixels.
+  const layers: OverlayOptions[] = [{ input: WATERMARK_TILE_PNG, tile: true, top: 0, left: 0 }]
+  const pad = 24
+  if (info.width > WATERMARK_BADGE_SIZE.width + pad * 2 && info.height > WATERMARK_BADGE_SIZE.height + pad * 2) {
+    layers.push({
+      input: WATERMARK_BADGE_PNG,
+      top: info.height - WATERMARK_BADGE_SIZE.height - pad,
+      left: info.width - WATERMARK_BADGE_SIZE.width - pad,
+    })
+  }
+  const out = await sharp(data).composite(layers).jpeg({ quality: 72 }).toBuffer()
   return new NextResponse(new Uint8Array(out), {
     headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=300", "X-Robots-Tag": "noindex" },
   })

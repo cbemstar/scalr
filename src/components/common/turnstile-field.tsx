@@ -26,21 +26,25 @@ declare global {
 type TurnstileFieldProps = {
   siteKey: string
   onToken: (token: string | null) => void
+  /** Called when the widget can't load or run (blocked script, hostname not allowed, etc.). */
+  onError?: () => void
   className?: string
 }
 
 /**
  * Cloudflare Turnstile widget — pairs with server verify in `/api/inquiry`.
  */
-export function TurnstileField({ siteKey, onToken, className }: TurnstileFieldProps) {
+export function TurnstileField({ siteKey, onToken, onError, className }: TurnstileFieldProps) {
   const containerId = useId().replace(/:/g, "")
   const widgetIdRef = useRef<string | null>(null)
   const onTokenRef = useRef(onToken)
   const [apiReady, setApiReady] = useState(false)
 
+  const onErrorRef = useRef(onError)
   useLayoutEffect(() => {
     onTokenRef.current = onToken
-  }, [onToken])
+    onErrorRef.current = onError
+  }, [onToken, onError])
 
   const removeWidget = useCallback(() => {
     const id = widgetIdRef.current
@@ -80,7 +84,10 @@ export function TurnstileField({ siteKey, onToken, className }: TurnstileFieldPr
         appearance: "interaction-only",
         callback: (token) => onTokenRef.current(token),
         "expired-callback": () => onTokenRef.current(null),
-        "error-callback": () => onTokenRef.current(null),
+        "error-callback": () => {
+          onTokenRef.current(null)
+          onErrorRef.current?.()
+        },
       })
     }
 
@@ -101,6 +108,7 @@ export function TurnstileField({ siteKey, onToken, className }: TurnstileFieldPr
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         strategy="lazyOnload"
         onLoad={() => setApiReady(true)}
+        onError={() => onErrorRef.current?.()}
       />
       <div
         id={containerId}

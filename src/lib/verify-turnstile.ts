@@ -3,6 +3,8 @@
  * @see https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
  */
 
+import { turnstileSecret } from "./turnstile-keys"
+
 type SiteverifyResponse = {
   success: boolean
   "error-codes"?: string[]
@@ -12,7 +14,7 @@ export async function verifyTurnstileToken(
   token: string,
   remoteip?: string | null
 ): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY
+  const secret = turnstileSecret()
   if (!secret) return false
 
   const body = new URLSearchParams()
