@@ -65,8 +65,8 @@ export const rendersExamples: {
   items: renderExamplesData as RenderExample[],
   note: "These examples use sample drawings, rendered with the same AI tools and checks as client work. Client work is added here only with the client's permission.",
   walkthrough: {
-    src: "/v4/render-examples/walkthrough/walkthrough.mp4",
-    poster: "/v4/render-examples/walkthrough/walkthrough-poster.webp",
+    src: "/v4/render-examples/walkthrough/walkthrough-1080.mp4",
+    poster: "/v4/render-examples/walkthrough/walkthrough-1080-poster.webp",
     title: "Video walkthrough",
     caption: "A short walkthrough of the finished interior: kitchen, living and out to the deck. Builder plan and developer packs include one. Made with AI from a sample design.",
   },
