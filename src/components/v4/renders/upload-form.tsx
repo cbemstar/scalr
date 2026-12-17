@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
 import { FileUpload, FileUploadDropzone, FileUploadList, type FileUploadUploadOptions } from "../craftwork/file-upload"
-import { CheckCircle } from "../icons"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
+import { OrderConfirmed } from "./order-confirmed"
 import { SubmitProgress } from "./submit-progress"
 
 const fieldCls =
@@ -83,6 +83,8 @@ export function RendersUploadForm() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
   /** Which progress step is showing while the order is sent (see rendersUpload.progress). */
   const [step, setStep] = useState(0)
+  /** What went through, for the thank-you panel. */
+  const [receipt, setReceipt] = useState<{ files: number; pack: string; email: string; reference?: string } | null>(null)
   const [formError, setFormError] = useState("")
   const successRef = useRef<HTMLHeadingElement>(null)
   const trackedFiles = useRef(false)
@@ -182,6 +184,13 @@ export function RendersUploadForm() {
         throw new Error(String(res.status))
       }
       track("generate_lead", { form: "renders", pack, files: ready.length, page: window.location.pathname })
+      const data = (await res.json().catch(() => ({}))) as { id?: string }
+      setReceipt({
+        files: ready.length,
+        pack: packOptions.find((p) => p.id === pack)?.label.split(" · ")[0] ?? "Not sure yet",
+        email: values.email.trim(),
+        reference: data.id,
+      })
       // The order is in. Let step 1 show for a moment, then tick through the rest.
       await wait(Math.max(stepMs - (Date.now() - started), 0))
       for (let i = 1; i <= u.progress.steps.length; i++) {
@@ -203,13 +212,16 @@ export function RendersUploadForm() {
           {state === "sending" ? (
             <SubmitProgress title={u.progress.title} steps={u.progress.steps} active={step} />
           ) : state === "done" ? (
-            <div role="status" className="flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-8 min-[810px]:p-12">
-              <CheckCircle className="size-8 text-sk-accent" />
-              <h3 ref={successRef} tabIndex={-1} className="sk-h3 outline-none">
-                {u.success.title}
-              </h3>
-              <p className="sk-body-l max-w-[620px] text-sk-muted">{u.success.body}</p>
-            </div>
+            <OrderConfirmed
+              ref={successRef}
+              title={u.success.title}
+              body={u.success.body}
+              next={u.success.next}
+              email={receipt?.email ?? values.email.trim()}
+              files={receipt?.files ?? files.length}
+              pack={receipt?.pack ?? "Not sure yet"}
+              reference={receipt?.reference}
+            />
           ) : (
             <form noValidate onSubmit={onSubmit} className="grid gap-2 min-[1200px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
               {/* Files: on desktop the dropzone stays in view while the details beside it scroll */}

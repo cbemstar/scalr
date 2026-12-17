@@ -220,8 +220,13 @@ export const rendersUpload = {
     stepMs: 1300,
   },
   success: {
-    title: "Got it, thanks.",
-    body: "Your files are in. I'll look them over and email you a private preview link, usually within 48 hours on weekdays.",
+    title: "You're all set. Your plans are with me.",
+    body: "Your order went through and nothing else is needed from you right now. I'll email your private preview link, usually within 48 hours on weekdays.",
+    next: [
+      { title: "Check your inbox", body: "A confirmation email is on its way now, from Karan at Scalr." },
+      { title: "I review your plans", body: "I check every drawing and make the drafts, then hold each one against your plans." },
+      { title: "Your private preview", body: "You get a link to watermarked previews. Approve them or ask for changes." },
+    ],
   },
 }
 
