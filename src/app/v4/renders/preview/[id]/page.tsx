@@ -15,11 +15,12 @@ import type { Metadata } from "next"
 import { cookies } from "next/headers"
 import { notFound, redirect } from "next/navigation"
 
+import { Button } from "@/components/v4/button"
 import { RendersReviewBoard } from "@/components/v4/renders/review-board"
 import { BracketLabel } from "@/components/v4/section-intro"
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
 import { confirmSession, retrieveSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
-import { firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderJob } from "@/lib/v4/renders"
+import { balanceDue, depositPaid, firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderJob } from "@/lib/v4/renders"
 
 export const dynamic = "force-dynamic"
 
@@ -49,6 +50,7 @@ async function confirmReturn(job: RenderJob, sessionId: string) {
     const session = await retrieveSession(sessionId)
     if ((session.metadata?.job_id || session.client_reference_id) !== job.id) return false
     const { job: updated } = await confirmSession(session)
+    if (session.metadata?.kind === "deposit") return Boolean(updated?.deposit?.paidAt)
     return Boolean(updated && isPaid(updated))
   } catch (err) {
     console.error("Render checkout return error", err)
@@ -62,7 +64,7 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
   if (k && /^[0-9]{8}-[0-9a-f]{8}$/.test(id)) redirect(rendersPreviewHref(id, k))
   const key = (await cookies()).get(previewCookie(id))?.value || ""
   const job = await loadJob(id)
-  if (!job || !safeEqual(key, job.key) || job.previews.length === 0) notFound()
+  if (!job || !safeEqual(key, job.key) || (job.previews.length === 0 && !job.deposit)) notFound()
 
   if (session_id) {
     const paid = await confirmReturn(job, session_id)
@@ -70,6 +72,9 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
   }
 
   const paid = isPaid(job)
+  const deposit = job.deposit
+  const depositDue = Boolean(deposit && !deposit.paidAt && !paid)
+  const canPay = stripeConfigured()
   const src = (i: number, full = false) => `/api/renders/file?job=${job.id}&i=${i}${full ? "&full=1" : ""}`
   const first = firstName(job.client.name)
   const notice = !paid && checkout ? NOTICES[checkout] : undefined
@@ -79,9 +84,15 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
       <div className="flex flex-col gap-6">
         <BracketLabel>{paid ? "Your renders" : "Review"}</BracketLabel>
         <h1 className="sk-h1 max-w-[900px]">
-          {paid ? `Thanks ${first}, your files are ready` : `${first}, here are your render previews`}
+          {paid
+            ? `Thanks ${first}, your files are ready`
+            : job.previews.length === 0
+              ? depositDue
+                ? `${first}, let's get your renders started`
+                : `Thanks ${first}, your renders are under way`
+              : `${first}, here are your render previews`}
         </h1>
-        {job.message && !paid ? <p className="sk-lead max-w-[760px] text-sk-muted">{job.message}</p> : null}
+        {job.message && !paid && job.previews.length > 0 ? <p className="sk-lead max-w-[760px] text-sk-muted">{job.message}</p> : null}
         {notice ? (
           <p role="status" className="sk-body max-w-[760px] rounded-sk-panel bg-sk-note px-5 py-4 text-sk-ink">
             {notice}
@@ -89,18 +100,45 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
         ) : null}
       </div>
 
-      <RendersReviewBoard
+      {depositDue && deposit ? (
+        <section aria-labelledby="deposit-title" className="mt-10 max-w-[760px] rounded-sk-panel bg-sk-ink p-6 text-sk-paper min-[810px]:p-8">
+          <h2 id="deposit-title" className="sk-h4">
+            Pay the {formatNzd(deposit.amount)} deposit to start
+          </h2>
+          <p className="sk-body mt-3 text-sk-muted-dark">
+            I start on your renders as soon as the deposit is in. The balance{job.amount ? ` of ${formatNzd(job.amount - deposit.amount)}` : ""} is due when you approve the previews.
+          </p>
+          {canPay ? (
+            <form method="post" action={`/api/renders/checkout?job=${job.id}&kind=deposit`} className="mt-5 flex flex-col gap-3 min-[810px]:max-w-[360px]">
+              <Button type="submit" variant="light" label={`Pay deposit ${formatNzd(deposit.amount)}`} block className="justify-center" />
+              {stripeTestMode() ? <p className="sk-small text-sk-muted-dark">Test mode: no real money is taken.</p> : null}
+            </form>
+          ) : (
+            <p className="sk-body mt-4">Karan will send you the payment details shortly.</p>
+          )}
+          <p className="sk-small mt-4 text-sk-muted-dark">
+            Secure card payment by Stripe. See the <a href="/renders/terms" className="underline">render terms</a>.
+          </p>
+        </section>
+      ) : deposit?.paidAt && job.previews.length === 0 ? (
+        <p role="status" className="sk-body mt-10 max-w-[760px] rounded-sk-panel bg-sk-surface px-5 py-4">
+          Deposit of {formatNzd(deposit.amount)} received, thank you. Your previews will appear here, and I&apos;ll email you when they&apos;re ready.
+        </p>
+      ) : null}
+
+      {job.previews.length > 0 ? <RendersReviewBoard
         jobId={job.id}
         clientName={first}
         images={job.previews.map((p, i) => ({ key: p.pathname, label: p.label, src: src(i), full: src(i, true) }))}
         comments={(job.comments ?? []).map((c) => ({ id: c.id, when: when(c.at), from: c.from, image: c.image, text: c.text }))}
         approved={Boolean(job.approvedAt)}
         paid={paid}
-        priceLabel={job.amount ? formatNzd(job.amount) : null}
-        canCheckout={stripeConfigured() && Boolean(job.amount)}
+        priceLabel={balanceDue(job) ? formatNzd(balanceDue(job)!) : null}
+        depositNote={depositPaid(job) ? `${formatNzd(depositPaid(job))} deposit already paid` : null}
+        canCheckout={stripeConfigured() && Boolean(balanceDue(job))}
         fallbackPayUrl={job.paymentUrl ?? null}
         testMode={stripeTestMode()}
-      />
+      /> : null}
     </div>
   )
 }

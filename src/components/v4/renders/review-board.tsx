@@ -24,6 +24,8 @@ type Props = {
   approved: boolean
   paid: boolean
   priceLabel: string | null
+  /** e.g. "$1,245 deposit already paid" when the price shown is the balance. */
+  depositNote?: string | null
   canCheckout: boolean
   fallbackPayUrl: string | null
   testMode: boolean
@@ -221,9 +223,14 @@ export function RendersReviewBoard(p: Props) {
           ) : p.canCheckout && p.priceLabel ? (
             <form method="post" action={`/api/renders/checkout?job=${p.jobId}`} className="flex flex-col gap-3">
               <p className="sk-h5">Approved. Pay {p.priceLabel} to download</p>
-              <p className="sk-body text-sk-muted-dark">Secure card payment by Stripe. Your files unlock on this page straight after.</p>
+              <p className="sk-body text-sk-muted-dark">
+                Secure card payment by Stripe. Your files unlock on this page straight after.{p.depositNote ? ` ${p.depositNote}.` : ""}
+              </p>
               <Button type="submit" variant="light" label={`Pay ${p.priceLabel}`} block className="justify-center" />
               {p.testMode ? <p className="sk-small text-sk-muted-dark">Test mode: no real money is taken.</p> : null}
+              <p className="sk-small text-sk-muted-dark">
+                Paying accepts the <a href="/renders/terms" className="underline">render terms</a>, including how you can use the images.
+              </p>
             </form>
           ) : p.fallbackPayUrl ? (
             <>

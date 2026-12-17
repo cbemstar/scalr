@@ -16,6 +16,7 @@ import {
   newJobId,
   newJobKey,
   packLabel,
+  RENDER_TERMS_VERSION,
   renderOrderSchema,
   saveJob,
   sendEmail,
@@ -24,6 +25,7 @@ import {
   uploadedFile,
   type RenderJob,
 } from "@/lib/v4/renders"
+import { brandEmail } from "@/lib/v4/render-email"
 
 export const maxDuration = 300
 
@@ -80,6 +82,8 @@ export async function POST(request: Request) {
     notes: o.notes,
     files,
     source: o.source,
+    termsAcceptedAt: now,
+    termsVersion: RENDER_TERMS_VERSION,
     drafts: [],
     previews: [],
   }
@@ -108,7 +112,22 @@ export async function POST(request: Request) {
     replyTo: o.email,
     subject: `New render job: ${o.business || o.name} (${job.id})`,
     text: lines.join("\n"),
-    html: `<div style="font:14px/1.55 -apple-system,Segoe UI,sans-serif;color:#111">${lines.map((l) => `<p style="margin:3px 0">${esc(l)}</p>`).join("")}</div>`,
+    html: brandEmail({
+      label: "New render job",
+      title: o.business || o.name,
+      preheader: `${packLabel[o.pack]} · ${files.length} file${files.length === 1 ? "" : "s"}`,
+      paragraphs: [
+        autoDraft ? "AI drafts are being made now. You'll get another email when they're ready." : "Run the AI drafts from the job page when you're ready.",
+      ],
+      facts: [
+        ["From", `${o.name}${o.business ? `, ${o.business}` : ""}\n${o.email}`],
+        ["Pack", packLabel[o.pack]],
+        ["Notes", o.notes || "(none)"],
+        ["Came from", sourceLine(o.source)],
+        ["Files", files.map((f) => `${f.name} (${mb(f.size)})`).join("\n")],
+      ],
+      cta: { href: reviewUrl, label: "Open the job" },
+    }),
   })
   if (!notified) {
     // The email is how Karan hears about a job; the job list on the review page is the backup.
@@ -120,7 +139,17 @@ export async function POST(request: Request) {
     replyTo: to,
     subject: "Got your plans, thanks",
     text: `Hi ${first},\n\nYour files are in. I'll look them over and email you a private preview link, usually within 48 hours on weekdays. If anything's unclear I'll reply to this email.\n\nKaran\nScalr`,
-    html: `<div style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#111"><p>Hi ${esc(first)},</p><p>Your files are in. I'll look them over and email you a private preview link, usually within 48 hours on weekdays. If anything's unclear I'll reply to this email.</p><p>Karan<br/>Scalr</p></div>`,
+    html: brandEmail({
+      label: "Render order",
+      title: "Got your plans, thanks",
+      preheader: "Your private preview link is usually ready within 48 hours on weekdays.",
+      paragraphs: [
+        `Hi ${esc(first)},`,
+        "Your files are in. I'll look them over and email you a private preview link, usually within 48 hours on weekdays.",
+        "If anything's unclear, I'll reply to this email.",
+      ],
+      signoff: true,
+    }),
   })
 
   if (autoDraft) {

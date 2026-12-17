@@ -64,6 +64,7 @@ const FIELD_MESSAGES: Record<string, string> = {
   notes: "Your notes are too long. Keep them under 4,000 characters, or attach them as a file.",
   files: "Your files didn't arrive. Please add them again.",
   turnstile: "The spam check didn't pass. Please try again.",
+  terms: "Please tick the box to confirm you're buying for a business and agree to the terms.",
 }
 
 const safeName = (name: string) => name.replace(/[^\w.\-]+/g, "-").slice(-120) || "file"
@@ -75,6 +76,7 @@ export function RendersUploadForm() {
   const [rejects, setRejects] = useState<string[]>([])
   const [pack, setPack] = useState<Pack>("unsure")
   const [values, setValues] = useState({ name: "", email: "", business: "", notes: "", company: "" })
+  const [terms, setTerms] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
   const [formError, setFormError] = useState("")
@@ -137,6 +139,7 @@ export function RendersUploadForm() {
     if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = "Please add an email I can send previews to."
     const ready = files.map((f) => uploaded.current.get(f)).filter((x): x is Uploaded => Boolean(x))
     if (TURNSTILE_SITE_KEY && !turnstileToken) next.turnstile = "Please wait a moment for the spam check."
+    if (!terms) next.terms = FIELD_MESSAGES.terms
     if (ready.length === 0) next.files = "Add at least one plan, sketch or photo."
     else if (pending > 0) next.files = "Wait for your files to finish uploading."
     setErrors(next)
@@ -148,7 +151,7 @@ export function RendersUploadForm() {
       const res = await fetch("/api/renders/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, pack, files: ready, source: readSource(), turnstileToken: turnstileToken ?? "" }),
+        body: JSON.stringify({ ...values, terms, pack, files: ready, source: readSource(), turnstileToken: turnstileToken ?? "" }),
       })
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { fields?: string[] }
@@ -334,6 +337,34 @@ export function RendersUploadForm() {
                     onChange={(e) => set("company", e.target.value)}
                   />
                 </div>
+                <div>
+                  <label htmlFor="r-terms" className="sk-small flex cursor-pointer items-start gap-3 text-sk-ink">
+                    <input
+                      id="r-terms"
+                      type="checkbox"
+                      checked={terms}
+                      aria-invalid={errors.terms ? true : undefined}
+                      aria-describedby={errors.terms ? "r-terms-error" : undefined}
+                      onChange={(e) => {
+                        setTerms(e.target.checked)
+                        if (errors.terms) setErrors((er) => ({ ...er, terms: "" }))
+                      }}
+                      className="mt-0.5 size-5 shrink-0 accent-[var(--sk-ink)]"
+                    />
+                    <span>
+                      I&apos;m buying for a business and agree to the{" "}
+                      <a href="/renders/terms" target="_blank" rel="noopener" className="underline">
+                        render terms
+                      </a>
+                      .
+                    </span>
+                  </label>
+                  {errors.terms ? (
+                    <p id="r-terms-error" role="alert" className="sk-small mt-2 text-sk-error">
+                      {errors.terms}
+                    </p>
+                  ) : null}
+                </div>
                 {TURNSTILE_SITE_KEY ? <TurnstileField siteKey={TURNSTILE_SITE_KEY} onToken={setTurnstileToken} /> : null}
                 {errors.turnstile ? (
                   <p role="alert" className="sk-small text-sk-error">
@@ -352,7 +383,7 @@ export function RendersUploadForm() {
                   block
                   className="justify-center disabled:opacity-60"
                 />
-                <p className="sk-small text-sk-muted">No payment now. You only pay once you&apos;ve seen and liked the previews.</p>
+                <p className="sk-small text-sk-muted">No payment now. Single home is paid when you approve the previews. Builder and developer packs take a 50% deposit once I&apos;ve confirmed your brief.</p>
               </div>
             </form>
           )}
