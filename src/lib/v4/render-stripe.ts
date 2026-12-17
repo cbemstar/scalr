@@ -13,7 +13,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
+import { brandEmail } from "@/lib/v4/render-email"
 import {
+  balanceDue,
+  depositPaid,
   esc,
   firstName,
   formatNzd,
@@ -59,23 +62,40 @@ async function stripe<T>(path: string, init: { method?: "GET" | "POST"; form?: R
   return data
 }
 
-/** A Checkout Session for the job. The caller has already checked the key, approval and amount. */
-export async function createCheckout(job: RenderJob) {
+export type CheckoutKind = "deposit" | "balance"
+
+/**
+ * A Checkout Session for the job: the deposit Karan requested, or the balance once the previews
+ * are approved (the price less any paid deposit). The caller has already checked the key, the
+ * approval and the amount.
+ */
+export async function createCheckout(job: RenderJob, kind: CheckoutKind = "balance") {
   const origin = siteOrigin()
   const back = `${origin}${rendersPreviewPage(job.id)}`
+  const who = job.client.business || job.client.name
+  const deposit = kind === "deposit"
+  const amount = deposit ? job.deposit?.amount ?? 0 : balanceDue(job) ?? 0
+  const paidBefore = depositPaid(job)
   const session = await stripe<StripeSession>("/checkout/sessions", {
     method: "POST",
     form: {
       mode: "payment",
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "nzd",
-      "line_items[0][price_data][unit_amount]": String(job.amount),
-      "line_items[0][price_data][product_data][name]": `Scalr renders: ${job.client.business || job.client.name}`.slice(0, 120),
-      "line_items[0][price_data][product_data][description]": `${job.previews.length} render(s), full resolution. Job ${job.id}`,
+      "line_items[0][price_data][unit_amount]": String(amount),
+      "line_items[0][price_data][product_data][name]": (deposit ? `Scalr renders deposit: ${who}` : `Scalr renders: ${who}`).slice(0, 120),
+      "line_items[0][price_data][product_data][description]": deposit
+        ? `50% deposit to start your renders. Job ${job.id}`
+        : paidBefore
+          ? `${job.previews.length} render(s), full resolution. Balance after your ${formatNzd(paidBefore)} deposit. Job ${job.id}`
+          : `${job.previews.length} render(s), full resolution. Job ${job.id}`,
       customer_email: job.client.email,
       client_reference_id: job.id,
       "metadata[job_id]": job.id,
+      "metadata[kind]": kind,
       "payment_intent_data[metadata][job_id]": job.id,
+      "payment_intent_data[metadata][kind]": kind,
+      "payment_intent_data[description]": `${deposit ? "Deposit" : "Renders"}: ${who} (${job.id})`.slice(0, 200),
       success_url: `${back}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${back}?checkout=cancelled`,
     },
@@ -133,6 +153,7 @@ export async function confirmSession(
   const id = session.metadata?.job_id || session.client_reference_id || ""
   const job = await loadJob(id)
   if (!job) return { job: null, newlyPaid: false }
+  if (session.metadata?.kind === "deposit") return confirmDeposit(job, session, notify)
   if (isPaid(job)) {
     if (session.payment_status === "paid" && job.payment?.sessionId !== session.id) {
       if (notify) await mismatchEmail(job, session, "This job was already paid, so this is a second payment.")
@@ -146,12 +167,12 @@ export async function confirmSession(
   const matches =
     session.payment_status === "paid" &&
     session.currency === "nzd" &&
-    typeof job.amount === "number" &&
-    session.amount_total === job.amount
+    typeof balanceDue(job) === "number" &&
+    session.amount_total === balanceDue(job)
   if (!matches) {
     if (session.payment_status === "paid") {
       console.error("Render payment did not match job", job.id, session.id)
-      if (notify) await mismatchEmail(job, session, `The job's price is ${formatNzd(job.amount ?? 0)}, so the files stayed locked.`)
+      if (notify) await mismatchEmail(job, session, `The amount due is ${formatNzd(balanceDue(job) ?? 0)}, so the files stayed locked.`)
     }
     return { job, newlyPaid: false }
   }
@@ -166,6 +187,85 @@ export async function confirmSession(
   return { job, newlyPaid: true }
 }
 
+/** Marks the deposit paid from a Checkout Session, once, with the same checks as the balance. */
+async function confirmDeposit(job: RenderJob, session: StripeSession, notify: boolean) {
+  const d = job.deposit
+  if (!d) {
+    if (session.payment_status === "paid" && notify) await mismatchEmail(job, session, "No deposit was requested for this job.")
+    return { job, newlyPaid: false }
+  }
+  if (d.paidAt) {
+    if (session.payment_status === "paid" && d.sessionId !== session.id) {
+      if (notify) await mismatchEmail(job, session, "The deposit was already paid, so this is a second payment.")
+    } else if (notify && d.sessionId === session.id && !d.notifiedAt) {
+      d.notifiedAt = new Date().toISOString()
+      await saveJob(job)
+      await depositEmails(job)
+    }
+    return { job, newlyPaid: false }
+  }
+  const matches = session.payment_status === "paid" && session.currency === "nzd" && session.amount_total === d.amount
+  if (!matches) {
+    if (session.payment_status === "paid") {
+      console.error("Render deposit did not match job", job.id, session.id)
+      if (notify) await mismatchEmail(job, session, `The deposit requested is ${formatNzd(d.amount)}.`)
+    }
+    return { job, newlyPaid: false }
+  }
+  const pi = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id || ""
+  d.paidAt = new Date().toISOString()
+  d.sessionId = session.id
+  d.paymentIntent = pi
+  d.livemode = session.livemode
+  if (notify) d.notifiedAt = d.paidAt
+  await saveJob(job)
+  if (notify) await depositEmails(job)
+  return { job, newlyPaid: true }
+}
+
+async function depositEmails(job: RenderJob) {
+  const d = job.deposit!
+  const amount = formatNzd(d.amount)
+  const karan = process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz"
+  const admin = `${siteOrigin()}/api/renders/admin?job=${job.id}`
+  const link = `${siteOrigin()}${rendersPreviewHref(job.id, job.key)}`
+  const first = firstName(job.client.name)
+  const test = d.livemode === false
+  const who = job.client.business || job.client.name
+  await Promise.all([
+    sendEmail({
+      to: karan,
+      subject: `Deposit paid${test ? " (Stripe TEST payment)" : ""}: ${who}, ${amount}`,
+      text: `${job.client.name} paid the ${amount} deposit for job ${job.id}${test ? " (Stripe TEST payment)" : ""}. You can start the drafts.\n${admin}`,
+      html: brandEmail({
+        label: "Deposit paid",
+        title: `${who} paid the ${amount} deposit`,
+        paragraphs: [`Job ${esc(job.id)} is ready to start.`],
+        note: test ? "Stripe TEST payment: no real money moved." : undefined,
+        cta: { href: admin, label: "Open the job" },
+      }),
+    }),
+    sendEmail({
+      to: job.client.email,
+      replyTo: karan,
+      subject: "Deposit received, I'm starting on your renders",
+      text: `Hi ${first},\n\nThanks, your ${amount} deposit went through. I'm starting on your renders now and I'll email you when the previews are ready to review: ${link}\n\nKaran\nScalr`,
+      html: brandEmail({
+        label: "Deposit received",
+        title: "Thanks, I'm starting on your renders",
+        preheader: `Your ${amount} deposit went through.`,
+        paragraphs: [
+          `Hi ${esc(first)},`,
+          `Your ${esc(amount)} deposit went through. I'm starting on your renders now, and I'll email you when the previews are ready to review.`,
+          "The balance is due when you approve the previews.",
+        ],
+        cta: { href: link, label: "Open your review page" },
+        signoff: true,
+      }),
+    }),
+  ])
+}
+
 async function mismatchEmail(job: RenderJob, session: StripeSession, why: string) {
   const karan = process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz"
   const paid = `${formatNzd(session.amount_total ?? 0)} ${(session.currency || "").toUpperCase()}`
@@ -174,12 +274,17 @@ async function mismatchEmail(job: RenderJob, session: StripeSession, why: string
     to: karan,
     subject: `Check this payment: ${job.client.business || job.client.name}`,
     text: `Stripe took ${paid} for job ${job.id} (session ${session.id}). ${why}\nRefund it in Stripe, or mark the job paid on the review page: ${admin}`,
-    html: `<p>Stripe took ${esc(paid)} for job ${esc(job.id)} (session ${esc(session.id)}). ${esc(why)}</p><p>Refund it in Stripe, or mark the job paid on the <a href="${esc(admin)}">review page</a>.</p>`,
+    html: brandEmail({
+      label: "Check this payment",
+      title: `Stripe took ${paid} that didn't match`,
+      paragraphs: [`Job ${esc(job.id)}, session ${esc(session.id)}. ${esc(why)}`, "Refund it in Stripe, or mark the job paid on the job page."],
+      cta: { href: admin, label: "Open the job" },
+    }),
   })
 }
 
 async function paidEmails(job: RenderJob) {
-  const amount = formatNzd(job.amount ?? 0)
+  const amount = formatNzd(job.payment?.amount ?? balanceDue(job) ?? 0)
   const link = `${siteOrigin()}${rendersPreviewHref(job.id, job.key)}`
   const first = firstName(job.client.name)
   const karan = process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz"
@@ -189,14 +294,27 @@ async function paidEmails(job: RenderJob) {
       to: karan,
       subject: `Paid${test}: ${job.client.business || job.client.name}, ${amount}`,
       text: `${job.client.name} paid ${amount} for job ${job.id}${test}.\nReview page: ${siteOrigin()}/api/renders/admin?job=${job.id}`,
-      html: `<p>${esc(job.client.name)} paid ${esc(amount)} for job ${esc(job.id)}${esc(test)}.</p><p><a href="${esc(`${siteOrigin()}/api/renders/admin?job=${job.id}`)}">Open the job</a></p>`,
+      html: brandEmail({
+        label: "Paid",
+        title: `${job.client.business || job.client.name} paid ${amount}`,
+        paragraphs: [`Job ${esc(job.id)} is paid and the full files are unlocked for the client.`],
+        note: test ? "Stripe TEST payment: no real money moved." : undefined,
+        cta: { href: `${siteOrigin()}/api/renders/admin?job=${job.id}`, label: "Open the job" },
+      }),
     }),
     sendEmail({
       to: job.client.email,
       replyTo: karan,
       subject: "Your renders are ready to download",
       text: `Hi ${first},\n\nThanks, your payment of ${amount} went through. Your full-resolution renders are ready: ${link}\n\nKaran\nScalr`,
-      html: `<div style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#111"><p>Hi ${esc(first)},</p><p>Thanks, your payment of ${esc(amount)} went through. <a href="${esc(link)}">Download your full-resolution renders</a>.</p><p>Karan<br/>Scalr</p></div>`,
+      html: brandEmail({
+        label: "Your renders",
+        title: "Your renders are ready to download",
+        preheader: `Your payment of ${amount} went through.`,
+        paragraphs: [`Hi ${esc(first)},`, `Thanks, your payment of ${esc(amount)} went through. Your full-resolution renders are ready on your review page.`],
+        cta: { href: link, label: "Download your renders" },
+        signoff: true,
+      }),
     }),
   ])
 }

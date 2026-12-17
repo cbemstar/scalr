@@ -6,6 +6,7 @@ import { put } from "@vercel/blob"
 
 import { buildRenderPrompt, draftRender, GEMINI_INPUT_TYPES, type ReferenceFile } from "./gemini-render"
 import { esc, loadJob, readPrivateBlob, saveJob, sendEmail, setStatus, siteOrigin, type RenderImage, type RenderJob } from "./renders"
+import { brandEmail } from "@/lib/v4/render-email"
 
 /** Gemini takes about 100 MB of inline data per request, and base64 adds a third, so cap the raw total. */
 const MAX_REFERENCE_BYTES = 60 * 1024 * 1024
@@ -95,6 +96,12 @@ async function notifyDrafts(job: RenderJob, made: number, errors: string[]) {
     to,
     subject: `Render drafts ready: ${job.client.business || job.client.name} (${job.id})`,
     text: lines.join("\n"),
-    html: `<div style="font:14px/1.55 -apple-system,Segoe UI,sans-serif;color:#111">${lines.map((l) => `<p style="margin:4px 0">${esc(l)}</p>`).join("")}</div>`,
+    html: brandEmail({
+      label: "AI drafts",
+      title: `${made} draft${made === 1 ? "" : "s"} ready`,
+      paragraphs: [`For ${esc(job.client.name)}${job.client.business ? ` (${esc(job.client.business)})` : ""}. Check them against the drawings, then publish the ones that pass.`],
+      note: errors.length ? errors.map((e) => `Problem: ${e}`).join(" ") : undefined,
+      cta: { href: reviewUrl, label: "Review the drafts" },
+    }),
   })
 }

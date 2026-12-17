@@ -240,11 +240,11 @@ export const rendersFaq = {
     },
     {
       q: "Do I pay before I see anything?",
-      a: "No. You see watermarked previews first. You pay by a secure card link only when you're happy, and the full files unlock straight away.",
+      a: "For a Single home, no: you see watermarked previews first and pay only when you're happy, and the full files unlock straight away. Builder plan and Developer campaign take a 50% deposit once I've confirmed your brief, with the balance due when you approve the previews.",
     },
     {
       q: "Who owns the images?",
-      a: "Once paid, you can use them on listings, signboards, brochures and ads for that project. Your drawings stay yours, and they're never used to train AI models.",
+      a: "Once paid, you get a permanent licence to use them to market and sell that project: listings, signboards, brochures, ads and planning documents. Your drawings stay yours, and they're never used to train AI models. The render terms have the details.",
     },
     {
       q: "Do you work outside Christchurch?",

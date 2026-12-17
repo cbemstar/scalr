@@ -22,6 +22,7 @@ import {
   setStatus,
   siteOrigin,
 } from "@/lib/v4/renders"
+import { brandEmail } from "@/lib/v4/render-email"
 
 const schema = z.discriminatedUnion("action", [
   z.object({
@@ -57,7 +58,13 @@ export async function POST(request: Request) {
       to: karan,
       subject: `New comment from ${who}`,
       text: `${who} commented${label ? ` on "${label}"` : ""}:\n\n${body.text}\n\nReply here: ${adminLink}`,
-      html: `<p>${esc(who)} commented${label ? ` on "${esc(label)}"` : ""}:</p><blockquote>${esc(body.text).replace(/\n/g, "<br>")}</blockquote><p><a href="${esc(adminLink)}">Reply on the review page</a></p>`,
+      html: brandEmail({
+        label: "Client comment",
+        title: `New comment from ${who}`,
+        paragraphs: [label ? `On &ldquo;${esc(label)}&rdquo;:` : "A general comment:"],
+        quote: body.text,
+        cta: { href: adminLink, label: "Reply on the job page" },
+      }),
     })
     return NextResponse.json({ ok: true })
   }
@@ -72,7 +79,12 @@ export async function POST(request: Request) {
       to: karan,
       subject: `Approved: ${who}`,
       text: `${who} approved the previews for job ${job.id}. They can pay now.\n${adminLink}`,
-      html: `<p>${esc(who)} approved the previews for job ${esc(job.id)}. They can pay now.</p><p><a href="${esc(adminLink)}">Open the job</a></p>`,
+      html: brandEmail({
+        label: "Approved",
+        title: `${who} approved the previews`,
+        paragraphs: [`Job ${esc(job.id)} is approved, so they can pay now.`],
+        cta: { href: adminLink, label: "Open the job" },
+      }),
     })
   }
   return NextResponse.json({ ok: true })

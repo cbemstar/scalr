@@ -34,6 +34,8 @@ export const renderOrderSchema = z.object({
   business: z.string().trim().max(160).optional().default(""),
   pack: z.enum(["single", "builder", "developer", "unsure"]).default("unsure"),
   notes: z.string().trim().max(4000).optional().default(""),
+  /** "I'm buying for a business and agree to the render terms" (consumer law contracting-out needs it in writing). */
+  terms: z.literal(true),
   files: z
     .array(
       z.object({
@@ -127,7 +129,38 @@ export type RenderJob = {
   payment?: { sessionId: string; paymentIntent: string; amount: number; currency: string; livemode: boolean }
   /** When the "paid" emails went out (sent once, from the Stripe webhook). */
   paidNotifiedAt?: string
+  /** When the client ticked "buying for a business, agree to the render terms", and which version. */
+  termsAcceptedAt?: string
+  termsVersion?: string
+  /**
+   * Deposit Karan requests before starting (Builder plan and Developer campaign: 50%). Once paid,
+   * the approval checkout charges only the balance (`balanceDue`).
+   */
+  deposit?: {
+    /** NZD cents. */
+    amount: number
+    requestedAt: string
+    checkoutSessionId?: string
+    paidAt?: string
+    sessionId?: string
+    paymentIntent?: string
+    livemode?: boolean
+    notifiedAt?: string
+  }
 }
+
+/** Version of the render terms at /renders/terms that new orders agree to. */
+export const RENDER_TERMS_VERSION = "2026-12-17"
+
+/** Packs that take a 50% deposit before work starts (Karan's terms, Dec 2026). */
+export const DEPOSIT_PACKS: RenderOrder["pack"][] = ["builder", "developer"]
+
+/** Deposit already paid, in cents (0 if none). */
+export const depositPaid = (job: RenderJob) => (job.deposit?.paidAt ? job.deposit.amount : 0)
+
+/** What the approval checkout charges: the price less any paid deposit, in cents. */
+export const balanceDue = (job: RenderJob) =>
+  typeof job.amount === "number" ? Math.max(job.amount - depositPaid(job), 0) : undefined
 
 /** "$1,190" from 119000 cents. */
 export const formatNzd = (cents: number) =>

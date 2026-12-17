@@ -67,6 +67,38 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
+      <h2>Render orders</h2>
+      <p>
+        When you order renders at <Link href="/renders">/renders</Link>, we collect your name, email, business,
+        your brief and the drawings, plans and photos you upload. If you pay, Stripe collects your payment
+        details; we only see the payment status and amount. We use this to make your renders, talk to you
+        about your order, take payment and keep the records we&apos;re legally required to keep.
+      </p>
+      <ul>
+        <li>
+          <strong>Vercel</strong> (USA): website hosting and private file storage.
+        </li>
+        <li>
+          <strong>Google</strong> (USA and other countries): the Gemini API, which drafts renders from your
+          files. Under Google&apos;s paid API terms your files aren&apos;t used to train its models; Google keeps
+          them for up to 55 days to check for misuse.
+        </li>
+        <li>
+          <strong>Stripe</strong> (USA and other countries): payments.
+        </li>
+        <li>
+          <strong>Resend</strong> (USA): order and review emails.
+        </li>
+      </ul>
+      <p>
+        These companies process your information on our behalf and don&apos;t use it for their own purposes. We
+        keep order files for 12 months after your order is complete, then delete them; payment and invoice
+        records are kept for 7 years, as New Zealand tax law requires. You don&apos;t have to upload anything,
+        but we can&apos;t make renders without your drawings. Our forms use Vercel BotID and, where enabled,
+        Cloudflare Turnstile to block automated spam; they check signals from your browser and don&apos;t track
+        you across other sites. See also our <Link href="/renders/terms">render terms</Link>.
+      </p>
+
       <h2>Where data is stored</h2>
       <p>
         Form and questionnaire submissions, and chats where you leave contact details, are emailed to
