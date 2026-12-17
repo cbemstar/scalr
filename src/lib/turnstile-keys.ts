@@ -9,8 +9,8 @@
 const TEST_SITE_KEY = "1x00000000000000000000AA"
 const TEST_SECRET_KEY = "1x0000000000000000000000000000000AA"
 
-/** Set at build time in next.config.ts from VERCEL_ENV, so client and server agree. */
-const isPreview = process.env.NEXT_PUBLIC_DEPLOY_ENV === "preview"
+/** Vercel sets VERCEL_ENV on the server and exposes NEXT_PUBLIC_VERCEL_ENV to the browser. */
+const isPreview = (process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL_ENV) === "preview"
 
 /** Site key for the widget, or "" when Turnstile is off. */
 export const turnstileSiteKey = (): string => {
