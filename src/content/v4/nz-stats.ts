@@ -122,6 +122,16 @@ export const statSources: StatSource[] = [
     grade: "Representative survey",
   },
   {
+    id: "statsnz-bd-2026",
+    publisher: "Stats NZ",
+    title: "New Zealand business demography statistics: At February 2026",
+    url: "https://www.stats.govt.nz/information-releases/new-zealand-business-demography-statistics-at-february-2026/",
+    published: "30 October 2026",
+    method:
+      "Annual count of economically significant enterprises producing goods and services in New Zealand, at February 2026. Figures are provisional.",
+    grade: "Official statistics",
+  },
+  {
     id: "mbie-factsheet",
     publisher: "MBIE, using Stats NZ data",
     title: "Small business in New Zealand 2025 factsheet",
@@ -173,7 +183,7 @@ export const statSections: StatSection[] = [
   {
     id: "landscape",
     title: "How many small businesses New Zealand has",
-    intro: "Most New Zealand businesses are small, and most have no employees at all.",
+    intro: "Most New Zealand businesses are small, and most have no employees at all. The latest count is Stats NZ's, at February 2026.",
     charts: [
       {
         id: "size-bands",
@@ -192,6 +202,31 @@ export const statSections: StatSection[] = [
       },
     ],
     stats: [
+      {
+        figure: "620,150",
+        text: "enterprises in New Zealand at February 2026, up 0.2% from February 2025. This is a provisional figure.",
+        source: "statsnz-bd-2026",
+      },
+      {
+        figure: "74%",
+        text: "of New Zealand enterprises had no paid employees at February 2026.",
+        source: "statsnz-bd-2026",
+      },
+      {
+        figure: "161,560",
+        text: "enterprises had one or more employees at February 2026, 0.2% fewer than a year earlier.",
+        source: "statsnz-bd-2026",
+      },
+      {
+        figure: "3,900",
+        text: "more employees in Canterbury at February 2026 than a year earlier (up 1.2%). That was the biggest rise in the number of employees of any region.",
+        source: "statsnz-bd-2026",
+      },
+      {
+        figure: "1,590",
+        text: "more business locations in Canterbury at February 2026 than a year earlier (up 1.9%). That was the biggest rise in the number of business locations of any region.",
+        source: "statsnz-bd-2026",
+      },
       {
         figure: "97.2%",
         text: "of all New Zealand enterprises are small businesses.",
@@ -583,6 +618,19 @@ export const statGaps: string[] = [
   "What share of NZ small business websites work well on phones, or load quickly.",
   "How many sole traders have a website. InternetNZ's 2025 research page says four in 10 and its media release says one in four, so we've left it out.",
   "AI use among NZ businesses with 1 to 5 staff from an official survey. Stats NZ's survey starts at 6 staff.",
+]
+
+/**
+ * Change log shown on the page, newest first. Add an entry only when figures or sources change,
+ * and move UPDATED / UPDATED_ISO to that date at the same time. Never change dates without a
+ * real content change (docs/seo/CONTENT_STANDARDS.md).
+ */
+export const statUpdates: { iso: string; date: string; text: string }[] = [
+  {
+    iso: "2026-12-18",
+    date: "18 December 2026",
+    text: "First published, including Stats NZ's business counts at February 2026 (released 30 October 2026) and the Survey of Business Operations 2026 AI results (released 26 November 2026).",
+  },
 ]
 
 export const nzStatsPage = {

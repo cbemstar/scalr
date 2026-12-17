@@ -8,4 +8,4 @@
 - **Sources:** MBIE/Research NZ Business Digital Capability (May 2026); InternetNZ 2025 .nz research (page, summary PDF, release); MBIE small business factsheet (Stats NZ data); MBIE/Stats NZ/Ipsos SOBO 2026 AI report; MYOB release 29 Jul 2026 (vendor); NZ Post release 11 Jul 2026; NCSC Q3 2026 insights.
 - **Not used:** Scalr client numbers (none supplied), StatCounter (month labels inconsistent when read), DataReportal/Statista (secondary or paywalled).
 - **Fact-check:** `docs/seo/fact-checks/nz-small-business-statistics.md` (independent agent).
-- **Upkeep:** refresh when SOBO, MBIE digital capability, InternetNZ or NCSC publish new editions; change `UPDATED` only when figures change.
+- **Upkeep:** monthly check of every source, listed with its release cadence in `docs/seo/source-trackers/nz-small-business-statistics.md`. Change figures, `UPDATED` and the page's Updates log only when a source publishes a newer edition.

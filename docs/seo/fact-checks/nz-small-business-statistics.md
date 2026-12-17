@@ -127,3 +127,22 @@ Every `charts` entry in `src/content/v4/nz-stats.ts` checked against the source 
 
 ### Chart changes made (writer, 18 December 2026)
 All five applied. For the 17%/16% conflict, the "not relevant" and "time to learn" rows were dropped from the chart and the stat line, and the chart is labelled "Selected reasons". The has-website chart keeps "Don't have a website" (47%), which InternetNZ's media release states directly; the base now says where each figure comes from.
+
+## Update check, 18 December 2026 (NZ): Stats NZ business demography at February 2026
+
+Checked against the verbatim copy in `statsnz-bd-feb2026-keyfacts.txt` and independently against the live release (Parallel web_fetch, page dated "30 October 2026, 10:45am"; WebFetch returned only the page's meta description, which also gives 620,150 and 0.2%). Both agree word for word on every passage below.
+
+| Item | Claim | Verdict | Source wording / note |
+|---|---|---|---|
+| Stat: 620,150 | enterprises at February 2026, up 0.2% from February 2025; provisional | Supported | "Provisional data showed that at February 2026: New Zealand had 620,150 enterprises, an increase of 0.2 percent from February 2025". The release's table gives 620,148; quoting the release's rounded 620,150 is correct. |
+| Stat: 74% | of NZ enterprises had no paid employees at February 2026 | Supported | "A dominant majority of enterprises in New Zealand (74 percent at February 2026) operate without any (paid) employees." Consistent with 620,150 less 161,560 (73.9%). |
+| Stat: 161,560 | enterprises with one or more employees, 0.2% fewer than a year earlier | Supported | "At February 2026, there were 161,560 enterprises with one or more employees, 0.2 percent fewer than a year earlier." |
+| Stat: 3,900 | more Canterbury employees (up 1.2%); biggest rise in the number of employees of any region | Supported | "3,900 (1.2 percent) more employees … This was the biggest increase in the number of employees and business locations of any region." The card correctly says "number": by percentage Southland (1.54%) and Otago (1.26%) grew faster than Canterbury (1.16%). Do not reword to "fastest" or "biggest percentage". |
+| Stat: 1,590 | more Canterbury business locations (up 1.9%); biggest rise in the number of locations of any region | Supported | "1,590 (1.9 percent) more business locations". Same "number" caveat (Otago locations +1.7%). |
+| Source entry statsnz-bd-2026 | Stats NZ; title; URL; published 30 October 2026; economically significant enterprises; provisional | Supported | Title, URL and date match the page. Method matches "economically significant enterprises that produce goods and services in New Zealand". The release says "Provisional data". |
+| Landscape intro | Most NZ businesses are small and most have no employees; latest count is Stats NZ's at February 2026 | Supported | 74% non-employers (Stats NZ); 97.2% small (MBIE factsheet). "Latest" holds: the next release (February 2027) is due October 2027. |
+| statUpdates entry | First published 18 December 2026, with Stats NZ counts (released 30 October 2026) and SoBO 2026 AI results (released 26 November 2026) | Supported | 30 October 2026 matches the release. 26 November 2026 matches the sobo-ai entry and the report's cover date verified in check row 44 (not re-fetched today). Matches UPDATED_ISO 2026-12-18. |
+
+Required fixes: none. Optional: the 74%, 161,560 and Canterbury cards do not repeat "provisional"; the source entry's method says so, which is enough, but adding "(provisional)" to each would be stricter.
+
+**Overall verdict: all eight items Supported; no changes required.**

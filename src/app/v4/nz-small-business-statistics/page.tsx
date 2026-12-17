@@ -20,6 +20,7 @@ import {
   statGaps,
   statSections,
   statSources,
+  statUpdates,
   UPDATED,
   UPDATED_ISO,
   type StatSource,
@@ -283,6 +284,22 @@ export default function NzSmallBusinessStatisticsPage() {
               </li>
             ))}
           </ol>
+          <div className="mt-10">
+            <h3 className="sk-label text-sk-muted">Updates</h3>
+            <p className="sk-small mt-2 text-sk-muted">
+              When a source publishes a new edition, we update the figures here and note the change below.
+            </p>
+            <ol className="mt-4 flex flex-col gap-3">
+              {statUpdates.map((u) => (
+                <li key={u.iso} className="sk-small flex flex-col gap-1 border-t border-sk-line pt-3 min-[810px]:flex-row min-[810px]:gap-6">
+                  <time dateTime={u.iso} className="sk-label shrink-0 text-sk-ink min-[810px]:w-40">
+                    {u.date}
+                  </time>
+                  <span className="text-sk-ink">{u.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
           <p className="sk-small mt-8 text-sk-muted">
             {nzStatsPage.method.replace("karan@scalr.co.nz.", "")}
             <a href={v4Contact.mailto} className="underline underline-offset-2">
