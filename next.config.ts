@@ -20,6 +20,8 @@ const V4_PAGES = [
 ];
 
 const nextConfig: NextConfig = {
+  // "preview" on Vercel preview deployments; lets forms use Turnstile's test keys there.
+  env: { NEXT_PUBLIC_DEPLOY_ENV: process.env.VERCEL_ENV ?? "development" },
   transpilePackages: ["@mael-667/liquid-glass-react"],
   turbopack: {
     root: path.resolve(__dirname),

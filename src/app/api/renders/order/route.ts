@@ -7,6 +7,7 @@ import { after, NextResponse } from "next/server"
 
 import { blockBots } from "@/lib/bot-check"
 import { makeDrafts } from "@/lib/v4/render-drafts"
+import { turnstileSecret } from "@/lib/turnstile-keys"
 import { verifyTurnstileToken } from "@/lib/verify-turnstile"
 import {
   blobConfigured,
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
   if (o.company) return NextResponse.json({ ok: true })
 
   // Spam check, only when Turnstile is set up (same keys as the contact form).
-  if (process.env.TURNSTILE_SECRET_KEY) {
+  if (turnstileSecret()) {
     const ok = o.turnstileToken ? await verifyTurnstileToken(o.turnstileToken, clientIp(request)) : false
     if (!ok) return NextResponse.json({ error: "Spam check failed", fields: ["turnstile"] }, { status: 400 })
   }

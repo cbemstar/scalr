@@ -13,6 +13,7 @@ import { UploadIcon } from "lucide-react"
 import { TurnstileField } from "@/components/common/turnstile-field"
 import { rendersPacks, rendersUpload as u } from "@/content/v4/renders"
 import { track } from "@/lib/track"
+import { turnstileSiteKey } from "@/lib/turnstile-keys"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
@@ -56,7 +57,7 @@ function readSource(): Record<string, string> {
   return now
 }
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""
+const TURNSTILE_SITE_KEY = turnstileSiteKey()
 
 /** What to tell the visitor when the server names a field it couldn't accept. */
 const FIELD_MESSAGES: Record<string, string> = {
@@ -86,6 +87,7 @@ export function RendersUploadForm() {
   const successRef = useRef<HTMLHeadingElement>(null)
   const trackedFiles = useRef(false)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [turnstileFailed, setTurnstileFailed] = useState(false)
 
   useEffect(() => {
     readSource() // keeps the ad tags of the landing page for the rest of the visit
@@ -146,7 +148,10 @@ export function RendersUploadForm() {
     if (!values.name.trim()) next.name = "Please add your name."
     if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = "Please add an email I can send previews to."
     const ready = files.map((f) => uploaded.current.get(f)).filter((x): x is Uploaded => Boolean(x))
-    if (TURNSTILE_SITE_KEY && !turnstileToken) next.turnstile = "Please wait a moment for the spam check."
+    if (TURNSTILE_SITE_KEY && !turnstileToken)
+      next.turnstile = turnstileFailed
+        ? "The spam check couldn't load. Refresh the page and try again, or email your plans to karan@scalr.co.nz."
+        : "Please wait a moment for the spam check."
     if (!terms) next.terms = FIELD_MESSAGES.terms
     if (ready.length === 0) next.files = "Add at least one plan, sketch or photo."
     else if (pending > 0) next.files = "Wait for your files to finish uploading."
@@ -386,7 +391,14 @@ export function RendersUploadForm() {
                     </p>
                   ) : null}
                 </div>
-                {TURNSTILE_SITE_KEY ? <TurnstileField siteKey={TURNSTILE_SITE_KEY} onToken={setTurnstileToken} /> : null}
+                {TURNSTILE_SITE_KEY ? <TurnstileField
+                    siteKey={TURNSTILE_SITE_KEY}
+                    onToken={(t) => {
+                      setTurnstileToken(t)
+                      if (t) setTurnstileFailed(false)
+                    }}
+                    onError={() => setTurnstileFailed(true)}
+                  /> : null}
                 {errors.turnstile ? (
                   <p role="alert" className="sk-small text-sk-error">
                     {errors.turnstile}
