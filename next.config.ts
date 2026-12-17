@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withBotId } from "botid/next/config";
 import path from "path";
 
 /** Pages of the live site, served from src/app/v4 at these clean URLs. */
@@ -129,4 +130,5 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
 };
 
-export default nextConfig;
+// BotID serves its challenge script through the site's own paths, so ad blockers don't break the bot check on forms.
+export default withBotId(nextConfig);

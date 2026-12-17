@@ -4,6 +4,7 @@ import {
   createInquiryRecord,
   normalizeInquiryWebsiteUrl,
 } from "@/lib/airtable-inquiry"
+import { blockBots } from "@/lib/bot-check"
 import { siteConfig } from "@/config/site"
 import { verifyTurnstileToken } from "@/lib/verify-turnstile"
 
@@ -77,6 +78,8 @@ function clientIpFromRequest(request: Request): string | undefined {
 }
 
 export async function POST(request: Request) {
+  const bot = await blockBots()
+  if (bot) return bot
   let body: unknown
   try {
     body = await request.json()

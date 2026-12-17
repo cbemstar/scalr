@@ -17,6 +17,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { put } from "@vercel/blob"
 
+import { blockBots } from "@/lib/bot-check"
 import { contactBlock, v4Contact } from "@/content/v4/site"
 
 const schema = z.object({
@@ -82,6 +83,8 @@ async function saveLead(d: Enquiry): Promise<string | null> {
 }
 
 export async function POST(request: Request) {
+  const bot = await blockBots()
+  if (bot) return bot
   const key = process.env.RESEND_API_KEY
   if (!key && !process.env.BLOB_READ_WRITE_TOKEN) {
     return NextResponse.json({ error: "Enquiry delivery is not configured" }, { status: 503 })

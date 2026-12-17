@@ -5,6 +5,7 @@
  */
 import { after, NextResponse } from "next/server"
 
+import { blockBots } from "@/lib/bot-check"
 import { makeDrafts } from "@/lib/v4/render-drafts"
 import { verifyTurnstileToken } from "@/lib/verify-turnstile"
 import {
@@ -35,6 +36,8 @@ function clientIp(request: Request) {
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`
 
 export async function POST(request: Request) {
+  const bot = await blockBots()
+  if (bot) return bot
   if (!blobConfigured()) return NextResponse.json({ error: "Orders are not configured yet" }, { status: 503 })
   let body: unknown
   try {
