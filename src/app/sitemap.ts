@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site"
 import { getV4ArticleSlugs } from "@/content/v4/articles"
 import { projects } from "@/content/v4/projects"
 import { renderLandingHref, renderLandings } from "@/content/v4/render-landings"
+import { UPDATED_ISO as nzStatsUpdated } from "@/content/v4/nz-stats"
 import { blogHref, v4Routes } from "@/content/v4/site"
 
 // Re-checked hourly so articles that go live on their date are listed.
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     path: string
     changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"]
     priority: number
+    /** A real last-changed date, where the page keeps one. */
+    lastModified?: string
   }[] = [
     { path: v4Routes.home, changeFrequency: "weekly", priority: 1 },
     { path: v4Routes.monthlySupport, changeFrequency: "monthly", priority: 0.9 },
@@ -26,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(articleSlugs.length > 0 ? [{ path: v4Routes.blog, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
     { path: v4Routes.contact, changeFrequency: "yearly", priority: 0.6 },
     { path: v4Routes.start, changeFrequency: "monthly", priority: 0.7 },
+    { path: v4Routes.nzStats, changeFrequency: "monthly", priority: 0.7, lastModified: nzStatsUpdated },
     ...articleSlugs.map((slug) => ({
       path: blogHref(slug),
       changeFrequency: "monthly" as const,
@@ -39,9 +43,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/legal/business", changeFrequency: "yearly", priority: 0.45 },
   ]
 
-  return routes.map(({ path, changeFrequency, priority }) => ({
+  return routes.map(({ path, changeFrequency, priority, lastModified }) => ({
     url: `${base}${path}`,
-    lastModified: new Date(),
+    lastModified: lastModified ? new Date(lastModified) : new Date(),
     changeFrequency,
     priority,
   }))

@@ -33,6 +33,7 @@ export const v4Routes = {
   blog: "/blog",
   contact: "/contact",
   start: "/start",
+  nzStats: "/nz-small-business-statistics",
 } as const
 
 export const workHref = (slug: string) => `${v4Routes.work}/${slug}`
@@ -153,6 +154,7 @@ export const footer = {
     { label: "Services", href: v4Routes.services },
     { label: "About", href: v4Routes.about },
     { label: "Blog", href: v4Routes.blog },
+    { label: "NZ business stats", href: v4Routes.nzStats },
     { label: "Contact", href: v4Routes.contact },
   ] satisfies NavLink[],
   socialTitle: "Social",
