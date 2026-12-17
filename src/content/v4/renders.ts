@@ -65,8 +65,8 @@ export const rendersExamples: {
   items: renderExamplesData as RenderExample[],
   note: "These examples use sample drawings, rendered with the same AI tools and checks as client work. Client work is added here only with the client's permission.",
   walkthrough: {
-    src: "/v4/render-examples/walkthrough/walkthrough.mp4",
-    poster: "/v4/render-examples/walkthrough/walkthrough-poster.webp",
+    src: "/v4/render-examples/walkthrough/walkthrough-1080.mp4",
+    poster: "/v4/render-examples/walkthrough/walkthrough-1080-poster.webp",
     title: "Video walkthrough",
     caption: "A short walkthrough of the finished interior: kitchen, living and out to the deck. Builder plan and developer packs include one. Made with AI from a sample design.",
   },
@@ -170,8 +170,8 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       for: "One home, sold off the plan",
       includes: ["Street-view hero render", "2 interiors and 1 outdoor view", "4K files, 2 rounds of changes", "Preview within 48 hours"],
       image: {
-        src: "/v4/render-examples/packs/single.webp",
-        alt: "Example single home pack: a street view of a new brick and weatherboard home, with kitchen and living, main bedroom and outdoor renders",
+        src: "/v4/render-examples/packs/single-v2.webp",
+        alt: "Example single home pack: a street view of a new brick and weatherboard home, with kitchen and living, main bedroom and outdoor renders and the elevation drawing they came from",
       },
     },
     {
@@ -182,8 +182,8 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       includes: ["6–8 stills, street and interiors", "30–45 second walkthrough", "3D floor plan per house type", "Reuse on every build, 2 rounds of changes"],
       featured: true,
       image: {
-        src: "/v4/render-examples/packs/builder.webp",
-        alt: "Example builder plan: morning and dusk street views, kitchen, living, bedroom, bathroom and courtyard renders, a 3D floor plan and a walkthrough strip",
+        src: "/v4/render-examples/packs/builder-v2.webp",
+        alt: "Example builder plan: day and dusk street views of a two-storey townhouse, a kitchen render, a 3D floor plan and a walkthrough frame",
       },
     },
     {
@@ -193,8 +193,8 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       for: "Multi-unit developments",
       includes: ["10–15 stills including an aerial", "60 second walkthrough", "Your site photo or drone shot, built on", "3D floor plans, 2 rounds of changes"],
       image: {
-        src: "/v4/render-examples/packs/developer.webp",
-        alt: "Example developer campaign: an aerial of twelve townhouses on a suburban site, before and after drone views, a dusk street view, interiors, a balcony view and a 3D floor plan",
+        src: "/v4/render-examples/packs/developer-v2.webp",
+        alt: "Example developer campaign: an aerial of a townhouse development on a suburban site, the empty section before the build, a dusk street view, a 3D floor plan and a walkthrough frame",
       },
     },
   ],
