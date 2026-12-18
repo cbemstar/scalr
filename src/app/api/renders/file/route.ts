@@ -4,13 +4,14 @@
  *   ...&full=1             client, once the job is marked paid: the original file
  *   ?job=<id>&d=<n>        Karan: draft n, full size, no watermark
  *
- * The client's key and Karan's token come from HttpOnly cookies (set by /api/renders/open and
- * the review page), so neither sits in an image URL.
+ * The client's key and Karan's admin sign-in come from HttpOnly cookies (set by /api/renders/open
+ * and the admin sign-in), so neither sits in an image URL.
  */
 import { NextResponse } from "next/server"
 import sharp, { type OverlayOptions } from "sharp"
 
-import { ADMIN_COOKIE, adminToken, cookieFrom, isPaid, loadJob, previewCookie, readPrivateBlob, safeEqual } from "@/lib/v4/renders"
+import { isAdmin } from "@/lib/v4/admin-auth"
+import { cookieFrom, isPaid, loadJob, previewCookie, readPrivateBlob, safeEqual } from "@/lib/v4/renders"
 import { WATERMARK_BADGE_PNG, WATERMARK_BADGE_SIZE, WATERMARK_TILE_PNG } from "@/lib/v4/watermark-assets"
 
 const PREVIEW_WIDTH = 1400
@@ -20,10 +21,9 @@ export async function GET(request: Request) {
   const job = await loadJob(url.searchParams.get("job") || "")
   if (!job) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
-  const token = cookieFrom(request, ADMIN_COOKIE)
   const draft = url.searchParams.get("d")
   if (draft !== null) {
-    if (!safeEqual(token, adminToken())) return NextResponse.json({ error: "Not found" }, { status: 404 })
+    if (!isAdmin(request)) return NextResponse.json({ error: "Not found" }, { status: 404 })
     const item = job.drafts[Number(draft)]
     const file = item ? await readPrivateBlob(item.pathname) : null
     if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })

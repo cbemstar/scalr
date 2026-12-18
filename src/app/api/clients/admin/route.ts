@@ -1,8 +1,8 @@
 /**
  * Karan's admin for Google Ads clients (plain HTML, like the renders admin).
  *
- *   GET  /api/clients/admin?token=<RENDER_ADMIN_TOKEN>   signs in (same token as the renders
- *        admin): stores it in an HttpOnly cookie for /api/clients, then drops it from the URL
+ *   GET  /api/clients/admin                     when not signed in, offers to email Karan a sign-in
+ *        link (shared with the renders admin; see lib/v4/admin-auth.ts)
  *   GET  /api/clients/admin                     all clients, and a form to add one
  *   GET  /api/clients/admin?client=<id>         one client
  *   GET  /api/clients/admin?client=<id>&email=welcome|audit|updates|report   preview an email
@@ -25,7 +25,6 @@ import { z } from "zod"
 import { auditEmail, reportEmail, sendClientEmail, sendPendingUpdates, updatesEmail, welcomeEmail } from "@/lib/v4/client-email"
 import {
   CLIENT_STAGES,
-  CLIENTS_ADMIN_COOKIE,
   clientDashboardHref,
   costPerLead,
   dayLabel,
@@ -54,7 +53,8 @@ import {
   type ClientStage,
   type UpdateCategory,
 } from "@/lib/v4/clients"
-import { adminToken, blobConfigured, cookieFrom, esc, safeEqual, siteOrigin } from "@/lib/v4/renders"
+import { isAdmin, loginPage, logout, sendSignInLink } from "@/lib/v4/admin-auth"
+import { blobConfigured, esc, siteOrigin } from "@/lib/v4/renders"
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 /** A client prepared outside the admin (e.g. from an audit), pasted in as JSON. */
@@ -115,8 +115,7 @@ const clientImportSchema = z.object({
 })
 
 const deny = () => NextResponse.json({ error: "Not found" }, { status: 404 })
-const signedIn = (request: Request) =>
-  Boolean(adminToken()) && safeEqual(cookieFrom(request, CLIENTS_ADMIN_COOKIE), adminToken())
+const TITLE = "Client dashboards"
 
 const ADMIN = "/api/clients/admin"
 
@@ -161,7 +160,7 @@ form.inline{display:inline}
 
 function shell(title: string, body: string, back = false) {
   return `<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>${STYLE}</head><body><div class="wrap">
-<header class="top"><a class="brand" href="${ADMIN}">Scalr<small>Client dashboards</small></a>${back ? `<a class="btn ghost" href="${ADMIN}">All clients</a>` : ""}</header>
+<header class="top"><a class="brand" href="${ADMIN}">Scalr<small>Client dashboards</small></a><span class="actions">${back ? `<a class="btn ghost" href="${ADMIN}">All clients</a>` : ""}<a class="btn ghost" href="${ADMIN}?logout=1">Sign out</a></span></header>
 ${body}</div></body></html>`
 }
 
@@ -330,22 +329,8 @@ ${months.length ? `<table style="margin-top:20px"><tr><th>Month</th><th>Leads</t
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
-  const token = url.searchParams.get("token")
-  if (token !== null) {
-    if (!adminToken() || !safeEqual(token, adminToken())) return deny()
-    url.searchParams.delete("token")
-    const res = NextResponse.redirect(url, { status: 303 })
-    res.cookies.set(CLIENTS_ADMIN_COOKIE, token, {
-      httpOnly: true,
-      secure: url.protocol === "https:",
-      sameSite: "lax",
-      path: "/api/clients",
-      maxAge: 60 * 60 * 24 * 30,
-    })
-    res.headers.set("Referrer-Policy", "no-referrer")
-    return res
-  }
-  if (!signedIn(request)) return deny()
+  if (url.searchParams.has("logout")) return logout(request, ADMIN)
+  if (!isAdmin(request)) return loginPage(ADMIN, TITLE)
 
   const msg = url.searchParams.get("done")
   const id = url.searchParams.get("client")
@@ -390,8 +375,8 @@ const back = (request: Request, id: string | null, done: string, hash = "") =>
   NextResponse.redirect(new URL(`${ADMIN}${id ? `?client=${id}&` : "?"}done=${encodeURIComponent(done)}${hash}`, request.url), { status: 303 })
 
 export async function POST(request: Request) {
-  if (!signedIn(request)) return deny()
   const form = await request.formData()
+  if (!isAdmin(request)) return form.get("action") === "send-link" ? sendSignInLink(request, TITLE) : deny()
   const action = String(form.get("action") || "")
 
   if (action === "import") {
