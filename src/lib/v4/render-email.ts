@@ -35,8 +35,16 @@ export type BrandEmail = {
   note?: string
   /** Hidden preview line some inboxes show next to the subject. */
   preheader?: string
+  /** Bulleted list under the paragraphs. Plain text; escaped here. */
+  list?: string[]
+  /** Paragraphs (HTML) after the list, e.g. next steps. Escape anything from a person. */
+  after?: string[]
+  /** Smaller grey line after the list, e.g. what the fee doesn't include. Plain text; escaped here. */
+  aside?: string
   /** Client emails sign off from Karan; internal ones don't. */
   signoff?: boolean
+  /** Footer link; the renders page unless set. */
+  footer?: { href: string; label: string }
 }
 
 const p = (html: string) =>
@@ -61,6 +69,12 @@ export function brandEmail(e: BrandEmail) {
   const cta = e.cta
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:${INK};border-radius:14px"><a href="${esc(e.cta.href)}" style="display:inline-block;padding:15px 24px;font:500 13px/1 ${MONO};letter-spacing:.06em;text-transform:uppercase;color:#ffffff;text-decoration:none">${esc(e.cta.label)} &rarr;</a></td></tr></table>`
     : ""
+  const list = e.list?.length
+    ? `<ul style="margin:0 0 20px;padding:0 0 0 20px">${e.list
+        .map((li) => `<li style="margin:0 0 8px;font:400 15px/1.55 ${SANS};color:${INK}">${esc(li)}</li>`)
+        .join("")}</ul>`
+    : ""
+  const footer = e.footer ?? { href: `${origin}/renders`, label: "scalr.co.nz/renders" }
   const signoff = e.signoff ? p(`Karan<br><span style="color:${MUTED}">Scalr</span>`) : ""
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>${esc(e.title)}</title></head>
@@ -72,8 +86,8 @@ ${e.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0
 <tr><td style="background:#ffffff;border-radius:24px;padding:36px 32px">
 <p style="margin:0 0 14px;font:500 12px/1.4 ${MONO};letter-spacing:.06em;text-transform:uppercase;color:${MUTED}">[ ${esc(e.label)} ]</p>
 <h1 style="margin:0 0 20px;font:600 26px/1.2 ${SANS};letter-spacing:-.02em;color:${INK}">${esc(e.title)}</h1>
-${e.paragraphs.map(p).join("")}${quote}${facts}${note}${cta}${signoff}
+${e.paragraphs.map(p).join("")}${list}${e.aside ? `<p style="margin:0 0 16px;font:400 14px/1.6 ${SANS};color:${MUTED}">${esc(e.aside)}</p>` : ""}${quote}${(e.after ?? []).map(p).join("")}${facts}${note}${cta}${signoff}
 </td></tr>
-<tr><td style="padding:20px 8px 0;font:400 13px/1.6 ${SANS};color:${MUTED}">Scalr · Christchurch, New Zealand · <a href="${esc(`${origin}/renders`)}" style="color:${MUTED}">scalr.co.nz/renders</a></td></tr>
+<tr><td style="padding:20px 8px 0;font:400 13px/1.6 ${SANS};color:${MUTED}">Scalr · Christchurch, New Zealand · <a href="${esc(footer.href)}" style="color:${MUTED}">${esc(footer.label)}</a></td></tr>
 </table></td></tr></table></body></html>`
 }
