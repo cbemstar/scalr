@@ -18,6 +18,7 @@ const V4_PAGES = [
   "/work",
   "/work/:slug",
   "/nz-small-business-statistics",
+  "/clients/:id",
 ];
 
 const nextConfig: NextConfig = {
@@ -105,7 +106,7 @@ const nextConfig: NextConfig = {
     ] as const;
 
     // Render previews and the review tools: never pass the page address on to another site.
-    const noReferrer = ["/renders/preview/:path*", "/v4/renders/preview/:path*", "/renders/studio/:path*", "/ai-renders/preview/:path*", "/api/renders/:path*"].map((source) => ({
+    const noReferrer = ["/renders/preview/:path*", "/v4/renders/preview/:path*", "/renders/studio/:path*", "/ai-renders/preview/:path*", "/api/renders/:path*", "/clients/:path*", "/api/clients/:path*"].map((source) => ({
       source,
       headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
     }));
