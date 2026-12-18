@@ -63,17 +63,42 @@ export type MonthStats = {
   /** Ad spend in NZD cents (paid by the client to Google). */
   spend: number
   clicks: number
-  /** Leads: enquiries, calls and bookings counted as conversions. */
+  /** Leads: bookings, enquiries or calls counted as conversions (see the client's leadWord). */
   leads: number
   note: string
   emailedAt?: string
 }
 
+/** Where a problem from the audit is up to. */
+export type FindingStatus = "next" | "doing" | "fixed"
+
+export const FINDING_STATUS: Record<FindingStatus, string> = {
+  next: "Up next",
+  doing: "Working on it",
+  fixed: "Fixed",
+}
+
+export const isFindingStatus = (v: string): v is FindingStatus => v in FINDING_STATUS
+
+/** One problem from the audit, in plain words. */
+export type AuditFinding = {
+  id: string
+  /** The problem, e.g. "Bookings aren't being counted". */
+  title: string
+  /** What it means for the client's business, in a sentence. */
+  meaning: string
+  /** What Karan is doing about it, in a sentence. */
+  action: string
+  status: FindingStatus
+}
+
 export type ClientAudit = {
+  /** Two or three plain sentences: the big picture. */
   summary: string
-  working: string[]
-  notWorking: string[]
-  plan: string[]
+  /** What's already going well, one short line each. */
+  wins: string[]
+  /** Problems and what's being done, most important first. */
+  findings: AuditFinding[]
   publishedAt?: string
   emailedAt?: string
 }
@@ -91,6 +116,10 @@ export type AdsClient = {
   startDate: string
   /** The goal in the client's words, e.g. "More campervan hire enquiries". */
   goal: string
+  /** One plain sentence at the top of the dashboard: where things stand right now. */
+  headline: string
+  /** What a conversion is for this client, singular: "booking", "enquiry", "lead". */
+  leadWord: string
   stage: ClientStage
   /** What the monthly fee covers, one line each. */
   scope: string[]
@@ -202,6 +231,13 @@ export const dayLabel = (ymd: string) => {
 export const nzToday = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())
 
+/** "booking" → "bookings"; "enquiry" → "enquiries". */
+export const plural = (word: string, n = 2) =>
+  n === 1 ? word : /[^aeiou]y$/i.test(word) ? `${word.slice(0, -1)}ies` : `${word}s`
+
+/** The client's conversion word, defaulting to "lead". */
+export const leadWordOf = (c: AdsClient) => (c.leadWord || "lead").trim().toLowerCase()
+
 /** Splits a textarea into trimmed, non-empty lines (bullets and dashes removed). */
 export const lines = (v: FormDataEntryValue | null, max = 30) =>
   String(v ?? "")
@@ -225,45 +261,73 @@ export const SAMPLE_CLIENT: AdsClient = {
   client: { name: "Sam Sample", email: "", business: "Sample Campers", website: "" },
   fee: 120000,
   startDate: "2026-11-03",
-  goal: "More campervan hire enquiries for summer",
-  stage: "optimise",
+  goal: "More campervan hire bookings over summer",
+  headline:
+    "Bookings are now counted properly, and 6 came from your ads in November. Next up: showing your ads to more of the people searching.",
+  leadWord: "booking",
+  stage: "setup",
   scope: DEFAULT_SCOPE,
   welcomeNote: DEFAULT_WELCOME_NOTE,
   welcomeSentAt: "2026-11-03T20:00:00.000Z",
   weeklyEmails: true,
   audit: {
     summary:
-      "The account gets plenty of clicks, but about a third of the budget goes on searches that never turn into bookings, and enquiries from the website aren't counted, so Google can't learn which clicks are worth paying for.",
-    working: [
-      "Brand searches bring in enquiries at a low cost",
-      "The 'campervan hire Christchurch' ad group has the best click rate in the account",
-      "Mobile ads with the call button get regular calls",
+      "People are searching for campervan hire and clicking your ads, and the clicks are cheap. The big gap was that bookings weren't being counted, so Google had no way to tell which clicks were worth paying for. Fixing that comes first, then getting your ads in front of more of the people searching.",
+    wins: [
+      "People who click are searching for exactly what you offer",
+      "Clicks cost about $1.40 each, which is cheap for campervan hire",
+      "One-way trips to Queenstown already bring in bookings",
+      "The ads are well written and highlight what makes you different",
     ],
-    notWorking: [
-      "Website enquiry forms aren't tracked as conversions",
-      "Broad match keywords pick up searches like 'campervan for sale' and 'free camping'",
-      "Ads send everyone to the home page instead of the hire page",
-      "No ad schedule, so budget runs out by mid-afternoon",
-    ],
-    plan: [
-      "Set up conversion tracking for forms, calls and bookings",
-      "Add negative keywords for buying, selling and free camping searches",
-      "Split campaigns by location and send ads to matching landing pages",
-      "Write new headlines around summer availability",
+    findings: [
+      {
+        id: "f1",
+        title: "Bookings weren't being counted",
+        meaning: "Google couldn't tell which clicks turned into bookings, so it couldn't spend your money on the ones that do.",
+        action: "Booking tracking is set up and tested, so every booking now shows up in your account.",
+        status: "fixed",
+      },
+      {
+        id: "f2",
+        title: "Your ads only showed for about 1 in 6 searches",
+        meaning: "Most people searching for campervan hire in your area never saw you, right in peak season.",
+        action: "Raising the daily budget on the searches that bring bookings, and improving ad quality so Google shows them more.",
+        status: "doing",
+      },
+      {
+        id: "f3",
+        title: "The price in the ads didn't match the website",
+        meaning: "People expecting one price and seeing another can lose trust and leave.",
+        action: "Ads now show the same starting price as your website.",
+        status: "fixed",
+      },
+      {
+        id: "f4",
+        title: "Most ads sent people to the home page",
+        meaning: "Visitors had to click around to find the booking form, and some gave up.",
+        action: "Sending each ad to the page that matches what the person searched for.",
+        status: "doing",
+      },
+      {
+        id: "f5",
+        title: "The booking form is long",
+        meaning: "Every extra question before payment loses a few bookings.",
+        action: "Suggesting which questions can wait until after the booking is paid.",
+        status: "next",
+      },
     ],
     publishedAt: "2026-11-12T22:00:00.000Z",
   },
   updates: [
-    { id: "s1", date: "2026-11-14", at: "2026-11-14T03:00:00.000Z", category: "tracking", title: "Enquiry form tracked as a conversion", detail: "Every form sent from the hire page now counts as a lead in Google Ads, so bidding can focus on clicks that turn into enquiries." },
-    { id: "s2", date: "2026-11-14", at: "2026-11-14T04:00:00.000Z", category: "tracking", title: "Calls from ads counted", detail: "Calls longer than 60 seconds from the ad's call button are now counted as leads." },
-    { id: "s3", date: "2026-11-18", at: "2026-11-18T02:00:00.000Z", category: "negatives", title: "86 negative keywords added", detail: "Blocked searches about buying, selling, free camping and jobs, which made up about a third of last month's spend." },
-    { id: "s4", date: "2026-11-25", at: "2026-11-25T02:00:00.000Z", category: "structure", title: "Campaigns split by pick-up location", detail: "Christchurch and Queenstown now have their own campaigns and budgets, so each can be adjusted on its own." },
-    { id: "s5", date: "2026-12-02", at: "2026-12-02T02:00:00.000Z", category: "ads", title: "New headlines for summer bookings", detail: "Six new headlines about summer availability and free cancellation, tested against the old ads." },
-    { id: "s6", date: "2026-12-09", at: "2026-12-09T02:00:00.000Z", category: "bids", title: "Switched to Maximise Conversions", detail: "With two weeks of conversion data in, bidding now aims for the most enquiries within the daily budget." },
-    { id: "s7", date: "2026-12-16", at: "2026-12-16T02:00:00.000Z", category: "landing", title: "Landing page suggestion sent", detail: "Recommended adding prices and a booking calendar above the fold on the hire page." },
+    { id: "s1", date: "2026-11-14", at: "2026-11-14T03:00:00.000Z", category: "tracking", title: "Bookings are now counted", detail: "Every booking made on your website now shows up in Google Ads, so Google can learn which searches bring paying customers." },
+    { id: "s2", date: "2026-11-14", at: "2026-11-14T04:00:00.000Z", category: "tracking", title: "Phone calls from ads are counted too", detail: "Calls longer than a minute from the call button on your ad now count as well." },
+    { id: "s3", date: "2026-11-18", at: "2026-11-18T02:00:00.000Z", category: "negatives", title: "Stopped paying for the wrong searches", detail: "Your ads no longer show to people looking to buy a campervan, free camping spots or jobs." },
+    { id: "s4", date: "2026-11-25", at: "2026-11-25T02:00:00.000Z", category: "landing", title: "Ads now go to the right page", detail: "Someone searching for one-way hire now lands on your one-way page, not the home page." },
+    { id: "s5", date: "2026-12-02", at: "2026-12-02T02:00:00.000Z", category: "ads", title: "Ads match your website's price", detail: "The ads now show the same starting price as your website, and mention free cancellation." },
+    { id: "s6", date: "2026-12-09", at: "2026-12-09T02:00:00.000Z", category: "bids", title: "More budget on the searches that bring bookings", detail: "One-way trips to Queenstown bring the most bookings, so they now get a bigger share of the daily budget." },
   ],
   months: [
-    { month: "2026-11", spend: 185000, clicks: 1240, leads: 31, note: "First month with conversion tracking from 14 November, so the lead count is partial." },
-    { month: "2026-10", spend: 190000, clicks: 1310, leads: 0, note: "Before Scalr. No conversion tracking, so leads weren't counted." },
+    { month: "2026-11", spend: 62000, clicks: 430, leads: 6, note: "The first month with bookings counted, from 14 November, so the real number was a little higher." },
+    { month: "2026-10", spend: 58000, clicks: 400, leads: 0, note: "Before Scalr. Bookings weren't being counted yet." },
   ],
 }

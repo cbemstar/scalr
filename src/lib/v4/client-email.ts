@@ -69,18 +69,27 @@ export function welcomeEmail(c: AdsClient): Built {
 export function auditEmail(c: AdsClient): Built {
   const first = firstName(c.client.name)
   const a = c.audit!
-  const subject = "Your Google Ads audit is ready"
+  const subject = "Your Google Ads check-up is done"
   const lead = "I've finished going through your Google Ads account. Here's the short version:"
-  const after = `The full report, with what's working, what isn't and what I'm changing first, is on your dashboard.`
+  const fixing = a.findings.slice(0, 5).map((f) => f.title)
+  const listIntro = "The main things I'm fixing:"
+  const after = "Your dashboard shows what's going well, what I'm fixing and where each fix is up to."
   return {
     subject,
-    text: plain([`Hi ${first},`, lead, a.summary, after, `Your dashboard: ${link(c)}`]),
+    text: plain([
+      `Hi ${first},`,
+      lead,
+      a.summary,
+      fixing.length > 0 && `${listIntro}\n${fixing.map((f) => `- ${f}`).join("\n")}`,
+      after,
+      `Your dashboard: ${link(c)}`,
+    ]),
     html: brandEmail({
       label: LABEL,
-      title: `${first}, your audit is ready`,
+      title: `${first}, your account check-up is done`,
       preheader: a.summary.slice(0, 120),
-      paragraphs: [esc(lead)],
-      quote: a.summary,
+      paragraphs: [esc(lead), esc(a.summary), ...(fixing.length ? [esc(listIntro)] : [])],
+      list: fixing.length ? fixing : undefined,
       after: [esc(after)],
       cta: cta(c),
       signoff: true,

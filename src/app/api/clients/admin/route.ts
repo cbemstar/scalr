@@ -44,7 +44,12 @@ import {
   sortedMonths,
   sortedUpdates,
   UPDATE_CATEGORIES,
+  FINDING_STATUS,
+  isFindingStatus,
+  leadWordOf,
   type AdsClient,
+  type AuditFinding,
+  type ClientAudit,
   type ClientStage,
 } from "@/lib/v4/clients"
 import { adminToken, blobConfigured, cookieFrom, esc, safeEqual, siteOrigin } from "@/lib/v4/renders"
@@ -107,7 +112,7 @@ const when = (iso?: string) =>
 function nextStep(c: AdsClient) {
   if (!c.client.email) return "Add the client's email address"
   if (!c.welcomeSentAt) return "Check the details, then send the welcome email"
-  if (!c.audit?.publishedAt) return "Write and publish the audit"
+  if (!c.audit?.publishedAt) return "Write and publish the account check-up"
   const pending = c.updates.filter((u) => !u.emailedAt).length
   const lastMonth = (() => {
     const [y, m] = nzToday().split("-").map(Number)
@@ -141,7 +146,8 @@ ${!blobConfigured() ? `<p class="flash">Storage isn't set up on this deployment 
 <div><label for="name">Contact name</label><input id="name" name="name" type="text" required></div></div>
 <div class="row"><div><label for="email">Email</label><input id="email" name="email" type="email"></div>
 <div><label for="fee">Monthly fee (NZD)</label><input id="fee" name="fee" type="text" value="1200"></div></div>
-<label for="goal">Their goal, in their words</label><input id="goal" name="goal" type="text" placeholder="More enquiries for…">
+<div class="row"><div><label for="goal">Their goal, in their words</label><input id="goal" name="goal" type="text" placeholder="More bookings for…"></div>
+<div><label for="leadWord">What counts as a result (booking, enquiry, lead)</label><input id="leadWord" name="leadWord" type="text" value="lead"></div></div>
 <button type="submit">Add client</button></form></div>`
   )
 }
@@ -151,7 +157,7 @@ const opt = (v: string, label: string, sel: string) => `<option value="${esc(v)}
 function clientPage(c: AdsClient, msg: string | null) {
   const q = `${ADMIN}?client=${c.id}`
   const link = `${siteOrigin()}${clientDashboardHref(c.id, c.key)}`
-  const a = c.audit ?? { summary: "", working: [], notWorking: [], plan: [] }
+  const a: ClientAudit = c.audit ?? { summary: "", wins: [], findings: [] }
   const updates = sortedUpdates(c)
   const pending = updates.filter((u) => !u.emailedAt).length
   const months = sortedMonths(c)
@@ -195,17 +201,25 @@ ${flash(msg)}
 ${c.welcomeSentAt ? `<p class="small"><span class="pill done">Sent ${esc(when(c.welcomeSentAt))}</span></p>` : ""}
 <button type="submit"${c.client.email ? "" : " disabled"}>${c.welcomeSentAt ? "Send the welcome email again" : "Send the welcome email"}</button></form></div>
 
-<div class="card"><h2>2. Audit</h2><p class="muted">One point per line. Save it as a draft until it's ready; publishing puts it on the dashboard.</p>
+<div class="card" id="audit"><h2>2. Account check-up (audit)</h2><p class="muted">Write it for someone who has never opened Google Ads: no jargon, one idea per line. Save it as a draft until it's ready; publishing puts it on the dashboard.</p>
 <form method="post" action="${q}"><input type="hidden" name="action" value="audit">
-<label for="summary">Summary (two or three sentences)</label><textarea id="summary" name="summary">${esc(a.summary)}</textarea>
-<div class="row three"><div><label for="working">What's working</label><textarea id="working" name="working">${esc(a.working.join("\n"))}</textarea></div>
-<div><label for="notWorking">What's not working</label><textarea id="notWorking" name="notWorking">${esc(a.notWorking.join("\n"))}</textarea></div>
-<div><label for="plan">What I'm changing</label><textarea id="plan" name="plan">${esc(a.plan.join("\n"))}</textarea></div></div>
+<label for="summary">The big picture (two or three plain sentences)</label><textarea id="summary" name="summary">${esc(a.summary)}</textarea>
+<label for="wins">Going well (one per line)</label><textarea id="wins" name="wins">${esc(a.wins.join("\n"))}</textarea>
+<label for="findings">What I'm fixing (one per line: problem | why it matters | what I'm doing | next, doing or fixed)</label>
+<textarea id="findings" name="findings" style="min-height:200px" placeholder="Bookings aren't being counted | Google can't tell which clicks turn into bookings | Setting up booking tracking | doing">${esc(a.findings.map((f) => [f.title, f.meaning, f.action, f.status].join(" | ")).join("\n"))}</textarea>
 <p class="small">${a.publishedAt ? `<span class="pill done">Published ${esc(when(a.publishedAt))}</span>` : `<span class="pill wait">Draft, not on the dashboard</span>`} ${a.emailedAt ? `<span class="pill done">Emailed ${esc(when(a.emailedAt))}</span>` : ""}</p>
 <div class="actions"><button type="submit" name="publish" value="0" class="ghost">Save draft</button>
 <button type="submit" name="publish" value="1" class="ghost">Save and publish</button>
-<button type="submit" name="publish" value="email" onclick="return confirm('Publish the audit and email the client?')">Publish and email the client</button>
-${a.summary ? preview("audit", "Preview audit email") : ""}</div></form></div>
+<button type="submit" name="publish" value="email" onclick="return confirm('Publish the check-up and email the client?')">Publish and email the client</button>
+${a.summary ? preview("audit", "Preview check-up email") : ""}</div></form>
+${a.findings.length ? `<h2 style="margin-top:28px">Update where each fix is up to</h2><p class="muted small">The client sees these tags on their dashboard straight away.</p>
+<form method="post" action="${q}"><input type="hidden" name="action" value="finding-status"><table>${a.findings
+        .map(
+          (f) => `<tr><td>${esc(f.title)}</td><td style="width:200px"><select name="status-${esc(f.id)}" aria-label="Status of ${esc(f.title)}">${Object.entries(FINDING_STATUS)
+            .map(([k, v]) => opt(k, v, f.status))
+            .join("")}</select></td></tr>`
+        )
+        .join("")}</table><button type="submit">Save statuses</button></form>` : ""}</div>
 
 <div class="card" id="changes"><h2>3. Log a change</h2><p class="muted">Each change shows on the dashboard straight away. Changes not yet emailed go out in one email on Monday morning${c.weeklyEmails ? "" : " (Monday emails are off for this client)"}.</p>
 <form method="post" action="${q}"><input type="hidden" name="action" value="update">
@@ -240,6 +254,8 @@ ${months.length ? `<table style="margin-top:20px"><tr><th>Month</th><th>Leads</t
 <div><label for="d-start">Start date</label><input id="d-start" name="startDate" type="date" value="${esc(c.startDate)}"></div>
 <div><label for="d-stage">Stage on the dashboard</label><select id="d-stage" name="stage">${CLIENT_STAGES.map((s) => opt(s.id, s.label, c.stage)).join("")}</select></div></div>
 <label for="d-goal">Their goal</label><input id="d-goal" name="goal" type="text" value="${esc(c.goal)}">
+<label for="d-headline">Top line on their dashboard: where things stand, in one plain sentence (update it as things change)</label><textarea id="d-headline" name="headline" style="min-height:70px" maxlength="400">${esc(c.headline || "")}</textarea>
+<label for="d-word">What counts as a result for them (one word: booking, enquiry, lead, call)</label><input id="d-word" name="leadWord" type="text" value="${esc(leadWordOf(c))}" maxlength="20">
 <label for="d-scope">What the fee covers (one per line, shown in the welcome email and on the dashboard)</label><textarea id="d-scope" name="scope" style="min-height:180px">${esc(c.scope.join("\n"))}</textarea>
 <label for="d-note">Welcome email note: what you need from them first</label><textarea id="d-note" name="welcomeNote" style="min-height:70px">${esc(c.welcomeNote)}</textarea>
 <label class="check"><input type="checkbox" name="weeklyEmails" value="1"${c.weeklyEmails ? " checked" : ""}> Monday update emails</label>
@@ -326,6 +342,8 @@ export async function POST(request: Request) {
       fee: cents(form.get("fee"), 100000) ?? 120000,
       startDate: nzToday(),
       goal: str(form, "goal", 300),
+      headline: "",
+      leadWord: str(form, "leadWord", 20).toLowerCase().replace(/[^a-z -]/g, "") || "lead",
       stage: "welcome",
       scope: DEFAULT_SCOPE,
       welcomeNote: DEFAULT_WELCOME_NOTE,
@@ -355,6 +373,8 @@ export async function POST(request: Request) {
       const stage = str(form, "stage", 20) as ClientStage
       if (CLIENT_STAGES.some((s) => s.id === stage)) c.stage = stage
       c.goal = str(form, "goal", 300)
+      c.headline = str(form, "headline", 400)
+      c.leadWord = str(form, "leadWord", 20).toLowerCase().replace(/[^a-z -]/g, "") || "lead"
       const scope = lines(form.get("scope"), 20)
       if (scope.length) c.scope = scope
       c.welcomeNote = str(form, "welcomeNote", 600)
@@ -372,27 +392,46 @@ export async function POST(request: Request) {
     }
     case "audit": {
       const publish = String(form.get("publish") || "0")
+      const previous = new Map((c.audit?.findings ?? []).map((f) => [f.title.toLowerCase(), f]))
+      const findings: AuditFinding[] = lines(form.get("findings"), 20).map((line) => {
+        const [title = "", meaning = "", action = "", status = ""] = line.split("|").map((p) => p.trim())
+        const before = previous.get(title.toLowerCase())
+        return {
+          id: before?.id ?? newUpdateId(),
+          title: title.slice(0, 160),
+          meaning: meaning.slice(0, 400),
+          action: action.slice(0, 400),
+          status: isFindingStatus(status.toLowerCase()) ? (status.toLowerCase() as AuditFinding["status"]) : (before?.status ?? "next"),
+        }
+      }).filter((f) => f.title)
       c.audit = {
         ...c.audit,
         summary: str(form, "summary", 1500),
-        working: lines(form.get("working")),
-        notWorking: lines(form.get("notWorking")),
-        plan: lines(form.get("plan")),
+        wins: lines(form.get("wins"), 12),
+        findings,
       }
-      let done = "Audit saved as a draft."
+      let done = "Check-up saved as a draft."
       if (publish !== "0") {
         if (!c.audit.summary) return back(request, c.id, "Add a summary before publishing.")
         c.audit.publishedAt = new Date().toISOString()
         if (c.stage === "welcome" || c.stage === "audit") c.stage = "setup"
-        done = "Audit published on the dashboard."
+        done = "Check-up published on the dashboard."
         if (publish === "email") {
           const ok = c.client.email ? await sendClientEmail(c, auditEmail(c)) : false
           if (ok) c.audit.emailedAt = new Date().toISOString()
-          done = ok ? `Audit published and emailed to ${c.client.email}.` : "Audit published, but the email didn't send."
+          done = ok ? `Check-up published and emailed to ${c.client.email}.` : "Check-up published, but the email didn't send."
         }
       }
       await saveClient(c)
       return back(request, c.id, done)
+    }
+    case "finding-status": {
+      for (const f of c.audit?.findings ?? []) {
+        const v = String(form.get(`status-${f.id}`) || "")
+        if (isFindingStatus(v)) f.status = v
+      }
+      await saveClient(c)
+      return back(request, c.id, "Statuses saved. The dashboard shows them now.", "#audit")
     }
     case "update": {
       const title = str(form, "title", 160)

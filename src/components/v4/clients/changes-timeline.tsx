@@ -20,8 +20,10 @@ export type TimelineItem = {
   detail: string
 }
 
-export function ChangesTimeline({ items }: { items: TimelineItem[] }) {
+/** Latest few changes first; the rest (and the filter) appear on "See all changes". */
+export function ChangesTimeline({ items, initial = 4 }: { items: TimelineItem[]; initial?: number }) {
   const [filter, setFilter] = useState("all")
+  const [all, setAll] = useState(items.length <= initial)
 
   const options = useMemo(() => {
     const counts = new Map<string, { label: string; count: number }>()
@@ -36,7 +38,8 @@ export function ChangesTimeline({ items }: { items: TimelineItem[] }) {
     ]
   }, [items])
 
-  const shown = filter === "all" ? items : items.filter((i) => i.category === filter)
+  const filtered = filter === "all" ? items : items.filter((i) => i.category === filter)
+  const shown = all ? filtered : filtered.slice(0, initial)
   const months: { label: string; items: TimelineItem[] }[] = []
   for (const i of shown) {
     const last = months.at(-1)
@@ -46,7 +49,7 @@ export function ChangesTimeline({ items }: { items: TimelineItem[] }) {
 
   if (items.length === 0) {
     return (
-      <p className="sk-body rounded-sk-panel bg-sk-surface px-5 py-4 text-sk-muted">
+      <p className="sk-body text-sk-muted">
         Every change I make to your account will show here, with the date and why I made it.
       </p>
     )
@@ -54,7 +57,7 @@ export function ChangesTimeline({ items }: { items: TimelineItem[] }) {
 
   return (
     <div className="flex flex-col gap-8">
-      {options.length > 2 ? <FilterPills label="Show changes by type" options={options} value={filter} onChange={setFilter} /> : null}
+      {all && options.length > 2 ? <FilterPills label="Show changes by type" options={options} value={filter} onChange={setFilter} /> : null}
       {months.map((m) => (
         <div key={m.label} className="flex flex-col gap-3">
           <h3 className="sk-label text-sk-muted">{m.label}</h3>
@@ -62,13 +65,13 @@ export function ChangesTimeline({ items }: { items: TimelineItem[] }) {
             {m.items.map((i) => (
               <li
                 key={i.id}
-                className="grid gap-2 rounded-sk-panel bg-sk-surface p-5 min-[810px]:grid-cols-[150px_1fr] min-[810px]:gap-6"
+                className="grid gap-2 rounded-sk-panel bg-sk-bg p-5 min-[810px]:grid-cols-[150px_1fr] min-[810px]:gap-6"
               >
                 <div className="flex flex-wrap items-center gap-2 min-[810px]:flex-col min-[810px]:items-start">
                   <time dateTime={i.date} className="sk-small text-sk-muted">
                     {i.dateLabel}
                   </time>
-                  <span className="sk-label rounded-sk-pill bg-sk-bg px-2.5 py-1.5 text-[11px]">{i.categoryLabel}</span>
+                  <span className="sk-label rounded-sk-pill bg-sk-surface px-2.5 py-1.5 text-[11px]">{i.categoryLabel}</span>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <p className="sk-h6">{i.title}</p>
@@ -79,6 +82,15 @@ export function ChangesTimeline({ items }: { items: TimelineItem[] }) {
           </ol>
         </div>
       ))}
+      {!all ? (
+        <button
+          type="button"
+          onClick={() => setAll(true)}
+          className="sk-label inline-flex min-h-11 w-fit items-center rounded-sk-pill border border-sk-line bg-sk-surface px-4 transition-colors hover:border-sk-ink"
+        >
+          See all {items.length} changes
+        </button>
+      ) : null}
     </div>
   )
 }
