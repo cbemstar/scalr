@@ -6,11 +6,12 @@
 import { NextResponse } from "next/server"
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client"
 
-import { ADMIN_COOKIE, adminToken, blobConfigured, cookieFrom, safeEqual } from "@/lib/v4/renders"
+import { isAdmin } from "@/lib/v4/admin-auth"
+import { blobConfigured } from "@/lib/v4/renders"
 
 export async function POST(request: Request) {
   if (!blobConfigured()) return NextResponse.json({ error: "Uploads are not configured yet" }, { status: 503 })
-  if (!adminToken() || !safeEqual(cookieFrom(request, ADMIN_COOKIE), adminToken())) {
+  if (!isAdmin(request)) {
     return NextResponse.json({ error: "Not found" }, { status: 404 })
   }
   let body: HandleUploadBody

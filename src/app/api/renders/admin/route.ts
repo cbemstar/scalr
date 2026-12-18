@@ -1,7 +1,7 @@
 /**
  * Karan's review pages for render jobs (plain HTML, no framework UI).
  *
- *   GET  /api/renders/admin?token=<RENDER_ADMIN_TOKEN>   signs in: stores the token in an
+ *   GET  /api/renders/admin   asks for the admin password (ADMIN_PASSWORD) when not signed in;
  *        HttpOnly cookie for /api/renders and redirects to the same URL without it, so the token
  *        never stays in the address bar, history, referrers or analytics
  *   GET  /api/renders/admin                  list of recent jobs
@@ -24,12 +24,9 @@ import { rendersPreviewHref, rendersRoute } from "@/content/v4/renders"
 import { expireSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
 import { DEFAULT_VIEWS, makeDrafts } from "@/lib/v4/render-drafts"
 import {
-  ADMIN_COOKIE,
   balanceDue,
-  adminToken,
   DEPOSIT_PACKS,
   depositPaid,
-  cookieFrom,
   esc,
   firstName,
   formatNzd,
@@ -45,12 +42,12 @@ import {
   packLabel,
   setStatus,
   sourceLine,
-  safeEqual,
   saveJob,
   sendEmail,
   siteOrigin,
   type RenderJob,
 } from "@/lib/v4/renders"
+import { handleLogin, isAdmin, loginPage, logout } from "@/lib/v4/admin-auth"
 import { brandEmail } from "@/lib/v4/render-email"
 
 export const maxDuration = 300
@@ -211,7 +208,7 @@ tr.go{cursor:pointer}
 
 function shell(title: string, body: string, back = false) {
   return `<!doctype html><html lang="en"><head>${HEAD}<title>${esc(title)}</title>${STYLE}</head><body><div class="wrap">
-<header class="top"><a class="brand" href="/api/renders/admin">Scalr<small>Renders admin</small></a>${back ? `<a class="btn ghost" href="/api/renders/admin">All jobs</a>` : ""}</header>
+<header class="top"><a class="brand" href="/api/renders/admin">Scalr<small>Renders admin</small></a><span class="actions">${back ? `<a class="btn ghost" href="/api/renders/admin">All jobs</a>` : ""}<a class="btn ghost" href="/api/renders/admin?logout=1">Sign out</a></span></header>
 ${body}</div></body></html>`
 }
 
@@ -416,27 +413,12 @@ document.querySelectorAll("[data-confirm]").forEach(function(b){b.addEventListen
   return html(shell(`Render job ${job.id}`, body, true))
 }
 
-const signedIn = (request: Request) => Boolean(adminToken()) && safeEqual(cookieFrom(request, ADMIN_COOKIE), adminToken())
+const TITLE = "Renders admin"
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
-  const token = url.searchParams.get("token")
-  if (token !== null) {
-    // Sign in: swap the token in the URL for a cookie, then drop it from the address bar.
-    if (!adminToken() || !safeEqual(token, adminToken())) return deny()
-    url.searchParams.delete("token")
-    const res = NextResponse.redirect(url, { status: 303 })
-    res.cookies.set(ADMIN_COOKIE, token, {
-      httpOnly: true,
-      secure: url.protocol === "https:",
-      sameSite: "lax",
-      path: "/api/renders",
-      maxAge: 60 * 60 * 24 * 30,
-    })
-    res.headers.set("Referrer-Policy", "no-referrer")
-    return res
-  }
-  if (!signedIn(request)) return deny()
+  if (url.searchParams.has("logout")) return logout(request, "/api/renders/admin")
+  if (!isAdmin(request)) return loginPage("/api/renders/admin", TITLE)
   const id = url.searchParams.get("job")
   if (!id) return jobList(await listJobs(), url)
   const job = await loadJob(id)
@@ -444,7 +426,10 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!signedIn(request)) return deny()
+  if (!isAdmin(request)) {
+    const login = await request.formData().catch(() => null)
+    return login?.get("action") === "login" ? handleLogin(request, login, TITLE) : deny()
+  }
   const found = await loadJob(new URL(request.url).searchParams.get("job") || "")
   if (!found) return deny()
   const a = { job: found }
