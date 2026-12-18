@@ -1,7 +1,7 @@
 /**
  * Karan's review pages for render jobs (plain HTML, no framework UI).
  *
- *   GET  /api/renders/admin   asks for the admin password (ADMIN_PASSWORD) when not signed in;
+ *   GET  /api/renders/admin   when not signed in, offers to email Karan a sign-in link;
  *        HttpOnly cookie for /api/renders and redirects to the same URL without it, so the token
  *        never stays in the address bar, history, referrers or analytics
  *   GET  /api/renders/admin                  list of recent jobs
@@ -47,7 +47,7 @@ import {
   siteOrigin,
   type RenderJob,
 } from "@/lib/v4/renders"
-import { handleLogin, isAdmin, loginPage, logout } from "@/lib/v4/admin-auth"
+import { isAdmin, loginPage, logout, sendSignInLink } from "@/lib/v4/admin-auth"
 import { brandEmail } from "@/lib/v4/render-email"
 
 export const maxDuration = 300
@@ -428,7 +428,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   if (!isAdmin(request)) {
     const login = await request.formData().catch(() => null)
-    return login?.get("action") === "login" ? handleLogin(request, login, TITLE) : deny()
+    return login?.get("action") === "send-link" ? sendSignInLink(request, TITLE) : deny()
   }
   const found = await loadJob(new URL(request.url).searchParams.get("job") || "")
   if (!found) return deny()

@@ -1,8 +1,8 @@
 /**
  * Karan's admin for Google Ads clients (plain HTML, like the renders admin).
  *
- *   GET  /api/clients/admin                     asks for the admin password when not signed in
- *        (ADMIN_PASSWORD, shared with the renders admin; see lib/v4/admin-auth.ts)
+ *   GET  /api/clients/admin                     when not signed in, offers to email Karan a sign-in
+ *        link (shared with the renders admin; see lib/v4/admin-auth.ts)
  *   GET  /api/clients/admin                     all clients, and a form to add one
  *   GET  /api/clients/admin?client=<id>         one client
  *   GET  /api/clients/admin?client=<id>&email=welcome|audit|updates|report   preview an email
@@ -53,7 +53,7 @@ import {
   type ClientStage,
   type UpdateCategory,
 } from "@/lib/v4/clients"
-import { handleLogin, isAdmin, loginPage, logout } from "@/lib/v4/admin-auth"
+import { isAdmin, loginPage, logout, sendSignInLink } from "@/lib/v4/admin-auth"
 import { blobConfigured, esc, siteOrigin } from "@/lib/v4/renders"
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -376,7 +376,7 @@ const back = (request: Request, id: string | null, done: string, hash = "") =>
 
 export async function POST(request: Request) {
   const form = await request.formData()
-  if (!isAdmin(request)) return form.get("action") === "login" ? handleLogin(request, form, TITLE) : deny()
+  if (!isAdmin(request)) return form.get("action") === "send-link" ? sendSignInLink(request, TITLE) : deny()
   const action = String(form.get("action") || "")
 
   if (action === "import") {
