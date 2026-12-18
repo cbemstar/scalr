@@ -8,6 +8,7 @@ import Image from "next/image"
 import { services } from "@/content/v4/home"
 
 import { GiantTitle } from "../giant-title"
+import { ServiceLogos } from "./service-logos"
 
 export function Services() {
   return (
@@ -57,6 +58,9 @@ export function Services() {
                   ) : null}
                 </div>
                 <ul aria-label={`${s.title} includes`} className="flex flex-wrap gap-2 min-[810px]:col-start-2 min-[1200px]:col-start-auto">
+                  <li className="contents">
+                    <ServiceLogos serviceId={s.id} />
+                  </li>
                   {s.tags.map((t) => (
                     <li key={t} className="sk-label rounded-sk-pill bg-white px-4 py-3 text-sk-ink">
                       {t}
