@@ -18,9 +18,9 @@ import { readPrivateBlob } from "@/lib/v4/renders"
 export type ClientStage = "welcome" | "audit" | "setup" | "optimise"
 
 export const CLIENT_STAGES: { id: ClientStage; label: string; detail: string }[] = [
-  { id: "welcome", label: "Welcome", detail: "Access to your Google Ads account and a clear brief" },
-  { id: "audit", label: "Audit", detail: "What's bringing in leads, and what's wasting spend" },
-  { id: "setup", label: "Fixes", detail: "Conversion tracking, structure and the quick wins from the audit" },
+  { id: "welcome", label: "Welcome", detail: "Getting access to your accounts" },
+  { id: "audit", label: "Check-up", detail: "Finding what's working and what isn't" },
+  { id: "setup", label: "Fixes", detail: "Fixing what the check-up found" },
   { id: "optimise", label: "Ongoing", detail: "Weekly improvements and a monthly report" },
 ]
 
@@ -70,12 +70,13 @@ export type MonthStats = {
 }
 
 /** Where a problem from the audit is up to. */
-export type FindingStatus = "next" | "doing" | "fixed"
+export type FindingStatus = "next" | "doing" | "fixed" | "yours"
 
 export const FINDING_STATUS: Record<FindingStatus, string> = {
   next: "Up next",
   doing: "Working on it",
   fixed: "Fixed",
+  yours: "Your step",
 }
 
 export const isFindingStatus = (v: string): v is FindingStatus => v in FINDING_STATUS

@@ -34,6 +34,7 @@ const STATUS_STYLE: Record<FindingStatus, string> = {
   fixed: "bg-[#d6f5dd] text-[#1f5a32]",
   doing: "bg-sk-note text-sk-ink",
   next: "bg-sk-surface text-sk-muted",
+  yours: "bg-[#e8edf6] text-sk-accent",
 }
 
 function StatusTag({ status }: { status: FindingStatus }) {
@@ -226,7 +227,7 @@ function Audit({ client }: { client: AdsClient }) {
                     ) : null}
                     {f.action ? (
                       <div className="flex flex-col gap-1">
-                        <dt className="sk-label text-[12px] text-sk-muted">{f.status === "fixed" ? "What I did" : "What I'm doing"}</dt>
+                        <dt className="sk-label text-[12px] text-sk-muted">{f.status === "fixed" ? "What I did" : f.status === "yours" ? "What to do" : "What I'm doing"}</dt>
                         <dd className="sk-body">{f.action}</dd>
                       </div>
                     ) : null}
@@ -248,7 +249,11 @@ function auditSummary(client: AdsClient) {
   const fixed = f.filter((x) => x.status === "fixed").length
   const doing = f.filter((x) => x.status === "doing").length
   const next = f.filter((x) => x.status === "next").length
-  return [fixed && `${fixed} fixed`, doing && `${doing} in progress`, next && `${next} up next`].filter(Boolean).join(" · ") || "Done"
+  const yours = f.filter((x) => x.status === "yours").length
+  return (
+    [fixed && `${fixed} fixed`, doing && `${doing} in progress`, next && `${next} up next`, yours && `${yours} for you`].filter(Boolean).join(" · ") ||
+    "Done"
+  )
 }
 
 const glossary = (word: string): [string, string][] => [

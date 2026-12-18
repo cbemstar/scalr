@@ -20,6 +20,7 @@
  * Nothing reaches a client except from a button on these pages.
  */
 import { NextResponse } from "next/server"
+import { z } from "zod"
 
 import { auditEmail, reportEmail, sendClientEmail, sendPendingUpdates, updatesEmail, welcomeEmail } from "@/lib/v4/client-email"
 import {
@@ -51,8 +52,67 @@ import {
   type AuditFinding,
   type ClientAudit,
   type ClientStage,
+  type UpdateCategory,
 } from "@/lib/v4/clients"
 import { adminToken, blobConfigured, cookieFrom, esc, safeEqual, siteOrigin } from "@/lib/v4/renders"
+
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
+/** A client prepared outside the admin (e.g. from an audit), pasted in as JSON. */
+const clientImportSchema = z.object({
+  business: z.string().trim().min(1).max(160),
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().max(200).default(""),
+  website: z.string().trim().max(200).default(""),
+  feeDollars: z.number().min(0).max(100000),
+  startDate: day,
+  goal: z.string().max(300).default(""),
+  headline: z.string().max(400).default(""),
+  leadWord: z.string().trim().toLowerCase().regex(/^[a-z -]{1,20}$/).default("lead"),
+  stage: z.enum(["welcome", "audit", "setup", "optimise"]).default("welcome"),
+  scope: z.array(z.string().max(400)).max(20).default([]),
+  welcomeNote: z.string().max(600).default(""),
+  audit: z
+    .object({
+      summary: z.string().max(1500),
+      wins: z.array(z.string().max(400)).max(12).default([]),
+      findings: z
+        .array(
+          z.object({
+            title: z.string().min(1).max(160),
+            meaning: z.string().max(400).default(""),
+            action: z.string().max(400).default(""),
+            status: z.enum(["next", "doing", "fixed", "yours"]).default("next"),
+          })
+        )
+        .max(20)
+        .default([]),
+      published: z.boolean().default(false),
+    })
+    .optional(),
+  updates: z
+    .array(
+      z.object({
+        date: day,
+        category: z.enum(Object.keys(UPDATE_CATEGORIES) as [UpdateCategory, ...UpdateCategory[]]),
+        title: z.string().min(1).max(160),
+        detail: z.string().max(600).default(""),
+      })
+    )
+    .max(200)
+    .default([]),
+  months: z
+    .array(
+      z.object({
+        month: z.string().regex(/^\d{4}-\d{2}$/),
+        spendDollars: z.number().min(0).max(10_000_000),
+        clicks: z.number().int().min(0),
+        leads: z.number().int().min(0),
+        note: z.string().max(600).default(""),
+      })
+    )
+    .max(120)
+    .default([]),
+})
 
 const deny = () => NextResponse.json({ error: "Not found" }, { status: 404 })
 const signedIn = (request: Request) =>
@@ -139,7 +199,7 @@ function listPage(clients: AdsClient[], msg: string | null) {
     `<p class="label">[ Google Ads clients ]</p><h1>Client dashboards</h1>${flash(msg)}
 ${!blobConfigured() ? `<p class="flash">Storage isn't set up on this deployment (BLOB_READ_WRITE_TOKEN), so clients can't be saved here.</p>` : ""}
 <div class="card">${clients.length ? `<table><tr><th>Client</th><th>Stage</th><th>Fee</th><th>Next step</th></tr>${rows}</table>` : `<p class="muted">No clients yet.</p>`}
-<p class="small muted">See what clients see on the <a href="/clients/sample">sample dashboard</a>.</p></div>
+${process.env.VERCEL_ENV === "production" ? "" : `<p class="small muted">See what clients see on the <a href="/clients/sample">sample dashboard</a> (previews only).</p>`}</div>
 <div class="card"><h2>Add a client</h2><p class="muted small">Nothing is sent when you add a client. The welcome email goes only when you press Send on their page.</p>
 <form method="post" action="${ADMIN}"><input type="hidden" name="action" value="create">
 <div class="row"><div><label for="business">Business</label><input id="business" name="business" type="text" required></div>
@@ -148,7 +208,11 @@ ${!blobConfigured() ? `<p class="flash">Storage isn't set up on this deployment 
 <div><label for="fee">Monthly fee (NZD)</label><input id="fee" name="fee" type="text" value="1200"></div></div>
 <div class="row"><div><label for="goal">Their goal, in their words</label><input id="goal" name="goal" type="text" placeholder="More bookings for…"></div>
 <div><label for="leadWord">What counts as a result (booking, enquiry, lead)</label><input id="leadWord" name="leadWord" type="text" value="lead"></div></div>
-<button type="submit">Add client</button></form></div>`
+<button type="submit">Add client</button></form></div>
+<div class="card"><h2>Import a client</h2><p class="muted small">Paste a client file prepared for you (JSON). It creates the client with their check-up, changes and monthly numbers already in. Nothing is sent.</p>
+<form method="post" action="${ADMIN}"><input type="hidden" name="action" value="import">
+<label for="json">Client file</label><textarea id="json" name="json" style="min-height:160px;font:500 13px/1.5 var(--mono)" required></textarea>
+<button type="submit">Import client</button></form></div>`
   )
 }
 
@@ -205,7 +269,7 @@ ${c.welcomeSentAt ? `<p class="small"><span class="pill done">Sent ${esc(when(c.
 <form method="post" action="${q}"><input type="hidden" name="action" value="audit">
 <label for="summary">The big picture (two or three plain sentences)</label><textarea id="summary" name="summary">${esc(a.summary)}</textarea>
 <label for="wins">Going well (one per line)</label><textarea id="wins" name="wins">${esc(a.wins.join("\n"))}</textarea>
-<label for="findings">What I'm fixing (one per line: problem | why it matters | what I'm doing | next, doing or fixed)</label>
+<label for="findings">What I'm fixing (one per line: problem | why it matters | what I'm doing | next, doing, fixed or yours)</label>
 <textarea id="findings" name="findings" style="min-height:200px" placeholder="Bookings aren't being counted | Google can't tell which clicks turn into bookings | Setting up booking tracking | doing">${esc(a.findings.map((f) => [f.title, f.meaning, f.action, f.status].join(" | ")).join("\n"))}</textarea>
 <p class="small">${a.publishedAt ? `<span class="pill done">Published ${esc(when(a.publishedAt))}</span>` : `<span class="pill wait">Draft, not on the dashboard</span>`} ${a.emailedAt ? `<span class="pill done">Emailed ${esc(when(a.emailedAt))}</span>` : ""}</p>
 <div class="actions"><button type="submit" name="publish" value="0" class="ghost">Save draft</button>
@@ -329,6 +393,48 @@ export async function POST(request: Request) {
   if (!signedIn(request)) return deny()
   const form = await request.formData()
   const action = String(form.get("action") || "")
+
+  if (action === "import") {
+    if (!blobConfigured()) return back(request, null, "Storage isn't set up on this deployment.")
+    let raw: unknown
+    try {
+      raw = JSON.parse(String(form.get("json") || ""))
+    } catch {
+      return back(request, null, "That isn't valid JSON, so nothing was imported.")
+    }
+    const parsed = clientImportSchema.safeParse(raw)
+    if (!parsed.success) return back(request, null, `Nothing was imported: ${parsed.error.issues[0]?.path.join(".")} ${parsed.error.issues[0]?.message}`)
+    const d = parsed.data
+    const now = new Date().toISOString()
+    const c: AdsClient = {
+      id: newClientId(),
+      key: newClientKey(),
+      createdAt: now,
+      updatedAt: now,
+      client: { name: d.name, email: d.email, business: d.business, website: d.website },
+      fee: Math.round(d.feeDollars * 100),
+      startDate: d.startDate,
+      goal: d.goal,
+      headline: d.headline,
+      leadWord: d.leadWord,
+      stage: d.stage,
+      scope: d.scope.length ? d.scope : DEFAULT_SCOPE,
+      welcomeNote: d.welcomeNote || DEFAULT_WELCOME_NOTE,
+      audit: d.audit
+        ? {
+            summary: d.audit.summary,
+            wins: d.audit.wins,
+            findings: d.audit.findings.map((f) => ({ id: newUpdateId(), ...f })),
+            publishedAt: d.audit.published ? now : undefined,
+          }
+        : undefined,
+      updates: d.updates.map((u) => ({ id: newUpdateId(), at: now, ...u })),
+      months: d.months.map((m) => ({ month: m.month, spend: Math.round(m.spendDollars * 100), clicks: m.clicks, leads: m.leads, note: m.note })),
+      weeklyEmails: true,
+    }
+    await saveClient(c)
+    return back(request, c.id, "Client imported. Nothing has been sent. Check their dashboard, then send the welcome email when you're ready.")
+  }
 
   if (action === "create") {
     if (!blobConfigured()) return back(request, null, "Storage isn't set up on this deployment.")
