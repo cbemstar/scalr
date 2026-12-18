@@ -2,7 +2,9 @@
  * 5. Services as a bento grid: one dark panel (r32) with the giant title, then a grid of
  * gradient tiles. Each service gets a tile with its own drawn visual (SVG and CSS only, no
  * chart library), and smaller tiles carry the tool stacks and the intro call.
- * Styled after a dark finance bento Karan picked on Craftwork; the content is Scalr's own.
+ * Styled after a dark finance bento Karan picked on Craftwork, recoloured to fit Scalr: each
+ * service tile takes its platform's colour (Webflow blue, Google's four colours, a note yellow
+ * for email) and the call tile uses the site's own light CTA.
  * Every chart-like mark here is decoration: no tile shows a number or a client result.
  */
 import { services } from "@/content/v4/home"
@@ -11,8 +13,11 @@ import { v4Contact } from "@/content/v4/site"
 
 import { GiantTitle } from "../giant-title"
 
-const LIME = "#E8FF1F"
-const STEP_COLOURS = ["#A9B2FF", "#ffffff", "#FFB37A", LIME]
+/** Accent taken from the AI tile, so the whole grid shares one highlight. */
+const ACCENT = "#C8CEFF"
+const STEP_COLOURS = ["#5B6BFF", "#A9B2FF", "#D7DBFF", "#FFFFFF"]
+/** Google brand colours, for the Google Ads tile only. */
+const GOOGLE = { blue: "#4285F4", red: "#EA4335", yellow: "#FBBC04", green: "#34A853" }
 
 const [ai, webflow, googleAds, email] = services.items
 
@@ -66,10 +71,10 @@ function Tags({ items, note }: { items: readonly string[]; note?: string }) {
   )
 }
 
-function LogoChip({ l, size = 28 }: { l: ServiceLogo; size?: number }) {
+function LogoChip({ l, size = 28, dark = false }: { l: ServiceLogo; size?: number; dark?: boolean }) {
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded-[8px] bg-white"
+      className={`flex shrink-0 items-center justify-center rounded-[8px] bg-white ${dark ? "ring-1 ring-sk-ink/10" : ""}`}
       style={{ width: l.wordmark ? "auto" : size, height: size, padding: l.wordmark ? "0 9px" : Math.round(size * 0.18) }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
@@ -93,7 +98,7 @@ function Ticks({ lit, total = 34, className = "" }: { lit: number; total?: numbe
         <span
           key={i}
           className="w-[2px] rounded-full"
-          style={{ height: i % 4 === 0 ? "100%" : "70%", background: i < lit ? LIME : "rgb(255 255 255 / 0.22)" }}
+          style={{ height: i % 4 === 0 ? "100%" : "70%", background: i < lit ? ACCENT : "rgb(255 255 255 / 0.22)" }}
         />
       ))}
     </div>
@@ -107,7 +112,7 @@ function AdminStreams() {
   const bands = [
     { y: 34, c: "#ffffff", label: "Enquiries" },
     { y: 95, c: "#A9B2FF", label: "Quotes" },
-    { y: 156, c: "#FFB37A", label: "Invoices" },
+    { y: 156, c: "#7F8CFF", label: "Invoices" },
   ]
   return (
     <div aria-hidden="true" className="relative mt-6 h-[190px] w-full">
@@ -146,8 +151,7 @@ function AdminStreams() {
         AI draft
       </span>
       <span
-        className="sk-label absolute whitespace-nowrap right-0 bottom-0 rounded-full px-2.5 py-1.5 text-[11px] text-sk-ink"
-        style={{ background: LIME }}
+        className="sk-label absolute whitespace-nowrap right-0 bottom-0 rounded-full bg-white px-2.5 py-1.5 text-[11px] text-sk-ink"
       >
         You approve ✓
       </span>
@@ -204,7 +208,7 @@ function SiteWireframe() {
           <span className="block h-3 w-3/5 rounded-full bg-white/80" />
           <span className="block h-2 w-full rounded-full bg-white/30" />
           <span className="block h-2 w-5/6 rounded-full bg-white/30" />
-          <span className="mt-3 inline-block h-6 w-24 rounded-full" style={{ background: LIME }} />
+          <span className="mt-3 inline-block h-6 w-24 rounded-full bg-white" />
         </div>
         <div className="rounded-[10px] bg-white/15" />
       </div>
@@ -232,8 +236,8 @@ function AdsRows({ items }: { items: readonly string[] }) {
         <li key={t} className="flex items-center justify-between gap-4 py-3">
           <span className="text-[15px] font-semibold text-white">{t}</span>
           <svg aria-hidden="true" viewBox="0 0 64 24" className="h-6 w-20 shrink-0">
-            <path d={paths[i % 4]} fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="60" cy={ends[i % 4]} r="2.4" fill={LIME} />
+            <path d={paths[i % 4]} fill="none" stroke="rgb(255 255 255 / 0.7)" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="60" cy={ends[i % 4]} r="2.6" fill={[GOOGLE.blue, GOOGLE.red, GOOGLE.yellow, GOOGLE.green][i % 4]} />
           </svg>
         </li>
       ))}
@@ -253,10 +257,10 @@ function FlowBars() {
     <div aria-hidden="true" className="mt-auto flex h-[170px] items-end justify-between gap-3 pt-6">
       {bars.map((b, i) => (
         <div key={b.label} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-          <div className="relative flex h-full w-full max-w-[34px] items-end rounded-full bg-black/25">
-            <span className="w-full rounded-full" style={{ height: `${b.h}%`, background: i === bars.length - 1 ? LIME : "white" }} />
+          <div className="relative flex h-full w-full max-w-[34px] items-end rounded-full bg-sk-ink/10">
+            <span className="w-full rounded-full" style={{ height: `${b.h}%`, background: i === bars.length - 1 ? "var(--sk-ink)" : "rgb(17 18 18 / 0.35)" }} />
           </div>
-          <span className="sk-label text-[10px] text-white/70">{b.label}</span>
+          <span className="sk-label text-[10px] text-sk-ink/70">{b.label}</span>
         </div>
       ))}
     </div>
@@ -266,7 +270,7 @@ function FlowBars() {
 /** A short list of tools, one row each. */
 function StackRows({ title, rows }: { title: string; rows: { l: ServiceLogo; use: string }[] }) {
   return (
-    <Tile as="div" className="h-full bg-[#111111] ring-1 ring-white/10">
+    <Tile as="div" className="h-full bg-sk-dark-4 ring-1 ring-white/10">
       <Eyebrow className="text-white/55">{title}</Eyebrow>
       <ul className="mt-5 space-y-3">
         {rows.map(({ l, use }) => (
@@ -284,12 +288,17 @@ function StackRows({ title, rows }: { title: string; rows: { l: ServiceLogo; use
 /* ---------------------------------------------------------------- section */
 
 const BG = {
+  // Kept from the reference: the indigo tile and the grey gauge tile.
   ai: "radial-gradient(120% 90% at 85% 0%, #b9a3ff 0%, transparent 55%), radial-gradient(90% 80% at 10% 110%, #4d5bff 0%, transparent 60%), linear-gradient(160deg, #3f2bd9 0%, #0b0b4a 55%, #2734ff 100%)",
   gauge: "radial-gradient(120% 80% at 50% 0%, #3a3a3a 0%, #151515 70%)",
-  lime: "radial-gradient(120% 120% at 0% 100%, #c8ff1f 0%, transparent 55%), linear-gradient(160deg, #3d4a07 0%, #7f9a0b 60%, #b5d61a 100%)",
-  pink: "radial-gradient(100% 80% at 100% 0%, #ff9ccc 0%, transparent 55%), linear-gradient(160deg, #ff5fa8 0%, #8c0a4b 50%, #e2337f 100%)",
-  amber: "radial-gradient(100% 70% at 0% 0%, #ffc39a 0%, transparent 55%), linear-gradient(170deg, #c9763e 0%, #4a210e 55%, #b55a24 100%)",
-  green: "radial-gradient(100% 70% at 100% 0%, #b7ffd9 0%, transparent 55%), linear-gradient(170deg, #4fbf8a 0%, #0f3b2a 55%, #23805a 100%)",
+  // Intro call: the site's own white CTA on dark.
+  call: "radial-gradient(120% 120% at 100% 0%, #ffffff 0%, transparent 60%), linear-gradient(160deg, #f6f6f6 0%, #e4e6ef 100%)",
+  // Webflow's brand blue (#146EF5).
+  webflow: "radial-gradient(100% 80% at 100% 0%, #6aa6ff 0%, transparent 55%), linear-gradient(160deg, #146EF5 0%, #0a3a8f 55%, #1259d6 100%)",
+  // Google Ads: near-black so the four Google colours carry the brand.
+  googleAds: "radial-gradient(90% 60% at 0% 0%, rgb(66 133 244 / 0.35) 0%, transparent 60%), radial-gradient(80% 60% at 100% 100%, rgb(251 188 4 / 0.22) 0%, transparent 60%), linear-gradient(170deg, #1c1f26 0%, #0e0f12 100%)",
+  // Email: the site's sticky-note yellow, close to Mailchimp's.
+  email: "radial-gradient(100% 70% at 100% 0%, #fff4e0 0%, transparent 55%), linear-gradient(170deg, #fdebb4 0%, #f9dc92 100%)",
 }
 
 export function Services() {
@@ -337,19 +346,19 @@ export function Services() {
           </Tile>
 
           {/* Intro call */}
-          <Tile as="div" className="min-h-[220px] min-[810px]:col-span-3" style={{ background: BG.lime }}>
-            <Eyebrow className="text-white/85">Free intro call</Eyebrow>
+          <Tile as="div" className="min-h-[220px] min-[810px]:col-span-3" style={{ background: BG.call }}>
+            <Eyebrow className="text-sk-ink/60">Free intro call</Eyebrow>
             <a
               href={v4Contact.bookingLink}
-              className="mt-auto block pt-8 text-[40px] leading-none font-semibold tracking-[-0.03em] text-white underline-offset-4 hover:underline"
+              className="mt-auto block pt-8 text-[40px] leading-none font-semibold tracking-[-0.03em] text-sk-ink underline-offset-4 hover:underline"
             >
               ↗ Book a call
             </a>
-            <p className="mt-3 text-[13px] font-medium text-white/85">30 minutes by video. No pitch.</p>
+            <p className="mt-3 text-[13px] font-medium text-sk-muted">30 minutes by video. No pitch.</p>
           </Tile>
 
           {/* AI tools */}
-          <Tile as="div" className="bg-[#111111] ring-1 ring-white/10 min-[810px]:col-span-3">
+          <Tile as="div" className="bg-sk-dark-4 ring-1 ring-white/10 min-[810px]:col-span-3">
             <Eyebrow className="text-white/55">AI tools I use</Eyebrow>
             <ul className="mt-5 flex flex-wrap gap-2">
               {[logo.claude, logo.claudeCode, logo.chatgpt, logo.codex, logo.gemini, logo.cursor, logo.make, logo.zapier].map((l) => (
@@ -386,7 +395,7 @@ export function Services() {
           </div>
 
           {/* Webflow websites */}
-          <Tile labelledBy={`service-${webflow.id}`} className="min-[810px]:col-span-6 min-[1200px]:col-span-5" style={{ background: BG.pink }}>
+          <Tile labelledBy={`service-${webflow.id}`} className="min-[810px]:col-span-6 min-[1200px]:col-span-5" style={{ background: BG.webflow }}>
             <Eyebrow index={2} className="text-white/80">
               Websites
             </Eyebrow>
@@ -401,7 +410,7 @@ export function Services() {
           </Tile>
 
           {/* Google Ads */}
-          <Tile labelledBy={`service-${googleAds.id}`} className="min-[810px]:col-span-3 min-[1200px]:col-span-4" style={{ background: BG.amber }}>
+          <Tile labelledBy={`service-${googleAds.id}`} className="min-[810px]:col-span-3 min-[1200px]:col-span-4" style={{ background: BG.googleAds }}>
             <Eyebrow index={3} className="text-white/80">
               Ads
             </Eyebrow>
@@ -410,26 +419,27 @@ export function Services() {
             </h3>
             <p className="sk-small mt-3 text-white/85">{googleAds.body}</p>
             <div aria-hidden="true" className="mt-5 flex gap-1">
-              <span className="h-1.5 flex-[3] rounded-full bg-white" />
-              <span className="h-1.5 flex-[2] rounded-full bg-white/60" />
-              <span className="h-1.5 flex-1 rounded-full bg-white/35" />
+              <span className="h-1.5 flex-[3] rounded-full" style={{ background: GOOGLE.blue }} />
+              <span className="h-1.5 flex-[2] rounded-full" style={{ background: GOOGLE.red }} />
+              <span className="h-1.5 flex-[2] rounded-full" style={{ background: GOOGLE.yellow }} />
+              <span className="h-1.5 flex-1 rounded-full" style={{ background: GOOGLE.green }} />
             </div>
             <AdsRows items={googleAds.tags} />
             <p className="sk-label mt-auto pt-4 text-[11px] text-white/75">{googleAds.note}</p>
           </Tile>
 
           {/* Email */}
-          <Tile labelledBy={`service-${email.id}`} className="min-[810px]:col-span-3" style={{ background: BG.green }}>
-            <Eyebrow index={4} className="text-white/80">
+          <Tile labelledBy={`service-${email.id}`} className="min-[810px]:col-span-3" style={{ background: BG.email }}>
+            <Eyebrow index={4} className="text-sk-ink/60">
               Email
             </Eyebrow>
-            <h3 id={`service-${email.id}`} className="sk-h4 mt-4 text-white">
+            <h3 id={`service-${email.id}`} className="sk-h4 mt-4 text-sk-ink">
               {email.title}
             </h3>
-            <p className="sk-small mt-3 text-white/85">{email.body}</p>
+            <p className="sk-small mt-3 text-sk-ink/80">{email.body}</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <LogoChip l={logo.mailchimp} size={26} />
-              <LogoChip l={logo.resend} size={26} />
+              <LogoChip l={logo.mailchimp} size={26} dark />
+              <LogoChip l={logo.resend} size={26} dark />
             </div>
             <FlowBars />
           </Tile>
