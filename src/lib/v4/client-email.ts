@@ -33,11 +33,14 @@ function plain(parts: (string | false | undefined)[]) {
 export function welcomeEmail(c: AdsClient): Built {
   const first = firstName(c.client.name)
   const subject = `Welcome to Scalr, ${first}`
-  const intro = `Thanks for joining. Your Google Ads management with Scalr starts now, and here's what your ${nzd(c.fee)} a month covers:`
-  const next =
-    "First up is the audit. I go through your account to see what's bringing in leads and what's wasting spend, then share the report and my plan on your dashboard."
-  const dash =
-    "Your dashboard shows every change I make and how your numbers are tracking, and I'll email you a short summary on Mondays when there's something new. Keep this email to open it any time."
+  const intro = `Your Google Ads management with Scalr starts now. Here's what your ${nzd(c.fee)} a month covers:`
+  // Once the check-up is on the dashboard, say so rather than promising it.
+  const next = c.audit?.publishedAt
+    ? "Your account check-up is already done. It's on your dashboard, with what's working, what I'm fixing first and anything I need from you."
+    : "First up is the audit. I go through your account to see what's bringing in leads and what's wasting spend, then share the report and my plan on your dashboard."
+  const dash = c.weeklyEmails
+    ? "Your dashboard shows every change I make and how your numbers are tracking, and I'll email you a short summary on Mondays when there's something new. Keep this email to open it any time."
+    : "Your dashboard shows every change I make and how your numbers are tracking. Keep this email to open it any time."
   return {
     subject,
     text: plain([

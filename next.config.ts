@@ -69,6 +69,13 @@ const nextConfig: NextConfig = {
         // Old Claude article draft, replaced by the client-info guide.
         ["/blog/anthropic-claude-for-business-nz", "/blog/client-info-chatgpt-claude-safe-nz"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Short, easy-to-remember addresses for Karan's admin pages. Not permanent, so they can change.
+      ...[
+        ["/admin", "/api/clients/admin"],
+        ["/admin/clients", "/api/clients/admin"],
+        ["/admin/renders", "/api/renders/admin"],
+        ["/clients", "/api/clients/admin"],
+      ].map(([source, destination]) => ({ source, destination, permanent: false })),
     ];
   },
   async rewrites() {

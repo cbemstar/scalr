@@ -265,7 +265,16 @@ const glossary = (word: string): [string, string][] => [
   ["Negative keywords", "Searches you don't want to pay for, because those people aren't looking for what you sell."],
 ]
 
-export function ClientDashboard({ client, sample = false }: { client: AdsClient; sample?: boolean }) {
+export function ClientDashboard({
+  client,
+  sample = false,
+  adminView = false,
+}: {
+  client: AdsClient
+  sample?: boolean
+  /** Karan, signed in to the admin, looking at a client's page. */
+  adminView?: boolean
+}) {
   const first = firstName(client.client.name)
   const word = leadWordOf(client)
   const latest = sortedMonths(client)[0]
@@ -286,6 +295,14 @@ export function ClientDashboard({ client, sample = false }: { client: AdsClient;
       {sample ? (
         <p role="note" className="sk-body mb-8 max-w-[760px] rounded-sk-panel bg-sk-note px-5 py-4">
           This is a sample dashboard with a made-up business and numbers, to show what Google Ads clients see.
+        </p>
+      ) : null}
+      {adminView ? (
+        <p role="note" className="sk-body mb-8 max-w-[760px] rounded-sk-panel bg-sk-note px-5 py-4">
+          You&apos;re signed in as admin, so you can see this page. {first} sees the same page, without this note.{" "}
+          <a href={`/api/clients/admin?client=${encodeURIComponent(client.id)}`} className="underline underline-offset-4">
+            Back to admin
+          </a>
         </p>
       ) : null}
 
@@ -365,6 +382,28 @@ export function ClientDashboard({ client, sample = false }: { client: AdsClient;
             </a>
           </div>
         </div>
+      </div>
+    </div>
+  )
+}
+
+/** Shown instead of a dashboard when the browser hasn't opened it from the client's private link. */
+export function DashboardLinkNeeded() {
+  return (
+    <div className="sk-container pt-[124px] pb-24 min-[810px]:pt-[150px]">
+      <div className="flex max-w-[760px] flex-col gap-5">
+        <BracketLabel>Google Ads dashboard</BracketLabel>
+        <h1 className="sk-h2">This dashboard opens from your private link</h1>
+        <p className="sk-lead">
+          Use the &ldquo;Open your dashboard&rdquo; button in your welcome email from Scalr. After that, this browser remembers
+          it and you can come straight back to this page.
+        </p>
+        <p className="sk-body text-sk-muted">
+          Can&apos;t find the email? Get in touch and I&apos;ll send it again:{" "}
+          <a href={v4Contact.mailto} className="text-sk-ink underline underline-offset-4">
+            {v4Contact.email}
+          </a>
+        </p>
       </div>
     </div>
   )
