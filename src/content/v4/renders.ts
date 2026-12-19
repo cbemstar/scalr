@@ -259,8 +259,8 @@ export const rendersFaq = {
       a: "Once paid, you get a permanent licence to use them to market and sell that project: listings, signboards, brochures, ads and planning documents. Your drawings stay yours, and they're never used to train AI models. The render terms have the details.",
     },
     {
-      q: "Do you work outside Christchurch?",
-      a: "Yes. Everything happens online, so I work with builders and developers across New Zealand and Australia.",
+      q: "Do you work outside New Zealand?",
+      a: "Yes. Everything happens online, so I work with builders and developers anywhere in the world. Prices are in New Zealand dollars, and you pay online by card from wherever you're based.",
     },
   ],
 }
