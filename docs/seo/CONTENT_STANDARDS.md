@@ -40,6 +40,21 @@ Start each article with a short brief in `docs/seo/briefs/<slug>.md`:
 - Prefer primary sources: official docs, standards bodies, government data (MBIE, Stats NZ,
   Privacy Commissioner), peer-reviewed research, original surveys. Use secondary blogs only to
   understand the landscape, never as a cited source.
+- **Finding research (OpenAlex, added 19 December 2026):** when OpenAlex tools are available,
+  use them for scholarly sources: `search_works` to find papers on the question, `get_work` for
+  the full record (authors, year, venue, abstract, open-access link), and `resolve_references` to
+  confirm every cited paper exists and its details are right. Consensus and web search remain
+  fine for finding candidates; OpenAlex is the check.
+  - Cite the DOI link (https://doi.org/...) or the publisher's page, not an aggregator.
+  - Claim only what the paper itself shows (read the abstract at least, and the full text where
+    the claim rests on a detail). State the setting, sample and year when they limit how far it
+    applies to NZ small businesses.
+  - Research supports Karan's experience; it never replaces his input (rule 2). An article that is
+    only a literature summary fails rule 1.
+  - The fact-check (rule 4) re-checks every scholarly citation with `get_work` or
+    `resolve_references`, and notes "OpenAlex: verified" or what didn't match.
+  - If OpenAlex isn't available in a session, say so in the brief or PR and verify papers by DOI
+    instead. Never guess a citation.
 - Where research matters, grade the evidence honestly as strong, promising, weak or contested,
   and say how sure we are. Never say "proven" unless it truly is.
 
@@ -77,8 +92,8 @@ Flag anything uncertain in the PR.
 
 1. Check existing articles first (rule 7).
 2. Propose a topic + questions for Karan's original input (rule 2). Wait for his answers.
-3. Write the brief (rule 3).
+3. Write the brief (rule 3), finding and checking scholarly sources in OpenAlex.
 4. Draft as `status: draft`.
-5. Independent fact-check, saved next to the brief (rule 4).
+5. Independent fact-check, saved next to the brief (rule 4), with scholarly citations re-verified in OpenAlex.
 6. Self-assessment (rule 1) in the PR body, with everything uncertain flagged.
 7. Karan reviews and approves (rule 8), then publish.
