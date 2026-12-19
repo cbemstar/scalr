@@ -3,7 +3,6 @@
  * NZ English; curly quotes; no pricing; no invented results — every figure has a source.
  */
 import { v4Contact, v4Routes, type ImageAsset, type NavLink, type Source } from "./site"
-import { experienceLabel } from "./strengths"
 
 export type SectionIntro = {
   /** Mono `[ LABEL ]`. */
@@ -196,23 +195,21 @@ export const testimonials = {
     label: "Testimonials",
     title: "What managers, colleagues and clients say about working with Karan.",
   } satisfies SectionIntro,
-  summary: {
-    eyebrow: "On LinkedIn",
-    value: "5",
-    valueLabel: "recommendations",
-    body: "From a manager, colleagues and a client — word for word.",
-    link: { label: "Read them on LinkedIn", href: v4Contact.linkedin, external: true } satisfies NavLink,
-  },
-  /** Black card (STORCK “25+ Design Awards”) — a fact from the live site. */
-  fact: `${experienceLabel} in digital marketing`,
-  /** Big quote card (replaces STORCK's video card). */
-  featuredId: "matt-innes",
-  /** Small slide-in card (STORCK “72% Clients Return”). */
-  range: "Recommended 2020–2026",
-  /** Handwritten card: a short verbatim fragment of a real recommendation. */
-  hand: { id: "mark-bridgwater", fragment: "Karan is the perfect balance of technician and innovator." },
-  /** Remaining recommendations, shown in full in the row below. */
-  restIds: ["mark-bridgwater", "chris-flack", "courtney-hubbard", "jeremy-caird"],
+  /**
+   * Spotlight: one recommendation at a time. `pull` is a sentence copied word for word from that
+   * person's recommendation (shown large); the full recommendation sits beside it. Order = tab order.
+   */
+  spotlight: [
+    { id: "matt-innes", pull: "He has a rare ability to connect platforms, systems, and data in ways that unlock genuinely valuable insights for clients." },
+    { id: "jeremy-caird", pull: "Karan went above and beyond to deliver the required outcomes and was professional and diligent throughout the process." },
+    { id: "mark-bridgwater", pull: "Karan is the perfect balance of technician and innovator." },
+    { id: "chris-flack", pull: "He combines digital marketing thinking with hands-on capability across Webflow and AI, which is a rare mix." },
+    { id: "courtney-hubbard", pull: "He excelled as a Google Ads specialist and was also willing to engage in other tasks that extend past the scope of his role, like content marketing and design." },
+  ],
+  /** Seconds each quote stays before the next one (paused on hover/focus, off for reduced motion). */
+  intervalSeconds: 9,
+  readFull: "Read in full",
+  readLess: "Show less",
 } as const
 
 /* ─── 7. How it works (STORCK case study) ─────────────────── */
