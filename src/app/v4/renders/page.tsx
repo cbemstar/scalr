@@ -41,10 +41,7 @@ const jsonLd = [
     description: rendersSeo.description,
     url: `${siteConfig.url}${rendersRoute}`,
     provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    areaServed: [
-      { "@type": "Country", name: "New Zealand" },
-      { "@type": "Country", name: "Australia" },
-    ],
+    areaServed: "Worldwide",
     offers: rendersPacks.packs.map((p) => ({
       "@type": "Offer",
       name: p.name,

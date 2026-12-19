@@ -18,6 +18,7 @@ import { notFound, redirect } from "next/navigation"
 import { Button } from "@/components/v4/button"
 import { RendersReviewBoard } from "@/components/v4/renders/review-board"
 import { BracketLabel } from "@/components/v4/section-intro"
+import { StripeBadge } from "@/components/v4/stripe-badge"
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
 import { confirmSession, retrieveSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
 import { balanceDue, depositPaid, firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderJob } from "@/lib/v4/renders"
@@ -111,6 +112,7 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
           {canPay ? (
             <form method="post" action={`/api/renders/checkout?job=${job.id}&kind=deposit`} className="mt-5 flex flex-col gap-3 min-[810px]:max-w-[360px]">
               <Button type="submit" variant="light" label={`Pay deposit ${formatNzd(deposit.amount)}`} block className="justify-center" />
+              <StripeBadge tone="dark" />
               {stripeTestMode() ? <p className="sk-small text-sk-muted-dark">Test mode: no real money is taken.</p> : null}
             </form>
           ) : (
