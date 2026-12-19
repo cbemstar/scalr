@@ -7,6 +7,8 @@
  * for email) and the call tile uses the site's own light CTA.
  * Every chart-like mark here is decoration: no tile shows a number or a client result.
  */
+import Link from "next/link"
+
 import { services } from "@/content/v4/home"
 import { logo, type ServiceLogo } from "@/content/v4/service-logos"
 import { v4Contact } from "@/content/v4/site"
@@ -19,7 +21,36 @@ const STEP_COLOURS = ["#5B6BFF", "#A9B2FF", "#D7DBFF", "#FFFFFF"]
 /** Google brand colours, for the Google Ads tile only. */
 const GOOGLE = { blue: "#4285F4", red: "#EA4335", yellow: "#FBBC04", green: "#34A853" }
 
-const [ai, webflow, googleAds, email] = services.items
+type ServiceItem = (typeof services.items)[number]
+
+/** Look services up by id, so the tiles keep their places whatever order home.ts lists them in. */
+function byId(id: string): ServiceItem {
+  const item = services.items.find((s) => s.id === id)
+  if (!item) throw new Error(`services: no item with id "${id}"`)
+  return item
+}
+/** The service's number in the content order (1-based), for the "01 / 04" eyebrow. */
+function num(item: ServiceItem) {
+  return services.items.indexOf(item) + 1
+}
+
+const ai = byId("ai-consulting")
+const webflow = byId("webflow")
+const googleAds = byId("google-ads")
+const email = byId("email")
+
+/** Optional link to the service's own page (Christchurch service pages). */
+function ServiceLink({ item, className = "" }: { item: ServiceItem; className?: string }) {
+  if (!("link" in item) || !item.link) return null
+  return (
+    <Link
+      href={item.link.href}
+      className={`sk-label mt-4 w-fit underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75 ${className}`}
+    >
+      {item.link.label} →
+    </Link>
+  )
+}
 
 function Tile({
   className = "",
@@ -315,7 +346,7 @@ export function Services() {
         <div className="grid gap-3 p-3 min-[810px]:grid-cols-6 min-[1200px]:grid-cols-12 min-[1200px]:gap-4 min-[1200px]:p-4">
           {/* AI consulting */}
           <Tile labelledBy={`service-${ai.id}`} className="min-[810px]:col-span-6 min-[1200px]:col-span-8" style={{ background: BG.ai }}>
-            <Eyebrow index={1} className="text-white/75">
+            <Eyebrow index={num(ai)} className="text-white/75">
               AI
             </Eyebrow>
             <h3 id={`service-${ai.id}`} className="sk-h3 mt-4 text-white">
@@ -396,13 +427,14 @@ export function Services() {
 
           {/* Webflow websites */}
           <Tile labelledBy={`service-${webflow.id}`} className="min-[810px]:col-span-6 min-[1200px]:col-span-5" style={{ background: BG.webflow }}>
-            <Eyebrow index={2} className="text-white/80">
+            <Eyebrow index={num(webflow)} className="text-white/80">
               Websites
             </Eyebrow>
             <h3 id={`service-${webflow.id}`} className="sk-h4 mt-4 text-white">
               {webflow.title}
             </h3>
             <p className="sk-small mt-3 text-white/85">{webflow.body}</p>
+            <ServiceLink item={webflow} className="text-white" />
             <SiteWireframe />
             <div className="mt-5">
               <Tags items={webflow.tags} note={webflow.note} />
@@ -411,13 +443,14 @@ export function Services() {
 
           {/* Google Ads */}
           <Tile labelledBy={`service-${googleAds.id}`} className="min-[810px]:col-span-3 min-[1200px]:col-span-4" style={{ background: BG.googleAds }}>
-            <Eyebrow index={3} className="text-white/80">
+            <Eyebrow index={num(googleAds)} className="text-white/80">
               Ads
             </Eyebrow>
             <h3 id={`service-${googleAds.id}`} className="sk-h4 mt-4 text-white">
               {googleAds.title}
             </h3>
             <p className="sk-small mt-3 text-white/85">{googleAds.body}</p>
+            <ServiceLink item={googleAds} className="text-white" />
             <div aria-hidden="true" className="mt-5 flex gap-1">
               <span className="h-1.5 flex-[3] rounded-full" style={{ background: GOOGLE.blue }} />
               <span className="h-1.5 flex-[2] rounded-full" style={{ background: GOOGLE.red }} />
@@ -430,7 +463,7 @@ export function Services() {
 
           {/* Email */}
           <Tile labelledBy={`service-${email.id}`} className="min-[810px]:col-span-3" style={{ background: BG.email }}>
-            <Eyebrow index={4} className="text-sk-ink/60">
+            <Eyebrow index={num(email)} className="text-sk-ink/60">
               Email
             </Eyebrow>
             <h3 id={`service-${email.id}`} className="sk-h4 mt-4 text-sk-ink">
