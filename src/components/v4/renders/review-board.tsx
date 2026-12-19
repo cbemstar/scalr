@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
 import { CheckCircle } from "../icons"
+import { StripeBadge } from "../stripe-badge"
 
 export type ReviewImage = { key: string; label: string; src: string; full: string }
 export type ReviewComment = { id: string; when: string; from: "client" | "scalr"; image: string; text: string }
@@ -227,6 +228,7 @@ export function RendersReviewBoard(p: Props) {
                 Secure card payment by Stripe. Your files unlock on this page straight after.{p.depositNote ? ` ${p.depositNote}.` : ""}
               </p>
               <Button type="submit" variant="light" label={`Pay ${p.priceLabel}`} block className="justify-center" />
+              <StripeBadge tone="dark" />
               {p.testMode ? <p className="sk-small text-sk-muted-dark">Test mode: no real money is taken.</p> : null}
               <p className="sk-small text-sk-muted-dark">
                 Paying accepts the <a href="/renders/terms" className="underline">render terms</a>, including how you can use the images.

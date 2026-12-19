@@ -14,6 +14,7 @@ import { rendersPacks as p, rendersRoute } from "@/content/v4/renders"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
+import { StripeBadge } from "../stripe-badge"
 import { BorderBeam } from "../craftwork/border-beam"
 import { CheckCircle, Flag, Star } from "../icons"
 import { Reveal } from "../reveal"
@@ -94,7 +95,10 @@ export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?:
           )
         })}
       </ul>
-      <p className="sk-body mt-6 max-w-[820px] text-sk-muted">{p.footnote}</p>
+      <div className="mt-6 flex flex-col gap-3 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between">
+        <p className="sk-body max-w-[820px] text-sk-muted">{p.footnote}</p>
+        <StripeBadge />
+      </div>
       {open && withImage.length > 0 ? (
         <Viewer
           items={withImage.map((pack) => ({ title: `${pack.name} pack`, drawing: pack.image!, drawingLabel: pack.name }))}

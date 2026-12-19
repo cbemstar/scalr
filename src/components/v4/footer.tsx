@@ -8,6 +8,7 @@ import Link from "next/link"
 import { footer, socialLinks, v4Contact } from "@/content/v4/site"
 
 import { FooterWordmark } from "./footer-wordmark"
+import { StripeBadge } from "./stripe-badge"
 
 function DotLink({ href, label, external }: { href: string; label: string; external?: boolean }) {
   const inner = (
@@ -87,6 +88,7 @@ export function Footer() {
           </a>{" "}
           · {v4Contact.location}
         </p>
+        <StripeBadge />
       </div>
     </footer>
   )
