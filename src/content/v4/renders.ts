@@ -22,7 +22,7 @@ export const rendersPreviewPage = (id: string) => `${rendersRoute}/preview/${id}
 export const rendersHero = {
   eyebrow: "Off-plan renders for builders & developers",
   title: "Show buyers the finished development before it's built",
-  lead: "Send what you have today: elevations, floor plans, a site plan or a photo of the empty section. I turn it into photoreal renders, a walkthrough and a 3D view, and check every image against your drawings before you see it.",
+  lead: "Send the plans you have today. Get photoreal renders, each one checked against your drawings by a person before you see it.",
   cta: { label: "Upload your plans", href: "#upload" },
   secondary: { label: "See before & after", href: "#examples" },
   reassurance: ["Checked by a person, not just AI", "Watermarked previews before you pay", "Previews within 48 hours on weekdays"],
