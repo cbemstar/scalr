@@ -20,7 +20,7 @@ export type ServiceLogo = {
 
 export const serviceLogosLabel = "Tools I use"
 
-const logo = {
+export const logo = {
   claude: { name: "Claude", src: "/v4/logos/claude.svg", width: 24, height: 24 },
   claudeCode: { name: "Claude Code", src: "/v4/logos/claude-code.svg", width: 24, height: 24 },
   chatgpt: { name: "ChatGPT", src: "/v4/logos/openai.svg", width: 24, height: 24 },
