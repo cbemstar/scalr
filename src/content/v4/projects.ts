@@ -41,6 +41,29 @@ const project = (p: Omit<Project, "href">): Project => ({ ...p, href: workHref(p
 
 export const projects: Project[] = [
   project({
+    slug: "jetmaxx",
+    name: "Jetmaxx",
+    sector: "Trades & home services",
+    summary: "A redesign and Google Ads for a Christchurch exterior cleaning team.",
+    description:
+      "Website redesign and Google Ads for Jetmaxx Water Blasting, a Christchurch-owned exterior cleaning company working across Christchurch and Canterbury.",
+    challenge:
+      "Turn searches for house washing, roof cleaning and water blasting into quote requests, with one site covering eight services and the areas the team works in.",
+    shipped:
+      "A page for each service, click-to-call and a free quote form throughout, and Google Ads managed by Scalr with conversion tracking for forms and calls.",
+    stack: ["Wix", "Google Ads"],
+    liveUrl: "https://www.jetmaxx.co.nz/",
+    image: {
+      src: "/images/portfolio/jetmaxx.jpg",
+      alt: "Jetmaxx home page — “Exterior Cleaning Services in Christchurch & Canterbury” over a photo of a driveway being water blasted",
+      width: 1440,
+      height: 813,
+    },
+    frame: "browser",
+    caption: "Screenshot of the jetmaxx.co.nz home page, December 2026.",
+    featured: true,
+  }),
+  project({
     slug: "signature-homes",
     name: "Signature Homes",
     sector: "Home builder",
@@ -126,7 +149,7 @@ export const projects: Project[] = [
     cover: { position: "50% 56%" },
     frame: "photo",
     caption: "Product photography from the Made of Gold store.",
-    featured: true,
+    featured: false,
   }),
   project({
     slug: "colouring-nest",

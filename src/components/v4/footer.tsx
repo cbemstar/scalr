@@ -8,6 +8,7 @@ import Link from "next/link"
 import { footer, socialLinks, v4Contact } from "@/content/v4/site"
 
 import { FooterWordmark } from "./footer-wordmark"
+import { StripeBadge } from "./stripe-badge"
 
 function DotLink({ href, label, external }: { href: string; label: string; external?: boolean }) {
   const inner = (
@@ -67,6 +68,14 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <h2 className="sk-body mt-8 text-sk-muted">{footer.servicesTitle}</h2>
+          <ul className="mt-3 flex flex-col">
+            {footer.services.map((l) => (
+              <li key={l.href}>
+                <DotLink href={l.href} label={l.label} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -87,6 +96,7 @@ export function Footer() {
           </a>{" "}
           · {v4Contact.location}
         </p>
+        <StripeBadge />
       </div>
     </footer>
   )

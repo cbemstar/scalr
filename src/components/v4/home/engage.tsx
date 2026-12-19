@@ -47,11 +47,11 @@ export function Engage() {
                     <span className={dark ? "text-sk-muted-dark" : undefined}>{dark ? c.headlineMuted : c.headline}</span>{" "}
                     <span className={dark ? undefined : "text-sk-muted"}>{dark ? c.headline : c.headlineMuted}</span>
                   </h3>
-                  <div className="grid gap-6 min-[810px]:grid-cols-2 min-[810px]:items-end min-[810px]:gap-8">
+                  <div className="grid gap-6 min-[810px]:items-end min-[810px]:gap-8 min-[810px]:max-[1199px]:grid-cols-2 min-[1440px]:grid-cols-2">
                     <div className="flex flex-col gap-4">
                       <p className="flex items-baseline gap-3">
                         <span className="sk-stat">{c.slot}</span>
-                        <span className={cn("sk-body-l", dark ? "text-sk-muted-dark" : "text-sk-muted")}>/ {c.slotNote}</span>
+                        <span className={cn("sk-body-l whitespace-nowrap", dark ? "text-sk-muted-dark" : "text-sk-muted")}>/ {c.slotNote}</span>
                       </p>
                       <Button href={c.cta.href} label={c.cta.label} variant={dark ? "light" : "dark"} block />
                     </div>
@@ -68,7 +68,7 @@ export function Engage() {
                     ) : null}
                   </div>
                 </div>
-                <ul className="grid gap-x-8 gap-y-4 px-6 pt-8 pb-8 min-[810px]:grid-cols-2 min-[810px]:px-8">
+                <ul className="grid gap-x-8 gap-y-4 px-6 pt-8 pb-8 min-[810px]:px-8 min-[810px]:max-[1199px]:grid-cols-2 min-[1440px]:grid-cols-2">
                   {c.features.map((f) => (
                     <li key={f} className="sk-body-l flex items-start gap-3">
                       <CheckCircle className="mt-0.5 size-5 shrink-0" />

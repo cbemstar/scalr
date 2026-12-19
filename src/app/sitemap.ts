@@ -23,6 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: v4Routes.monthlySupport, changeFrequency: "monthly", priority: 0.9 },
     { path: v4Routes.aiRenders, changeFrequency: "monthly", priority: 0.9 },
     ...renderLandings.map((l) => ({ path: renderLandingHref(l.slug), changeFrequency: "monthly" as const, priority: 0.8 })),
+    { path: v4Routes.webDesign, changeFrequency: "monthly", priority: 0.9 },
+    { path: v4Routes.tradies, changeFrequency: "monthly", priority: 0.8 },
+    { path: v4Routes.googleAds, changeFrequency: "monthly", priority: 0.8 },
+    { path: v4Routes.seo, changeFrequency: "monthly", priority: 0.8 },
     { path: v4Routes.work, changeFrequency: "monthly", priority: 0.8 },
     { path: v4Routes.about, changeFrequency: "monthly", priority: 0.7 },
     // The blog index is listed only once at least one article is published.

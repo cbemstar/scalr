@@ -19,6 +19,10 @@ const V4_PAGES = [
   "/work/:slug",
   "/nz-small-business-statistics",
   "/clients/:id",
+  "/web-design-christchurch",
+  "/seo-christchurch",
+  "/google-ads-christchurch",
+  "/websites-for-tradies",
 ];
 
 const nextConfig: NextConfig = {
@@ -57,7 +61,7 @@ const nextConfig: NextConfig = {
         ["/v3/about", "/about"],
         ["/v3/contact", "/contact"],
         ["/v3/ai-consulting", "/#services"],
-        ["/v3/web-design-christchurch", "/#services"],
+        ["/v3/web-design-christchurch", "/web-design-christchurch"],
         ["/v3/article", "/blog"],
         ["/v3/article/:slug", "/blog/:slug"],
         ["/v3/projects", "/work"],
@@ -69,6 +73,13 @@ const nextConfig: NextConfig = {
         // Old Claude article draft, replaced by the client-info guide.
         ["/blog/anthropic-claude-for-business-nz", "/blog/client-info-chatgpt-claude-safe-nz"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Short, easy-to-remember addresses for Karan's admin pages. Not permanent, so they can change.
+      ...[
+        ["/admin", "/api/clients/admin"],
+        ["/admin/clients", "/api/clients/admin"],
+        ["/admin/renders", "/api/renders/admin"],
+        ["/clients", "/api/clients/admin"],
+      ].map(([source, destination]) => ({ source, destination, permanent: false })),
     ];
   },
   async rewrites() {

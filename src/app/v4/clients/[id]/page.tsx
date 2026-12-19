@@ -1,13 +1,15 @@
 /**
  * /clients/<id> — a Google Ads client's private dashboard. Not indexed; without the client's key
- * cookie (set by the emailed link, /api/clients/open) it's a 404. /clients/sample shows a made-up
+ * cookie (set by the emailed link, /api/clients/open) it shows how to open it, unless Karan is
+ * signed in to the admin. /clients/sample shows a made-up
  * client on previews and locally (not on the live site), to check the design without real data.
  */
 import type { Metadata } from "next"
 import { cookies } from "next/headers"
 import { notFound } from "next/navigation"
 
-import { ClientDashboard } from "@/components/v4/clients/dashboard"
+import { ClientDashboard, DashboardLinkNeeded } from "@/components/v4/clients/dashboard"
+import { isAdminCookies } from "@/lib/v4/admin-auth"
 import { dashboardCookie, loadClient, SAMPLE_CLIENT } from "@/lib/v4/clients"
 import { safeEqual } from "@/lib/v4/renders"
 
@@ -27,8 +29,12 @@ export default async function ClientDashboardPage({ params }: Props) {
     if (process.env.VERCEL_ENV === "production") notFound()
     return <ClientDashboard client={SAMPLE_CLIENT} sample />
   }
-  const key = (await cookies()).get(dashboardCookie(id))?.value || ""
+  const jar = await cookies()
+  const key = jar.get(dashboardCookie(id))?.value || ""
   const client = await loadClient(id)
-  if (!client || !safeEqual(key, client.key)) notFound()
-  return <ClientDashboard client={client} />
+  if (client && safeEqual(key, client.key)) return <ClientDashboard client={client} />
+  // Karan, signed in to the admin, can open any client's page without their link.
+  if (client && isAdminCookies((name) => jar.get(name)?.value || "")) return <ClientDashboard client={client} adminView />
+  // Anyone else gets a plain page that says how to open it, never whether this client exists.
+  return <DashboardLinkNeeded />
 }

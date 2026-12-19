@@ -34,6 +34,10 @@ export const v4Routes = {
   contact: "/contact",
   start: "/start",
   nzStats: "/nz-small-business-statistics",
+  webDesign: "/web-design-christchurch",
+  seo: "/seo-christchurch",
+  googleAds: "/google-ads-christchurch",
+  tradies: "/websites-for-tradies",
 } as const
 
 export const workHref = (slug: string) => `${v4Routes.work}/${slug}`
@@ -90,8 +94,8 @@ export const headerCta: NavLink = { label: "Start here", href: v4Routes.start }
 
 /** Shared contact block (STORCK CTA) — on every page above the footer. */
 export const contactBlock = {
-  heading: "Let’s make your week easier to run",
-  lead: "Tell me where the time goes — AI, your website, ads or email. I work remotely, NZ-wide and beyond, and reply within two business days.",
+  heading: "Let’s bring in more of the right enquiries",
+  lead: "Tell me what you need: a website that brings in work, Google Ads that pay their way, more calls from Google Maps or less admin. I’m based in Christchurch, work NZ-wide and reply within two business days.",
   start: { label: "Not sure what to ask? Start here", note: "6 quick questions, about 4 minutes", href: v4Routes.start },
   points: [
     { icon: "key", label: "Remote, by video call" },
@@ -156,6 +160,13 @@ export const footer = {
     { label: "Blog", href: v4Routes.blog },
     { label: "NZ business stats", href: v4Routes.nzStats },
     { label: "Contact", href: v4Routes.contact },
+  ] satisfies NavLink[],
+  servicesTitle: "Services",
+  services: [
+    { label: "Website design Christchurch", href: v4Routes.webDesign },
+    { label: "Websites for tradies", href: v4Routes.tradies },
+    { label: "Google Ads Christchurch", href: v4Routes.googleAds },
+    { label: "Local SEO Christchurch", href: v4Routes.seo },
   ] satisfies NavLink[],
   socialTitle: "Social",
   copyright: `© ${new Date().getFullYear()} Scalr. All rights reserved.`,

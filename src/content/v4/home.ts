@@ -3,7 +3,6 @@
  * NZ English; curly quotes; no pricing; no invented results — every figure has a source.
  */
 import { v4Contact, v4Routes, type ImageAsset, type NavLink, type Source } from "./site"
-import { experienceLabel } from "./strengths"
 
 export type SectionIntro = {
   /** Mono `[ LABEL ]`. */
@@ -15,9 +14,9 @@ export type SectionIntro = {
 /* ─── 1. Hero ─────────────────────────────────────────────── */
 
 export const hero = {
-  categories: ["AI consulting", "Webflow websites", "Google Ads", "Email marketing"],
-  title: "Practical AI that gives small businesses time back",
-  body: "A small, founder-led studio based in Christchurch, working remotely. I automate the admin with the tools you already use, then build the websites and ads that bring in work.",
+  categories: ["Websites", "Google Ads", "Local SEO", "AI follow-up"],
+  title: "Websites and Google Ads that bring in enquiries",
+  body: "A founder-led studio in Christchurch, run by a marketer who builds. I make your website, ads and Google listing work together so more of the right people call or ask for a quote, then use AI to take care of the follow-up.",
   card: {
     eyebrow: "Free 30-minute video call",
     title: "Book a free intro call",
@@ -30,7 +29,7 @@ export const hero = {
     } satisfies ImageAsset,
   },
   primary: { label: "Start here — 4 minutes", href: v4Routes.start } satisfies NavLink,
-  secondary: { label: "See monthly support", href: v4Routes.monthlySupport } satisfies NavLink,
+  secondary: { label: "See services", href: v4Routes.services } satisfies NavLink,
 } as const
 
 /* ─── 2. About (sticky-note stats) ────────────────────────── */
@@ -45,38 +44,38 @@ export type NoteStat = {
 export const about = {
   intro: {
     label: "About",
-    title: "I help small businesses put AI to work, inside the tools they already use.",
-    lead: "Most Kiwi businesses have tried AI. Few have made it stick. I map where your week goes, fix the right things first, and keep a person checking anything that matters.",
+    title: "I help Kiwi businesses get found, win more enquiries and spend less time on admin.",
+    lead: "Most customers check your website or Google listing before they call. I build the site, run the ads and tidy your local search so they find you and get in touch, then put AI to work on the follow-up, with a person checking anything that matters.",
   } satisfies SectionIntro,
   stats: [
     {
+      value: "~3 in 4",
+      label: "Kiwis surveyed say a business’s website is the most important way to engage with it",
+      icon: "flag",
+      source: {
+        name: "InternetNZ",
+        year: 2025,
+        url: "https://internetnz.nz/news-and-articles/nz-business-embracing-ai-but-missing-customer-connections/",
+      },
+    },
+    {
+      value: "47%",
+      label: "of NZ businesses don’t have a website",
+      icon: "target",
+      source: {
+        name: "InternetNZ",
+        year: 2025,
+        url: "https://internetnz.nz/news-and-articles/nz-business-embracing-ai-but-missing-customer-connections/",
+      },
+    },
+    {
       value: "52%",
       label: "of NZ businesses (6+ staff) now use AI",
-      icon: "flag",
+      icon: "key",
       source: {
         name: "MBIE / Stats NZ",
         year: 2026,
         url: "https://www.mbie.govt.nz/about/news/new-zealand-businesses-report-productivity-gains-from-ai",
-      },
-    },
-    {
-      value: "4 in 10",
-      label: "NZ SMEs don’t know what AI could do for them",
-      icon: "target",
-      source: {
-        name: "MBIE",
-        year: 2025,
-        url: "https://www.mbie.govt.nz/business-and-employment/business/support-for-business/research-and-reports-for-small-business/ai-adoption-by-new-zealand-small-and-medium-sized-businesses",
-      },
-    },
-    {
-      value: "79%",
-      label: "of Kiwi SMEs using AI are teaching themselves",
-      icon: "key",
-      source: {
-        name: "Xero",
-        year: 2026,
-        url: "https://blog.xero.com/nz/data-insights/kiwi-sme-ai-adoption-research/",
       },
     },
   ] satisfies NoteStat[],
@@ -123,6 +122,8 @@ export type ServiceCard = {
   /** Dark pill after the tags (STORCK's “+N”). */
   note: string
   image: ImageAsset
+  /** Service page for this card, if it has one. */
+  link?: NavLink
 }
 
 export const services = {
@@ -130,25 +131,12 @@ export const services = {
   srTitle: "Services",
   items: [
     {
-      id: "ai-consulting",
-      title: "AI consulting",
-      body: "Expert-led and practical. I map where your team’s time goes, then put AI to work in the tools you already use — with a person checking anything customer-facing.",
-      steps: ["Audit", "Automations", "Assistants", "Training"],
-      tags: ["AI time audit", "Zapier & Make", "Claude & ChatGPT assistants", "Team training"],
-      note: "Remote, NZ-wide and beyond",
-      image: {
-        src: "/v4/visuals/ai-admin.png",
-        alt: "Diagram: enquiry, quote and invoice tasks flow into AI, which prepares a draft for a person to approve",
-        width: 2000,
-        height: 1200,
-      },
-    },
-    {
       id: "webflow",
-      title: "Webflow websites",
+      title: "Websites",
       body: "Fast, well-structured sites designed around how your customers decide — clear pages, quick load times and enquiry forms that land in the right inbox. Your team can update content without calling me.",
       tags: ["Webflow builds", "Redesigns", "CMS setup", "Technical SEO"],
       note: "You own the site",
+      link: { label: "Website design in Christchurch", href: v4Routes.webDesign },
       image: {
         src: "/v4/visuals/websites.png",
         alt: "Wireframe of a small-business website on desktop and phone, with a book-a-call button",
@@ -162,10 +150,25 @@ export const services = {
       body: "Search campaigns built around people already looking for what you do. Conversion tracking first, ads and landing pages that match, then a monthly review of spend and search terms in plain English.",
       tags: ["Search campaigns", "Conversion tracking", "Landing pages", "Monthly reviews"],
       note: "Plain-English reports",
+      link: { label: "Google Ads in Christchurch", href: v4Routes.googleAds },
       image: {
         src: "/v4/visuals/google-ads.png",
         alt: "A search bar above a bar chart of enquiries by month",
         width: 900,
+        height: 1200,
+      },
+    },
+    {
+      id: "ai-consulting",
+      title: "AI follow-up & admin",
+      body: "Once the enquiries come in, AI helps you keep up: instant replies, quote drafts, reminders and the admin behind them, set up in the tools you already use and with a person checking anything customer-facing.",
+      steps: ["Audit", "Automations", "Assistants", "Training"],
+      tags: ["AI time audit", "Zapier & Make", "Claude & ChatGPT assistants", "Team training"],
+      note: "Remote, NZ-wide and beyond",
+      image: {
+        src: "/v4/visuals/ai-admin.png",
+        alt: "Diagram: enquiry, quote and invoice tasks flow into AI, which prepares a draft for a person to approve",
+        width: 2000,
         height: 1200,
       },
     },
@@ -192,23 +195,21 @@ export const testimonials = {
     label: "Testimonials",
     title: "What managers, colleagues and clients say about working with Karan.",
   } satisfies SectionIntro,
-  summary: {
-    eyebrow: "On LinkedIn",
-    value: "5",
-    valueLabel: "recommendations",
-    body: "From a manager, colleagues and a client — word for word.",
-    link: { label: "Read them on LinkedIn", href: v4Contact.linkedin, external: true } satisfies NavLink,
-  },
-  /** Black card (STORCK “25+ Design Awards”) — a fact from the live site. */
-  fact: `${experienceLabel} in digital marketing`,
-  /** Big quote card (replaces STORCK's video card). */
-  featuredId: "matt-innes",
-  /** Small slide-in card (STORCK “72% Clients Return”). */
-  range: "Recommended 2020–2026",
-  /** Handwritten card: a short verbatim fragment of a real recommendation. */
-  hand: { id: "mark-bridgwater", fragment: "Karan is the perfect balance of technician and innovator." },
-  /** Remaining recommendations, shown in full in the row below. */
-  restIds: ["mark-bridgwater", "chris-flack", "courtney-hubbard", "jeremy-caird"],
+  /**
+   * Spotlight: one recommendation at a time. `pull` is a sentence copied word for word from that
+   * person's recommendation (shown large); the full recommendation sits beside it. Order = tab order.
+   */
+  spotlight: [
+    { id: "matt-innes", pull: "He has a rare ability to connect platforms, systems, and data in ways that unlock genuinely valuable insights for clients." },
+    { id: "jeremy-caird", pull: "Karan went above and beyond to deliver the required outcomes and was professional and diligent throughout the process." },
+    { id: "mark-bridgwater", pull: "Karan is the perfect balance of technician and innovator." },
+    { id: "chris-flack", pull: "He combines digital marketing thinking with hands-on capability across Webflow and AI, which is a rare mix." },
+    { id: "courtney-hubbard", pull: "He excelled as a Google Ads specialist and was also willing to engage in other tasks that extend past the scope of his role, like content marketing and design." },
+  ],
+  /** Seconds each quote stays before the next one (paused on hover/focus, off for reduced motion). */
+  intervalSeconds: 9,
+  readFull: "Read in full",
+  readLess: "Show less",
 } as const
 
 /* ─── 7. How it works (STORCK case study) ─────────────────── */
@@ -258,19 +259,19 @@ export const engage = {
       tone: "light",
       icon: "flag",
       eyebrow: "Start here",
-      headline: "Free 30-minute intro call.",
-      headlineMuted: "No pitch, no jargon.",
+      headline: "Free intro call.",
+      headlineMuted: "No pitch.",
       slot: "Free",
       slotNote: "30 minutes",
       cta: { label: "Book a call", href: v4Contact.bookingLink } satisfies NavLink,
       quoteId: "jeremy-caird",
       quote: "Karan went above and beyond to deliver the required outcomes.",
       features: [
-        "A look at where your week goes",
-        "Two or three ideas worth trying first",
-        "Honest advice on tools and data",
-        "By video call, wherever you are",
-        "No obligation afterwards",
+        "A look at your week",
+        "Two or three ideas to try",
+        "Honest advice on tools",
+        "By video call, anywhere",
+        "No obligation",
         "A short written summary",
       ],
     },
@@ -279,20 +280,20 @@ export const engage = {
       tone: "dark",
       icon: "star",
       eyebrow: "Monthly support",
-      headline: "For teams ready to keep going.",
+      headline: "Ongoing support.",
       headlineMuted: "Month to month.",
       slot: "Monthly",
-      slotNote: "starting with an AI time audit",
+      slotNote: "no lock-in",
       cta: { label: "See monthly support", href: v4Routes.monthlySupport } satisfies NavLink,
       quoteId: "chris-flack",
       quote: "Smart, reliable, and easy to work with.",
       features: [
-        "Improvements each month, agreed with you",
-        "Upkeep when your tools change",
+        "Agreed improvements",
+        "Upkeep when tools change",
         "A monthly video catch-up",
         "A one-page monthly report",
-        "Website, ads or email can be added",
-        "Month to month, cancel any time",
+        "Add website, ads or email",
+        "Cancel any time",
       ],
     },
   ],
@@ -302,7 +303,7 @@ export const engage = {
 
 export const team = {
   title: "Built by a founder who does the work",
-  body: "I’m Karan — a marketer who builds. Years of campaigns, funnels and Webflow sites, now helping New Zealand businesses put AI to work.",
+  body: "I’m Karan — a marketer who builds. Years of campaigns, funnels and Webflow sites, now helping New Zealand businesses win more work online and spend less time on admin.",
   button: { label: "About Scalr", href: v4Routes.about } satisfies NavLink,
   image: {
     src: "/v4/visuals/founder.png",

@@ -35,10 +35,15 @@ export const adminInbox = () => process.env.RENDERS_TO_EMAIL || process.env.CONT
 
 /** True for a browser signed in to the admin. */
 export function isAdmin(request: Request) {
+  return isAdminCookies((name) => cookieFrom(request, name))
+}
+
+/** The same check from a page, given a way to read a cookie by name (next/headers cookies()). */
+export function isAdminCookies(get: (name: string) => string) {
   if (!secret()) return false
-  if (safeEqual(cookieFrom(request, ADMIN_SESSION_COOKIE), sessionValue())) return true
+  if (safeEqual(get(ADMIN_SESSION_COOKIE), sessionValue())) return true
   // Sign-ins made with the old secret link stay valid until they expire.
-  return safeEqual(cookieFrom(request, ADMIN_COOKIE), secret()) || safeEqual(cookieFrom(request, CLIENTS_ADMIN_COOKIE), secret())
+  return safeEqual(get(ADMIN_COOKIE), secret()) || safeEqual(get(CLIENTS_ADMIN_COOKIE), secret())
 }
 
 const HEADERS = {

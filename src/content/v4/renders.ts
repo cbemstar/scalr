@@ -22,7 +22,7 @@ export const rendersPreviewPage = (id: string) => `${rendersRoute}/preview/${id}
 export const rendersHero = {
   eyebrow: "Off-plan renders for builders & developers",
   title: "Show buyers the finished development before it's built",
-  lead: "Send what you have today: elevations, floor plans, a site plan or a photo of the empty section. I turn it into photoreal renders, a walkthrough and a 3D view, and check every image against your drawings before you see it.",
+  lead: "Send the plans you have today. Get photoreal renders, each one checked against your drawings by a person before you see it.",
   cta: { label: "Upload your plans", href: "#upload" },
   secondary: { label: "See before & after", href: "#examples" },
   reassurance: ["Checked by a person, not just AI", "Watermarked previews before you pay", "Previews within 48 hours on weekdays"],
@@ -259,8 +259,8 @@ export const rendersFaq = {
       a: "Once paid, you get a permanent licence to use them to market and sell that project: listings, signboards, brochures, ads and planning documents. Your drawings stay yours, and they're never used to train AI models. The render terms have the details.",
     },
     {
-      q: "Do you work outside Christchurch?",
-      a: "Yes. Everything happens online, so I work with builders and developers across New Zealand and Australia.",
+      q: "Do you work outside New Zealand?",
+      a: "Yes. Everything happens online, so I work with builders and developers anywhere in the world. Prices are in New Zealand dollars, and you pay online by card from wherever you're based.",
     },
   ],
 }
