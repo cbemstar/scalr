@@ -28,7 +28,6 @@ import {
   clientDashboardHref,
   costPerLead,
   dayLabel,
-  DEFAULT_SCOPE,
   DEFAULT_WELCOME_NOTE,
   isCategory,
   lines,
@@ -47,7 +46,11 @@ import {
   FINDING_STATUS,
   isFindingStatus,
   leadWordOf,
+  isServiceId,
+  SERVICE_PRESETS,
+  serviceOf,
   type AdsClient,
+  type ServiceId,
   type AuditFinding,
   type ClientAudit,
   type ClientStage,
@@ -69,6 +72,7 @@ const clientImportSchema = z.object({
   headline: z.string().max(400).default(""),
   leadWord: z.string().trim().toLowerCase().regex(/^[a-z -]{1,20}$/).default("lead"),
   stage: z.enum(["welcome", "audit", "setup", "optimise"]).default("welcome"),
+  service: z.enum(["google-ads", "website", "ai", "email"]).default("google-ads"),
   scope: z.array(z.string().max(400)).max(20).default([]),
   welcomeNote: z.string().max(600).default(""),
   audit: z
@@ -205,6 +209,8 @@ ${process.env.VERCEL_ENV === "production" ? "" : `<p class="small muted">See wha
 <div><label for="name">Contact name</label><input id="name" name="name" type="text" required></div></div>
 <div class="row"><div><label for="email">Email</label><input id="email" name="email" type="email"></div>
 <div><label for="fee">Monthly fee (NZD)</label><input id="fee" name="fee" type="text" value="1200"></div></div>
+<label for="service">Service</label><select id="service" name="service">${(Object.keys(SERVICE_PRESETS) as ServiceId[]).map((id) => opt(id, SERVICE_PRESETS[id].label, "google-ads")).join("")}</select>
+<p class="muted small">Sets the welcome email's wording and the standard list of what's included. You can edit the list on their page.</p>
 <div class="row"><div><label for="goal">Their goal, in their words</label><input id="goal" name="goal" type="text" placeholder="More bookings for…"></div>
 <div><label for="leadWord">What counts as a result (booking, enquiry, lead)</label><input id="leadWord" name="leadWord" type="text" value="lead"></div></div>
 <button type="submit">Add client</button></form></div>
@@ -319,6 +325,8 @@ ${months.length ? `<table style="margin-top:20px"><tr><th>Month</th><th>Leads</t
 <label for="d-goal">Their goal</label><input id="d-goal" name="goal" type="text" value="${esc(c.goal)}">
 <label for="d-headline">Top line on their dashboard: where things stand, in one plain sentence (update it as things change)</label><textarea id="d-headline" name="headline" style="min-height:70px" maxlength="400">${esc(c.headline || "")}</textarea>
 <label for="d-word">What counts as a result for them (one word: booking, enquiry, lead, call)</label><input id="d-word" name="leadWord" type="text" value="${esc(leadWordOf(c))}" maxlength="20">
+<label for="d-service">Service</label><select id="d-service" name="service">${(Object.keys(SERVICE_PRESETS) as ServiceId[]).map((id) => opt(id, SERVICE_PRESETS[id].label, serviceOf(c))).join("")}</select>
+<label class="check"><input type="checkbox" name="resetScope" value="1"> Replace "what the fee covers" with this service's standard list</label>
 <label for="d-scope">What the fee covers (one per line, shown in the welcome email and on the dashboard)</label><textarea id="d-scope" name="scope" style="min-height:180px">${esc(c.scope.join("\n"))}</textarea>
 <label for="d-note">Welcome email note: what you need from them first</label><textarea id="d-note" name="welcomeNote" style="min-height:70px">${esc(c.welcomeNote)}</textarea>
 <label class="check"><input type="checkbox" name="weeklyEmails" value="1"${c.weeklyEmails ? " checked" : ""}> Monday update emails</label>
@@ -403,7 +411,8 @@ export async function POST(request: Request) {
       headline: d.headline,
       leadWord: d.leadWord,
       stage: d.stage,
-      scope: d.scope.length ? d.scope : DEFAULT_SCOPE,
+      service: d.service,
+      scope: d.scope.length ? d.scope : SERVICE_PRESETS[d.service].scope,
       welcomeNote: d.welcomeNote || DEFAULT_WELCOME_NOTE,
       audit: d.audit
         ? {
@@ -424,6 +433,8 @@ export async function POST(request: Request) {
   if (action === "create") {
     if (!blobConfigured()) return back(request, null, "Storage isn't set up on this deployment.")
     const now = new Date().toISOString()
+    const picked = str(form, "service", 20)
+    const service: ServiceId = isServiceId(picked) ? picked : "google-ads"
     const c: AdsClient = {
       id: newClientId(),
       key: newClientKey(),
@@ -436,8 +447,9 @@ export async function POST(request: Request) {
       headline: "",
       leadWord: str(form, "leadWord", 20).toLowerCase().replace(/[^a-z -]/g, "") || "lead",
       stage: "welcome",
-      scope: DEFAULT_SCOPE,
-      welcomeNote: DEFAULT_WELCOME_NOTE,
+      service,
+      scope: SERVICE_PRESETS[service].scope,
+      welcomeNote: service === "google-ads" ? DEFAULT_WELCOME_NOTE : "If you haven't already, please share access to the accounts I'll need so I can get started.",
       updates: [],
       months: [],
       weeklyEmails: true,
@@ -466,8 +478,11 @@ export async function POST(request: Request) {
       c.goal = str(form, "goal", 300)
       c.headline = str(form, "headline", 400)
       c.leadWord = str(form, "leadWord", 20).toLowerCase().replace(/[^a-z -]/g, "") || "lead"
+      const service = str(form, "service", 20)
+      if (isServiceId(service)) c.service = service
       const scope = lines(form.get("scope"), 20)
-      if (scope.length) c.scope = scope
+      if (form.get("resetScope") === "1") c.scope = SERVICE_PRESETS[serviceOf(c)].scope
+      else if (scope.length) c.scope = scope
       c.welcomeNote = str(form, "welcomeNote", 600)
       c.weeklyEmails = form.get("weeklyEmails") === "1"
       await saveClient(c)

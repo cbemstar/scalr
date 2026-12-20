@@ -4,7 +4,6 @@
  * Karan's admin page (and the Monday update email, for clients he has welcomed).
  */
 import {
-  AD_SPEND_NOTE,
   clientDashboardHref,
   costPerLead,
   dayLabel,
@@ -16,6 +15,7 @@ import {
   type MonthStats,
 } from "@/lib/v4/clients"
 import { brandEmail } from "@/lib/v4/render-email"
+import { buildWelcomeEmail } from "@/lib/v4/welcome-email"
 import { esc, firstName, sendEmail, siteOrigin } from "@/lib/v4/renders"
 
 const LABEL = "Google Ads management"
@@ -30,43 +30,10 @@ function plain(parts: (string | false | undefined)[]) {
   return parts.filter(Boolean).join("\n\n") + "\n\nKaran\nScalr"
 }
 
+/** The designed welcome email (see welcome-email.ts), the same template for every service. */
 export function welcomeEmail(c: AdsClient): Built {
-  const first = firstName(c.client.name)
-  const subject = `Welcome to Scalr, ${first}`
-  const intro = `Your Google Ads management with Scalr starts now. Here's what your ${nzd(c.fee)} a month covers:`
-  // Once the check-up is on the dashboard, say so rather than promising it.
-  const next = c.audit?.publishedAt
-    ? "Your account check-up is already done. It's on your dashboard, with what's working, what I'm fixing first and anything I need from you."
-    : "First up is the audit. I go through your account to see what's bringing in leads and what's wasting spend, then share the report and my plan on your dashboard."
-  const dash = c.weeklyEmails
-    ? "Your dashboard shows every change I make and how your numbers are tracking, and I'll email you a short summary on Mondays when there's something new. Keep this email to open it any time."
-    : "Your dashboard shows every change I make and how your numbers are tracking. Keep this email to open it any time."
-  return {
-    subject,
-    text: plain([
-      `Hi ${first},`,
-      intro,
-      c.scope.map((s) => `- ${s}`).join("\n"),
-      AD_SPEND_NOTE,
-      next,
-      c.welcomeNote,
-      dash,
-      `Your dashboard: ${link(c)}`,
-    ]),
-    html: brandEmail({
-      label: LABEL,
-      title: `Thanks for joining, ${first}`,
-      preheader: "What your Google Ads management covers, and your private dashboard",
-      paragraphs: [esc(intro)],
-      list: c.scope,
-      aside: AD_SPEND_NOTE,
-      after: [esc(next), esc(dash)],
-      note: c.welcomeNote || undefined,
-      cta: cta(c),
-      signoff: true,
-      footer: footer(),
-    }),
-  }
+  const { subject, text, html } = buildWelcomeEmail(c, link(c))
+  return { subject, text, html }
 }
 
 export function auditEmail(c: AdsClient): Built {
