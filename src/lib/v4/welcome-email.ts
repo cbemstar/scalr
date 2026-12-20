@@ -19,6 +19,20 @@ import {
 import { esc, firstName } from "@/lib/v4/renders"
 
 const LOGO = `${siteConfig.url.replace(/\/$/, "")}/v4/email/scalr-logo.png`
+const PHOTO = `${siteConfig.url.replace(/\/$/, "")}/v4/email/karan.jpg`
+
+/**
+ * Three layouts of the same email, all filled in from the client's record:
+ * - letter: a short personal note from Karan with one button
+ * - tour: a guided tour of the service and dashboard, section by section
+ * - kit: a bold welcome pack with the plan as a timeline and answers to common questions
+ */
+export type WelcomeDesign = "letter" | "tour" | "kit"
+export const WELCOME_DESIGNS: Record<WelcomeDesign, string> = {
+  letter: "Personal letter",
+  tour: "Guided tour",
+  kit: "Welcome pack",
+}
 
 const INK = "#111212"
 const INK_LINE = "#2c2d2d"
@@ -153,18 +167,156 @@ function howWeWork(c: AdsClient) {
     .join("")}</table>`
 }
 
+
+/** Karan's round photo, name and contact details. */
+function signature(size = 56) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="padding:0 14px 0 0"><img src="${PHOTO}" width="${size}" height="${size}" alt="Karan" style="display:block;border:0;width:${size}px;height:${size}px;border-radius:${size / 2}px"></td><td valign="middle"><p style="margin:0;font:600 16px/1.4 ${SANS};color:${INK}">Karan</p><p style="margin:0;font:400 14px/1.5 ${SANS};color:${MUTED}">Scalr · <a href="${v4Contact.mailto}" style="color:${MUTED}">${v4Contact.email}</a> · <a href="${v4Contact.tel}" style="color:${MUTED}">${v4Contact.phone}</a></p></td></tr></table>`
+}
+
+/** The page around every design: background, logo, sections and footer. */
+function shell(subject: string, preheader: string, sections: string) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>${esc(subject)}</title>
+<style>@media (max-width:520px){.stack{display:block!important;width:100%!important;padding-right:0!important}.pad{padding:26px 22px!important}.big{font-size:30px!important}}</style></head>
+<body style="margin:0;padding:0;background:${PAGE}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${PAGE}" style="background:${PAGE}"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+<tr><td style="padding:0 8px 20px"><a href="${esc(siteConfig.url)}" style="text-decoration:none;color:${INK}"><img src="${LOGO}" width="132" height="35" alt="Scalr" style="display:block;border:0;outline:none;width:132px;height:35px;font:600 28px/1 ${SANS};color:${INK}"></a></td></tr>
+${sections}
+<tr><td style="padding:12px 8px 0;font:400 13px/1.6 ${SANS};color:${MUTED}">Scalr · ${esc(v4Contact.location)} · <a href="${esc(siteConfig.url)}" style="color:${MUTED}">scalr.co.nz</a></td></tr>
+</table></td></tr></table></body></html>`
+}
+
+/** A service name inside a sentence: "Google Ads management" keeps its capitals, "Website design" becomes "website design". */
+const inSentence = (label: string) => (/^Google/.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1))
+
+/** First sentence of a paragraph, for a one-line summary. */
+const firstSentence = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim()
+
+/** Design 1: a short personal note from Karan. */
+function letterSections(c: AdsClient, dashboard: string, first: string) {
+  const preset = SERVICE_PRESETS[serviceOf(c)]
+  const a = c.audit?.publishedAt ? c.audit : undefined
+  const top = a?.findings.find((f) => f.status !== "yours")
+  const body = [
+    `Thanks for choosing Scalr for your ${esc(inSentence(preset.label))}. I'm looking forward to working with you on ${esc(c.client.business)}.`,
+    a
+      ? `I've already finished your account check-up. The short version: ${esc(firstSentence(a.summary))}${top ? ` The first thing I'm fixing: ${esc(top.title.replace(/[.!?]$/, ""))}.` : ""}`
+      : `First up, I'll go through your account to see what's working and what isn't, then share what I find on your dashboard.`,
+    `Everything I do for you shows up on your private dashboard as I go${c.weeklyEmails ? ", and I'll send you a short summary on Mondays when there's something new" : ""}. Keep this email to open it any time.`,
+  ]
+  const ticks = c.scope
+    .map((line) => `<tr><td valign="top" style="width:26px;padding:0 0 10px;font:600 15px/1.5 ${SANS};color:${GREEN}">&#10003;</td><td valign="top" style="padding:0 0 10px;font:400 15px/1.5 ${SANS};color:${INK}">${esc(line)}</td></tr>`)
+    .join("")
+  return [
+    card(
+      `${signature(48)}<h1 class="big" style="margin:28px 0 20px;font:600 32px/1.15 ${SANS};letter-spacing:-.02em;color:${INK}">Welcome to Scalr, ${esc(first)}</h1>${body.map((b) => para(b)).join("")}<div style="margin:8px 0 0">${button(dashboard, "Open your dashboard", true)}</div>`
+    ),
+    c.welcomeNote ? card(`${label("What I need from you")}<p style="margin:0;font:500 16px/1.6 ${SANS};color:${INK}">${esc(c.welcomeNote)}</p>`, NOTE) : "",
+    card(
+      `${label(`Included for ${nzd(c.fee)} a month`)}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${ticks}</table>${preset.aside ? `<p style="margin:6px 0 0;font:400 14px/1.6 ${SANS};color:${MUTED}">${esc(preset.aside)}</p>` : ""}`,
+      "#ffffff"
+    ),
+    card(`${para("Any questions, just reply to this email. It comes straight to me.")}<p style="margin:0 0 18px;font:400 16px/1.6 ${SANS};color:${INK}">Talk soon,</p>${signature(48)}`),
+  ].join("\n")
+}
+
+/** Design 3: a bold welcome pack. */
+function kitSections(c: AdsClient, dashboard: string, first: string) {
+  const preset = SERVICE_PRESETS[serviceOf(c)]
+  const a = c.audit?.publishedAt ? c.audit : undefined
+  const at = Math.max(0, CLIENT_STAGES.findIndex((s) => s.id === c.stage))
+
+  const hero = `<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${NOTE}" style="background:${NOTE};border-radius:24px"><tr><td class="pad" style="padding:40px 32px">${label(`Your ${inSentence(preset.label)} starts now`, INK)}<h1 class="big" style="margin:0 0 18px;font:700 40px/1.08 ${SANS};letter-spacing:-.03em;color:${INK}">Welcome aboard, ${esc(first)}.</h1><p style="margin:0 0 26px;font:400 17px/1.6 ${SANS};color:${INK}">Here's your welcome pack for ${esc(c.client.business)}: the plan, what's included and how you'll always know where things stand.</p>${button(dashboard, "Open your dashboard", true)}</td></tr></table></td></tr>`
+
+  const three: [string, string][] = [
+    ["Your dashboard", "Every change I make and where things are up to, whenever you want to look."],
+    ["Your updates", c.weeklyEmails ? "A short email on Mondays when there's something new, and a monthly report in plain English." : "A monthly report in plain English."],
+    ["Your contact", `Me, directly. Reply to any email or call ${v4Contact.phone}.`],
+  ]
+  const threeRow = card(
+    `${label("Three things to know")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${three
+      .map(
+        ([k, v], i) =>
+          `<td class="stack" valign="top" style="width:33%;padding:0 ${i < 2 ? 16 : 0}px 16px 0"><p style="margin:0 0 8px;font:700 34px/1 ${SANS};color:${INK}">${i + 1}</p><p style="margin:0 0 6px;font:600 16px/1.35 ${SANS};color:${INK}">${esc(k)}</p><p style="margin:0;font:400 14px/1.55 ${SANS};color:${MUTED}">${esc(v)}</p></td>`
+      )
+      .join("")}</tr></table>`
+  )
+
+  const plan = card(
+    `${label("The plan")}${h2("Four stages, and you're never left guessing")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${CLIENT_STAGES.map((s, i) => {
+      const done = i < at
+      const now = i === at
+      const dot = done
+        ? `<span style="display:inline-block;width:28px;height:28px;border-radius:14px;background:${INK};color:#ffffff;font:600 14px/28px ${SANS};text-align:center">&#10003;</span>`
+        : `<span style="display:inline-block;width:24px;height:24px;border-radius:14px;border:2px solid ${now ? INK : LINE};background:${now ? NOTE : "#ffffff"};font:600 12px/24px ${SANS};color:${now ? INK : MUTED};text-align:center">${i + 1}</span>`
+      const line = i < CLIENT_STAGES.length - 1 ? `<div style="width:2px;height:22px;margin:4px 0 0 13px;background:${done ? INK : LINE}"></div>` : ""
+      return `<tr><td valign="top" style="width:44px">${dot}${line}</td><td valign="top" style="padding:3px 0 0"><p style="margin:0;font:600 16px/1.35 ${SANS};color:${done || now ? INK : MUTED}">${esc(s.label)}${now ? ` <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:${INK};font:500 10px/1.5 ${MONO};letter-spacing:.06em;text-transform:uppercase;color:#ffffff;vertical-align:2px">Now</span>` : ""}</p><p style="margin:2px 0 0;font:400 14px/1.5 ${SANS};color:${MUTED}">${esc(s.detail)}</p></td></tr>`
+    }).join("")}</table>`
+  )
+
+  const stats = a
+    ? `<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${INK}" style="background:${INK};border-radius:24px"><tr><td class="pad" style="padding:32px">${label("Your check-up is done", ON_INK_MUTED)}<p style="margin:0 0 22px;font:400 16px/1.6 ${SANS};color:#e9e9e9">${esc(firstSentence(a.summary))}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${(
+        [
+          [a.wins.length, "going well"],
+          [a.findings.filter((f) => f.status !== "yours").length, "fixes planned"],
+          [a.findings.filter((f) => f.status === "yours").length, "for you"],
+        ] as [number, string][]
+      )
+        .map(
+          ([n, k]) =>
+            `<td valign="top" style="width:33%;padding:0 12px 0 0;border-left:1px solid ${INK_LINE};padding-left:14px"><p style="margin:0;font:700 34px/1 ${SANS};color:#ffffff">${n}</p><p style="margin:6px 0 0;font:500 11px/1.4 ${MONO};letter-spacing:.05em;text-transform:uppercase;color:${ON_INK_MUTED}">${k}</p></td>`
+        )
+        .join("")}</tr></table><p style="margin:22px 0 0"><a href="${esc(dashboard)}" style="font:500 13px/1 ${MONO};letter-spacing:.06em;text-transform:uppercase;color:#ffffff">See the full check-up &rarr;</a></p></td></tr></table></td></tr>`
+    : ""
+
+  const pairs: string[][] = []
+  for (let i = 0; i < c.scope.length; i += 2) pairs.push(c.scope.slice(i, i + 2))
+  const grid = card(
+    `${label("What's included")}${h2(`Everything in your ${nzd(c.fee)} a month`)}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${pairs
+      .map(
+        (row) =>
+          `<tr>${row
+            .map(
+              (line, j) =>
+                `<td class="stack" valign="top" style="width:50%;padding:0 ${j === 0 ? 8 : 0}px 8px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${PAGE}" style="background:${PAGE};border-radius:16px"><tr><td style="padding:16px;font:400 14px/1.5 ${SANS};color:${INK}"><span style="font:600 15px/1 ${SANS};color:${GREEN}">&#10003;</span>&nbsp; ${esc(line)}</td></tr></table></td>`
+            )
+            .join("")}${row.length === 1 ? `<td class="stack" style="width:50%"></td>` : ""}</tr>`
+      )
+      .join("")}</table>`
+  )
+
+  const faqs: [string, string][] = [
+    ...(preset.aside ? ([["Who pays for the ads?", preset.aside]] as [string, string][]) : []),
+    ["Where do I see what's been done?", "On your dashboard. Every change goes on it as I make it, with a plain-English note on why."],
+    ["How do I reach you?", `Reply to any of my emails, or call me on ${v4Contact.phone}. It comes straight to me.`],
+  ]
+  const faq = card(
+    `${label("Good to know")}${faqs
+      .map(
+        ([q, a2], i) =>
+          `<div style="padding:${i ? 16 : 0}px 0 16px;${i ? `border-top:1px solid ${LINE};` : ""}"><p style="margin:0 0 4px;font:600 16px/1.4 ${SANS};color:${INK}">${esc(q)}</p><p style="margin:0;font:400 15px/1.55 ${SANS};color:${MUTED}">${esc(a2)}</p></div>`
+      )
+      .join("")}`
+  )
+
+  const needs = c.welcomeNote ? card(`${label("What I need from you")}<p style="margin:0;font:500 16px/1.6 ${SANS};color:${INK}">${esc(c.welcomeNote)}</p>`, BLUE_BG) : ""
+  const sign = card(`${para("I'm looking forward to working with you.")}${signature(56)}`)
+  return [hero, threeRow, needs, plan, stats, grid, faq, sign].join("\n")
+}
+
 export type WelcomeParts = { subject: string; preheader: string; html: string; text: string }
 
 /** Builds the welcome email for any client. `dashboard` is their private dashboard link. */
-export function buildWelcomeEmail(c: AdsClient, dashboard: string): WelcomeParts {
+export function buildWelcomeEmail(c: AdsClient, dashboard: string, design: WelcomeDesign = "tour"): WelcomeParts {
   const first = firstName(c.client.name)
   const preset = SERVICE_PRESETS[serviceOf(c)]
   const subject = `Welcome to Scalr, ${first}`
   const auditDone = Boolean(c.audit?.publishedAt)
-  const intro = `Thanks for choosing Scalr. Your ${preset.label} for ${c.client.business} starts now. Here's what's included, where things are up to and where to see it all.`
+  const intro = `Thanks for choosing Scalr. Your ${inSentence(preset.label)} for ${c.client.business} starts now. Here's what's included, where things are up to and where to see it all.`
   const preheader = auditDone
-    ? `Your ${preset.label} starts now, and your check-up is already on your dashboard.`
-    : `Your ${preset.label} starts now. Here's what's included and what happens next.`
+    ? `Your ${inSentence(preset.label)} starts now, and your check-up is already on your dashboard.`
+    : `Your ${inSentence(preset.label)} starts now. Here's what's included and what happens next.`
 
   const hero = `<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${INK}" style="background:${INK};border-radius:24px"><tr><td class="pad" style="padding:36px 32px">${label("Welcome to Scalr", ON_INK_MUTED)}<h1 style="margin:0 0 16px;font:600 34px/1.15 ${SANS};letter-spacing:-.02em;color:#ffffff">Welcome aboard, ${esc(first)}</h1><p style="margin:0 0 24px;font:400 17px/1.6 ${SANS};color:#e9e9e9">${esc(intro)}</p>${button(dashboard, "Open your dashboard", false)}${heroFacts(c)}</td></tr></table></td></tr>`
 
@@ -178,16 +330,8 @@ export function buildWelcomeEmail(c: AdsClient, dashboard: string): WelcomeParts
 
   const sections = [hero, card(stages(c)), card(included(c)), checkup(c, dashboard) ? card(checkup(c, dashboard)) : "", needs, card(howWeWork(c)), signoff].join("\n")
 
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>${esc(subject)}</title>
-<style>@media (max-width:520px){.stack{display:block!important;width:100%!important;padding-right:0!important}.pad{padding:26px 22px!important}}</style></head>
-<body style="margin:0;padding:0;background:${PAGE}">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${PAGE}" style="background:${PAGE}"><tr><td align="center" style="padding:32px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-<tr><td style="padding:0 8px 20px"><a href="${esc(siteConfig.url)}" style="text-decoration:none;color:${INK}"><img src="${LOGO}" width="132" height="35" alt="Scalr" style="display:block;border:0;outline:none;width:132px;height:35px;font:600 28px/1 ${SANS};color:${INK}"></a></td></tr>
-${sections}
-<tr><td style="padding:12px 8px 0;font:400 13px/1.6 ${SANS};color:${MUTED}">Scalr · ${esc(v4Contact.location)} · <a href="${esc(siteConfig.url)}" style="color:${MUTED}">scalr.co.nz</a></td></tr>
-</table></td></tr></table></body></html>`
+  const body = design === "letter" ? letterSections(c, dashboard, first) : design === "kit" ? kitSections(c, dashboard, first) : sections
+  const html = shell(subject, preheader, body)
 
   const a = c.audit
   const text = [
