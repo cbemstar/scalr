@@ -12,6 +12,7 @@ Scalr (scalr.co.nz) is run by Karan, a Christchurch marketer who does the work h
 - https://www.scalr.co.nz/google-ads-christchurch: Google Ads management in Christchurch
 - https://www.scalr.co.nz/seo-christchurch: Local SEO in Christchurch
 - https://www.scalr.co.nz/websites-for-tradies: Websites for NZ tradies and home services
+- https://www.scalr.co.nz/email-marketing: Email marketing for NZ small businesses
 - https://www.scalr.co.nz/monthly-support: Monthly AI and marketing support
 
 ## Renders for builders and developers

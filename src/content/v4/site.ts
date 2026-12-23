@@ -38,6 +38,7 @@ export const v4Routes = {
   seo: "/seo-christchurch",
   googleAds: "/google-ads-christchurch",
   tradies: "/websites-for-tradies",
+  emailMarketing: "/email-marketing",
 } as const
 
 export const workHref = (slug: string) => `${v4Routes.work}/${slug}`
@@ -149,24 +150,23 @@ export const contactBlock = {
 } as const
 
 export const footer = {
-  navTitle: "Navigation",
-  nav: [
-    { label: "Start here", href: v4Routes.start },
-    { label: "Monthly support", href: v4Routes.monthlySupport },
-    { label: "AI renders", href: v4Routes.aiRenders },
-    { label: "Work", href: v4Routes.work },
-    { label: "Services", href: v4Routes.services },
-    { label: "About", href: v4Routes.about },
-    { label: "Blog", href: v4Routes.blog },
-    { label: "NZ business stats", href: v4Routes.nzStats },
-    { label: "Contact", href: v4Routes.contact },
-  ] satisfies NavLink[],
   servicesTitle: "Services",
   services: [
-    { label: "Website design Christchurch", href: v4Routes.webDesign },
+    { label: "Website design", href: v4Routes.webDesign },
     { label: "Websites for tradies", href: v4Routes.tradies },
-    { label: "Google Ads Christchurch", href: v4Routes.googleAds },
-    { label: "Local SEO Christchurch", href: v4Routes.seo },
+    { label: "Google Ads", href: v4Routes.googleAds },
+    { label: "Local SEO", href: v4Routes.seo },
+    { label: "Email marketing", href: v4Routes.emailMarketing },
+    { label: "AI renders", href: v4Routes.aiRenders },
+    { label: "Monthly support", href: v4Routes.monthlySupport },
+  ] satisfies NavLink[],
+  navTitle: "Scalr",
+  nav: [
+    { label: "Work", href: v4Routes.work },
+    { label: "About", href: v4Routes.about },
+    { label: "Blog", href: v4Routes.blog },
+    { label: "Contact", href: v4Routes.contact },
+    { label: "Start here", href: v4Routes.start },
   ] satisfies NavLink[],
   socialTitle: "Social",
   copyright: `© ${new Date().getFullYear()} Scalr. All rights reserved.`,

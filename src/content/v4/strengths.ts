@@ -39,7 +39,8 @@ export const strengths: Strength[] = [
     body: "Sites built to be easy to update and quick to load, with an enquiry path on every page.",
     proof: [
       "Co-developed the Signature Homes website",
-      "Built Made of Gold, Texture Plants and Seddon Terrace on Shopify",
+      "Built the Madras Square and Ask for Licensed landing pages in Webflow",
+      "Built Made of Gold and Texture Plants in Webflow, and Seddon Terrace on Shopify",
       "Webflow work for Crampton & Smith, Northside Dermatology and The IT Team",
     ],
   },
@@ -84,6 +85,7 @@ export const brandsWorkedOn = {
   names: [
     "Jetmaxx",
     "Signature Homes",
+    "Mike Greer Homes",
     "Harcourts Grenadier",
     "Environment Canterbury",
     "Ezi Car Rentals",
@@ -103,7 +105,7 @@ export type CareerItem = { when: string; role: string; org: string; detail?: str
 /** Career timeline — newest first. Dates as on LinkedIn. */
 export const career: CareerItem[] = [
   { when: "Now", role: "Marketing Executive", org: "The Property Factory", detail: "In-house marketing for an NZ new-build property agency: Google Ads, social media, the Webflow website, conversion tracking in Google Tag Manager and data analysis — with AI automating much of the process work." },
-  { when: "2025", role: "Digital Strategist", org: "Strategy Creative", detail: "Co-developed the Signature Homes website; Airtable, Whalesync and Webflow automation; media strategy." },
+  { when: "2025–26", role: "Digital Strategist", org: "Strategy Creative", detail: "Co-developed the Signature Homes website and built the Madras Square and Ask for Licensed landing pages; Airtable, Whalesync and Webflow automation; media strategy." },
   { when: "2024–25", role: "Digital Marketing Specialist", org: "Innovate Digital" },
   { when: "2024", role: "Search Engine Marketing Specialist", org: "Imagic Creative Agency", detail: "Google Ads, SEO, tracking and Webflow sites for around 45 clients." },
   { when: "2023–24", role: "Digital Marketer & Web Developer", org: "Logicstar (now Scalr)", detail: "Built madeofgold.co.nz." },

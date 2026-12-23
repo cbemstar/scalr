@@ -478,6 +478,7 @@ export function Services() {
               {email.title}
             </h3>
             <p className="sk-small mt-3 text-sk-ink/80">{email.body}</p>
+            <ServiceLink item={email} className="text-sk-ink" />
             <div className="mt-4 flex flex-wrap gap-2">
               <LogoChip l={logo.mailchimp} size={26} dark />
               <LogoChip l={logo.resend} size={26} dark />

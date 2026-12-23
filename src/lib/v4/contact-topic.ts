@@ -7,6 +7,7 @@ export function topicForPath(path: string): ContactTopic | "" {
   if (path === v4Routes.webDesign || path === v4Routes.tradies) return "Website"
   if (path === v4Routes.googleAds) return "Google Ads"
   if (path === v4Routes.seo) return "Local SEO"
+  if (path === v4Routes.emailMarketing) return "Email marketing"
   if (path === v4Routes.monthlySupport) return "Monthly support"
   if (path === v4Routes.aiRenders || path.startsWith(`${v4Routes.aiRenders}/`)) return "Renders"
   return ""

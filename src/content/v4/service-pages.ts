@@ -1,22 +1,36 @@
 /**
- * Local service pages: /web-design-christchurch, /seo-christchurch, /google-ads-christchurch and
- * /websites-for-tradies. One shared template (components/v4/service-page.tsx) reads everything here.
+ * Service pages: /web-design-christchurch, /seo-christchurch, /google-ads-christchurch,
+ * /websites-for-tradies and /email-marketing. One shared template (components/v4/service-page.tsx) reads everything here.
  *
  * Target searches (OpenSEO, NZ, 13 Dec 2026):
  *   website design christchurch 880/mo (KD 18) · web design christchurch 210 (KD 0)
  *   seo christchurch 720 (KD 2) · google ads christchurch 70 (KD 0)
  *   website for tradies 40 · web design for tradies 30
+ *   email marketing 170 (KD 47) · email marketing nz 30 (KD 40), read 23 Dec 2026: small and
+ *   competitive, so /email-marketing is written for people already on the site first.
+ *
+ * `guide` is the substance of each page: Karan's advice, in his voice. Rules about Google, Gmail or
+ * NZ law carry a `source` link; re-read the source before changing one. `experience` lists only work
+ * on his LinkedIn or in projects.ts.
  *
  * Guardrails (same as the rest of v4): NZ English; curly quotes; no prices (added only once Karan
  * sets them); no guaranteed rankings, leads or results; no invented clients, figures or reviews.
  */
-import { v4Contact, type NavLink } from "./site"
+import { v4Contact, v4Routes, type NavLink } from "./site"
 
 export type ServicePageSlug =
   | "web-design-christchurch"
   | "seo-christchurch"
   | "google-ads-christchurch"
   | "websites-for-tradies"
+  | "email-marketing"
+
+export type GuideItem = {
+  title: string
+  body: string[]
+  /** Where a rule or claim comes from. */
+  source?: { label: string; href: string }
+}
 
 export type ServicePage = {
   slug: ServicePageSlug
@@ -32,6 +46,10 @@ export type ServicePage = {
     title: string
     items: { title: string; body: string }[]
   }
+  /** Practical advice, shown as a list of short reads. */
+  guide: { label: string; title: string; items: GuideItem[] }
+  /** Relevant background, with a link to the full history. */
+  experience: { title: string; body: string[] }
   fit: { label: string; title: string; items: string[] }
   steps: { label: string; title: string; items: { title: string; body: string }[] }
   /** Project whose real figures for this service are shown (needs `results` in projects.ts). */
@@ -47,6 +65,7 @@ export const servicePageCtas = {
   book: { label: "Book a free intro call", href: v4Contact.bookingLink } satisfies NavLink,
   call: { label: `Call ${v4Contact.phone}`, href: v4Contact.tel } satisfies NavLink,
   message: { label: "Send a message", href: "#contact" } satisfies NavLink,
+  about: { label: "More about my background", href: v4Routes.about } satisfies NavLink,
   asideNote: "Based in Christchurch, working with businesses across Canterbury and NZ. You deal with Karan directly.",
 } as const
 
@@ -55,7 +74,7 @@ const sharedFaq = {
     id: "own",
     question: "Who owns the website, ads account and data?",
     answer:
-      "You do. Domains, website, Google Ads, Analytics and Business Profile are set up in your name, and I’m added as a user. If we stop working together, everything stays with you.",
+      "You do. Domains, website, Google Ads, Analytics, Business Profile and email lists are set up in your name, and I’m added as a user. If we stop working together, everything stays with you.",
   },
   remote: {
     id: "remote",
@@ -122,6 +141,46 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         },
       ],
     },
+    guide: {
+      label: "Good to know",
+      title: "What makes a small business website work",
+      items: [
+        {
+          title: "What each page has to do",
+          body: [
+            "Someone landing on a service page wants to know three things: do you do this, do you do it near me, and can I trust you? I answer all three near the top, with a way to get in touch beside them. Your process, photos and common questions sit further down for people who want more.",
+            "For most small businesses that means a home page, a page for each main service, an about page with real people on it, some recent work and a contact page. You can start smaller and add pages later.",
+          ],
+        },
+        {
+          title: "New site, or fix the one you have?",
+          body: [
+            "You don’t always need a new website. If yours loads quickly and is easy to edit, clearer wording, better buttons and proper tracking may be enough, and that’s a smaller job.",
+            "A rebuild makes more sense when the site is slow, awkward on a phone, hard to update or built around how the business used to run. I’ll tell you which one I’d do on the free call.",
+          ],
+        },
+        {
+          title: "Moving without losing your Google traffic",
+          body: [
+            "When page addresses change, old links and search results can end up at a dead end. Before a new site goes live I list the old pages, send each one to its closest new page and give Google the new sitemap through Search Console.",
+          ],
+        },
+        {
+          title: "What changes the price",
+          body: [
+            "Mostly the number of pages, who writes the words, whether you need new photos, and extras such as bookings or online payments.",
+            "Running costs are separate: your domain, the website platform and any paid tools. Those are billed to you directly, so you can always see what you’re paying for.",
+          ],
+        },
+      ],
+    },
+    experience: {
+      title: "Sites I’ve worked on",
+      body: [
+        "At Strategy Creative I co-developed the Signature Homes website and built the landing pages for Madras Square and Ask for Licensed in Webflow. For my own clients I’ve built Made of Gold and redesigned the Jetmaxx site.",
+        "I run Google Ads too, so I build pages with the enquiry in mind and set up the tracking to prove it.",
+      ],
+    },
     fit: {
       label: "Good fit",
       title: "This suits you if",
@@ -142,7 +201,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Launch and handover", body: "Tracking, Search Console and Business Profile are connected, and you get a short walkthrough." },
       ],
     },
-    work: ["jetmaxx", "signature-homes", "ask-for-licensed", "made-of-gold"],
+    work: ["jetmaxx", "signature-homes", "madras-square", "made-of-gold"],
     faq: {
       label: "FAQs",
       title: "Website design questions",
@@ -166,11 +225,29 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
           answer:
             "It’s fast, secure and easy to edit without plugins to keep patching. For online stores I use Shopify instead. If you already have a site you’re happy with, I can work on that too.",
         },
+        {
+          id: "redesign",
+          question: "Can you improve the website I already have?",
+          answer:
+            "Yes. I start with what’s stopping people from getting in touch, which might be slow pages, unclear wording or a form that doesn’t work well on a phone. If a rebuild would be better value, I’ll say so and explain why.",
+        },
+        {
+          id: "need",
+          question: "What do you need from me to start?",
+          answer:
+            "A list of your services, the areas you cover, your logo and any photos of your work. I help with the words. If your photos are thin, I’ll tell you which ones are worth taking.",
+        },
+        {
+          id: "after",
+          question: "What happens after the site goes live?",
+          answer:
+            "You can edit it yourself, and I show you how. If you’d rather hand it over, monthly support covers updates, checks and small improvements, month to month.",
+        },
         sharedFaq.own,
         sharedFaq.remote,
       ],
     },
-    related: ["websites-for-tradies", "seo-christchurch", "google-ads-christchurch"],
+    related: ["websites-for-tradies", "seo-christchurch", "google-ads-christchurch", "email-marketing"],
   },
 
   "seo-christchurch": {
@@ -207,7 +284,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         },
         {
           title: "A simple reviews routine",
-          body: "An easy way to ask happy customers for a Google review after each job, and help replying to them.",
+          body: "An easy way to ask customers for a Google review after each job, and help replying to them.",
         },
         {
           title: "Technical health",
@@ -221,6 +298,49 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
           title: "Monthly report",
           body: "Which searches you show up for, how many calls and enquiries came from search, and what I’m doing next.",
         },
+      ],
+    },
+    guide: {
+      label: "Good to know",
+      title: "How local search works",
+      items: [
+        {
+          title: "What decides who shows up on the map",
+          body: [
+            "Google says local results are mainly based on relevance, distance and how well known a business is. You can’t change how far away someone is, and you can’t pay Google for a better spot.",
+            "What you can do is choose the right categories, fill in every part of your profile, keep your hours and services correct and collect genuine reviews. That’s where I start.",
+          ],
+          source: { label: "Google: improve your local ranking", href: "https://support.google.com/business/answer/7091?hl=en" },
+        },
+        {
+          title: "Suburb pages, done properly",
+          body: [
+            "A page for each area only helps when it says something true about that area: jobs you’ve done there, how far you travel or what’s different about the homes.",
+            "Google’s spam rules cover near-identical pages made for different places that all send people to the same spot. I’d rather build three good area pages than thirty copies.",
+          ],
+          source: { label: "Google Search spam policies: doorway abuse", href: "https://developers.google.com/search/docs/essentials/spam-policies" },
+        },
+        {
+          title: "Reviews without the awkwardness",
+          body: [
+            "Ask soon after the job, while it’s fresh, and send a direct link so it only takes a minute. Ask every customer, not only the ones you know are happy, and don’t offer anything in return.",
+            "Reply to each review, including the odd bad one. The next customer reads your replies too.",
+          ],
+        },
+        {
+          title: "What the first few months look like",
+          body: [
+            "The first month is your profile, tracking and technical fixes. After that it’s pages for your main services and areas, plus the reviews routine.",
+            "Search results move slowly, and not always up. So the report leads with calls, forms and the searches you’re showing up for, rather than one ranking.",
+          ],
+        },
+      ],
+    },
+    experience: {
+      title: "SEO work I’ve done",
+      body: [
+        "At Imagic Creative Agency in Christchurch I managed Google Ads and SEO for around 45 businesses and organisations, including Harcourts Grenadier, Environment Canterbury and Ezi Car Rentals. Before that I looked after SEO at Moreton Jewellery.",
+        "I also run my own website, Colouring Nest, with thousands of pages. I deal with the same indexing and ranking questions there on my own time.",
       ],
     },
     fit: {
@@ -243,7 +363,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Report and adjust", body: "A monthly report and catch-up, and the plan changes based on what’s working." },
       ],
     },
-    work: ["jetmaxx", "ask-for-licensed"],
+    work: ["jetmaxx", "madras-square"],
     faq: {
       label: "FAQs",
       title: "Local SEO questions",
@@ -267,11 +387,23 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
           answer:
             "Ads can bring calls this week while SEO builds over months. Many small businesses start with Ads and add SEO, then lean on SEO more as it grows. I’ll tell you which makes sense for your budget.",
         },
+        {
+          id: "no-site",
+          question: "Can I do local SEO without a website?",
+          answer:
+            "You can set up a Google Business Profile without one, and it’s worth doing. A website gives Google and your customers much more to go on, such as each service, the areas you cover and photos of your work, so the two work better together.",
+        },
+        {
+          id: "links",
+          question: "Do you buy links?",
+          answer:
+            "No. Buying links to push up rankings is against Google’s rules and can hurt your site. I’d rather earn mentions from suppliers, local groups and directories that make sense for your business.",
+        },
         sharedFaq.own,
         sharedFaq.remote,
       ],
     },
-    related: ["web-design-christchurch", "google-ads-christchurch", "websites-for-tradies"],
+    related: ["web-design-christchurch", "google-ads-christchurch", "websites-for-tradies", "email-marketing"],
   },
 
   "google-ads-christchurch": {
@@ -324,6 +456,44 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         },
       ],
     },
+    guide: {
+      label: "Good to know",
+      title: "Where ad money goes wrong, and how I avoid it",
+      items: [
+        {
+          title: "Counting the right things",
+          body: [
+            "If an account counts page views or button clicks as results, Google will go and find you more of those. I track what matters to you, such as a form that was sent or a tap on your phone number, and check that each one is only counted once.",
+          ],
+        },
+        {
+          title: "Keeping out the wrong searches",
+          body: [
+            "An ad for house washing can show to someone looking for a job, a DIY guide or a machine to hire. I read what people actually typed, more often in the first few weeks, and block the searches that will never turn into customers.",
+          ],
+        },
+        {
+          title: "Giving a campaign time to learn",
+          body: [
+            "A new campaign needs enquiries to learn from, so the first few weeks are about gathering information and cutting waste. Changing everything every few days makes it hard to see what worked.",
+            "I make fewer changes, write them down and judge them by enquiries, not clicks.",
+          ],
+        },
+        {
+          title: "Search first, other campaigns later",
+          body: [
+            "I usually start with Search, because those people are already looking for what you do. Shopping suits online stores. Performance Max, YouTube and remarketing can help once the tracking is solid and there’s budget to test them.",
+          ],
+        },
+      ],
+    },
+    experience: {
+      title: "Accounts I’ve worked on",
+      body: [
+        "I’ve managed Google Ads in-house at Moreton Jewellery and at agencies for businesses such as Ezi Car Rentals, Energy Smart and Harcourts Grenadier. At Strategy Creative I worked on the campaign for Ask for Licensed.",
+        "Today I run Google Ads for Jetmaxx, a Christchurch exterior cleaning company, and that’s where the results on this page come from.",
+      ],
+    },
     fit: {
       label: "Good fit",
       title: "This suits you if",
@@ -367,6 +537,18 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
           answer:
             "Yes. I start by checking the tracking and the search terms you’ve been paying for, then fix what’s wasting money before adding anything new.",
         },
+        {
+          id: "how-soon",
+          question: "How soon will I get enquiries?",
+          answer:
+            "Ads can start showing soon after Google approves them, but the first few weeks are for learning what works. I can’t promise a number of enquiries. You’ll see what came in and what each one cost, every month.",
+        },
+        {
+          id: "meta",
+          question: "Do you run Facebook and Instagram ads too?",
+          answer:
+            "Yes. Google Ads reaches people who are already searching, while Facebook and Instagram are better for showing your work to people who aren’t looking yet. If your budget only covers one, I’ll tell you which I’d start with.",
+        },
         sharedFaq.own,
         {
           id: "contract",
@@ -375,7 +557,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         },
       ],
     },
-    related: ["web-design-christchurch", "seo-christchurch", "websites-for-tradies"],
+    related: ["web-design-christchurch", "seo-christchurch", "websites-for-tradies", "email-marketing"],
   },
 
   "websites-for-tradies": {
@@ -428,6 +610,45 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         },
       ],
     },
+    guide: {
+      label: "Good to know",
+      title: "What helps customers pick you",
+      items: [
+        {
+          title: "What people check before they call",
+          body: [
+            "They want to know that you do the job, that you work in their area and that you’ll turn up and do it properly. Photos of your own work, the suburbs you cover and recent reviews answer that faster than a paragraph about quality.",
+          ],
+        },
+        {
+          title: "Put your licence where people can see it",
+          body: [
+            "If your trade is licensed, show it on the site and link to the public register so people can check. Plumbers, gasfitters and drainlayers are on the Board’s register, and builders who do restricted work are on the Licensed Building Practitioners register.",
+            "I worked on the Board’s Ask for Licensed campaign, which asks homeowners to do exactly that.",
+          ],
+          source: { label: "Ask for Licensed: check a licence", href: "https://www.askforlicensed.co.nz/" },
+        },
+        {
+          title: "Photos from the job, not stock photos",
+          body: [
+            "Take a before and an after on your phone, in daylight, from the same spot. Check the customer is happy for you to use them, then send me the lot. I’ll pick, crop and shrink them so the site stays quick.",
+          ],
+        },
+        {
+          title: "Quote forms people finish",
+          body: [
+            "Name, phone, suburb and what needs doing is plenty to start with. Every extra box is a reason to give up halfway. I can add an automatic reply too, so the customer knows it arrived.",
+          ],
+        },
+      ],
+    },
+    experience: {
+      title: "Trades and building work I’ve done",
+      body: [
+        "I redesigned the Jetmaxx Water Blasting website, with a page for each service, and I run its Google Ads. I also worked on Ask for Licensed for the Plumbers, Gasfitters and Drainlayers Board.",
+        "On the building side, I co-developed the Signature Homes website and built the Madras Square landing page for Mike Greer Homes, both with Strategy Creative.",
+      ],
+    },
     fit: {
       label: "Good fit",
       title: "This suits you if",
@@ -448,7 +669,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Go live and get found", body: "Business Profile, tracking and Search Console are connected on launch day." },
       ],
     },
-    work: ["jetmaxx", "ask-for-licensed"],
+    work: ["jetmaxx", "signature-homes"],
     faq: {
       label: "FAQs",
       title: "Questions from tradies",
@@ -466,6 +687,143 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
           answer:
             "Yes. I can set up a text that goes back to anyone whose call you miss, and an instant reply to web enquiries, so the customer knows you’ll be in touch.",
         },
+        {
+          id: "facebook",
+          question: "I’ve got a Facebook page. Do I need a website?",
+          answer:
+            "Keep the Facebook page, it’s good for showing recent jobs. A website gives you a page for each service, something for Google to show in search and somewhere to send people from an ad. It also stays yours if Facebook changes its rules.",
+        },
+        {
+          id: "small",
+          question: "Can I start with something small?",
+          answer:
+            "Yes. A tidy home page, your main services and a quote form is a good first step. We can add area pages, ads and follow-up once the work is coming in.",
+        },
+        sharedFaq.own,
+        sharedFaq.remote,
+      ],
+    },
+    related: ["web-design-christchurch", "google-ads-christchurch", "seo-christchurch", "email-marketing"],
+  },
+
+  "email-marketing": {
+    slug: "email-marketing",
+    path: "/email-marketing",
+    meta: {
+      title: "Email Marketing NZ for Small Business | Scalr",
+      description:
+        "Email marketing for NZ small businesses: branded templates, welcome and quote follow-up emails, newsletters and sending setup in Mailchimp or Klaviyo.",
+    },
+    serviceType: "Email marketing",
+    header: {
+      label: "Email marketing · NZ",
+      title: "Email marketing that follows up and brings customers back",
+      lead: "You’ve already done the hard part: people have enquired, bought or booked. I set up the emails that keep in touch with them, from a quote follow-up that sends itself to a newsletter worth opening.",
+    },
+    glance: [
+      { label: "Platforms", value: "Mailchimp or Klaviyo" },
+      { label: "Good for", value: "Repeat work, quotes and online sales" },
+      { label: "Where", value: "NZ-wide, all done remotely" },
+      { label: "Pricing", value: "Fixed quote after a free call" },
+    ],
+    included: {
+      label: "What’s included",
+      title: "Set up once, then kept useful",
+      items: [
+        { title: "Branded templates", body: "Emails that match your website, read well on a phone and are easy for you to reuse." },
+        { title: "Welcome emails", body: "A short series for new subscribers or customers that explains what you do and what happens next." },
+        { title: "Quote and enquiry follow-up", body: "A friendly nudge when a quote goes quiet, so you don’t have to remember to send it." },
+        { title: "Review and re-booking emails", body: "A thank you after the job with a review link, and a reminder when it’s due again." },
+        { title: "A tidy list", body: "Contacts imported, duplicates cleaned up and people grouped, so the right email goes to the right customers." },
+        { title: "Sending setup and reports", body: "Your domain set up so emails are trusted, and a plain-English look at what people opened and clicked." },
+      ],
+    },
+    guide: {
+      label: "Good to know",
+      title: "Before you send your first campaign",
+      items: [
+        {
+          title: "Which emails to set up first",
+          body: [
+            "Start with the ones that send themselves: a welcome when someone joins, a follow-up on a quote and a message after the job. They keep working while you’re busy.",
+            "A newsletter comes next, if you have something useful to say. Once a month is plenty for most small businesses, and a good one every two months beats a rushed one every week.",
+          ],
+        },
+        {
+          title: "NZ’s spam rules in short",
+          body: [
+            "You need permission to send marketing emails, each one has to say clearly who it’s from, and there must be a free, working way to unsubscribe. If someone asks to stop, you have five working days to act on it.",
+            "I build the sender details and unsubscribe link into your templates. Then we go through your list together to check who has agreed to hear from you.",
+          ],
+          source: { label: "Department of Internal Affairs: three steps", href: "https://www.dia.govt.nz/Spam-Three-Steps" },
+        },
+        {
+          title: "Landing in the inbox",
+          body: [
+            "Gmail expects every sender to verify the domain they send from, and asks more of anyone sending 5,000 or more messages a day. It comes down to a few records on your domain. I set those up and test them before the first campaign goes out.",
+          ],
+          source: { label: "Google: email sender guidelines", href: "https://support.google.com/mail/answer/81126?hl=en" },
+        },
+        {
+          title: "Mailchimp or Klaviyo?",
+          body: [
+            "Mailchimp suits most service businesses: simple newsletters and a few automatic emails. Klaviyo is built around online stores, so it’s the better pick if you sell on Shopify and want emails based on what people bought.",
+            "If you already pay for something else and it does the job, we’ll keep it.",
+          ],
+        },
+      ],
+    },
+    experience: {
+      title: "Email work I’ve done",
+      body: [
+        "At Moreton Jewellery I ran the email marketing alongside Google Ads, with automated emails and campaigns sent to different groups of customers. I also build HTML email templates for a UK agency.",
+        "Because I work on websites and ads as well, I can connect the sign-up form, the follow-up emails and the tracking, so nothing gets lost between them.",
+      ],
+    },
+    fit: {
+      label: "Good fit",
+      title: "This suits you if",
+      items: [
+        "You have past customers and rarely hear from them again",
+        "Quotes go out and then go quiet",
+        "You run an online store and send the same email to everyone",
+        "You’ve been paying for Mailchimp and hardly use it",
+      ],
+    },
+    steps: {
+      label: "How it works",
+      title: "From a messy list to emails that send themselves",
+      items: [
+        { title: "Free call", body: "We look at who’s on your list, what you send now and which emails would help most." },
+        { title: "Set up", body: "Platform, domain records, templates and a clean, grouped list." },
+        { title: "Write and test", body: "I draft the emails, you check they sound like you, and we test them before they go out." },
+        { title: "Send and improve", body: "The automatic emails go live, and we adjust them based on replies, clicks and bookings." },
+      ],
+    },
+    work: [],
+    faq: {
+      label: "FAQs",
+      title: "Email marketing questions",
+      items: [
+        sharedFaq.cost,
+        {
+          id: "bought-list",
+          question: "Can you email a list I bought?",
+          answer:
+            "No. People on a bought list haven’t agreed to hear from you, which is a problem under NZ’s spam rules and a quick way to end up in junk folders. A small list of real customers will do more for you.",
+        },
+        {
+          id: "no-list",
+          question: "I don’t have a list yet. Is it too early?",
+          answer:
+            "It’s a good time to start. We can add a sign-up form to your website, ask new customers if they’d like to hear from you, and have the welcome email ready from the first person.",
+        },
+        {
+          id: "write",
+          question: "Do I have to write the emails?",
+          answer:
+            "No. I write the drafts from a short chat about your business, and you check them. If you like writing, I’ll set up the templates and you can take it from there.",
+        },
         sharedFaq.own,
         sharedFaq.remote,
       ],
@@ -482,4 +840,5 @@ export const servicePageNav: Record<ServicePageSlug, string> = {
   "seo-christchurch": "Local SEO Christchurch",
   "google-ads-christchurch": "Google Ads Christchurch",
   "websites-for-tradies": "Websites for tradies",
+  "email-marketing": "Email marketing",
 }

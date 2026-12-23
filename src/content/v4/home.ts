@@ -181,6 +181,7 @@ export const services = {
       body: "Branded templates that look right in every inbox, plus the flows that follow up for you — welcome series, enquiry nurture and re-booking reminders.",
       tags: ["Email templates", "Automated flows", "Klaviyo", "Mailchimp"],
       note: "List setup included",
+      link: { label: "Email marketing for small business", href: v4Routes.emailMarketing },
       image: {
         src: "/v4/visuals/email.png",
         alt: "Timeline of three follow-up emails: welcome, day 3 and a review request after the job",
