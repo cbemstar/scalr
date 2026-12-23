@@ -6,9 +6,9 @@ import { v4Contact, v4Routes, type NavLink } from "./site"
 
 export const blogPage = {
   meta: {
-    title: "Blog — practical AI notes for NZ small businesses",
+    title: "Practical AI guides for NZ small businesses | Scalr",
     description:
-      "Plain-English guides on AI for New Zealand small businesses: where to start, what an AI consultant does, and using Claude at work.",
+      "Plain-English guides on AI for New Zealand small businesses: missed calls, the admin worth handing over first and what to check before you start.",
   },
   intro: {
     label: "Blog",
@@ -20,6 +20,7 @@ export const blogPage = {
   allLabel: "All",
   giant: "Articles",
   gridTitle: "All articles",
+  stats: { eyebrow: "Looking for numbers?", label: "NZ small business statistics", href: v4Routes.nzStats },
   empty: {
     title: "New articles are on the way",
     body: "Each one is written from my own client work, fact-checked against its sources and read by me before it goes up. In the meantime, the quickest way to get an answer is a free 30-minute intro call.",

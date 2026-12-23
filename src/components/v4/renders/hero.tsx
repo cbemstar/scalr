@@ -110,23 +110,13 @@ export function RendersHero({ copy = rendersHero, pairId }: { copy?: RendersHero
             >
               <BracketLabel className="text-sk-note">{h.eyebrow}</BracketLabel>
             </motion.div>
-            <motion.h1
+            <h1
               id="renders-title"
-              data-sk-reveal=""
-              className="max-w-[560px] text-[clamp(30px,1.2rem+2.4vw,54px)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white"
-              initial={{ opacity: 0, y: -60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...skSpring.hero, delay: d.heading }}
+              className="sk-rise max-w-[560px] text-[clamp(30px,1.2rem+2.4vw,54px)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white"
             >
               {h.title}
-            </motion.h1>
-            <motion.div
-              data-sk-reveal=""
-              className="flex flex-col gap-4 min-[810px]:gap-6"
-              initial={{ opacity: 0, y: -40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...skSpring.hero, delay: d.body }}
-            >
+            </h1>
+            <div className="sk-rise flex flex-col gap-4 min-[810px]:gap-6">
               <p className="sk-lead max-w-[480px] text-pretty text-sk-paper/85 max-[809px]:text-[16px] max-[809px]:leading-[1.45]">{h.lead}</p>
               <div className="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
                 <Button href={h.cta.href} label={h.cta.label} variant="light" className="w-full min-[480px]:w-fit min-[480px]:min-w-[240px]" />
@@ -144,17 +134,13 @@ export function RendersHero({ copy = rendersHero, pairId }: { copy?: RendersHero
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           </div>
 
           {/* The card keeps the pair's own shape and grows to whatever room the screen leaves. On
               phones it fills the width and up to a square, cropping the sides of both images alike. */}
-          <motion.div
-            data-sk-reveal=""
-            className="flex min-h-[190px] items-start justify-center [container-type:size] min-[810px]:items-center min-[1200px]:h-full"
-            initial={{ opacity: 0, scale: 0.94, y: 60 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, ease: skEase.card, delay: d.card + 0.2 }}
+          <div
+            className="sk-rise flex min-h-[190px] items-start justify-center [container-type:size] min-[810px]:items-center min-[1200px]:h-full"
           >
             <div
               className="rounded-sk-large bg-white p-1.5 shadow-[0_24px_80px_rgb(0_0_0/0.5)] max-[809px]:!w-full max-[809px]:h-[min(100cqh,100cqw)] min-[810px]:p-2"
@@ -195,7 +181,7 @@ export function RendersHero({ copy = rendersHero, pairId }: { copy?: RendersHero
                 </CompareSliderLabel>
               </CompareSlider>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
       <div id={NAV_TRIGGER_ID} aria-hidden="true" />

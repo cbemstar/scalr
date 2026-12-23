@@ -1,9 +1,9 @@
 /**
- * Article pipeline (v3). Server-only: reads `content/articles/*.md` at build time.
+ * Article pipeline. Server-only: reads `content/articles/*.md` at build time.
  *
  * Each file = YAML frontmatter (see docs/seo/ARTICLE_TEMPLATE.md) + a markdown body.
  * Drop a new `.md` file in `content/articles/` with `status: published` and it appears on
- * /v3/article, gets a static page at /v3/article/<slug>, and is fed to the home page.
+ * /blog, gets a static page at /blog/<slug>, and is fed to the home page.
  * `status: draft` files are parsed (and validated) but never rendered.
  */
 import fs from "node:fs"
@@ -12,10 +12,8 @@ import path from "node:path"
 import matter from "gray-matter"
 import { Marked, type Tokens } from "marked"
 
-import type { Article } from "@/content/v3/articles"
-
 const ARTICLES_DIR = path.join(process.cwd(), "content", "articles")
-const ARTICLES_ROUTE = "/v3/article"
+const ARTICLES_ROUTE = "/blog"
 
 export type ArticleFaq = { q: string; a: string }
 
@@ -32,7 +30,7 @@ export type ArticleFrontmatter = {
   category: string
   targetKeyword: string
   secondaryKeywords: string[]
-  /** Path under /public, e.g. `/v3/articlespage-building-brand.jpg`. */
+  /** Path under /public, e.g. `/v4/visuals/ai-admin.png`. */
   cover: string
   coverAlt: string
   faq: ArticleFaq[]
@@ -266,19 +264,5 @@ export function getPublishedArticles(): MarkdownArticle[] {
 
 export function getPublishedArticle(slug: string): MarkdownArticle | undefined {
   return getPublishedArticles().find((a) => a.slug === slug)
-}
-
-/** Card shape shared with the Luxina article cards (home + /v3/article). */
-export function toArticleCard(a: MarkdownArticle): Article {
-  return {
-    slug: a.slug,
-    title: a.title,
-    category: a.category,
-    date: a.date,
-    href: a.href,
-    // Cards render the image with `fill`; width/height are nominal (only used as hints).
-    image: { src: a.cover, alt: a.coverAlt, width: 1800, height: 1200 },
-    placeholder: a.placeholder,
-  }
 }
 

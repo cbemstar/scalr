@@ -251,6 +251,10 @@ export const rendersFaq = {
       a: "Yes. Send a photo or drone shot of the section and I'll place the finished development into it, so buyers see it in its real street.",
     },
     {
+      q: "How much do the renders cost?",
+      a: "A Single home pack is $1,190 for a street view, two interiors and an outdoor view. The Builder plan is $2,490 for 6–8 stills, a walkthrough and a 3D floor plan per house type. Developer campaigns start at $5,500. Prices are in New Zealand dollars and include two rounds of changes.",
+    },
+    {
       q: "Do I pay before I see anything?",
       a: "For a Single home, no: you see watermarked previews first and pay only when you're happy, and the full files unlock straight away. Builder plan and Developer campaign take a 50% deposit once I've confirmed your brief, with the balance due when you approve the previews.",
     },
@@ -260,7 +264,7 @@ export const rendersFaq = {
     },
     {
       q: "Do you work outside New Zealand?",
-      a: "Yes. Everything happens online, so I work with builders and developers anywhere in the world. Prices are in New Zealand dollars, and you pay online by card from wherever you're based.",
+      a: "Yes. Everything happens online, so I can work with builders and developers in Australia and anywhere else in the world. Prices are in New Zealand dollars, and you pay online by card from wherever you're based.",
     },
   ],
 }
@@ -273,7 +277,7 @@ export const rendersFinalCta = {
 }
 
 export const rendersSeo = {
-  title: "Off-plan renders for NZ builders & developers | Scalr",
+  title: "Off-plan renders for Australia & NZ developers | Scalr",
   description:
-    "Done-for-you AI renders for off-plan developments in NZ. Send elevations, plans or site photos and get photoreal street, aerial and interior renders and a walkthrough, checked by a person before you pay.",
+    "Photoreal street, aerial and interior renders for homes sold off the plan in Australia and NZ. Made from your plans, each one checked by a person.",
 }

@@ -20,7 +20,8 @@ import { RendersUploadForm } from "@/components/v4/renders/upload-form"
 import { JsonLd } from "@/components/seo/json-ld"
 import { siteConfig } from "@/config/site"
 import { getRenderLanding, renderLandingHref, renderLandings } from "@/content/v4/render-landings"
-import { rendersFaq, rendersPacks, rendersRoute } from "@/content/v4/renders"
+import { readyExamples, rendersFaq, rendersPacks, rendersRoute } from "@/content/v4/renders"
+import { pageMeta } from "@/lib/v4/page-meta"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -35,12 +36,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getRenderLanding(slug)
   if (!page) return {}
   const href = renderLandingHref(slug)
-  return {
-    title: { absolute: page.seo.title },
-    description: page.seo.description,
-    alternates: { canonical: href },
-    openGraph: { title: page.seo.title, description: page.seo.description, url: href },
-  }
+  const render = readyExamples().find((e) => e.id === page.pairId)?.after
+  return pageMeta({
+    ...page.seo,
+    path: href,
+    image: render && { url: render.src, alt: render.alt },
+  })
 }
 
 const priceOf = (p: string) => Number(p.replace(/[^0-9]/g, ""))

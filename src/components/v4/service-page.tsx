@@ -1,7 +1,7 @@
 /**
- * Local service page template (website design, local SEO, Google Ads, websites for tradies).
+ * Local service page template (website design, local SEO, Google Ads, websites for tradies, email marketing).
  * Copy comes from src/content/v4/service-pages.ts. Order: header with call/book buttons, an
- * at-a-glance row, what's included, who it suits, how it works, related work, FAQs, then links to
+ * at-a-glance row, what's included, real results where there are any, practical advice, Karan's background, who it suits, how it works, related work, FAQs, then links to
  * the other service pages. The layout adds the shared contact block (#contact) and footer.
  */
 import Link from "next/link"
@@ -15,6 +15,7 @@ import { Accordion } from "./accordion"
 import { Button } from "./button"
 import { CheckCircle } from "./icons"
 import { PageHeader } from "./page-header"
+import { ResultsFigures } from "./project/results-figures"
 import { ProjectCard } from "./project-card"
 import { Reveal } from "./reveal"
 import { SectionIntro } from "./section-intro"
@@ -53,6 +54,7 @@ function serviceJsonLd(page: ServicePageData) {
 
 export function ServicePage({ page }: { page: ServicePageData }) {
   const work = page.work.map(getProject).filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const proof = page.proof ? getProject(page.proof.project) : undefined
 
   return (
     <>
@@ -68,7 +70,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         lead={page.header.lead}
         aside={<p className="sk-body max-w-[420px] text-sk-muted">{servicePageCtas.asideNote}</p>}
       >
-        <Reveal delay={0.4} className="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
+        <div className="sk-rise flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
           <Button
             href={servicePageCtas.book.href}
             label={servicePageCtas.book.label}
@@ -81,7 +83,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
             variant="light"
             className="w-full ring-1 ring-sk-ink/15 ring-inset min-[480px]:w-fit"
           />
-        </Reveal>
+        </div>
       </PageHeader>
 
       {/* At a glance */}
@@ -107,6 +109,65 @@ export function ServicePage({ page }: { page: ServicePageData }) {
             </Reveal>
           ))}
         </ul>
+      </section>
+
+      {/* Results, only where a client's own account backs them up */}
+      {page.proof && proof?.results ? (
+        <section aria-labelledby={`${page.slug}-results`} className="sk-container sk-section">
+          <SectionIntro
+            label="Results"
+            title={page.proof.title}
+            lead={proof.results.lead}
+            titleId={`${page.slug}-results`}
+          >
+            <ResultsFigures results={proof.results} />
+            <Button href={proof.href} label={page.proof.link} className="w-fit" />
+          </SectionIntro>
+        </section>
+      ) : null}
+
+      {/* Practical advice */}
+      <section aria-labelledby={`${page.slug}-guide`} className="sk-container sk-section">
+        <SectionIntro label={page.guide.label} title={page.guide.title} titleId={`${page.slug}-guide`}>
+          <ul className="mt-4 flex flex-col">
+            {page.guide.items.map((item) => (
+              <li key={item.title} className="flex flex-col gap-3 border-t border-sk-line py-8 last:pb-0">
+                <h3 className="sk-h5">{item.title}</h3>
+                {item.body.map((text) => (
+                  <p key={text} className="sk-body-l max-w-[68ch] leading-[1.55] text-sk-muted">
+                    {text}
+                  </p>
+                ))}
+                {item.source ? (
+                  <p className="sk-small text-sk-muted">
+                    Source:{" "}
+                    <a
+                      href={item.source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-1 underline-offset-4 hover:text-sk-ink"
+                    >
+                      {item.source.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </SectionIntro>
+      </section>
+
+      {/* Karan's background in this kind of work */}
+      <section aria-labelledby={`${page.slug}-experience`} className="sk-container sk-section">
+        <SectionIntro label="Experience" title={page.experience.title} titleId={`${page.slug}-experience`}>
+          {page.experience.body.map((text) => (
+            <p key={text} className="sk-lead max-w-[845px]">
+              {text}
+            </p>
+          ))}
+          <Button href={servicePageCtas.about.href} label={servicePageCtas.about.label} className="mt-2 w-fit" />
+        </SectionIntro>
       </section>
 
       {/* Who it suits */}

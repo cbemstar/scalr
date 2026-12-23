@@ -2,7 +2,14 @@
  * Real Scalr projects (live sites), copied from scalr.co.nz. Home shows the first four
  * (`featured`); phase 2's /v4/work lists all and /v4/work/[slug] renders the detail fields.
  */
-import { workHref, type ImageAsset } from "./site"
+import { v4Routes, workHref, type ImageAsset, type NavLink } from "./site"
+
+export type ProjectResults = {
+  lead: string
+  items: { value: string; label: string }[]
+  /** Where the figures come from and the period they cover. */
+  source: string
+}
 
 export type Project = {
   slug: string
@@ -15,6 +22,10 @@ export type Project = {
   challenge: string
   shipped: string
   stack: string[]
+  /** Service pages that cover this kind of work. */
+  services?: NavLink[]
+  /** Real figures from the client's own account. State the period; leave out if there are none. */
+  results?: ProjectResults
   liveUrl: string
   href: string
   image: ImageAsset
@@ -37,6 +48,10 @@ export type Project = {
   featured: boolean
 }
 
+const websiteDesign: NavLink = { label: "Website design", href: v4Routes.webDesign }
+const googleAds: NavLink = { label: "Google Ads", href: v4Routes.googleAds }
+const tradieSites: NavLink = { label: "Websites for tradies", href: v4Routes.tradies }
+
 const project = (p: Omit<Project, "href">): Project => ({ ...p, href: workHref(p.slug) })
 
 export const projects: Project[] = [
@@ -52,13 +67,16 @@ export const projects: Project[] = [
     shipped:
       "A page for each service, click-to-call and a free quote form throughout, and Google Ads managed by Scalr with conversion tracking for forms and calls.",
     stack: ["Wix", "Google Ads"],
+    services: [googleAds, tradieSites],
     liveUrl: "https://www.jetmaxx.co.nz/",
     image: {
-      src: "/images/portfolio/jetmaxx.jpg",
+      src: "/images/portfolio/jetmaxx-home.jpg",
       alt: "Jetmaxx home page — “Exterior Cleaning Services in Christchurch & Canterbury” over a photo of a driveway being water blasted",
-      width: 1440,
-      height: 813,
+      width: 1240,
+      height: 851,
     },
+    // The whole home page hero with rounded corners on Jetmaxx blue, so the card crops nothing.
+    cover: { src: "/images/portfolio/jetmaxx-cover.webp", fit: "contain", background: "#1d5e94" },
     frame: "browser",
     caption: "Screenshot of the jetmaxx.co.nz home page, December 2026.",
     featured: true,
@@ -67,12 +85,15 @@ export const projects: Project[] = [
     slug: "signature-homes",
     name: "Signature Homes",
     sector: "Home builder",
-    summary: "A premium builder brand, shown without a bloated CMS.",
+    summary: "A Webflow site for a national home builder, with thousands of items kept in sync.",
     description:
-      "Showcase site for a home-building brand, co-developed while I was at Strategy Creative — clear layouts, strong visuals, and structure built to guide visitors toward enquiry.",
-    challenge: "Present a premium builder brand online without a bloated CMS or generic template feel.",
-    shipped: "Visual-first layouts and enquiry paths aligned with how people shortlist home builders.",
-    stack: ["Webflow", "Brand showcase"],
+      "Webflow website for Signature Homes, a New Zealand home builder with local teams around the country. I co-developed it as a Digital Strategist at Strategy Creative.",
+    challenge:
+      "Show house plans, house and land packages and showhomes for every region, without someone updating thousands of items by hand.",
+    shipped:
+      "I co-developed the Webflow site, set up Airtable and Whalesync to keep thousands of items in sync, and built a small tool that shrinks images so pages stay light. I also co-developed the media strategy.",
+    stack: ["Webflow", "Airtable", "Whalesync"],
+    services: [websiteDesign],
     liveUrl: "https://www.signature.co.nz/",
     image: {
       src: "/images/portfolio/signature-homes.webp",
@@ -88,13 +109,16 @@ export const projects: Project[] = [
   project({
     slug: "madras-square",
     name: "Madras Square",
-    sector: "Hospitality",
-    summary: "Venue atmosphere and a booking path that’s obvious on mobile.",
+    sector: "Property development",
+    summary: "A landing page for new homes in central Christchurch.",
     description:
-      "Restaurant and venue presence with menus, atmosphere, and booking paths that match how people decide where to eat.",
-    challenge: "Convey venue atmosphere and make the next step (book or visit) obvious on mobile.",
-    shipped: "Hospitality-led structure, menus, and paths that match how diners compare venues.",
-    stack: ["Webflow", "Hospitality"],
+      "Landing page for Madras Square, a Mike Greer Homes development of apartments and townhouses in central Christchurch. Strategy Creative designed it and I developed it in Webflow.",
+    challenge:
+      "Show the location, the homes and the show home on one page, with a clear way to enquire for people arriving from an ad.",
+    shipped:
+      "The landing page in Webflow, from Strategy Creative’s design: a day in the city, walking times to local spots, the home types, show home hours and an enquiry form. I added smooth scrolling and on-page SEO. Mike Greer Homes also uses it for its ads.",
+    stack: ["Webflow", "Landing page"],
+    services: [websiteDesign],
     liveUrl: "https://www.madrassquare.co.nz/",
     image: {
       src: "/images/portfolio/madras-square.png",
@@ -110,13 +134,16 @@ export const projects: Project[] = [
   project({
     slug: "ask-for-licensed",
     name: "Ask for Licensed",
-    sector: "Trades & licensing",
-    summary: "Trust earned before the phone call.",
+    sector: "Public awareness",
+    summary: "A campaign site for the Plumbers, Gasfitters and Drainlayers Board.",
     description:
-      "Trust-led site for licensed trades — messaging and structure aimed at people comparing providers before they call.",
-    challenge: "Earn trust before the phone call — licensing and credibility are the main filter.",
-    shipped: "Credibility-first messaging and lead-focused layout for comparison-stage visitors.",
-    stack: ["Webflow", "Lead generation"],
+      "Landing page and ad campaign for Ask for Licensed, the Plumbers, Gasfitters and Drainlayers Board’s push to get New Zealanders to check a licence before work starts. I worked on it with Strategy Creative.",
+    challenge:
+      "Get people planning work at home to ask for a licence, and make it easy to check one on the public register.",
+    shipped:
+      "I led the Webflow build, the tracking and the domain setup, then worked on the awareness campaign across Google, YouTube and Meta. The page explains why a licence matters, links to the register and has a renovation checklist to download.",
+    stack: ["Webflow", "Google Ads", "YouTube", "Meta Ads"],
+    services: [websiteDesign, googleAds],
     liveUrl: "https://www.askforlicensed.co.nz/",
     image: {
       src: "/images/portfolio/ask-licensed.png",
@@ -133,12 +160,15 @@ export const projects: Project[] = [
     slug: "made-of-gold",
     name: "Made of Gold",
     sector: "Ecommerce",
-    summary: "Jewellery ecommerce that feels brand-led.",
+    summary: "A West Coast jewellery brand, built in Webflow and moved to Shopify.",
     description:
-      "Product-led ecommerce on Shopify — built to browse, compare, and buy without friction.",
-    challenge: "Jewellery ecommerce that feels brand-led — not a one-size catalogue skin.",
-    shipped: "Browse-and-buy flows on Shopify with imagery and structure tuned for products.",
-    stack: ["Shopify", "Ecommerce"],
+      "Website for Made of Gold, a jewellery brand from New Zealand’s West Coast selling gold, silver and pounamu pieces. I built the original site in Webflow and helped move it to Shopify in 2026.",
+    challenge:
+      "Give the brand a home online, then move it to a platform made for selling without losing the pages people already link to.",
+    shipped:
+      "The original Webflow site, then the move to Shopify, including redirects from the old Webflow addresses.",
+    stack: ["Webflow", "Shopify"],
+    services: [websiteDesign],
     liveUrl: "https://www.madeofgold.co.nz/",
     image: {
       src: "/images/portfolio/made-of-gold.jpg",
@@ -176,7 +206,8 @@ export const projects: Project[] = [
       width: 780,
       height: 1688,
     },
-    cover: { src: "/images/portfolio/colouring-nest-cover.jpg", position: "50% 0%" },
+    // Real Colouring Nest pages laid out at the card's own ratio (1600 × 1312).
+    cover: { src: "/images/portfolio/colouring-nest-cover.jpg" },
     frame: "browser",
     caption: "Screenshots of the colouringnest.com home page on desktop and mobile.",
     featured: false,

@@ -22,7 +22,7 @@ export const hero = {
     title: "Book a free intro call",
     href: v4Contact.bookingLink,
     image: {
-      src: "/v3/brand/karan.jpg",
+      src: "/v4/karan.jpg",
       alt: "Karan, founder of Scalr",
       width: 460,
       height: 460,
@@ -124,6 +124,8 @@ export type ServiceCard = {
   image: ImageAsset
   /** Service page for this card, if it has one. */
   link?: NavLink
+  /** A second, closely related service page. */
+  more?: NavLink
 }
 
 export const services = {
@@ -137,6 +139,7 @@ export const services = {
       tags: ["Webflow builds", "Redesigns", "CMS setup", "Technical SEO"],
       note: "You own the site",
       link: { label: "Website design in Christchurch", href: v4Routes.webDesign },
+      more: { label: "Local SEO in Christchurch", href: v4Routes.seo },
       image: {
         src: "/v4/visuals/websites.png",
         alt: "Wireframe of a small-business website on desktop and phone, with a book-a-call button",
@@ -178,6 +181,7 @@ export const services = {
       body: "Branded templates that look right in every inbox, plus the flows that follow up for you — welcome series, enquiry nurture and re-booking reminders.",
       tags: ["Email templates", "Automated flows", "Klaviyo", "Mailchimp"],
       note: "List setup included",
+      link: { label: "Email marketing for small business", href: v4Routes.emailMarketing },
       image: {
         src: "/v4/visuals/email.png",
         alt: "Timeline of three follow-up emails: welcome, day 3 and a review request after the job",

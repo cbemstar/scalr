@@ -1,42 +1,46 @@
 /**
- * Shared footer (STORCK): phone + email on the left, Navigation and Social columns, the giant
- * Scalr wordmark revealed on scroll, then © / NZBN / location. Links get STORCK's dot + 14px
- * shift on hover; the email greys and underlines.
+ * Shared footer: phone, email and social links on the left, a Services column and a Scalr column,
+ * a modest Scalr wordmark revealed on scroll, then © / NZBN / location. Column links get STORCK's
+ * dot and small shift on hover. Pages not listed here are reached from the menu, blog or sitemap.
  */
 import Link from "next/link"
 
-import { footer, socialLinks, v4Contact } from "@/content/v4/site"
+import { footer, socialLinks, v4Contact, type NavLink } from "@/content/v4/site"
 
 import { FooterWordmark } from "./footer-wordmark"
 import { StripeBadge } from "./stripe-badge"
 
-function DotLink({ href, label, external }: { href: string; label: string; external?: boolean }) {
-  const inner = (
-    <>
+function DotLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link href={href} className="group sk-body-l inline-flex min-h-11 items-center min-[810px]:min-h-9">
       <span
         aria-hidden="true"
-        className="size-0 rounded-full bg-sk-ink transition-all duration-300 ease-[var(--sk-ease-spring)] group-hover:mr-3.5 group-hover:size-2 group-focus-visible:mr-3.5 group-focus-visible:size-2"
+        className="size-0 rounded-full bg-sk-ink transition-all duration-300 ease-[var(--sk-ease-spring)] group-hover:mr-3 group-hover:size-1.5 group-focus-visible:mr-3 group-focus-visible:size-1.5"
       />
       {label}
-      {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
-    </>
-  )
-  const cls = "group sk-h5 inline-flex min-h-11 items-center"
-  return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {inner}
-    </a>
-  ) : (
-    <Link href={href} className={cls}>
-      {inner}
     </Link>
+  )
+}
+
+function FooterColumn({ title, links }: { title: string; links: readonly NavLink[] }) {
+  return (
+    <nav aria-label={title} className="min-[810px]:min-w-[190px]">
+      <h2 className="sk-body text-sk-muted">{title}</h2>
+      <ul className="mt-2 flex flex-col">
+        {links.map((l) => (
+          <li key={l.href}>
+            <DotLink href={l.href} label={l.label} />
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 
 export function Footer() {
   return (
     <footer className="sk-container overflow-hidden pt-10 pb-6 min-[1200px]:pt-[100px]">
-      <div className="grid gap-12 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-[1fr_362px_322px]">
+      <div className="grid gap-12 min-[810px]:grid-cols-[1fr_auto_auto] min-[810px]:gap-16 min-[1200px]:gap-28">
         <div className="flex flex-col gap-2">
           <a href={v4Contact.tel} className="text-[20px] leading-[1.4] font-medium text-sk-muted transition-colors hover:text-sk-ink">
             {v4Contact.phone}
@@ -47,36 +51,25 @@ export function Footer() {
           >
             {v4Contact.email}
           </a>
-          <p className="sk-body mt-2 text-sk-muted">{v4Contact.location}</p>
-        </div>
-        <nav aria-label="Footer">
-          <h2 className="sk-body text-sk-muted">{footer.navTitle}</h2>
-          <ul className="mt-3 flex flex-col">
-            {footer.nav.map((l) => (
-              <li key={l.href}>
-                <DotLink href={l.href} label={l.label} />
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <h2 className="sk-body text-sk-muted">{footer.socialTitle}</h2>
-          <ul className="mt-3 flex flex-col">
+          <h2 className="sr-only">{footer.socialTitle}</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-5">
             {socialLinks.map((l) => (
               <li key={l.href}>
-                <DotLink href={l.href} label={l.label} external />
-              </li>
-            ))}
-          </ul>
-          <h2 className="sk-body mt-8 text-sk-muted">{footer.servicesTitle}</h2>
-          <ul className="mt-3 flex flex-col">
-            {footer.services.map((l) => (
-              <li key={l.href}>
-                <DotLink href={l.href} label={l.label} />
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sk-body inline-flex min-h-11 items-center text-sk-muted decoration-1 underline-offset-4 transition-colors hover:text-sk-ink hover:underline"
+                >
+                  {l.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </li>
             ))}
           </ul>
         </div>
+        <FooterColumn title={footer.servicesTitle} links={footer.services} />
+        <FooterColumn title={footer.navTitle} links={footer.nav} />
       </div>
 
       <FooterWordmark />
@@ -97,11 +90,14 @@ export function Footer() {
           · {v4Contact.location}
         </p>
         <p className="flex gap-4">
+          <Link href="/terms" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+            Terms
+          </Link>
           <Link href="/privacy" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
             Privacy
           </Link>
-          <Link href="/cookies#ads" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
-            Ad cookies
+          <Link href="/cookies#choice" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+            Cookies
           </Link>
         </p>
         <StripeBadge />

@@ -18,7 +18,7 @@ Keyword data: OpenSEO project "Scalr" (scalr.co.nz, market New Zealand), pulled 
 | **Google Ads / email** | google ads for small business 30 · $57 — google ads agency nz 30 — email templates 170 | Low NZ volume; support with 1–2 articles each, mainly for conversions, not traffic. |
 | **Webflow (remote work)** | webflow developer nz 10 — webflow vs wordpress 30 | Too small in NZ search. Remote/agency work comes from platforms and outreach (see `docs/growth/plan.md`), not NZ SEO. |
 
-Noted, not pursued: "seo christchurch" (720 · KD 2 · $40) — high value, but SEO isn't a Scalr service. Revisit if that changes.
+"seo christchurch" (720 · KD 2 · $40) is now targeted by `/seo-christchurch`. Latest read of what to work on: [`2026-12-search-opportunities.md`](./2026-12-search-opportunities.md).
 
 ## Pages to own (build once, keep improving)
 
@@ -40,7 +40,7 @@ title ≤ 60 chars, meta description ≤ 155 chars; FAQ block with 3–5 Q&As (a
 4. **Missed calls: AI receptionist or missed-call text-back?** — status: drafted 2026-12-10, fact-checked, awaiting Karan's input and approval · file: `content/articles/missed-calls-ai-receptionist-or-text-back.md` (problem map 2)
 5. **AI for tradies: 7 jobs to hand off this year** — status: planned
    kw: ai for tradies · commercial · Angle: quoting, job notes → invoices in Xero, review replies, scheduling. Niche page Canterbury trades.
-6. **Website design in Christchurch: what a good site costs and includes in 2026** — status: planned
+6. **Website design in Christchurch: what a good site costs and includes in 2026** — status: brief ready, awaiting Karan's input · brief: `docs/seo/briefs/website-cost-christchurch-nz.md`
    kw: website design christchurch, web designer christchurch · commercial · Links: /web-design-christchurch.
 7. **Best AI tools for small businesses in NZ (tested, 2026)** — status: planned
    kw: best ai tools, ai tools for small business · commercial · Angle: honest shortlist by job-to-be-done; note pricing in NZD where possible.
@@ -50,6 +50,8 @@ title ≤ 60 chars, meta description ≤ 155 chars; FAQ block with 3–5 Q&As (a
    kw: google ads for small business, google ads agency nz · commercial.
 10. **Webflow vs WordPress for NZ small businesses** — status: planned
     kw: webflow vs wordpress · commercial.
+11. **What do 3D renders cost in Australia and New Zealand?** — status: brief ready, awaiting Karan's input · brief: `docs/seo/briefs/render-cost-australia-nz.md`
+    kw: 3d render cost (Australia) · commercial · Links: /renders.
 
 Niche expansions after the first 10 (one article each, same template): AI for accountants & bookkeepers, AI for clinics/allied health, AI for hospitality, AI for real estate, AI for professional services; Canterbury town pages only when there's genuine local substance (no doorway pages).
 

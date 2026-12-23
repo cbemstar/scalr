@@ -9,12 +9,9 @@ import { Reveal } from "@/components/v4/reveal"
 import { StartForm } from "@/components/v4/start/start-form"
 import { v4Routes } from "@/content/v4/site"
 import { startPage } from "@/content/v4/start"
+import { pageMeta } from "@/lib/v4/page-meta"
 
-export const metadata: Metadata = {
-  title: startPage.meta.title,
-  description: startPage.meta.description,
-  alternates: { canonical: v4Routes.start },
-}
+export const metadata: Metadata = pageMeta({ ...startPage.meta, path: v4Routes.start })
 
 export default function V4StartPage() {
   return (

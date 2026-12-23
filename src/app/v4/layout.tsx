@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
-import { Covered_By_Your_Grace, DM_Mono, Plus_Jakarta_Sans } from "next/font/google"
 
-import { AdsNotice } from "@/components/meta/ads-notice"
+import { CookieNotice } from "@/components/cookies/cookie-notice"
 import { ChatWidget } from "@/components/v4/chat/chat-widget"
 import { ContactBlock } from "@/components/v4/contact-block"
 import { Footer } from "@/components/v4/footer"
@@ -12,34 +11,19 @@ import { PRELOADER_SCRIPT, Preloader } from "@/components/v4/preloader"
 import { HideOn } from "@/components/v4/route-gate"
 import { v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
+import { pageMeta } from "@/lib/v4/page-meta"
+import { storckFonts } from "./fonts"
 import "./v4.css"
 
-/** STORCK type: Plus Jakarta Sans (UI + headings), DM Mono (labels), Covered By Your Grace (hand). */
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-})
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-dm-mono",
-  display: "swap",
-})
-const coveredBy = Covered_By_Your_Grace({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-covered-by",
-  display: "swap",
-})
-
+/** The home page's own details; every other page sets its own (see lib/v4/page-meta.ts). */
 export const metadata: Metadata = {
-  title: "Websites, Google Ads & local SEO in Christchurch",
-  description:
-    "Scalr is a founder-led studio in Christchurch building websites, Google Ads and local SEO that bring in enquiries for NZ small businesses, with AI to handle the follow-up.",
+  ...pageMeta({
+    title: "Websites, Google Ads & local SEO in Christchurch | Scalr",
+    description:
+      "Websites, Google Ads and local SEO that bring in enquiries for NZ small businesses, with AI to handle the follow-up. Founder-led studio in Christchurch.",
+    path: "/",
+  }),
   robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
 }
 
 /**
@@ -54,9 +38,7 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "storck relative flex min-h-dvh flex-col overflow-x-clip font-sk-sans",
-        plusJakarta.variable,
-        dmMono.variable,
-        coveredBy.variable
+        storckFonts
       )}
     >
       {/* Pre-paint: decide whether the preloader plays (first visit this session, motion OK). */}
@@ -80,7 +62,7 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
             <ContactBlock />
           </HideOn>
           <Footer />
-          <AdsNotice />
+          <CookieNotice />
           <ChatWidget />
         </MenuProvider>
       </MotionProvider>

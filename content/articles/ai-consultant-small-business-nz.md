@@ -121,6 +121,6 @@ A few questions will quickly separate the useful from the hype:
 
 ## How I approach it at Scalr
 
-Scalr is a small, founder-led studio in Christchurch, working remotely with businesses across New Zealand and beyond. My [AI consulting](/v3/ai-consulting) follows the stages above: a fixed-fee AI time audit first, then a few well-chosen workflows built into the tools you already use, then training so your team can run them. I measure the starting point, report actual hours saved, and keep a person in the loop on anything that matters.
+Scalr is a small, founder-led studio in Christchurch, working remotely with businesses across New Zealand and beyond. My [AI consulting](/monthly-support) follows the stages above: a fixed-fee AI time audit first, then a few well-chosen workflows built into the tools you already use, then training so your team can run them. I measure the starting point, report actual hours saved, and keep a person in the loop on anything that matters.
 
-If you would like to see where AI could realistically save your business time, [book a free intro call](/v3/contact). It's a 30-minute video call about where your week goes, with no obligation to go further.
+If you would like to see where AI could realistically save your business time, [book a free intro call](/contact). It's a 30-minute video call about where your week goes, with no obligation to go further.

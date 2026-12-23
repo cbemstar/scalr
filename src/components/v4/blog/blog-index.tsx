@@ -6,6 +6,7 @@
  * nodes — a large and a small variant each — so the first visible article always gets the big
  * card. Filter changes animate with opacity/scale + layout transforms only.
  */
+import Link from "next/link"
 import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 
@@ -52,6 +53,12 @@ export function BlogIndex({ items, categories }: { items: BlogIndexItem[]; categ
             >
               {blogPage.call.label}
             </a>
+            <p className="sk-body mt-4">
+              {blogPage.stats.eyebrow}{" "}
+              <Link href={blogPage.stats.href} className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+                {blogPage.stats.label}
+              </Link>
+            </p>
           </Reveal>
         }
       >

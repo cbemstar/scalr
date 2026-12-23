@@ -1,6 +1,6 @@
 /**
  * /v4/work/[slug] — STORCK project detail (work-brightly): intro + meta rows, one large image,
- * challenge / what we shipped, next projects. Statically generated for the five live projects.
+ * challenge / what we shipped, next projects. Statically generated for the live projects.
  */
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"

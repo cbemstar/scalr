@@ -177,9 +177,9 @@ export const wins: Record<string, { title: string; body: string; check: string }
 
 export const startPage = {
   meta: {
-    title: "Start here — find what to hand over first",
+    title: "Start here: find what to hand over first | Scalr",
     description:
-      "Answer a few quick questions about your business and where your week goes. See the jobs most worth handing to AI, and Karan comes to your intro call with ideas for your business.",
+      "Answer a few quick questions about your business and your week. See the jobs most worth handing to AI, and Karan comes to your intro call with ideas.",
   },
   label: "Start here",
   title: "Find what to hand over first",

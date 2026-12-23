@@ -11,12 +11,9 @@ import { AboutJourney } from "@/components/v4/about/about-journey"
 import { AboutPeople } from "@/components/v4/about/about-people"
 import { aboutPage } from "@/content/v4/about"
 import { v4Routes } from "@/content/v4/site"
+import { pageMeta } from "@/lib/v4/page-meta"
 
-export const metadata: Metadata = {
-  title: aboutPage.meta.title,
-  description: aboutPage.meta.description,
-  alternates: { canonical: v4Routes.about },
-}
+export const metadata: Metadata = pageMeta({ ...aboutPage.meta, path: v4Routes.about })
 
 export default function V4AboutPage() {
   return (

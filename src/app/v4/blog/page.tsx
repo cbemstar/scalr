@@ -9,15 +9,14 @@ import { BlogIndex } from "@/components/v4/blog/blog-index"
 import { getBlogCards } from "@/content/v4/articles"
 import { blogPage } from "@/content/v4/blog"
 import { v4Routes } from "@/content/v4/site"
+import { pageMeta } from "@/lib/v4/page-meta"
 
 // Re-checked hourly so an article dated today appears without a new deploy.
 export const revalidate = 3600
 
 export function generateMetadata(): Metadata {
   return {
-    title: blogPage.meta.title,
-    description: blogPage.meta.description,
-    alternates: { canonical: v4Routes.blog },
+    ...pageMeta({ ...blogPage.meta, path: v4Routes.blog }),
     // Nothing to index until the first article is live.
     ...(getBlogCards().length === 0 && { robots: { index: false, follow: true } }),
   }

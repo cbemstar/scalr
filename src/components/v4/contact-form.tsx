@@ -17,6 +17,8 @@ import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Button } from "./button"
+import { topicForPath } from "@/lib/v4/contact-topic"
+import { useSitePath } from "./use-site-path"
 
 type Values = { name: string; email: string; business: string; topic: string; message: string }
 type FieldName = keyof Values
@@ -53,7 +55,9 @@ export function ContactForm({
 }) {
   const H = `h${headingLevel}` as "h2" | "h3"
   const id = useId()
-  const [values, setValues] = useState<Values>(EMPTY)
+  const [entered, setValues] = useState<Values>(EMPTY)
+  const suggestedTopic = topicForPath(useSitePath())
+  const values: Values = { ...entered, topic: entered.topic || suggestedTopic }
   const [errors, setErrors] = useState<Errors>({})
   const [attempted, setAttempted] = useState(false)
   const [done, setDone] = useState<false | "sent" | "fallback">(false)
@@ -65,9 +69,9 @@ export function ContactForm({
   const form = contactBlock.form
 
   const update = (name: FieldName, value: string) => {
-    const next = { ...values, [name]: value }
+    const next = { ...entered, [name]: value }
     setValues(next)
-    if (attempted) setErrors(validate(next))
+    if (attempted) setErrors(validate({ ...next, topic: next.topic || suggestedTopic }))
   }
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
