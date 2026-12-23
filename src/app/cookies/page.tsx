@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { AdsChoice } from "@/components/meta/ads-choice"
+import { CookieSettings } from "@/components/cookies/cookie-settings"
 import { LegalPageShell } from "@/components/layout/legal-page-shell"
 import { siteConfig } from "@/config/site"
 
@@ -20,61 +20,68 @@ export default function CookiesPage() {
   return (
     <LegalPageShell
       title="Cookie Policy"
-      lead={`Last updated ${updated}. This page describes cookies and local storage used on the ${siteConfig.name} marketing site.`}
+      lead={`Last updated ${updated}. What ${siteConfig.name} keeps in your browser, and how to turn it off.`}
     >
       <p>
         For how we use personal data more broadly, see our{" "}
         <Link href={siteConfig.legal.privacy}>Privacy Policy</Link>.
       </p>
 
-      <h2>What we use</h2>
+      <h2 id="choice" className="scroll-mt-28">Your choice</h2>
+      <CookieSettings />
+
+      <h2>Only if you say yes</h2>
+      <p>None of these load, and none of them hear from your browser, until you say yes.</p>
       <ul>
         <li>
-          <strong>Theme preference:</strong> the light/dark toggle may store your choice in
-          <code className="mx-1 rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
-            localStorage
-          </code>
-          so the site remembers your preference. This is not used for tracking across other sites.
-        </li>
-        <li>
-          <strong>Analytics (PostHog):</strong> we measure page views and interactions to improve
-          the experience. PostHog may set first-party cookies or use local storage depending on
-          configuration. See{" "}
-          <a href="https://posthog.com/privacy" rel="noopener noreferrer">
-            posthog.com/privacy
+          <strong>Google Analytics:</strong> counts visits and shows which pages and ads bring enquiries. It sets{" "}
+          <Code>_ga</Code> and <Code>_ga_</Code> followed by an ID, for up to two years. We load it alongside Google Tag
+          Manager, which manages tags like this one. See{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">
+            how Google uses this information
           </a>
           .
         </li>
         <li>
-          <strong>Ads (Meta pixel):</strong> only if you say yes. It tells us when a Facebook or Instagram ad leads to an
-          enquiry or an order. Meta sets two first-party cookies for up to 90 days: <Code>_fbp</Code>, an ID for your
-          browser, and <Code>_fbc</Code>, an ID for the ad click that brought you here. Meta may also read or set its own
-          cookies on facebook.com. Your answer is kept in <Code>localStorage</Code> for a year. See what Meta receives in
-          our <Link href={`${siteConfig.legal.privacy}#meta-ads`}>Privacy Policy</Link>.
+          <strong>PostHog:</strong> shows us how people use the pages, so we can improve them. It keeps an ID in a cookie
+          and in <Code>localStorage</Code>, both starting with <Code>ph_</Code>, for up to a year. See{" "}
+          <a href="https://posthog.com/privacy" rel="noopener noreferrer">
+            PostHog&apos;s privacy policy
+          </a>
+          .
         </li>
         <li>
-          <strong>Security (Turnstile):</strong> when you use the project brief form, Cloudflare
-          Turnstile may set a short-lived cookie or use browser storage to run the anti-spam
-          challenge. See{" "}
+          <strong>Meta&apos;s pixel:</strong> tells us when a Facebook or Instagram ad leads to an enquiry or an order. It
+          sets <Code>_fbp</Code>, an ID for your browser, and <Code>_fbc</Code>, an ID for the ad click that brought you
+          here, for up to 90 days. Meta may also read or set its own cookies on facebook.com. See what Meta receives in
+          our <Link href={`${siteConfig.legal.privacy}#meta-ads`}>Privacy Policy</Link>.
+        </li>
+      </ul>
+
+      <h2>Always on, so the site works</h2>
+      <ul>
+        <li>
+          <strong>Your cookie choice:</strong> kept in <Code>localStorage</Code> for a year, so we don&apos;t ask on every
+          page.
+        </li>
+        <li>
+          <strong>Theme preference:</strong> the light/dark toggle may store your choice in <Code>localStorage</Code>.
+        </li>
+        <li>
+          <strong>Spam protection:</strong> our forms use Vercel BotID and, where enabled, Cloudflare Turnstile, which may
+          set a short-lived cookie or use browser storage to check you&apos;re a person. See{" "}
           <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">
             Cloudflare&apos;s privacy policy
           </a>
           .
         </li>
         <li>
-          <strong>Project brief draft:</strong> if you start the contact form, your browser may save
-          an in-progress brief in <code className="mx-1 rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">localStorage</code> so you can resume on the same device. It is not sent to us until you submit.
+          <strong>Project brief draft:</strong> if you start a project brief, your browser may save it in{" "}
+          <Code>localStorage</Code> so you can pick it up again on the same device. We don&apos;t receive it until you
+          submit.
         </li>
       </ul>
-
-      <h2 id="ads" className="scroll-mt-28">Meta&apos;s pixel on this site</h2>
-      <AdsChoice />
-
-      <h2>Your choices</h2>
-      <p>
-        You can clear site data from your browser settings at any time. Blocking all cookies may
-        affect theme persistence or form submission where Turnstile is required.
-      </p>
+      <p>You can also clear or block cookies in your browser settings. Blocking them all may stop our forms working.</p>
 
       <h2>Updates</h2>
       <p>

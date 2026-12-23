@@ -52,13 +52,17 @@ export default function PrivacyPage() {
           conversation is emailed to him. Please don&apos;t share sensitive information in the chat.
         </li>
         <li>
-          <strong>Analytics:</strong> we use PostHog to understand how visitors use the site
-          (for example, which sections are helpful). Data is processed according to{" "}
+          <strong>Visitor statistics:</strong> only if you say yes to cookies. Google Analytics and PostHog then collect
+          the pages you open and what you do on them, how you found us, your IP address, your approximate location, and
+          details of your browser and device. We use this to improve the site and see what brings enquiries. See{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">
+            how Google uses this information
+          </a>{" "}
+          and{" "}
           <a href="https://posthog.com/privacy" rel="noopener noreferrer">
             PostHog&apos;s privacy policy
           </a>
-          . You can opt out of non-essential cookies via the cookie information in our{" "}
-          <Link href={siteConfig.legal.cookies}>Cookie Policy</Link>.
+          , or change your answer on our <Link href={`${siteConfig.legal.cookies}#choice`}>Cookie Policy</Link> page.
         </li>
         <li>
           <strong>Ads on Facebook and Instagram:</strong> what you tell us in a form inside one of our ads and, only if
@@ -144,7 +148,7 @@ export default function PrivacyPage() {
         Zealand&apos;s.
       </p>
       <p>
-        You can change your answer at any time on our <Link href={`${siteConfig.legal.cookies}#ads`}>Cookie Policy</Link>{" "}
+        You can change your answer at any time on our <Link href={`${siteConfig.legal.cookies}#choice`}>Cookie Policy</Link>{" "}
         page. Saying no stops anything more from that browser. A render order you sent after saying yes is still counted
         when it&apos;s paid, unless you ask us not to.
       </p>
@@ -162,7 +166,7 @@ export default function PrivacyPage() {
         Form and questionnaire submissions, and chats where you leave contact details, are emailed to
         us through <strong>Resend</strong>. These and all chats are stored privately in <strong>Vercel Blob</strong> storage under our account (both in the
         United States). We don&apos;t add you to a mailing list or share your answers.{" "}
-        <a href="#meta-ads">Facebook and Instagram ads</a> above says what Meta receives. Analytics may be processed in the region configured for our PostHog project.
+        <a href="#meta-ads">Facebook and Instagram ads</a> above says what Meta receives. Visitor statistics are stored by PostHog in the United States, and by Google in the United States and other countries.
         We choose providers that meet reasonable security standards; cross-border disclosure is
         limited to what is needed to run the site and respond to you.
       </p>
@@ -171,7 +175,7 @@ export default function PrivacyPage() {
       <p>
         We process personal information to pursue legitimate interests (responding to inquiries,
         operating and improving the website, measuring marketing effectiveness) and, where
-        required, with your consent (for example Meta&apos;s pixel, which only loads if you say yes). We do
+        required, with your consent (for example statistics and ad cookies, which only load if you say yes). We do
         not sell your personal information.
       </p>
 

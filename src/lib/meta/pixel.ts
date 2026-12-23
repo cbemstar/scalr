@@ -1,6 +1,6 @@
 /**
  * The browser half of Meta conversion tracking. Every function here does nothing until the
- * visitor has said yes (consent.ts).
+ * visitor has said yes (lib/cookie-choice.ts).
  *
  * Meta's own extras are switched off on purpose:
  * - autoConfig, which would send button text and page details (file names appear in both on the
@@ -8,7 +8,7 @@
  * - page views on every address change, which would include clients' private pages.
  * So Meta receives only what this file sends.
  */
-import { adsChoice } from "./consent"
+import { cookieChoice } from "../cookie-choice"
 import { eventName, isPrivatePath, META_PIXEL_ID, type LeadForm, type MetaMatch } from "./shared"
 
 type Fbq = {
@@ -94,7 +94,7 @@ export function metaPageView(path: string) {
     lastPath = path
     return
   }
-  if (adsChoice() !== "granted") return
+  if (cookieChoice() !== "granted") return
   lastPath = path
   load()
   if (paused) window.fbq?.("consent", "grant")
@@ -113,7 +113,7 @@ export function stopMeta() {
 /** Call before posting a form; goes in the request as `meta`. Undefined without a yes. */
 export function metaMatch(): MetaMatch | undefined {
   try {
-    if (adsChoice() !== "granted" || isPrivatePath(window.location.pathname)) return undefined
+    if (cookieChoice() !== "granted" || isPrivatePath(window.location.pathname)) return undefined
     return {
       eventId: crypto.randomUUID(),
       url: window.location.origin + window.location.pathname,
@@ -127,7 +127,7 @@ export function metaMatch(): MetaMatch | undefined {
 
 /** An enquiry the server has accepted. `match` is what went with the request. */
 export function metaLead(form: LeadForm, match: MetaMatch | undefined) {
-  if (!match || adsChoice() !== "granted") return
+  if (!match || cookieChoice() !== "granted") return
   try {
     load()
     send("Lead", { content_name: form }, match.eventId)
@@ -145,7 +145,7 @@ const SENT_KEY = "scalr_meta_purchase"
  * referrer from private pages (next.config.ts).
  */
 export function metaPurchase(p: { eventId: string; value: number }) {
-  if (adsChoice() !== "granted") return
+  if (cookieChoice() !== "granted") return
   try {
     if (localStorage.getItem(SENT_KEY) === p.eventId) return
     localStorage.setItem(SENT_KEY, p.eventId)

@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { DM_Sans, Funnel_Sans, Geist_Mono } from "next/font/google";
-import Script from "next/script";
+import { Analytics } from "@/components/cookies/analytics";
 import { MetaPixel } from "@/components/meta/meta-pixel";
-import { PostHogEnsure } from "@/components/providers/posthog-ensure";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { LiquidGlassRegistryProvider } from "@/components/providers/liquid-glass-provider";
 import { StringTuneProvider } from "@/components/providers/string-tune-provider";
@@ -14,9 +13,6 @@ import { siteConfig } from "@/config/site";
 import { buildSiteJsonLdGraph } from "@/lib/structured-data";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-
-const GTM_ID = "GTM-KP2CJWGH";
-const GA_MEASUREMENT_ID = "G-CJHK94P41H";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -104,39 +100,9 @@ export default async function RootLayout({
       )}
       suppressHydrationWarning
     >
-      <head>
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
-        </Script>
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_MEASUREMENT_ID}');
-`}
-        </Script>
-      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
         <JsonLd data={buildSiteJsonLdGraph(siteConfig)} />
-        <PostHogEnsure />
+        <Analytics />
         <MetaPixel />
         <ThemeProvider
           attribute="class"

@@ -1,8 +1,7 @@
 /**
- * Sends a lead-funnel event to Google Analytics (GA4, loaded in app/layout.tsx with gtag) and
- * pushes the same event to the dataLayer so Google Tag Manager can use it as a trigger
- * (for example a Google Ads or Meta conversion tag). Safe to call anywhere on the client:
- * if a blocker stops either script, the call does nothing.
+ * Sends a lead-funnel event to Google Analytics (GA4) and pushes the same event to the dataLayer
+ * so Google Tag Manager can use it as a trigger (for example a Google Ads conversion tag). Both
+ * load only after a yes to cookies (site-analytics.ts); without one, the call does nothing.
  *
  * Events in use:
  * - generate_lead  { form: "contact" | "start" | "renders", pack?, files? }  a form was sent successfully

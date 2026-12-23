@@ -100,8 +100,8 @@ export function Footer() {
           <Link href="/privacy" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
             Privacy
           </Link>
-          <Link href="/cookies#ads" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
-            Ad cookies
+          <Link href="/cookies#choice" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+            Cookies
           </Link>
         </p>
         <StripeBadge />
