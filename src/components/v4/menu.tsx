@@ -3,10 +3,12 @@
 /**
  * Menu overlay (STORCK): full-screen rgba(10,10,10,.94) backdrop (click closes) and a white
  * panel (r16, padding 40, gap 64) — desktop top/right 40 × 600px, tablet 90vw, phone full width
- * minus 12px. Opens and closes instantly, as in the reference.
+ * minus 12px. The panel grows out of the menu button in its top-right corner and folds back
+ * into it on close, while the backdrop fades. Under reduced motion both only fade.
  *
  * A11y: modal dialog; focus moves to Close and is trapped; Escape closes; focus returns to the
- * button that opened it; page scroll is locked (native + Lenis `stop()`).
+ * button that opened it; page scroll is locked (native + Lenis `stop()`). While it closes, the
+ * dialog is inert and lets clicks through, so the page is usable straight away.
  */
 import Link from "next/link"
 import {
@@ -19,11 +21,13 @@ import {
   useState,
 } from "react"
 import { useLenis } from "lenis/react"
+import { AnimatePresence, motion, useIsPresent } from "motion/react"
 
 import { menuLinks, menuRows, socialLinks } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 
 import { ArrowRight, Close, socialIcons } from "./icons"
+import { skEase, useSkReducedMotion } from "./motion"
 import { useSitePath } from "./use-site-path"
 
 export const MENU_ID = "sk-menu"
@@ -51,22 +55,32 @@ export function MenuProvider({ children }: { children: React.ReactNode }) {
   }, [])
   const close = useCallback(() => {
     setOpen(false)
-    // Return focus after the dialog unmounts.
+    // Return focus once the dialog has gone inert (it stays mounted while it animates out).
     requestAnimationFrame(() => openerRef.current?.focus())
   }, [])
   const value = useMemo(() => ({ open, openMenu, close }), [open, openMenu, close])
   return (
     <MenuContext.Provider value={value}>
       {children}
-      <MenuOverlay />
+      <AnimatePresence>{open ? <MenuOverlay key="menu" /> : null}</AnimatePresence>
     </MenuContext.Provider>
   )
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
+/** Panel clip: about the size of the header pill, and the whole panel. */
+const CLIP_CLOSED = "inset(0% 0% 90% 64% round 16px)"
+const CLIP_OPEN = "inset(0% 0% 0% 0% round 16px)"
+
+const openTransition = { duration: 0.5, ease: skEase.out }
+const closeTransition = { duration: 0.3, ease: skEase.standard }
+
 function MenuOverlay() {
-  const { open, close } = useMenu()
+  const { close } = useMenu()
+  // False while the closing animation plays.
+  const open = useIsPresent()
+  const reduced = useSkReducedMotion()
   const lenis = useLenis()
   const pathname = useSitePath()
   const panelRef = useRef<HTMLDivElement>(null)
@@ -112,15 +126,33 @@ function MenuOverlay() {
     return () => document.removeEventListener("keydown", onKey)
   }, [open, close])
 
-  if (!open) return null
+  const panelClosed = reduced ? { opacity: 0 } : { opacity: 0, clipPath: CLIP_CLOSED }
+  const panelOpen = reduced ? { opacity: 1 } : { opacity: 1, clipPath: CLIP_OPEN }
 
   const isCurrent = (href: string) => href === pathname
 
   return (
-    <div id={MENU_ID} className="fixed inset-0 z-[70]">
-      <div aria-hidden="true" className="absolute inset-0 bg-sk-backdrop" onClick={close} />
-      <div
+    <div id={MENU_ID} inert={!open} className={cn("fixed inset-0 z-[70]", !open && "pointer-events-none")}>
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 bg-sk-backdrop"
+        onClick={close}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, transition: { duration: 0.3, ease: skEase.out } }}
+        exit={{ opacity: 0, transition: closeTransition }}
+      />
+      <motion.div
         ref={panelRef}
+        initial={panelClosed}
+        animate={{
+          ...panelOpen,
+          transition: { ...openTransition, opacity: { duration: 0.12 } },
+        }}
+        exit={{
+          ...panelClosed,
+          // Stay solid while folding up, then fade over the last third.
+          transition: { ...closeTransition, opacity: { duration: 0.1, delay: reduced ? 0 : 0.2 } },
+        }}
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
@@ -223,7 +255,7 @@ function MenuOverlay() {
           </ul>
           <p className="sk-body">© {new Date().getFullYear()} Scalr.</p>
         </div>
-      </div>
+      </motion.div>
     </div>
   )
 }
