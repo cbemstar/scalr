@@ -9,12 +9,16 @@ import { useCallback, useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import { MessageCircle, Send, X } from "lucide-react"
 
+import { findContact } from "@/lib/chat/contact"
+import { metaLead, metaMatch } from "@/lib/meta/pixel"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 type Msg = { role: "user" | "assistant"; content: string }
 
 const MAX_CHARS = 500
+/** LIMITS.turnsPerChat in src/lib/chat/guard.ts. Past it, a message isn't passed on to Karan. */
+const MAX_TURNS = 10
 const STORE_KEY = "scalr-chat"
 const STARTERS = [
   "What could AI take off my plate?",
@@ -107,11 +111,15 @@ export function ChatWidget() {
       const history: Msg[] = [...messages, { role: "user", content }]
       setMessages([...history, { role: "assistant", content: "" }])
       setBusy(true)
+      // The first message that leaves an email or phone number is the enquiry; later ones aren't new.
+      const earlier = messages.filter((m) => m.role === "user")
+      const isLead = Boolean(findContact(content)) && earlier.length < MAX_TURNS && !earlier.some((m) => findContact(m.content))
+      const meta = isLead ? metaMatch() : undefined
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chatId, messages: history, page: window.location.pathname }),
+          body: JSON.stringify({ chatId, messages: history, page: window.location.pathname, meta }),
         })
         if (!res.body) throw new Error("No response")
         if (!res.ok) {
@@ -133,6 +141,7 @@ export function ChatWidget() {
         }
         if (!reply.trim()) throw new Error("Empty reply")
         if (!messages.some((m) => m.role === "user")) track("chat_started", { page: window.location.pathname })
+        metaLead("chat", meta)
       } catch {
         setMessages(history.slice(0, -1))
         setInput(content)

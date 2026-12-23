@@ -10,6 +10,7 @@ import { useId, useRef, useState } from "react"
 
 import { startPage as P, startQuestions as Q, wins, type Option } from "@/content/v4/start"
 import { v4Contact } from "@/content/v4/site"
+import { metaLead, metaMatch } from "@/lib/meta/pixel"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
@@ -184,13 +185,15 @@ export function StartForm() {
     }
     if (step < STEPS.length - 1) return (setStep(step + 1), top())
     setSending(true)
+    const meta = metaMatch()
     try {
       const res = await fetch("/api/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, company: honeypot }),
+        body: JSON.stringify({ ...v, company: honeypot, meta }),
       })
       if (res.ok) track("generate_lead", { form: "start", budget: v.budget || undefined })
+      if (res.ok && !honeypot) metaLead("start", meta)
       setDone(res.ok ? "sent" : "fallback")
     } catch {
       setDone("fallback")

@@ -61,6 +61,11 @@ export default function PrivacyPage() {
           <Link href={siteConfig.legal.cookies}>Cookie Policy</Link>.
         </li>
         <li>
+          <strong>Ads on Facebook and Instagram:</strong> what you tell us in a form inside one of our ads and, only if
+          you say yes, information Meta&apos;s pixel collects on this site. See{" "}
+          <a href="#meta-ads">Facebook and Instagram ads</a> below.
+        </li>
+        <li>
           <strong>Technical data:</strong> standard server and CDN logs (for example IP address,
           user agent, timestamps) for security and reliability. These are retained only as long
           as needed for that purpose.
@@ -99,11 +104,65 @@ export default function PrivacyPage() {
         you across other sites. See also our <Link href="/renders/terms">render terms</Link>.
       </p>
 
+      <h2 id="meta-ads" className="scroll-mt-28">Facebook and Instagram ads</h2>
+      <p>
+        We advertise on Facebook and Instagram, which Meta runs, and we&apos;d like to know which ads lead to enquiries
+        and orders.
+      </p>
+      <h3>When you visit this site</h3>
+      <p>
+        We ask before Meta&apos;s pixel loads. If you say no, or your browser sends a Global Privacy Control signal, it
+        doesn&apos;t load and we send Meta nothing about your visit. If you say yes, Meta receives:
+      </p>
+      <ul>
+        <li>the public pages you visit here and when, your IP address, and details of your browser and device;</li>
+        <li>
+          IDs that Meta keeps in cookies in your browser: one for the browser and, if you came from one of our ads, one
+          for that click;
+        </li>
+        <li>
+          that you sent an enquiry, and whether it came from the contact form, the Start here questionnaire, the renders
+          form or the chat;
+        </li>
+        <li>that a render order was paid, and its total in New Zealand dollars;</li>
+        <li>
+          your email address when you send an enquiry or pay for an order, scrambled (hashed) before it leaves our
+          server, so Meta can match it to an account if you have one.
+        </li>
+      </ul>
+      <p>
+        We don&apos;t send Meta your messages, answers, drawings, file names or project details, and the pixel
+        doesn&apos;t load on the private pages where clients see their renders or reports.
+      </p>
+      <p>
+        Meta uses this to show us which ads work and to choose who sees our ads. It also uses it for its own purposes,
+        including ads from other businesses, under{" "}
+        <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer">
+          Meta&apos;s privacy policy
+        </a>
+        . Meta stores information in the United States and other countries, where privacy law can differ from New
+        Zealand&apos;s.
+      </p>
+      <p>
+        You can change your answer at any time on our <Link href={`${siteConfig.legal.cookies}#ads`}>Cookie Policy</Link>{" "}
+        page. Saying no stops anything more from that browser. A render order you sent after saying yes is still counted
+        when it&apos;s paid, unless you ask us not to.
+      </p>
+      <h3>When you fill in a form inside an ad</h3>
+      <p>
+        Some of our ads open a form in Facebook or Instagram. If you send one, Meta collects your name, work email,
+        company name and your answers about the project (what you&apos;re selling, when marketing starts and which
+        drawings you have) and passes them to us, with the ad it came from. We use them only to reply to you and suggest
+        a pack. Meta also keeps a copy and handles it under its own privacy policy. You can ask us to see, correct or
+        delete what we hold.
+      </p>
+
       <h2>Where data is stored</h2>
       <p>
         Form and questionnaire submissions, and chats where you leave contact details, are emailed to
         us through <strong>Resend</strong>. These and all chats are stored privately in <strong>Vercel Blob</strong> storage under our account (both in the
-        United States). We don&apos;t add you to a mailing list or share your answers. Analytics may be processed in the region configured for our PostHog project.
+        United States). We don&apos;t add you to a mailing list or share your answers.{" "}
+        <a href="#meta-ads">Facebook and Instagram ads</a> above says what Meta receives. Analytics may be processed in the region configured for our PostHog project.
         We choose providers that meet reasonable security standards; cross-border disclosure is
         limited to what is needed to run the site and respond to you.
       </p>
@@ -112,7 +171,7 @@ export default function PrivacyPage() {
       <p>
         We process personal information to pursue legitimate interests (responding to inquiries,
         operating and improving the website, measuring marketing effectiveness) and, where
-        required, with your consent (for example non-essential cookies where applicable). We do
+        required, with your consent (for example Meta&apos;s pixel, which only loads if you say yes). We do
         not sell your personal information.
       </p>
 

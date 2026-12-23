@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { AdsChoice } from "@/components/meta/ads-choice"
 import { LegalPageShell } from "@/components/layout/legal-page-shell"
 import { siteConfig } from "@/config/site"
 
@@ -7,6 +8,10 @@ export const metadata: Metadata = {
   title: "Cookie Policy",
   description: `How ${siteConfig.name} uses cookies and similar technologies.`,
   alternates: { canonical: `${siteConfig.url}/cookies` },
+}
+
+function Code({ children }: { children: string }) {
+  return <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">{children}</code>
 }
 
 export default function CookiesPage() {
@@ -41,6 +46,13 @@ export default function CookiesPage() {
           .
         </li>
         <li>
+          <strong>Ads (Meta pixel):</strong> only if you say yes. It tells us when a Facebook or Instagram ad leads to an
+          enquiry or an order. Meta sets two first-party cookies for up to 90 days: <Code>_fbp</Code>, an ID for your
+          browser, and <Code>_fbc</Code>, an ID for the ad click that brought you here. Meta may also read or set its own
+          cookies on facebook.com. Your answer is kept in <Code>localStorage</Code> for a year. See what Meta receives in
+          our <Link href={`${siteConfig.legal.privacy}#meta-ads`}>Privacy Policy</Link>.
+        </li>
+        <li>
           <strong>Security (Turnstile):</strong> when you use the project brief form, Cloudflare
           Turnstile may set a short-lived cookie or use browser storage to run the anti-spam
           challenge. See{" "}
@@ -54,6 +66,9 @@ export default function CookiesPage() {
           an in-progress brief in <code className="mx-1 rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">localStorage</code> so you can resume on the same device. It is not sent to us until you submit.
         </li>
       </ul>
+
+      <h2 id="ads" className="scroll-mt-28">Meta&apos;s pixel on this site</h2>
+      <AdsChoice />
 
       <h2>Your choices</h2>
       <p>

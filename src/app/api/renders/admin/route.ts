@@ -22,6 +22,7 @@ import { after, NextResponse } from "next/server"
 import { put } from "@vercel/blob"
 
 import { rendersPreviewHref, rendersRoute } from "@/content/v4/renders"
+import { sendPurchase } from "@/lib/v4/render-purchase"
 import { expireSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
 import { makeFourK, needsFourK } from "@/lib/v4/render-4k"
 import { DEFAULT_VIEWS, makeDrafts } from "@/lib/v4/render-drafts"
@@ -696,6 +697,8 @@ export async function POST(request: Request) {
       if (!job.paidAt) {
         job.paidAt = new Date().toISOString()
         job.paidVia = "manual"
+        // Paid outside Stripe with no deposit before it: this is the order's first payment.
+        if (!job.deposit?.paidAt) after(() => sendPurchase(job))
       }
       await saveJob(job)
       if (needsFourK(job)) after(() => makeFourK(job.id).catch((err) => console.error("Render 4K error", err)))

@@ -14,6 +14,7 @@ import { createHmac, timingSafeEqual } from "node:crypto"
 
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
 import { brandEmail } from "@/lib/v4/render-email"
+import { sendPurchase } from "@/lib/v4/render-purchase"
 import {
   balanceDue,
   depositPaid,
@@ -160,7 +161,7 @@ export async function confirmSession(
     } else if (notify && job.payment?.sessionId === session.id && !job.paidNotifiedAt) {
       job.paidNotifiedAt = new Date().toISOString()
       await saveJob(job)
-      await paidEmails(job)
+      await onPaid(job)
     }
     return { job, newlyPaid: false }
   }
@@ -183,7 +184,7 @@ export async function confirmSession(
   setStatus(job, "paid")
   if (notify) job.paidNotifiedAt = new Date().toISOString()
   await saveJob(job)
-  if (notify) await paidEmails(job)
+  if (notify) await onPaid(job)
   return { job, newlyPaid: true }
 }
 
@@ -200,7 +201,7 @@ async function confirmDeposit(job: RenderJob, session: StripeSession, notify: bo
     } else if (notify && d.sessionId === session.id && !d.notifiedAt) {
       d.notifiedAt = new Date().toISOString()
       await saveJob(job)
-      await depositEmails(job)
+      await onDepositPaid(job)
     }
     return { job, newlyPaid: false }
   }
@@ -219,9 +220,13 @@ async function confirmDeposit(job: RenderJob, session: StripeSession, notify: bo
   d.livemode = session.livemode
   if (notify) d.notifiedAt = d.paidAt
   await saveJob(job)
-  if (notify) await depositEmails(job)
+  if (notify) await onDepositPaid(job)
   return { job, newlyPaid: true }
 }
+
+/** Runs once per payment, from the webhook. The first payment on an order is what Meta counts. */
+const onDepositPaid = (job: RenderJob) => Promise.all([depositEmails(job), sendPurchase(job)])
+const onPaid = (job: RenderJob) => Promise.all([paidEmails(job), job.deposit?.paidAt ? null : sendPurchase(job)])
 
 async function depositEmails(job: RenderJob) {
   const d = job.deposit!
