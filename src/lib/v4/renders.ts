@@ -130,6 +130,11 @@ export type RenderJob = {
   files: RenderOrder["files"]
   /** Landing page and ad tags the client arrived with. */
   source?: RenderOrder["source"]
+  /**
+   * Only for clients who said yes to the ads notice: what Meta needs to match the paid order to an
+   * ad click (render-purchase.ts). Absent means nothing about this order goes to Meta.
+   */
+  meta?: { fbp?: string; fbc?: string; userAgent?: string }
   /** AI drafts, private to Karan. */
   drafts: RenderImage[]
   /** Images Karan approved for the client's watermarked preview. */

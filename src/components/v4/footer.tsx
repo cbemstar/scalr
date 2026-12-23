@@ -96,6 +96,14 @@ export function Footer() {
           </a>{" "}
           · {v4Contact.location}
         </p>
+        <p className="flex gap-4">
+          <Link href="/privacy" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+            Privacy
+          </Link>
+          <Link href="/cookies#ads" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+            Ad cookies
+          </Link>
+        </p>
         <StripeBadge />
       </div>
     </footer>

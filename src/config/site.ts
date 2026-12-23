@@ -781,7 +781,7 @@ export const siteConfig = {
   },
 
   /** ISO date for legal documents (update when policies change) */
-  legalLastUpdated: "2026-12-17",
+  legalLastUpdated: "2026-12-23",
 
   /**
    * Public NZBN register facts (no residential address on-site — see NZBN for full record).

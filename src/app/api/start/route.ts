@@ -5,11 +5,12 @@
  * Same env and fallbacks as /api/contact: the lead counts as received if either the email or
  * the Blob save succeeds; with neither configured the route answers 503.
  */
-import { NextResponse } from "next/server"
+import { after, NextResponse } from "next/server"
 import { put } from "@vercel/blob"
 
 import { blockBots } from "@/lib/bot-check"
 import { v4Contact } from "@/content/v4/site"
+import { readMatch, sendLead } from "@/lib/meta/capi"
 import { buildBrief, startSchema, type StartAnswers } from "@/lib/v4/start-brief"
 
 const esc = (s: string) =>
@@ -126,5 +127,7 @@ export async function POST(request: Request) {
   const saveError = await saveLead(a, brief)
   const emailed = key ? await sendBrief(key, a, brief, saveError) : false
   if (!emailed && saveError !== null) return NextResponse.json({ error: "Send failed" }, { status: 502 })
+  const meta = readMatch(body)
+  if (meta) after(() => sendLead(request, "start", meta, a.contactEmail))
   return NextResponse.json({ ok: true })
 }
