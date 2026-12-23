@@ -71,10 +71,10 @@ export function RendersStudioUpload({ jobId }: { jobId: string }) {
     <div className="flex flex-col gap-6">
       <label className="flex min-h-[280px] cursor-pointer flex-col items-center justify-center gap-3 rounded-sk-large border-2 border-dashed border-sk-line bg-sk-surface p-10 text-center transition-colors hover:bg-sk-surface-2 has-[:focus-visible]:shadow-[inset_0_0_0_2px_var(--sk-accent)]">
         <span className="sk-h5">Choose your finished renders</span>
-        <span className="sk-body text-sk-muted">PNG, JPG or WebP, full resolution, up to 60 MB each</span>
+        <span className="sk-body text-sk-muted">PNG, TIFF, JPG or WebP at full resolution (4K or more), up to 200 MB each</span>
         <input
           type="file"
-          accept="image/png,image/jpeg,image/webp"
+          accept="image/png,image/jpeg,image/webp,image/tiff"
           multiple
           className="sr-only"
           disabled={busy}

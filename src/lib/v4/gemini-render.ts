@@ -7,7 +7,8 @@
  *                          uploads to improve its models, which isn't OK for clients' plans.
  *   GEMINI_IMAGE_MODEL   — model id; defaults to the Nano Banana 3 id below. Check the id in
  *                          AI Studio's model list before going live.
- *   GEMINI_IMAGE_SIZE    — "1K" | "2K" | "4K" (default "2K": about US$0.05 an image).
+ *   GEMINI_IMAGE_SIZE    — "1K" | "2K" | "4K" (default "4K": about US$0.11 an image on Nano Banana 3,
+ *                          Dec 2026 pricing). Clients download these files, and the packs promise 4K.
  *
  * Only images (PNG, JPEG, WEBP) and PDFs are sent as references. CAD/BIM files are kept for
  * Karan to export to an image or PDF first.
@@ -39,7 +40,8 @@ export async function draftRender(refs: ReferenceFile[], prompt: string, aspectR
   const key = process.env.GEMINI_API_KEY
   if (!key) return { ok: false, error: "GEMINI_API_KEY is not set" }
   const model = process.env.GEMINI_IMAGE_MODEL || DEFAULT_MODEL
-  const imageSize = process.env.GEMINI_IMAGE_SIZE || "2K"
+  // 4K by default: the packs promise 4K files, and clients download exactly what's made here.
+  const imageSize = process.env.GEMINI_IMAGE_SIZE || "4K"
   const usable = refs.filter((r) => GEMINI_INPUT_TYPES.includes(r.contentType)).slice(0, 6)
   if (usable.length === 0) return { ok: false, error: "No image or PDF reference to send (CAD files need exporting first)" }
 

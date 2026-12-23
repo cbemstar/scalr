@@ -26,6 +26,7 @@ import { expireSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render
 import { DEFAULT_VIEWS, makeDrafts } from "@/lib/v4/render-drafts"
 import {
   balanceDue,
+  belowFourK,
   DEPOSIT_PACKS,
   depositPaid,
   esc,
@@ -33,6 +34,7 @@ import {
   formatNzd,
   geminiConfigured,
   isPaid,
+  measureImage,
   newCommentId,
   newJobId,
   newJobKey,
@@ -44,6 +46,8 @@ import {
   listJobs,
   loadJob,
   packLabel,
+  pixelSize,
+  readPrivateBlob,
   setStatus,
   sourceLine,
   saveJob,
@@ -399,7 +403,7 @@ ${depositCard}
 <a class="btn" href="${esc(`${rendersRoute}/studio/${job.id}`)}">Upload renders</a></section></div>
 <section class="card" id="publish"><p class="label">${step(4, job.previews.length > 0 && job.status !== "in-review")}Pick and publish previews <span class="muted">(${job.drafts.length} draft${job.drafts.length === 1 ? "" : "s"})</span></p>
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="publish"><div class="grid">
-${job.drafts.map((dr, i) => `<figure><img src="${img(i)}" alt="Draft ${i + 1}"><label class="check"><input type="checkbox" name="pick" value="${i}" ${job.previews.some((p) => p.pathname === dr.pathname) ? "checked" : ""}> ${i + 1}. ${esc(dr.label)}</label></figure>`).join("") || `<p class="muted">No drafts yet.</p>`}
+${job.drafts.map((dr, i) => `<figure><img src="${img(i)}" alt="Draft ${i + 1}"><label class="check"><input type="checkbox" name="pick" value="${i}" ${job.previews.some((p) => p.pathname === dr.pathname) ? "checked" : ""}> ${i + 1}. ${esc(dr.label)}</label>${dr.width && dr.height ? `<span class="pill${belowFourK(dr) ? " alert" : " done"}">${belowFourK(dr) ? "Below 4K · " : "4K · "}${esc(pixelSize(dr))}</span>` : ""}</figure>`).join("") || `<p class="muted">No drafts yet.</p>`}
 </div>
 <div class="row"><div><label>Total price, NZD <span class="muted small">(no GST)</span></label><input type="text" name="amount" inputmode="decimal" value="${esc(dollarsField(total))}" placeholder="1190">
 ${d?.paidAt ? `<p class="muted small">The client pays this less their ${esc(formatNzd(d.amount))} deposit.</p>` : ""}</div>
@@ -504,6 +508,13 @@ export async function POST(request: Request) {
   if (action === "publish") {
     const picks = form.getAll("pick").map((v) => Number(v)).filter((n) => job.drafts[n])
     const before = job.previews.map((p) => p.pathname).join("|")
+    // Measure any picked image saved before sizes were recorded, so the 4K check covers it.
+    for (const n of picks) {
+      const d = job.drafts[n]
+      if (d.width && d.height) continue
+      const stored = await readPrivateBlob(d.pathname)
+      if (stored) Object.assign(d, await measureImage(stored.bytes))
+    }
     job.previews = picks.map((n) => job.drafts[n])
     if (!isPaid(job)) {
       const amountBefore = job.amount
@@ -524,6 +535,10 @@ export async function POST(request: Request) {
     setStatus(job, "preview-sent")
     await saveJob(job)
     let flash = `${job.previews.length} preview(s) published${job.amount ? ` at ${formatNzd(job.amount)}` : ", with no price set (the client can't pay until you set one)"}.`
+    const small = job.previews.filter((p) => belowFourK(p))
+    if (small.length) {
+      flash += ` Heads up: ${small.length} published image${small.length === 1 ? " is" : "s are"} smaller than 4K (${small.map(pixelSize).join(", ")}), and the packs promise 4K files. Clients download exactly these files.`
+    }
     if (form.get("notify") === "1" && job.previews.length > 0) {
       const link = `${siteOrigin()}${rendersPreviewHref(job.id, job.key)}`
       const first = firstName(job.client.name)
@@ -641,13 +656,19 @@ export async function POST(request: Request) {
       const pathname = paths[i]
       if (!pathname.startsWith(prefix) || pathname.includes("..") || job.drafts.some((d) => d.pathname === pathname)) continue
       const file = await uploadedFile(pathname)
-      if (!file || !/^image\/(png|jpeg|webp)$/.test(file.contentType)) continue
+      if (!file || !/^image\/(png|jpeg|webp|tiff)$/.test(file.contentType)) continue
       const label = (names[i] || "").replace(/\.[a-z0-9]+$/i, "").replace(/[^\p{L}\p{N} ,.'()&-]/gu, " ").trim().slice(0, 80)
-      job.drafts.push({ pathname, label: label || "Your render" })
+      const stored = await readPrivateBlob(pathname)
+      const size = stored ? await measureImage(stored.bytes) : {}
+      job.drafts.push({ pathname, label: label || "Your render", ...size })
       added++
     }
     if (added) await saveJob(job)
-    return page(job, `${added} render(s) added. Tick them under Drafts to publish them.`)
+    const small = job.drafts.slice(-added).filter((d) => belowFourK(d))
+    return page(
+      job,
+      `${added} render(s) added. Tick them under Drafts to publish them.${small.length ? ` ${small.length} of them ${small.length === 1 ? "is" : "are"} smaller than 4K (${small.map(pixelSize).join(", ")}). The packs promise 4K, so export them at 4K before publishing if you can.` : ""}`
+    )
   }
 
   if (action === "status") {

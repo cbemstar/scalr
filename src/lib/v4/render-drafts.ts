@@ -5,7 +5,7 @@
 import { put } from "@vercel/blob"
 
 import { buildRenderPrompt, draftRender, GEMINI_INPUT_TYPES, type ReferenceFile } from "./gemini-render"
-import { esc, loadJob, readPrivateBlob, saveJob, sendEmail, setStatus, siteOrigin, type RenderImage, type RenderJob } from "./renders"
+import { esc, loadJob, measureImage, readPrivateBlob, saveJob, sendEmail, setStatus, siteOrigin, type RenderImage, type RenderJob } from "./renders"
 import { brandEmail } from "@/lib/v4/render-email"
 
 /** Gemini takes about 100 MB of inline data per request, and base64 adds a third, so cap the raw total. */
@@ -72,7 +72,7 @@ export async function makeDrafts(jobId: string, views: string[] = DEFAULT_VIEWS,
         addRandomSuffix: true,
         contentType: img.contentType,
       })
-      const draft: RenderImage = { pathname: saved.pathname, label: view }
+      const draft: RenderImage = { pathname: saved.pathname, label: view, ...(await measureImage(img.bytes)) }
       // Saved one at a time, so drafts made before a timeout or error aren't lost.
       await updateJob(job.id, (j) => j.drafts.push(draft))
       made++

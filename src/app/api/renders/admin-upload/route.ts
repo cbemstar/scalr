@@ -29,8 +29,8 @@ export async function POST(request: Request) {
           throw new Error("Invalid upload path")
         }
         return {
-          allowedContentTypes: ["image/png", "image/jpeg", "image/webp"],
-          maximumSizeInBytes: 60 * 1024 * 1024,
+          allowedContentTypes: ["image/png", "image/jpeg", "image/webp", "image/tiff"],
+          maximumSizeInBytes: 200 * 1024 * 1024,
           addRandomSuffix: true,
         }
       },

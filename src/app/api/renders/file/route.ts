@@ -1,7 +1,8 @@
 /**
  * Serves render images from private storage.
  *   ?job=<id>&i=<n>        client: approved preview n, downscaled and watermarked
- *   ...&full=1             client, once the job is marked paid: the original file
+ *   ...&full=1             client, once the job is marked paid: the original file at full resolution
+ *                          (PNG, JPEG and TIFF untouched; WebP turned into a lossless PNG for print)
  *   ?job=<id>&d=<n>        Karan: draft n, full size, no watermark
  *
  * The client's key and Karan's admin sign-in come from HttpOnly cookies (set by /api/renders/open
@@ -11,10 +12,23 @@ import { NextResponse } from "next/server"
 import sharp, { type OverlayOptions } from "sharp"
 
 import { isAdmin } from "@/lib/v4/admin-auth"
-import { cookieFrom, isPaid, loadJob, previewCookie, readPrivateBlob, safeEqual } from "@/lib/v4/renders"
+import { cookieFrom, isPaid, loadJob, openPrivateBlob, previewCookie, readPrivateBlob, safeEqual } from "@/lib/v4/renders"
 import { WATERMARK_BADGE_PNG, WATERMARK_BADGE_SIZE, WATERMARK_TILE_PNG } from "@/lib/v4/watermark-assets"
 
 const PREVIEW_WIDTH = 1400
+
+/** Formats print shops and designers take as they are. */
+const PRINT_READY: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/tiff": "tif" }
+
+/** A whole buffer as a stream, so big files aren't capped by the buffered response limit. */
+const streamOf = (bytes: Buffer) =>
+  new ReadableStream<Uint8Array>({
+    start(c) {
+      const step = 1024 * 1024
+      for (let i = 0; i < bytes.length; i += step) c.enqueue(new Uint8Array(bytes.subarray(i, i + step)))
+      c.close()
+    },
+  })
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
@@ -25,31 +39,51 @@ export async function GET(request: Request) {
   if (draft !== null) {
     if (!isAdmin(request)) return NextResponse.json({ error: "Not found" }, { status: 404 })
     const item = job.drafts[Number(draft)]
-    const file = item ? await readPrivateBlob(item.pathname) : null
+    const file = item ? await openPrivateBlob(item.pathname) : null
     if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })
-    return new NextResponse(new Uint8Array(file.bytes), {
-      headers: { "Content-Type": file.contentType, "Cache-Control": "private, no-store" },
+    return new NextResponse(file.stream, {
+      headers: { "Content-Type": file.contentType, "Content-Length": String(file.size), "Cache-Control": "private, no-store" },
     })
   }
 
   const key = cookieFrom(request, previewCookie(job.id))
   if (!safeEqual(key, job.key)) return NextResponse.json({ error: "Not found" }, { status: 404 })
-  const item = job.previews[Number(url.searchParams.get("i"))]
-  const file = item ? await readPrivateBlob(item.pathname) : null
-  if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })
+  const index = Number(url.searchParams.get("i"))
+  const item = job.previews[index]
+  if (!item) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
-  // Paid jobs get the original file, no watermark.
+  // Paid jobs get the full-resolution original, no watermark, streamed so 4K files of any size get through.
   if (url.searchParams.get("full") === "1" && isPaid(job)) {
-    const ext = file.contentType.includes("jpeg") ? "jpg" : file.contentType.includes("webp") ? "webp" : "png"
-    return new NextResponse(new Uint8Array(file.bytes), {
+    const name = `scalr-render-${job.id}-${index + 1}`
+    const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" }
+    const original = await openPrivateBlob(item.pathname)
+    if (!original) return NextResponse.json({ error: "Not found" }, { status: 404 })
+    const ext = PRINT_READY[original.contentType]
+    if (ext) {
+      return new NextResponse(original.stream, {
+        headers: {
+          ...headers,
+          "Content-Type": original.contentType,
+          "Content-Length": String(original.size),
+          "Content-Disposition": `attachment; filename="${name}.${ext}"`,
+        },
+      })
+    }
+    // WebP and anything else: the same pixels as a lossless PNG, colour profile kept.
+    const bytes = Buffer.from(await new Response(original.stream).arrayBuffer())
+    const png = await sharp(bytes).keepIccProfile().png({ compressionLevel: 6 }).toBuffer()
+    return new NextResponse(streamOf(png), {
       headers: {
-        "Content-Type": file.contentType,
-        "Content-Disposition": `attachment; filename="scalr-render-${job.id}-${Number(url.searchParams.get("i")) + 1}.${ext}"`,
-        "Cache-Control": "private, no-store",
-        "X-Robots-Tag": "noindex",
+        ...headers,
+        "Content-Type": "image/png",
+        "Content-Length": String(png.length),
+        "Content-Disposition": `attachment; filename="${name}.png"`,
       },
     })
   }
+
+  const file = await readPrivateBlob(item.pathname)
+  if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
   const resized = sharp(file.bytes).resize({ width: PREVIEW_WIDTH, withoutEnlargement: true })
   const { data, info } = await resized.toBuffer({ resolveWithObject: true })
