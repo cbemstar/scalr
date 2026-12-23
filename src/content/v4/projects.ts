@@ -68,17 +68,6 @@ export const projects: Project[] = [
       "A page for each service, click-to-call and a free quote form throughout, and Google Ads managed by Scalr with conversion tracking for forms and calls.",
     stack: ["Wix", "Google Ads"],
     services: [googleAds, tradieSites],
-    /* Google Ads, campaign "Scalr | Search | Services", 1 Sep to 30 Nov 2026: 1,048 clicks,
-       65 "Contact Form Submission" and 22 "Phone Clicks" conversions (87 / 1,048 = 1 in 12). */
-    results: {
-      lead: "Google Ads in the first three full months after I rebuilt the account.",
-      items: [
-        { value: "65", label: "quote requests through the website form" },
-        { value: "22", label: "taps on the call button" },
-        { value: "1 in 12", label: "ad clicks led to a quote request or a call tap" },
-      ],
-      source: "Google Ads, September to November 2026. Results vary with the season, budget and business.",
-    },
     liveUrl: "https://www.jetmaxx.co.nz/",
     image: {
       src: "/images/portfolio/jetmaxx-home.jpg",

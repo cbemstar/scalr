@@ -491,7 +491,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       title: "Accounts I’ve worked on",
       body: [
         "I’ve managed Google Ads in-house at Moreton Jewellery and at agencies for businesses such as Ezi Car Rentals, Energy Smart and Harcourts Grenadier. At Strategy Creative I worked on the campaign for Ask for Licensed.",
-        "Today I run Google Ads for Jetmaxx, a Christchurch exterior cleaning company, and that’s where the results on this page come from.",
+        "Today I run Google Ads for Jetmaxx, a Christchurch exterior cleaning company.",
       ],
     },
     fit: {
@@ -513,11 +513,6 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Launch", body: "Campaigns go live and I watch them closely in the first few weeks." },
         { title: "Monthly review", body: "Search terms, budget and pages adjusted each month, with a short report." },
       ],
-    },
-    proof: {
-      project: "jetmaxx",
-      title: "What it brought in for Jetmaxx, a Christchurch exterior cleaning company",
-      link: "Read the Jetmaxx case study",
     },
     work: ["jetmaxx", "ask-for-licensed"],
     faq: {
