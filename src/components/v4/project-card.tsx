@@ -25,7 +25,7 @@ export function ProjectCard({ project, className, headingLevel = 3 }: { project:
       <div className="relative">
         <ParallaxImage
           src={project.cover?.src ?? project.image.src}
-          alt={project.image.alt}
+          alt={project.cover?.alt ?? project.image.alt}
           sizes="(min-width: 1200px) 672px, (min-width: 810px) 50vw, 100vw"
           frameClassName="aspect-[672/551] rounded-sk-image bg-sk-surface-2"
           frameStyle={project.cover?.background ? { backgroundColor: project.cover.background } : undefined}

@@ -35,9 +35,9 @@ export type Project = {
    * How the cover sits in fixed-ratio frames (project cards). Default: `cover`, centred.
    * `contain` shows the whole image (for social images with text) on `background` — use the
    * image's own edge colour so the letterbox reads as part of the artwork. `src` swaps in a
-   * tighter crop of the same image made for the card ratio (alt text stays the same).
+   * card-shaped picture; set `alt` too when it shows something different from `image`.
    */
-  cover?: { src?: string; fit?: "cover" | "contain"; position?: string; background?: string }
+  cover?: { src?: string; alt?: string; fit?: "cover" | "contain"; position?: string; background?: string }
   /**
    * How the detail page frames the one image we have: `browser` puts it in a CSS browser
    * window (site imagery / social previews), `photo` shows it as a plain photograph.
@@ -207,7 +207,10 @@ export const projects: Project[] = [
       height: 1688,
     },
     // Real Colouring Nest pages laid out at the card's own ratio (1600 × 1312).
-    cover: { src: "/images/portfolio/colouring-nest-cover.jpg" },
+    cover: {
+      src: "/images/portfolio/colouring-nest-cover.jpg",
+      alt: "Three Colouring Nest pages on a yellow background, a half-coloured fox in front, with coloured pencils",
+    },
     frame: "browser",
     caption: "Screenshots of the colouringnest.com home page on desktop and mobile.",
     featured: false,
