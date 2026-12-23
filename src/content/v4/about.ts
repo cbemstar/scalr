@@ -8,9 +8,9 @@ import { experienceLabel } from "./strengths"
 
 export const aboutPage = {
   meta: {
-    title: "About Scalr — founder-led AI and marketing help, working remotely",
+    title: "About Karan, the marketer behind Scalr | Christchurch",
     description:
-      `Scalr is Karan: a Christchurch-based marketer who builds. ${experienceLabel} in digital marketing, now helping small businesses put AI to work — remotely, NZ-wide and beyond.`,
+      `Scalr is Karan, a Christchurch marketer who builds websites, runs Google Ads and sets up AI for small businesses. ${experienceLabel} in digital marketing.`,
   },
   intro: {
     label: "Meet the founder",

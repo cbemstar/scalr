@@ -3,14 +3,11 @@ import type { Metadata } from "next"
 
 import { ServicePage } from "@/components/v4/service-page"
 import { servicePages } from "@/content/v4/service-pages"
+import { pageMeta } from "@/lib/v4/page-meta"
 
 const page = servicePages["google-ads-christchurch"]
 
-export const metadata: Metadata = {
-  title: { absolute: `${page.meta.title} | Scalr` },
-  description: page.meta.description,
-  alternates: { canonical: page.path },
-}
+export const metadata: Metadata = pageMeta({ ...page.meta, path: page.path })
 
 export default function GoogleAdsChristchurchPage() {
   return <ServicePage page={page} />

@@ -5,7 +5,8 @@
  * rotateX 90, rotateY 20, opacity 0 — spring bounce .25 / .45s, .1s stagger), holds ~1s, then the
  * panel collapses (.7s, cubic-bezier(.7,0,.3,1)) while the word fades out moving up.
  *
- * Shown once per browser session and never under reduced motion. The decision is made by an
+ * Shown once per browser session, on the home page only, and never under reduced motion. Visitors
+ * who land on any other page (from search or an ad) get the content straight away. The decision is made by an
  * inline script in the v4 layout before first paint (adds `html.sk-preload`), so there is no
  * flash; without JS the panel never shows.
  */
@@ -17,7 +18,7 @@ import { PRELOADER_KEY, skEase, skSpring, skTiming } from "./motion"
 const WORD = "Scalr"
 
 /** Inline, pre-paint opt-in. Kept tiny; mirrors PRELOADER_KEY. */
-export const PRELOADER_SCRIPT = `try{if(!sessionStorage.getItem("${PRELOADER_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("sk-preload")}}catch(e){}`
+export const PRELOADER_SCRIPT = `try{if(location.pathname!=="/"){sessionStorage.setItem("${PRELOADER_KEY}","1")}else if(!sessionStorage.getItem("${PRELOADER_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("sk-preload")}}catch(e){}`
 
 export function isPreloading() {
   return typeof document !== "undefined" && document.documentElement.classList.contains("sk-preload")

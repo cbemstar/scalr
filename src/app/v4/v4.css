@@ -360,12 +360,27 @@ html.sk-preload .sk-preloader {
     animation: sk-marquee var(--sk-marquee-duration, 40s) linear infinite;
   }
 
+  /* ─── First-screen text ───
+   * Slides up on load without fading, and needs no JavaScript, so the heading is readable the
+   * moment the page paints. Delay per element with --sk-rise-delay. */
+  .sk-rise {
+    animation: sk-rise 0.7s var(--sk-ease-out) var(--sk-rise-delay, 0s) both;
+  }
+
   /* ─── Floating shapes (services) ─── */
   .sk-float {
     animation: sk-float 3.5s cubic-bezier(0.44, 0, 0.56, 1) infinite alternate;
   }
 }
 
+@keyframes sk-rise {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: none;
+  }
+}
 @keyframes sk-marquee {
   to {
     transform: translateX(-50%);
@@ -398,6 +413,7 @@ html.sk-preload .sk-preloader {
     transform: none;
   }
   .storck .sk-marquee-track,
+  .storck .sk-rise,
   .storck .sk-float {
     animation: none;
   }

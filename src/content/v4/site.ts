@@ -124,11 +124,11 @@ export const contactBlock = {
         label: "What do you need help with?",
         placeholder: "Choose one",
         required: "Please choose what you need help with.",
-        options: ["Monthly support", "AI time audit", "AI consulting", "Webflow website", "Google Ads", "Email marketing", "SEO articles", "Not sure yet"],
+        options: ["Website", "Google Ads", "Local SEO", "Renders", "Monthly support", "AI for admin", "Email marketing", "Not sure yet"],
       },
       message: {
         label: "Message",
-        placeholder: "Where does your week go? What would you like to fix first?",
+        placeholder: "What does your business do, and what would you like help with?",
         required: "Please add a short message.",
       },
     },
@@ -147,6 +147,18 @@ export const contactBlock = {
     errorSummary: "Please fix the highlighted fields.",
   },
 } as const
+
+export type ContactTopic = (typeof contactBlock)["form"]["fields"]["topic"]["options"][number]
+
+/** The topic the contact form starts on, so a visitor on a service page has one less thing to pick. */
+export function topicForPath(path: string): ContactTopic | "" {
+  if (path === v4Routes.webDesign || path === v4Routes.tradies) return "Website"
+  if (path === v4Routes.googleAds) return "Google Ads"
+  if (path === v4Routes.seo) return "Local SEO"
+  if (path === v4Routes.monthlySupport) return "Monthly support"
+  if (path === v4Routes.aiRenders || path.startsWith(`${v4Routes.aiRenders}/`)) return "Renders"
+  return ""
+}
 
 export const footer = {
   navTitle: "Navigation",

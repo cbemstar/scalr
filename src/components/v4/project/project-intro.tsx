@@ -1,9 +1,12 @@
 /**
  * Project 1. Intro (STORCK work-brightly): the project name as the h1, then the 2-column block —
  * `[ INTRODUCTION ]` | H3 description and bordered meta rows (label left, H6 value right).
- * Only fields we actually know are shown: client, industry, what it's built with, live site.
+ * Only fields we actually know are shown: client, industry, what it's built with, the service
+ * pages for that kind of work, live site.
  * No year or timeline (not published for these projects).
  */
+import Link from "next/link"
+
 import { displayDomain, type Project } from "@/content/v4/projects"
 import { projectPage } from "@/content/v4/work"
 
@@ -17,6 +20,26 @@ export function ProjectIntro({ project }: { project: Project }) {
     { label: m.client, value: project.name },
     { label: m.industry, value: project.sector },
     { label: m.builtWith, value: project.stack.join(", ") },
+    ...(project.services
+      ? [
+          {
+            label: m.services,
+            value: (
+              <span className="flex flex-wrap gap-x-5 min-[810px]:justify-end">
+                {project.services.map((s) => (
+                  <Link
+                    key={s.href}
+                    href={s.href}
+                    className="inline-flex min-h-11 items-center underline decoration-sk-line decoration-1 underline-offset-4 transition-colors hover:decoration-sk-ink"
+                  >
+                    {s.label}
+                  </Link>
+                ))}
+              </span>
+            ),
+          },
+        ]
+      : []),
     {
       label: m.liveSite,
       value: (

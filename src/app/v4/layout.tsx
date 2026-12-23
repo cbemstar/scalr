@@ -11,6 +11,7 @@ import { PRELOADER_SCRIPT, Preloader } from "@/components/v4/preloader"
 import { HideOn } from "@/components/v4/route-gate"
 import { v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
+import { pageMeta } from "@/lib/v4/page-meta"
 import "./v4.css"
 
 /** STORCK type: Plus Jakarta Sans (UI + headings), DM Mono (labels), Covered By Your Grace (hand). */
@@ -33,12 +34,15 @@ const coveredBy = Covered_By_Your_Grace({
   display: "swap",
 })
 
+/** The home page's own details; every other page sets its own (see lib/v4/page-meta.ts). */
 export const metadata: Metadata = {
-  title: "Websites, Google Ads & local SEO in Christchurch",
-  description:
-    "Scalr is a founder-led studio in Christchurch building websites, Google Ads and local SEO that bring in enquiries for NZ small businesses, with AI to handle the follow-up.",
+  ...pageMeta({
+    title: "Websites, Google Ads & local SEO in Christchurch | Scalr",
+    description:
+      "Websites, Google Ads and local SEO that bring in enquiries for NZ small businesses, with AI to handle the follow-up. Founder-led studio in Christchurch.",
+    path: "/",
+  }),
   robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
 }
 
 /**

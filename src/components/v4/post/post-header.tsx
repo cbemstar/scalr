@@ -62,9 +62,7 @@ export function PostHeader({ article }: { article: MarkdownArticle }) {
               ) : null}
             </p>
           </Reveal>
-          <Reveal delay={0.1}>
-            <h1 className="sk-h1">{article.title}</h1>
-          </Reveal>
+          <h1 className="sk-h1 sk-rise">{article.title}</h1>
         </div>
         <Reveal
           fade

@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { LiquidGlassRegistryProvider } from "@/components/providers/liquid-glass-provider"
+import { StringTuneProvider } from "@/components/providers/string-tune-provider"
 import { SterlingGateKineticNavigation } from "@/components/ui/sterling-gate-kinetic-navigation"
 
 export function SiteHeader() {
@@ -33,5 +35,12 @@ export function SiteHeader() {
     }
   }, [])
 
-  return <SterlingGateKineticNavigation scrolled={scrolled} />
+  // Only this header (legal pages) uses these two libraries, so they load here and not site-wide.
+  return (
+    <LiquidGlassRegistryProvider>
+      <StringTuneProvider>
+        <SterlingGateKineticNavigation scrolled={scrolled} />
+      </StringTuneProvider>
+    </LiquidGlassRegistryProvider>
+  )
 }

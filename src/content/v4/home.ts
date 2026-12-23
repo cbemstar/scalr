@@ -124,6 +124,8 @@ export type ServiceCard = {
   image: ImageAsset
   /** Service page for this card, if it has one. */
   link?: NavLink
+  /** A second, closely related service page. */
+  more?: NavLink
 }
 
 export const services = {
@@ -137,6 +139,7 @@ export const services = {
       tags: ["Webflow builds", "Redesigns", "CMS setup", "Technical SEO"],
       note: "You own the site",
       link: { label: "Website design in Christchurch", href: v4Routes.webDesign },
+      more: { label: "Local SEO in Christchurch", href: v4Routes.seo },
       image: {
         src: "/v4/visuals/websites.png",
         alt: "Wireframe of a small-business website on desktop and phone, with a book-a-call button",

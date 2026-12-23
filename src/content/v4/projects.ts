@@ -2,7 +2,7 @@
  * Real Scalr projects (live sites), copied from scalr.co.nz. Home shows the first four
  * (`featured`); phase 2's /v4/work lists all and /v4/work/[slug] renders the detail fields.
  */
-import { workHref, type ImageAsset } from "./site"
+import { v4Routes, workHref, type ImageAsset, type NavLink } from "./site"
 
 export type Project = {
   slug: string
@@ -15,6 +15,8 @@ export type Project = {
   challenge: string
   shipped: string
   stack: string[]
+  /** Service pages that cover this kind of work. */
+  services?: NavLink[]
   liveUrl: string
   href: string
   image: ImageAsset
@@ -37,6 +39,10 @@ export type Project = {
   featured: boolean
 }
 
+const websiteDesign: NavLink = { label: "Website design", href: v4Routes.webDesign }
+const googleAds: NavLink = { label: "Google Ads", href: v4Routes.googleAds }
+const tradieSites: NavLink = { label: "Websites for tradies", href: v4Routes.tradies }
+
 const project = (p: Omit<Project, "href">): Project => ({ ...p, href: workHref(p.slug) })
 
 export const projects: Project[] = [
@@ -52,6 +58,7 @@ export const projects: Project[] = [
     shipped:
       "A page for each service, click-to-call and a free quote form throughout, and Google Ads managed by Scalr with conversion tracking for forms and calls.",
     stack: ["Wix", "Google Ads"],
+    services: [googleAds, tradieSites],
     liveUrl: "https://www.jetmaxx.co.nz/",
     image: {
       src: "/images/portfolio/jetmaxx.jpg",
@@ -73,6 +80,7 @@ export const projects: Project[] = [
     challenge: "Present a premium builder brand online without a bloated CMS or generic template feel.",
     shipped: "Visual-first layouts and enquiry paths aligned with how people shortlist home builders.",
     stack: ["Webflow", "Brand showcase"],
+    services: [websiteDesign],
     liveUrl: "https://www.signature.co.nz/",
     image: {
       src: "/images/portfolio/signature-homes.webp",
@@ -95,6 +103,7 @@ export const projects: Project[] = [
     challenge: "Convey venue atmosphere and make the next step (book or visit) obvious on mobile.",
     shipped: "Hospitality-led structure, menus, and paths that match how diners compare venues.",
     stack: ["Webflow", "Hospitality"],
+    services: [websiteDesign],
     liveUrl: "https://www.madrassquare.co.nz/",
     image: {
       src: "/images/portfolio/madras-square.png",
@@ -117,6 +126,7 @@ export const projects: Project[] = [
     challenge: "Earn trust before the phone call — licensing and credibility are the main filter.",
     shipped: "Credibility-first messaging and lead-focused layout for comparison-stage visitors.",
     stack: ["Webflow", "Lead generation"],
+    services: [websiteDesign, tradieSites],
     liveUrl: "https://www.askforlicensed.co.nz/",
     image: {
       src: "/images/portfolio/ask-licensed.png",
@@ -139,6 +149,7 @@ export const projects: Project[] = [
     challenge: "Jewellery ecommerce that feels brand-led — not a one-size catalogue skin.",
     shipped: "Browse-and-buy flows on Shopify with imagery and structure tuned for products.",
     stack: ["Shopify", "Ecommerce"],
+    services: [websiteDesign],
     liveUrl: "https://www.madeofgold.co.nz/",
     image: {
       src: "/images/portfolio/made-of-gold.jpg",

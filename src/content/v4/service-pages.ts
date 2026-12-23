@@ -21,6 +21,7 @@ export type ServicePageSlug =
 export type ServicePage = {
   slug: ServicePageSlug
   path: `/${ServicePageSlug}`
+  /** `title` is the whole <title>, brand included (60 characters or fewer). */
   meta: { title: string; description: string }
   /** schema.org Service name. */
   serviceType: string
@@ -73,7 +74,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
     slug: "web-design-christchurch",
     path: "/web-design-christchurch",
     meta: {
-      title: "Website Design Christchurch | Websites that bring in enquiries",
+      title: "Website Design Christchurch for Small Business | Scalr",
       description:
         "Website design in Christchurch for small businesses: fast, clear sites built to turn visitors into calls and quote requests, with local SEO and tracking set up.",
     },
@@ -146,6 +147,12 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       items: [
         sharedFaq.cost,
         {
+          id: "who",
+          question: "Will I be working with a web designer or an agency?",
+          answer:
+            "With me. I plan the pages, help with the words, then design and build the site, so there’s one person to talk to from the first call to launch. If your project needs a bigger team, I’ll tell you on the call.",
+        },
+        {
           id: "time",
           question: "How long does a new website take?",
           answer:
@@ -168,7 +175,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
     slug: "seo-christchurch",
     path: "/seo-christchurch",
     meta: {
-      title: "SEO Christchurch | Local SEO for small businesses",
+      title: "SEO Christchurch | Local SEO for Small Business | Scalr",
       description:
         "Local SEO in Christchurch: Google Business Profile, service and suburb pages, reviews and plain-English reporting, so more local customers find you on Google.",
     },
@@ -241,6 +248,12 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       items: [
         sharedFaq.cost,
         {
+          id: "agency",
+          question: "Is Scalr an SEO agency?",
+          answer:
+            "No, it’s just me, Karan. The person you talk to does the work: your Business Profile, your service and area pages, the technical fixes and the monthly report. If you need a large content or link-building team, an agency will suit you better, and I’ll say so.",
+        },
+        {
           id: "how-long",
           question: "How long does SEO take to work?",
           answer:
@@ -263,7 +276,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
     slug: "google-ads-christchurch",
     path: "/google-ads-christchurch",
     meta: {
-      title: "Google Ads Christchurch | Google Ads management for small businesses",
+      title: "Google Ads Management Christchurch | Scalr",
       description:
         "Google Ads management in Christchurch: search campaigns, conversion tracking and landing pages, with a plain-English monthly review of spend and enquiries.",
     },
@@ -362,9 +375,9 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
     slug: "websites-for-tradies",
     path: "/websites-for-tradies",
     meta: {
-      title: "Websites for Tradies NZ | More calls and quote requests",
+      title: "Websites for Tradies NZ | More Quote Requests | Scalr",
       description:
-        "Websites for NZ tradies and home services: clear service pages, click-to-call, quote forms and local SEO, plus Google Ads and enquiry follow-up when you want them.",
+        "Websites for NZ tradies: clear service pages, click-to-call, quote forms and local SEO, plus Google Ads and enquiry follow-up when you want them.",
     },
     serviceType: "Website design for trades businesses",
     header: {

@@ -11,7 +11,7 @@ import Link from "next/link"
 
 import { services } from "@/content/v4/home"
 import { logo, type ServiceLogo } from "@/content/v4/service-logos"
-import { v4Contact } from "@/content/v4/site"
+import { v4Contact, type NavLink } from "@/content/v4/site"
 
 import { GiantTitle } from "../giant-title"
 
@@ -39,16 +39,24 @@ const webflow = byId("webflow")
 const googleAds = byId("google-ads")
 const email = byId("email")
 
-/** Optional link to the service's own page (Christchurch service pages). */
+/** Links to the service's own pages (Christchurch service pages), when it has any. */
 function ServiceLink({ item, className = "" }: { item: ServiceItem; className?: string }) {
-  if (!("link" in item) || !item.link) return null
+  const links: NavLink[] = []
+  if ("link" in item && item.link) links.push(item.link)
+  if ("more" in item && item.more) links.push(item.more)
+  if (links.length === 0) return null
   return (
-    <Link
-      href={item.link.href}
-      className={`sk-label mt-4 w-fit underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75 ${className}`}
-    >
-      {item.link.label} →
-    </Link>
+    <div className={`mt-4 flex flex-col items-start gap-3 ${className}`}>
+      {links.map((l) => (
+        <Link
+          key={l.href}
+          href={l.href}
+          className="sk-label w-fit underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+        >
+          {l.label} →
+        </Link>
+      ))}
+    </div>
   )
 }
 

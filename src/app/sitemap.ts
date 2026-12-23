@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 import { siteConfig } from "@/config/site"
-import { getV4ArticleSlugs } from "@/content/v4/articles"
+import { getV4Article, getV4ArticleSlugs } from "@/content/v4/articles"
 import { projects } from "@/content/v4/projects"
 import { renderLandingHref, renderLandings } from "@/content/v4/render-landings"
 import { UPDATED_ISO as nzStatsUpdated } from "@/content/v4/nz-stats"
@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: blogHref(slug),
       changeFrequency: "monthly" as const,
       priority: 0.6,
+      lastModified: getV4Article(slug)?.updated,
     })),
     ...projects.map((p) => ({ path: p.href, changeFrequency: "yearly" as const, priority: 0.5 })),
     { path: "/privacy", changeFrequency: "yearly", priority: 0.5 },
@@ -49,7 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map(({ path, changeFrequency, priority, lastModified }) => ({
     url: `${base}${path}`,
-    lastModified: lastModified ? new Date(lastModified) : new Date(),
+    // Google only trusts lastmod when it is accurate, so pages without a real date leave it out.
+    ...(lastModified && { lastModified: new Date(lastModified) }),
     changeFrequency,
     priority,
   }))

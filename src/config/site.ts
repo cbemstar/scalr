@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "Websites that bring in customers",
   /** ~155 chars — meta, Open Graph, Twitter, JSON-LD (avoid Google truncation) */
   description:
-    "Marketer-led web design for NZ small businesses. Custom sites, Webflow & Shopify builds with transparent pricing and SEO included. Based in Christchurch.",
+    "Websites, Google Ads and local SEO for NZ small businesses, plus off-plan renders for builders and developers. Founder-led studio in Christchurch.",
   /** Longer positioning copy for on-page brand column (e.g. footer) */
   companyBlurb:
     "New Zealand web design for cafés, tradies, barbers, and local shops across NZ: sites structured for trust and clear next steps, plus Shopify ecommerce nationwide. Transparent package pricing, basic SEO on every plan, deeper setup where the tier allows — marketer-led builds, not a bundled marketing retainer.",

@@ -68,7 +68,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         lead={page.header.lead}
         aside={<p className="sk-body max-w-[420px] text-sk-muted">{servicePageCtas.asideNote}</p>}
       >
-        <Reveal delay={0.4} className="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
+        <div className="sk-rise flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
           <Button
             href={servicePageCtas.book.href}
             label={servicePageCtas.book.label}
@@ -81,7 +81,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
             variant="light"
             className="w-full ring-1 ring-sk-ink/15 ring-inset min-[480px]:w-fit"
           />
-        </Reveal>
+        </div>
       </PageHeader>
 
       {/* At a glance */}

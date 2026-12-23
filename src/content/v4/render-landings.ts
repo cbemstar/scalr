@@ -30,9 +30,9 @@ export const renderLandings: RenderLanding[] = [
     linkLabel: "Off-plan marketing renders",
     linkBlurb: "Street, aerial and interior renders plus a walkthrough for multi-unit developments.",
     seo: {
-      title: "Off-plan marketing renders for NZ developers | Scalr",
+      title: "Off-the-plan marketing renders, Australia & NZ | Scalr",
       description:
-        "Photoreal street, aerial and interior renders and a walkthrough for off-plan developments in NZ. Built from your elevations, site plan and drone shot, checked by a person before you pay.",
+        "Street, aerial and interior renders and a walkthrough for townhouses and apartments selling off the plan in Australia and NZ, made from your drawings.",
     },
     hero: {
       ...rendersHero,
@@ -69,9 +69,9 @@ export const renderLandings: RenderLanding[] = [
     linkLabel: "House renders for builders",
     linkBlurb: "A street view, interiors and a 3D floor plan for a new home or a repeat design.",
     seo: {
-      title: "House renders for NZ builders, from your plans | Scalr",
+      title: "House renders from your plans, Australia & NZ | Scalr",
       description:
-        "Photoreal house renders from your elevations and floor plan: street view, interiors and a 3D floor plan for new builds and repeat designs, checked against your drawings before you pay.",
+        "Photoreal house renders for builders in Australia and NZ: a street view, interiors and a 3D floor plan from your elevations, checked against your drawings.",
     },
     hero: {
       ...rendersHero,
@@ -95,7 +95,7 @@ export const renderLandings: RenderLanding[] = [
     faq: [
       {
         q: "I build the same plan many times. Do I pay each time?",
-        a: "No. With the builder plan, the renders and 3D floor plan for a house type can be used on every build of that plan. If the cladding or colours change, extra stills are $120 each.",
+        a: "No. With the builder plan, the renders and 3D floor plan for a house type can be used on every build of that plan. If the cladding or colours change, extra stills are $220 each.",
       },
       {
         q: "Can you work from a hand sketch?",
@@ -108,9 +108,9 @@ export const renderLandings: RenderLanding[] = [
     linkLabel: "3D floor plans",
     linkBlurb: "Furnished 3D floor plans from your PDF or CAD plans, one per house type.",
     seo: {
-      title: "3D floor plans from your 2D plans, NZ | Scalr",
+      title: "3D floor plans from your 2D plans, Australia & NZ | Scalr",
       description:
-        "Furnished 3D floor plans made from your PDF or CAD floor plans, checked against your measurements. For off-plan listings, brochures and builders' house types across NZ.",
+        "Furnished 3D floor plans made from your PDF or CAD plans and checked against your measurements, for listings, brochures and house types in Australia and NZ.",
     },
     hero: {
       ...rendersHero,

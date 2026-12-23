@@ -4,9 +4,6 @@ import { DM_Sans, Funnel_Sans, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { PostHogEnsure } from "@/components/providers/posthog-ensure";
 import { LenisProvider } from "@/components/providers/lenis-provider";
-import { LiquidGlassRegistryProvider } from "@/components/providers/liquid-glass-provider";
-import { StringTuneProvider } from "@/components/providers/string-tune-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@wrksz/themes/next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
@@ -16,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 const GTM_ID = "GTM-KP2CJWGH";
 const GA_MEASUREMENT_ID = "G-CJHK94P41H";
+const LIVE_HOST = new URL(siteConfig.url).hostname;
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -74,12 +72,8 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: defaultTitle,
-    description: siteConfig.description,
-    images: ["/social/scalr-facebook-cover.png"],
-  },
+  // Title, description and image come from each page's own openGraph values.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -104,7 +98,8 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <Script id="google-tag-manager" strategy="afterInteractive">
+        {/* The container holds no tags yet, so it waits until the page has finished loading. */}
+        <Script id="google-tag-manager" strategy="lazyOnload">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -120,7 +115,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${GA_MEASUREMENT_ID}');
+// Live site only: preview builds and localhost were about half of the recorded page views.
+if (location.hostname === '${LIVE_HOST}') gtag('config', '${GA_MEASUREMENT_ID}');
 `}
         </Script>
       </head>
@@ -143,13 +139,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');
           storage="localStorage"
           disableTransitionOnChange
         >
-          <LiquidGlassRegistryProvider>
-            <LenisProvider>
-              <StringTuneProvider>
-                <TooltipProvider>{children}</TooltipProvider>
-              </StringTuneProvider>
-            </LenisProvider>
-          </LiquidGlassRegistryProvider>
+          <LenisProvider>{children}</LenisProvider>
         </ThemeProvider>
       </body>
     </html>

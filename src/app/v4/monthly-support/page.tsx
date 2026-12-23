@@ -19,12 +19,13 @@ import { EngineTiers } from "@/components/v4/engine/tiers"
 import { EngineTimeline } from "@/components/v4/engine/timeline"
 import { engineHero } from "@/content/v4/engine"
 import { v4Routes } from "@/content/v4/site"
+import { pageMeta } from "@/lib/v4/page-meta"
 
-export const metadata: Metadata = {
-  title: { absolute: "Monthly AI & marketing support for small businesses — Scalr" },
+export const metadata: Metadata = pageMeta({
+  title: "Monthly AI & marketing support for small businesses — Scalr",
   description: engineHero.lead,
-  alternates: { canonical: v4Routes.monthlySupport },
-}
+  path: v4Routes.monthlySupport,
+})
 
 export default function V4MonthlySupportPage() {
   return (

@@ -1,32 +1,41 @@
 # Scalr
 
-> Marketer-led website builds for New Zealand small businesses — custom sites, Webflow, and Shopify ecommerce.
+> Founder-led studio in Christchurch, New Zealand. Websites, Google Ads and local SEO for NZ small businesses, AI to handle enquiry follow-up and admin, and off-plan renders for builders and developers.
 
 ## Summary
 
-Scalr (scalr.co.nz) is a Christchurch-based website studio serving businesses across New Zealand. We design and build marketing sites and Shopify stores with transparent NZD package pricing, clear next steps for visitors, and basic SEO on every plan.
+Scalr (scalr.co.nz) is run by Karan, a Christchurch marketer who does the work himself: planning, design, build, ads and reporting. Small businesses in New Zealand hire Scalr for websites, Google Ads, local SEO, email marketing and monthly support. Builders and developers in New Zealand, Australia and elsewhere can order photoreal renders made from their drawings. Websites, ads and SEO are quoted after a free 30-minute video call; render packs have fixed prices.
 
-## Primary pages
+## Services
 
-- https://www.scalr.co.nz/ — Homepage, pricing, FAQ, portfolio, contact
-- https://www.scalr.co.nz/renders — Done-for-you off-plan renders for NZ builders and developers: send elevations, plans, a site plan or site photos, get photoreal street, aerial and interior renders, a walkthrough and a 3D floor plan, checked by a person before you pay; packs from NZ$1,190
-- https://www.scalr.co.nz/renders/off-plan-marketing — Off-plan marketing renders and walkthroughs for multi-unit developments
-- https://www.scalr.co.nz/renders/house-renders — House renders for builders' new homes and repeat designs
-- https://www.scalr.co.nz/renders/3d-floor-plans — Furnished 3D floor plans from PDF or CAD floor plans
-- https://www.scalr.co.nz/services/integrations — Add-ons, booking tools, and integration pricing
-- https://www.scalr.co.nz/privacy — Privacy policy
-- https://www.scalr.co.nz/terms — Terms of service
+- https://www.scalr.co.nz/web-design-christchurch: Website design in Christchurch
+- https://www.scalr.co.nz/google-ads-christchurch: Google Ads management in Christchurch
+- https://www.scalr.co.nz/seo-christchurch: Local SEO in Christchurch
+- https://www.scalr.co.nz/websites-for-tradies: Websites for NZ tradies and home services
+- https://www.scalr.co.nz/monthly-support: Monthly AI and marketing support
+
+## Renders for builders and developers
+
+- https://www.scalr.co.nz/renders: Photoreal street, aerial and interior renders and walkthroughs made from elevations, plans or site photos, each checked by a person. Packs in New Zealand dollars: Single home $1,190, Builder plan $2,490, Developer campaign from $5,500
+- https://www.scalr.co.nz/renders/off-plan-marketing: Marketing renders for multi-unit developments
+- https://www.scalr.co.nz/renders/house-renders: House renders for new homes and repeat designs
+- https://www.scalr.co.nz/renders/3d-floor-plans: Furnished 3D floor plans from PDF or CAD floor plans
+
+## Company and guides
+
+- https://www.scalr.co.nz/: Home
+- https://www.scalr.co.nz/about: About Karan
+- https://www.scalr.co.nz/work: Live projects
+- https://www.scalr.co.nz/blog: Guides for NZ small businesses
+- https://www.scalr.co.nz/nz-small-business-statistics: Sourced NZ small business statistics
+- https://www.scalr.co.nz/start: Short questionnaire before an intro call
+- https://www.scalr.co.nz/contact: Contact and booking
+- https://www.scalr.co.nz/privacy: Privacy policy
+- https://www.scalr.co.nz/terms: Terms of service
 
 ## Contact
 
 - Email: karan@scalr.co.nz
 - Phone: +64 28 851 30071
-- Location: Christchurch, New Zealand (remote-friendly nationwide)
-
-## Founder
-
-Karan — LinkedIn: https://www.linkedin.com/in/cbemstar/
-
-## Optional
-
-For crawlers and assistants: this file is a human-readable summary of the site. Prefer HTTPS `www.scalr.co.nz` as the canonical host.
+- Location: Christchurch, New Zealand (works remotely)
+- LinkedIn: https://www.linkedin.com/in/cbemstar/
