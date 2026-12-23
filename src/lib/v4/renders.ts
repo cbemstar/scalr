@@ -93,6 +93,8 @@ export type RenderImage = {
   /** Pixel size, measured when the image is saved (older images may not have it). */
   width?: number
   height?: number
+  /** The 4K file clients download, made after payment (or this image itself when it's already 4K). */
+  fourK?: { pathname: string; width?: number; height?: number }
 }
 
 /** The packs promise 4K files: at least this many pixels on the long edge (UHD 3840 × 2160). */
@@ -146,6 +148,8 @@ export type RenderJob = {
   comments?: RenderComment[]
   /** When the client approved the current previews. Cleared when Karan republishes. */
   approvedAt?: string
+  /** Set while the 4K files are being made after payment, so two runs don't pay for the same image. */
+  fourKStartedAt?: string
   /** Latest Stripe Checkout session made for this job. */
   checkoutSessionId?: string
   /** How the job was paid, and Stripe's record of it. */

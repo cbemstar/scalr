@@ -1,8 +1,10 @@
 /**
  * Serves render images from private storage.
  *   ?job=<id>&i=<n>        client: approved preview n, downscaled and watermarked
- *   ...&full=1             client, once the job is marked paid: the original file at full resolution
- *                          (PNG, JPEG and TIFF untouched; WebP turned into a lossless PNG for print)
+ *   ...&full=1[&size=…]    client, once the job is marked paid. size=4k (default): the 4K file made
+ *                          after payment, or the original until it's ready (PNG, JPEG and TIFF
+ *                          untouched; WebP turned into a lossless PNG). size=hd or web: a smaller
+ *                          JPEG (1920 or 1280 px on the long edge), made on the fly at no cost.
  *   ?job=<id>&d=<n>        Karan: draft n, full size, no watermark
  *
  * The client's key and Karan's admin sign-in come from HttpOnly cookies (set by /api/renders/open
@@ -16,6 +18,12 @@ import { cookieFrom, isPaid, loadJob, openPrivateBlob, previewCookie, readPrivat
 import { WATERMARK_BADGE_PNG, WATERMARK_BADGE_SIZE, WATERMARK_TILE_PNG } from "@/lib/v4/watermark-assets"
 
 const PREVIEW_WIDTH = 1400
+
+/** Free smaller sizes clients can pick on download, long edge in pixels. */
+const SMALLER: Record<string, { edge: number; quality: number; suffix: string }> = {
+  hd: { edge: 1920, quality: 92, suffix: "full-hd" },
+  web: { edge: 1280, quality: 85, suffix: "web" },
+}
 
 /** Formats print shops and designers take as they are. */
 const PRINT_READY: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/tiff": "tif" }
@@ -56,7 +64,27 @@ export async function GET(request: Request) {
   if (url.searchParams.get("full") === "1" && isPaid(job)) {
     const name = `scalr-render-${job.id}-${index + 1}`
     const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" }
-    const original = await openPrivateBlob(item.pathname)
+    // The best file there is: the 4K one once it's made, the approved original until then.
+    const best = item.fourK?.pathname || item.pathname
+    const smaller = SMALLER[url.searchParams.get("size") || ""]
+    if (smaller) {
+      const source = await readPrivateBlob(best)
+      if (!source) return NextResponse.json({ error: "Not found" }, { status: 404 })
+      const jpg = await sharp(source.bytes)
+        .resize({ width: smaller.edge, height: smaller.edge, fit: "inside", withoutEnlargement: true })
+        .keepIccProfile()
+        .jpeg({ quality: smaller.quality, mozjpeg: true })
+        .toBuffer()
+      return new NextResponse(streamOf(jpg), {
+        headers: {
+          ...headers,
+          "Content-Type": "image/jpeg",
+          "Content-Length": String(jpg.length),
+          "Content-Disposition": `attachment; filename="${name}-${smaller.suffix}.jpg"`,
+        },
+      })
+    }
+    const original = await openPrivateBlob(best)
     if (!original) return NextResponse.json({ error: "Not found" }, { status: 404 })
     const ext = PRINT_READY[original.contentType]
     if (ext) {
@@ -65,7 +93,7 @@ export async function GET(request: Request) {
           ...headers,
           "Content-Type": original.contentType,
           "Content-Length": String(original.size),
-          "Content-Disposition": `attachment; filename="${name}.${ext}"`,
+          "Content-Disposition": `attachment; filename="${name}${item.fourK ? "-4k" : ""}.${ext}"`,
         },
       })
     }
@@ -77,7 +105,7 @@ export async function GET(request: Request) {
         ...headers,
         "Content-Type": "image/png",
         "Content-Length": String(png.length),
-        "Content-Disposition": `attachment; filename="${name}.png"`,
+        "Content-Disposition": `attachment; filename="${name}${item.fourK ? "-4k" : ""}.png"`,
       },
     })
   }
@@ -86,6 +114,13 @@ export async function GET(request: Request) {
   if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
   const resized = sharp(file.bytes).resize({ width: PREVIEW_WIDTH, withoutEnlargement: true })
+  // Paid: the on-page view is unlocked too, so no watermark.
+  if (isPaid(job)) {
+    const clean = await resized.jpeg({ quality: 85 }).toBuffer()
+    return new NextResponse(new Uint8Array(clean), {
+      headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" },
+    })
+  }
   const { data, info } = await resized.toBuffer({ resolveWithObject: true })
   // Branded marks across the whole image, plus a corner badge, baked into the pixels.
   const layers: OverlayOptions[] = [{ input: WATERMARK_TILE_PNG, tile: true, top: 0, left: 0 }]
