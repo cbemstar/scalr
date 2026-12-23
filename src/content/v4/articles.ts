@@ -1,6 +1,5 @@
 /**
- * Blog cards for v4. Server-only: reuses the v3 markdown loader (`content/articles/*.md`) and
- * re-points each article at `/v4/blog/[slug]` (built in phase 2).
+ * Blog cards for v4. Server-only: reuses the markdown loader (`content/articles/*.md`).
  */
 import { getPublishedArticles, type MarkdownArticle } from "@/lib/v3/articles"
 

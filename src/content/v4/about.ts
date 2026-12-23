@@ -21,7 +21,7 @@ export const aboutPage = {
     name: "Karan",
     hand: "Founder of Scalr",
     image: {
-      src: "/v3/brand/karan.jpg",
+      src: "/v4/karan.jpg",
       alt: "Karan, founder of Scalr",
       width: 460,
       height: 460,

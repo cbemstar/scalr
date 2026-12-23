@@ -28,9 +28,9 @@ export default function SecurityPage() {
           access controls and automated patches appropriate to a marketing brochure site.
         </li>
         <li>
-          <strong>Forms:</strong> project briefs are validated server-side, protected with
-          Cloudflare Turnstile when configured, and written to access-controlled systems (for
-          example Airtable) using secrets stored as environment variables — not in source code.
+          <strong>Forms:</strong> everything you send is checked on the server and screened for
+          automated spam, then emailed to us and saved in private storage. The keys these
+          services use are kept out of the site&apos;s code.
         </li>
         <li>
           <strong>Access:</strong> administrative access to analytics, email, and project tools
@@ -58,7 +58,7 @@ export default function SecurityPage() {
         to investigate.
       </p>
       <p>
-        A <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">security.txt</code>{" "}
+        A <code>security.txt</code>{" "}
         file is published at{" "}
         <a href="/.well-known/security.txt">/.well-known/security.txt</a> for automated discovery.
       </p>

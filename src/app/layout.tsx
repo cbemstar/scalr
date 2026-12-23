@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { DM_Sans, Funnel_Sans, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { MetaPixel } from "@/components/meta/meta-pixel";
 import { PostHogEnsure } from "@/components/providers/posthog-ensure";
 import { LenisProvider } from "@/components/providers/lenis-provider";
-import { ThemeProvider } from "@wrksz/themes/next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
 import { buildSiteJsonLdGraph } from "@/lib/structured-data";
@@ -16,27 +14,7 @@ const GTM_ID = "GTM-KP2CJWGH";
 const GA_MEASUREMENT_ID = "G-CJHK94P41H";
 const LIVE_HOST = new URL(siteConfig.url).hostname;
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-/** Headings — same face as prior Google `<link>`, loaded via next/font for one less render-blocking hop. */
-const funnelSans = Funnel_Sans({
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  variable: "--font-heading",
-  display: "swap",
-});
-
+/** The Scalr wordmark. Text faces load with the site layout (src/app/v4/fonts.ts). */
 const scalrLogo = localFont({
   src: "./fonts/scalr.woff2",
   variable: "--font-logo",
@@ -68,7 +46,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/social/scalr-facebook-cover.png",
+        url: "/social/scalr-share.jpg",
+        width: 1200,
+        height: 630,
         alt: defaultTitle,
       },
     ],
@@ -91,9 +71,6 @@ export default async function RootLayout({
       lang="en-NZ"
       className={cn(
         "h-full antialiased font-sans",
-        dmSans.variable,
-        funnelSans.variable,
-        geistMono.variable,
         scalrLogo.variable
       )}
       suppressHydrationWarning
@@ -134,15 +111,7 @@ if (location.hostname === '${LIVE_HOST}') gtag('config', '${GA_MEASUREMENT_ID}')
         <JsonLd data={buildSiteJsonLdGraph(siteConfig)} />
         <PostHogEnsure />
         <MetaPixel />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          storage="localStorage"
-          disableTransitionOnChange
-        >
-          <LenisProvider>{children}</LenisProvider>
-        </ThemeProvider>
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );

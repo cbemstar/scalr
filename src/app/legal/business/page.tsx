@@ -32,58 +32,55 @@ export default function BusinessDetailsPage() {
       </p>
 
       <h2>Register details</h2>
-      <dl className="not-prose mt-4 space-y-4 rounded-xl border border-border/70 bg-muted/20 px-4 py-4 text-sm sm:px-5">
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <dt className="shrink-0 font-medium text-muted-foreground">NZBN</dt>
-          <dd className="min-w-0 font-mono text-foreground">
+      <dl className="mb-4 flex flex-col divide-y divide-sk-line border-y border-sk-line">
+        <div className="flex flex-col gap-0.5 py-3 min-[810px]:flex-row min-[810px]:gap-6">
+          <dt className="shrink-0 text-sk-muted min-[810px]:w-[220px]">NZBN</dt>
+          <dd className="min-w-0">
             <a
               href={business.nzbnPublicUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline-offset-2 transition-colors hover:text-primary hover:underline"
             >
               {business.nzbn}
             </a>
-            <span className="ml-2 text-xs font-sans text-muted-foreground">(verify on NZBN)</span>
+            <span className="sk-small ml-2 text-sk-muted">(verify on NZBN)</span>
           </dd>
         </div>
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <dt className="shrink-0 font-medium text-muted-foreground">NZBN status</dt>
-          <dd className="text-foreground">{business.entityStatus}</dd>
+        <div className="flex flex-col gap-0.5 py-3 min-[810px]:flex-row min-[810px]:gap-6">
+          <dt className="shrink-0 text-sk-muted min-[810px]:w-[220px]">NZBN status</dt>
+          <dd>{business.entityStatus}</dd>
         </div>
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <dt className="shrink-0 font-medium text-muted-foreground">Structure</dt>
-          <dd className="text-foreground">{business.structure}</dd>
+        <div className="flex flex-col gap-0.5 py-3 min-[810px]:flex-row min-[810px]:gap-6">
+          <dt className="shrink-0 text-sk-muted min-[810px]:w-[220px]">Structure</dt>
+          <dd>{business.structure}</dd>
         </div>
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <dt className="shrink-0 font-medium text-muted-foreground">On the register since</dt>
-          <dd className="text-foreground">{business.registeredYear}</dd>
+        <div className="flex flex-col gap-0.5 py-3 min-[810px]:flex-row min-[810px]:gap-6">
+          <dt className="shrink-0 text-sk-muted min-[810px]:w-[220px]">On the register since</dt>
+          <dd>{business.registeredYear}</dd>
         </div>
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <dt className="shrink-0 font-medium text-muted-foreground">Trading names</dt>
-          <dd className="text-foreground">{trading}</dd>
+        <div className="flex flex-col gap-0.5 py-3 min-[810px]:flex-row min-[810px]:gap-6">
+          <dt className="shrink-0 text-sk-muted min-[810px]:w-[220px]">Trading names</dt>
+          <dd>{trading}</dd>
         </div>
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <dt className="shrink-0 font-medium text-muted-foreground">Industry (NZBN)</dt>
-          <dd className="min-w-0 text-foreground">{business.industry}</dd>
+        <div className="flex flex-col gap-0.5 py-3 min-[810px]:flex-row min-[810px]:gap-6">
+          <dt className="shrink-0 text-sk-muted min-[810px]:w-[220px]">Industry (NZBN)</dt>
+          <dd className="min-w-0">{business.industry}</dd>
         </div>
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <dt className="shrink-0 font-medium text-muted-foreground">Trading area</dt>
-          <dd className="text-foreground">{business.tradingArea}</dd>
+        <div className="flex flex-col gap-0.5 py-3 min-[810px]:flex-row min-[810px]:gap-6">
+          <dt className="shrink-0 text-sk-muted min-[810px]:w-[220px]">Trading area</dt>
+          <dd>{business.tradingArea}</dd>
         </div>
       </dl>
 
       <h2>Contact</h2>
       <p>
         For project work, use the details on our{" "}
-        <Link href="/#contact" className="underline-offset-2 hover:underline">
-          contact section
-        </Link>{" "}
+        <Link href="/contact">contact page</Link>{" "}
         — <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a> and{" "}
         <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}>{siteConfig.contact.phone}</a>.
       </p>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="sk-small text-sk-muted">
         NZBN is administered by the New Zealand government. Crown copyright applies to the
         register; we do not claim ownership of NZBN data.
       </p>

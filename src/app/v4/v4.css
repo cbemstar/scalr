@@ -2,7 +2,7 @@
  * Scalr v4 — "STORCK" design system (rebuilt from the STORCK Framer template by Son Nguyen Xuan,
  * used under the owner's Craftwork licence for this site only — not redistributed as a template).
  *
- * Every token lives under `.storck`, so v1–v3 are untouched. Tailwind utilities
+ * Every token lives under `.storck`. Tailwind utilities
  * (`bg-sk-bg`, `text-sk-muted`, `rounded-sk-card`, `font-sk-mono` …) are mapped in globals.css
  * `@theme inline` and resolve to these variables. Colour tokens are semantic only.
  *
@@ -228,6 +228,64 @@ html.sk-preload .sk-preloader {
     line-height: 1.2;
     font-weight: 600;
     letter-spacing: -0.02em;
+  }
+  /* ─── Policy pages (components/layout/legal-page-shell.tsx) ─── */
+  .sk-legal {
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .sk-legal h2 {
+    margin: 40px 0 12px;
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sk-legal > h2:first-child {
+    margin-top: 0;
+  }
+  .sk-legal h3 {
+    margin: 24px 0 8px;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .sk-legal :is(p, ul, ol) {
+    margin-bottom: 16px;
+  }
+  .sk-legal > :last-child {
+    margin-bottom: 0;
+  }
+  .sk-legal ul {
+    list-style: disc;
+  }
+  .sk-legal ol {
+    list-style: decimal;
+  }
+  .sk-legal :is(ul, ol) {
+    padding-left: 20px;
+  }
+  .sk-legal li + li {
+    margin-top: 8px;
+  }
+  .sk-legal li::marker {
+    color: var(--sk-muted);
+  }
+  .sk-legal a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .sk-legal a:hover {
+    color: var(--sk-muted);
+  }
+  .sk-legal strong {
+    font-weight: 700;
+  }
+  .sk-legal code {
+    font-family: var(--sk-font-mono);
+    font-size: 14px;
   }
   /* First-line indent used by STORCK section headings. */
   .sk-indent {

@@ -27,7 +27,6 @@ const V4_PAGES = [
 ];
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@mael-667/liquid-glass-react"],
   turbopack: {
     root: path.resolve(__dirname),
   },
@@ -49,7 +48,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // The v4 site is served at clean URLs (see rewrites) — send its /v4 addresses there.
-      // Page paths only: /v4/visuals/* and /v3/* images in public/ must keep working.
+      // Page paths only: /v4/visuals/* images in public/ must keep working.
       ...V4_PAGES.map((p) => ({
         source: `/v4${p === "/" ? "" : p}`,
         destination: p,
@@ -85,7 +84,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      // Before the filesystem, so "/" serves the v4 home rather than the old src/app/page.tsx.
+      // Before the filesystem, so every clean URL is served by its page in src/app/v4.
       beforeFiles: V4_PAGES.map((p) => ({
         source: p,
         destination: `/v4${p === "/" ? "" : p}`,

@@ -22,9 +22,6 @@ The plan of what to write next lives in [`content-plan.md`](./content-plan.md).
 6. Update the brief's status in `content-plan.md` and open a DRAFT PR for Karan to review.
    New articles stay `status: draft` until Karan approves them.
 
-Template sample articles (`placeholder: true` in `src/content/v3/articles.ts`) fill the
-2-column grid until there are six real articles, then drop out on their own.
-
 ## Frontmatter
 
 ```yaml
@@ -40,7 +37,7 @@ targetKeyword: "ai consultant"
 secondaryKeywords:
   - ai consulting
   - ai consultant nz
-cover: /v3/articlespage-building-brand.jpg   # path under /public; 1200px+ wide, landscape
+cover: /v4/visuals/<name>.png   # path under /public; 1200px+ wide, landscape
 coverAlt: "Describe what is in the picture, not the article"
 faq:                       # 3–5 real questions people ask; answers 1–4 sentences, plain text
   - q: "Question?"
@@ -91,8 +88,7 @@ placeholder: false         # true only for template/sample content (never indexe
 ## Images
 
 Use a landscape image from `public/v4/` (or add one) at least 1200px wide. Write `coverAlt` as a
-description of the picture. Current covers are Luxina template images and are placeholders until
-Scalr has its own photography.
+description of the picture.
 
 ## Before publishing checklist
 

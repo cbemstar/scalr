@@ -30,7 +30,7 @@ export function pageMeta({ title, description, path, image }: PageMeta): Metadat
       title,
       description,
       url: path,
-      images: [image ?? { url: "/social/scalr-facebook-cover.png", alt: siteConfig.name }],
+      images: [image ?? { url: "/social/scalr-share.jpg", alt: siteConfig.name, width: 1200, height: 630 }],
     },
   }
 }

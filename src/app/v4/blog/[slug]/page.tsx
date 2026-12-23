@@ -65,7 +65,7 @@ function buildJsonLd(article: NonNullable<ReturnType<typeof getV4Article>>) {
     "@id": `${siteConfig.url}/#organization`,
     name: "Scalr",
     url: siteConfig.url,
-    logo: { "@type": "ImageObject", url: abs("/social/scalr-facebook-profile.png") },
+    logo: { "@type": "ImageObject", url: abs("/social/scalr-logo.png") },
   }
   const graph: Record<string, unknown>[] = [
     {

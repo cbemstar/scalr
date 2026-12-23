@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Covered_By_Your_Grace, DM_Mono, Plus_Jakarta_Sans } from "next/font/google"
 
 import { AdsNotice } from "@/components/meta/ads-notice"
 import { ChatWidget } from "@/components/v4/chat/chat-widget"
@@ -13,27 +12,8 @@ import { HideOn } from "@/components/v4/route-gate"
 import { v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 import { pageMeta } from "@/lib/v4/page-meta"
+import { storckFonts } from "./fonts"
 import "./v4.css"
-
-/** STORCK type: Plus Jakarta Sans (UI + headings), DM Mono (labels), Covered By Your Grace (hand). */
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-})
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-dm-mono",
-  display: "swap",
-})
-const coveredBy = Covered_By_Your_Grace({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-covered-by",
-  display: "swap",
-})
 
 /** The home page's own details; every other page sets its own (see lib/v4/page-meta.ts). */
 export const metadata: Metadata = {
@@ -58,9 +38,7 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "storck relative flex min-h-dvh flex-col overflow-x-clip font-sk-sans",
-        plusJakarta.variable,
-        dmMono.variable,
-        coveredBy.variable
+        storckFonts
       )}
     >
       {/* Pre-paint: decide whether the preloader plays (first visit this session, motion OK). */}
