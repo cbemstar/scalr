@@ -11,11 +11,12 @@
  */
 import { useId, useRef, useState } from "react"
 
-import { contactBlock, topicForPath, v4Contact } from "@/content/v4/site"
+import { contactBlock, v4Contact } from "@/content/v4/site"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 import { Button } from "./button"
+import { topicForPath } from "@/lib/v4/contact-topic"
 import { useSitePath } from "./use-site-path"
 
 type Values = { name: string; email: string; business: string; topic: string; message: string }
