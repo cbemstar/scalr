@@ -16,12 +16,14 @@ import { after } from "next/server"
 import { cookies } from "next/headers"
 import { notFound, redirect } from "next/navigation"
 
+import { MetaPurchase } from "@/components/meta/meta-purchase"
 import { Button } from "@/components/v4/button"
 import { RendersReviewBoard } from "@/components/v4/renders/review-board"
 import { BracketLabel } from "@/components/v4/section-intro"
 import { StripeBadge } from "@/components/v4/stripe-badge"
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
 import { makeFourK, needsFourK } from "@/lib/v4/render-4k"
+import { freshPurchase } from "@/lib/v4/render-purchase"
 import { confirmSession, retrieveSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
 import { balanceDue, depositPaid, FOUR_K_LONG_EDGE, firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderImage, type RenderJob } from "@/lib/v4/renders"
 
@@ -71,10 +73,11 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
 
   if (session_id) {
     const paid = await confirmReturn(job, session_id)
-    redirect(`${rendersPreviewPage(job.id)}${paid ? "" : "?checkout=processing"}`)
+    redirect(`${rendersPreviewPage(job.id)}${paid ? "?checkout=paid" : "?checkout=processing"}`)
   }
 
   const paid = isPaid(job)
+  const purchase = checkout === "paid" ? freshPurchase(job) : null
   const deposit = job.deposit
   const depositDue = Boolean(deposit && !deposit.paidAt && !paid)
   const canPay = stripeConfigured()
@@ -90,6 +93,7 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
 
   return (
     <div className="sk-container pt-[124px] pb-16 min-[810px]:pt-[150px]">
+      {purchase ? <MetaPurchase {...purchase} /> : null}
       <div className="flex flex-col gap-6">
         <BracketLabel>{paid ? "Your renders" : "Review"}</BracketLabel>
         <h1 className="sk-h1 max-w-[900px]">

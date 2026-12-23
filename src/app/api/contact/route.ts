@@ -13,12 +13,13 @@
  * service being down never loses a lead. With neither configured the route answers 503 and the
  * form falls back to a pre-filled email.
  */
-import { NextResponse } from "next/server"
+import { after, NextResponse } from "next/server"
 import { z } from "zod"
 import { put } from "@vercel/blob"
 
 import { blockBots } from "@/lib/bot-check"
 import { contactBlock, v4Contact } from "@/content/v4/site"
+import { readMatch, sendLead } from "@/lib/meta/capi"
 
 const schema = z.object({
   name: z.string().trim().min(1).max(200),
@@ -108,5 +109,7 @@ export async function POST(request: Request) {
   const saved = saveError === null
   const emailed = key ? await sendEmail(key, d, saveError) : false
   if (!emailed && !saved) return NextResponse.json({ error: "Send failed" }, { status: 502 })
+  const meta = readMatch(body)
+  if (meta) after(() => sendLead(request, "contact", meta, d.email))
   return NextResponse.json({ ok: true })
 }

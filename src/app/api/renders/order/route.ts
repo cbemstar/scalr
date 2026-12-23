@@ -6,6 +6,7 @@
 import { after, NextResponse } from "next/server"
 
 import { blockBots } from "@/lib/bot-check"
+import { readMatch, sendLead } from "@/lib/meta/capi"
 import { makeDrafts } from "@/lib/v4/render-drafts"
 import { turnstileSecret } from "@/lib/turnstile-keys"
 import { verifyTurnstileToken } from "@/lib/verify-turnstile"
@@ -72,6 +73,7 @@ export async function POST(request: Request) {
   if (files.length === 0) return NextResponse.json({ error: "No uploaded files found", fields: ["files"] }, { status: 422 })
 
   const now = new Date().toISOString()
+  const meta = readMatch(body)
   const job: RenderJob = {
     id: newJobId(),
     key: newJobKey(),
@@ -83,6 +85,7 @@ export async function POST(request: Request) {
     notes: o.notes,
     files,
     source: o.source,
+    ...(meta && { meta: { fbp: meta.fbp, fbc: meta.fbc, userAgent: request.headers.get("user-agent")?.slice(0, 500) } }),
     termsAcceptedAt: now,
     termsVersion: RENDER_TERMS_VERSION,
     drafts: [],
@@ -94,6 +97,7 @@ export async function POST(request: Request) {
     console.error("Render job save error", err)
     return NextResponse.json({ error: "Could not save your job" }, { status: 502 })
   }
+  if (meta) after(() => sendLead(request, "renders", meta, o.email))
 
   const autoDraft = geminiConfigured() && process.env.RENDER_AUTO_DRAFT === "1"
   const to = process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz"

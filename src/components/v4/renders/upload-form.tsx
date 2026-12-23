@@ -12,6 +12,7 @@ import { UploadIcon } from "lucide-react"
 
 import { TurnstileField } from "@/components/common/turnstile-field"
 import { rendersPacks, rendersUpload as u } from "@/content/v4/renders"
+import { metaLead, metaMatch } from "@/lib/meta/pixel"
 import { track } from "@/lib/track"
 import { turnstileSiteKey } from "@/lib/turnstile-keys"
 import { cn } from "@/lib/utils"
@@ -167,11 +168,12 @@ export function RendersUploadForm() {
     const stepMs = reduced ? 350 : u.progress.stepMs
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
     const started = Date.now()
+    const meta = metaMatch()
     try {
       const res = await fetch("/api/renders/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, terms, pack, files: ready, source: readSource(), turnstileToken: turnstileToken ?? "" }),
+        body: JSON.stringify({ ...values, terms, pack, files: ready, source: readSource(), turnstileToken: turnstileToken ?? "", meta }),
       })
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { fields?: string[] }
@@ -184,6 +186,7 @@ export function RendersUploadForm() {
         throw new Error(String(res.status))
       }
       track("generate_lead", { form: "renders", pack, files: ready.length, page: window.location.pathname })
+      if (!values.company) metaLead("renders", meta)
       const data = (await res.json().catch(() => ({}))) as { id?: string }
       setReceipt({
         files: ready.length,

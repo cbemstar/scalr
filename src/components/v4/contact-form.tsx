@@ -12,6 +12,7 @@
 import { useId, useRef, useState } from "react"
 
 import { contactBlock, v4Contact } from "@/content/v4/site"
+import { metaLead, metaMatch } from "@/lib/meta/pixel"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
@@ -86,15 +87,17 @@ export function ContactForm({
     if (sending) return
     setSending(true)
     let result: "sent" | "fallback" = "fallback"
+    const meta = metaMatch()
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypot }),
+        body: JSON.stringify({ ...values, website: honeypot, meta }),
       })
       if (res.ok) {
         result = "sent"
         track("generate_lead", { form: "contact", topic: values.topic || undefined })
+        if (!honeypot) metaLead("contact", meta)
       }
     } catch {
       // network error → email fallback

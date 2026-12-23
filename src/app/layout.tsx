@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { DM_Sans, Funnel_Sans, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { MetaPixel } from "@/components/meta/meta-pixel";
 import { PostHogEnsure } from "@/components/providers/posthog-ensure";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { ThemeProvider } from "@wrksz/themes/next";
@@ -132,6 +133,7 @@ if (location.hostname === '${LIVE_HOST}') gtag('config', '${GA_MEASUREMENT_ID}')
         </noscript>
         <JsonLd data={buildSiteJsonLdGraph(siteConfig)} />
         <PostHogEnsure />
+        <MetaPixel />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

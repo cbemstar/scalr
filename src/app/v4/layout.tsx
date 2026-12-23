@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Covered_By_Your_Grace, DM_Mono, Plus_Jakarta_Sans } from "next/font/google"
 
+import { AdsNotice } from "@/components/meta/ads-notice"
 import { ChatWidget } from "@/components/v4/chat/chat-widget"
 import { ContactBlock } from "@/components/v4/contact-block"
 import { Footer } from "@/components/v4/footer"
@@ -83,6 +84,7 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
             <ContactBlock />
           </HideOn>
           <Footer />
+          <AdsNotice />
           <ChatWidget />
         </MenuProvider>
       </MotionProvider>

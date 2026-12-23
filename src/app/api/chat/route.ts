@@ -11,8 +11,10 @@ import { put } from "@vercel/blob"
 import { generateText, streamText } from "ai"
 
 import { v4Contact } from "@/content/v4/site"
-import { allowIp, chatRequestSchema, findContact, LIMITS, type ChatMessage } from "@/lib/chat/guard"
+import { findContact } from "@/lib/chat/contact"
+import { allowIp, chatRequestSchema, LIMITS, type ChatMessage } from "@/lib/chat/guard"
 import { buildInstructions, LIMIT_REPLY } from "@/lib/chat/prompt"
+import { readMatch, sendLead } from "@/lib/meta/capi"
 
 export const maxDuration = 30
 
@@ -120,7 +122,9 @@ export async function POST(request: Request) {
     return textResponse("You're sending messages quickly. Please wait a minute and try again.", 429)
   }
 
-  const hasNewContact = Boolean(findContact(last.content))
+  const contact = findContact(last.content)
+  const hasNewContact = Boolean(contact)
+  const meta = readMatch(body)
 
   const isProduction = process.env.VERCEL_ENV === "production"
   const instructions = buildInstructions()
@@ -180,6 +184,7 @@ export async function POST(request: Request) {
     const full = reply ? [...messages, { role: "assistant" as const, content: reply }] : messages
     await saveChat(chatId, page, full)
     if (hasNewContact) await emailLead(chatId, page, full)
+    if (contact && meta) await sendLead(request, "chat", meta, contact.email)
   })
 
   return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } })
