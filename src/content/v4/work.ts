@@ -36,6 +36,7 @@ export const projectPage = {
   },
   challengeLabel: "The challenge",
   shippedLabel: "What I built",
+  resultsLabel: "Results",
   visit: "Visit live site",
   next: "Next projects.",
   nextTitle: "Next projects",

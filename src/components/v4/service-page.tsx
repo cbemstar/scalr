@@ -1,7 +1,7 @@
 /**
  * Local service page template (website design, local SEO, Google Ads, websites for tradies).
  * Copy comes from src/content/v4/service-pages.ts. Order: header with call/book buttons, an
- * at-a-glance row, what's included, who it suits, how it works, related work, FAQs, then links to
+ * at-a-glance row, what's included, real results where there are any, who it suits, how it works, related work, FAQs, then links to
  * the other service pages. The layout adds the shared contact block (#contact) and footer.
  */
 import Link from "next/link"
@@ -15,6 +15,7 @@ import { Accordion } from "./accordion"
 import { Button } from "./button"
 import { CheckCircle } from "./icons"
 import { PageHeader } from "./page-header"
+import { ResultsFigures } from "./project/results-figures"
 import { ProjectCard } from "./project-card"
 import { Reveal } from "./reveal"
 import { SectionIntro } from "./section-intro"
@@ -53,6 +54,7 @@ function serviceJsonLd(page: ServicePageData) {
 
 export function ServicePage({ page }: { page: ServicePageData }) {
   const work = page.work.map(getProject).filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const proof = page.proof ? getProject(page.proof.project) : undefined
 
   return (
     <>
@@ -108,6 +110,21 @@ export function ServicePage({ page }: { page: ServicePageData }) {
           ))}
         </ul>
       </section>
+
+      {/* Results, only where a client's own account backs them up */}
+      {page.proof && proof?.results ? (
+        <section aria-labelledby={`${page.slug}-results`} className="sk-container sk-section">
+          <SectionIntro
+            label="Results"
+            title={page.proof.title}
+            lead={proof.results.lead}
+            titleId={`${page.slug}-results`}
+          >
+            <ResultsFigures results={proof.results} />
+            <Button href={proof.href} label={page.proof.link} className="w-fit" />
+          </SectionIntro>
+        </section>
+      ) : null}
 
       {/* Who it suits */}
       <section aria-labelledby={`${page.slug}-fit`} className="sk-container sk-section">

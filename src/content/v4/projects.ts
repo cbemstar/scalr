@@ -4,6 +4,13 @@
  */
 import { v4Routes, workHref, type ImageAsset, type NavLink } from "./site"
 
+export type ProjectResults = {
+  lead: string
+  items: { value: string; label: string }[]
+  /** Where the figures come from and the period they cover. */
+  source: string
+}
+
 export type Project = {
   slug: string
   name: string
@@ -17,6 +24,8 @@ export type Project = {
   stack: string[]
   /** Service pages that cover this kind of work. */
   services?: NavLink[]
+  /** Real figures from the client's own account. State the period; leave out if there are none. */
+  results?: ProjectResults
   liveUrl: string
   href: string
   image: ImageAsset
@@ -59,13 +68,26 @@ export const projects: Project[] = [
       "A page for each service, click-to-call and a free quote form throughout, and Google Ads managed by Scalr with conversion tracking for forms and calls.",
     stack: ["Wix", "Google Ads"],
     services: [googleAds, tradieSites],
+    /* Google Ads, campaign "Scalr | Search | Services", 1 Sep to 30 Nov 2026: 1,048 clicks,
+       65 "Contact Form Submission" and 22 "Phone Clicks" conversions (87 / 1,048 = 1 in 12). */
+    results: {
+      lead: "Google Ads in the first three full months after I rebuilt the account.",
+      items: [
+        { value: "65", label: "quote requests through the website form" },
+        { value: "22", label: "taps on the call button" },
+        { value: "1 in 12", label: "ad clicks led to a quote request or a call tap" },
+      ],
+      source: "Google Ads, September to November 2026. Results vary with the season, budget and business.",
+    },
     liveUrl: "https://www.jetmaxx.co.nz/",
     image: {
-      src: "/images/portfolio/jetmaxx.jpg",
+      src: "/images/portfolio/jetmaxx-home.jpg",
       alt: "Jetmaxx home page — “Exterior Cleaning Services in Christchurch & Canterbury” over a photo of a driveway being water blasted",
-      width: 1440,
-      height: 813,
+      width: 1240,
+      height: 851,
     },
+    // The whole home page hero with rounded corners on Jetmaxx blue, so the card crops nothing.
+    cover: { src: "/images/portfolio/jetmaxx-cover.webp", fit: "contain", background: "#1d5e94" },
     frame: "browser",
     caption: "Screenshot of the jetmaxx.co.nz home page, December 2026.",
     featured: true,

@@ -34,6 +34,8 @@ export type ServicePage = {
   }
   fit: { label: string; title: string; items: string[] }
   steps: { label: string; title: string; items: { title: string; body: string }[] }
+  /** Project whose real figures for this service are shown (needs `results` in projects.ts). */
+  proof?: { project: string; title: string; link: string }
   /** Project slugs from content/v4/projects.ts. */
   work: string[]
   faq: { label: string; title: string; items: { id: string; question: string; answer: string }[] }
@@ -341,6 +343,11 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
         { title: "Launch", body: "Campaigns go live and I watch them closely in the first few weeks." },
         { title: "Monthly review", body: "Search terms, budget and pages adjusted each month, with a short report." },
       ],
+    },
+    proof: {
+      project: "jetmaxx",
+      title: "What it brought in for Jetmaxx, a Christchurch exterior cleaning company",
+      link: "Read the Jetmaxx case study",
     },
     work: ["jetmaxx", "ask-for-licensed"],
     faq: {
