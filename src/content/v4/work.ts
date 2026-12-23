@@ -9,7 +9,7 @@ export const workPage = {
   meta: {
     title: "Website and Google Ads projects | Scalr",
     description:
-      "Six live sites I’ve built, co-built or redesigned, including a Christchurch exterior cleaning company, a home builder, a restaurant and a jewellery store.",
+      "Six live sites I’ve built, co-built or redesigned, including a Christchurch exterior cleaning company, a home builder, a new housing development and a jewellery store.",
   },
   intro: {
     /** STORCK `[ 2016-2026© ]`. */

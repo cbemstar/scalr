@@ -118,13 +118,15 @@ export const projects: Project[] = [
   project({
     slug: "madras-square",
     name: "Madras Square",
-    sector: "Hospitality",
-    summary: "Venue atmosphere and a booking path that’s obvious on mobile.",
+    sector: "Property development",
+    summary: "A landing page for new homes in central Christchurch.",
     description:
-      "Restaurant and venue presence with menus, atmosphere, and booking paths that match how people decide where to eat.",
-    challenge: "Convey venue atmosphere and make the next step (book or visit) obvious on mobile.",
-    shipped: "Hospitality-led structure, menus, and paths that match how diners compare venues.",
-    stack: ["Webflow", "Hospitality"],
+      "Landing page for Madras Square, a Mike Greer Homes development of apartments and townhouses in central Christchurch. Strategy Creative designed it and I developed it in Webflow.",
+    challenge:
+      "Show the location, the homes and the show home on one page, with a clear way to enquire for people arriving from an ad.",
+    shipped:
+      "The landing page in Webflow, from Strategy Creative’s design: a day in the city, walking times to local spots, the home types, show home hours and an enquiry form. Mike Greer Homes also uses it for its ads.",
+    stack: ["Webflow", "Landing page"],
     services: [websiteDesign],
     liveUrl: "https://www.madrassquare.co.nz/",
     image: {
