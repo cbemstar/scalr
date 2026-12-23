@@ -3,33 +3,32 @@
 /** The current answer to the cookie notice, and a way to change it. On the cookie page. */
 import { browserSaysNo, setCookieChoice, useCookieChoice } from "@/lib/cookie-choice"
 
-const button =
-  "min-h-11 rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted aria-pressed:border-foreground"
+import { cookieButton } from "./cookie-button"
 
 export function CookieSettings() {
   const choice = useCookieChoice()
   const locked = choice === "denied" && browserSaysNo()
   const status =
     choice === "granted"
-      ? "You said yes, so statistics and ad cookies are on in this browser."
+      ? "You accepted analytics and advertising cookies."
       : locked
-        ? "Your browser asks sites not to share your data (Global Privacy Control), so statistics and ad cookies are off."
+        ? "Analytics and advertising cookies are off, because your browser asks sites not to share your data."
         : choice === "denied"
-          ? "You said no, so statistics and ad cookies are off in this browser."
-          : "You haven't answered yet, so statistics and ad cookies are off."
+          ? "You rejected analytics and advertising cookies."
+          : "Analytics and advertising cookies are off until you accept them."
 
   return (
-    <div className="mb-4 rounded-xl border border-border p-5">
-      <p role="status" className="font-medium text-foreground">
+    <div className="mb-4 flex flex-col gap-4 rounded-sk-card bg-sk-surface p-5 min-[810px]:p-6">
+      <p role="status" className="!mb-0">
         {status}
       </p>
       {locked ? null : (
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={button} aria-pressed={choice === "denied"} onClick={() => setCookieChoice("denied")}>
-            Keep them off
+        <div className="flex gap-2 min-[810px]:max-w-[320px]">
+          <button type="button" className={cookieButton} disabled={choice === "denied"} onClick={() => setCookieChoice("denied")}>
+            Reject all
           </button>
-          <button type="button" className={button} aria-pressed={choice === "granted"} onClick={() => setCookieChoice("granted")}>
-            Turn them on
+          <button type="button" className={cookieButton} disabled={choice === "granted"} onClick={() => setCookieChoice("granted")}>
+            Accept all
           </button>
         </div>
       )}
