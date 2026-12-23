@@ -18,14 +18,16 @@
  * Nothing goes to the client except through "publish". The token is the only gate, so keep it
  * long and private.
  */
-import { NextResponse } from "next/server"
+import { after, NextResponse } from "next/server"
 import { put } from "@vercel/blob"
 
 import { rendersPreviewHref, rendersRoute } from "@/content/v4/renders"
 import { expireSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
+import { makeFourK, needsFourK } from "@/lib/v4/render-4k"
 import { DEFAULT_VIEWS, makeDrafts } from "@/lib/v4/render-drafts"
 import {
   balanceDue,
+  belowFourK,
   DEPOSIT_PACKS,
   depositPaid,
   esc,
@@ -33,6 +35,7 @@ import {
   formatNzd,
   geminiConfigured,
   isPaid,
+  measureImage,
   newCommentId,
   newJobId,
   newJobKey,
@@ -44,6 +47,8 @@ import {
   listJobs,
   loadJob,
   packLabel,
+  pixelSize,
+  readPrivateBlob,
   setStatus,
   sourceLine,
   saveJob,
@@ -399,7 +404,7 @@ ${depositCard}
 <a class="btn" href="${esc(`${rendersRoute}/studio/${job.id}`)}">Upload renders</a></section></div>
 <section class="card" id="publish"><p class="label">${step(4, job.previews.length > 0 && job.status !== "in-review")}Pick and publish previews <span class="muted">(${job.drafts.length} draft${job.drafts.length === 1 ? "" : "s"})</span></p>
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="publish"><div class="grid">
-${job.drafts.map((dr, i) => `<figure><img src="${img(i)}" alt="Draft ${i + 1}"><label class="check"><input type="checkbox" name="pick" value="${i}" ${job.previews.some((p) => p.pathname === dr.pathname) ? "checked" : ""}> ${i + 1}. ${esc(dr.label)}</label></figure>`).join("") || `<p class="muted">No drafts yet.</p>`}
+${job.drafts.map((dr, i) => `<figure><img src="${img(i)}" alt="Draft ${i + 1}"><label class="check"><input type="checkbox" name="pick" value="${i}" ${job.previews.some((p) => p.pathname === dr.pathname) ? "checked" : ""}> ${i + 1}. ${esc(dr.label)}</label>${dr.width && dr.height ? `<span class="pill${belowFourK(dr) ? "" : " done"}">${esc(pixelSize(dr))}${belowFourK(dr) ? " · 4K made after payment" : " · 4K"}</span>` : ""}</figure>`).join("") || `<p class="muted">No drafts yet.</p>`}
 </div>
 <div class="row"><div><label>Total price, NZD <span class="muted small">(no GST)</span></label><input type="text" name="amount" inputmode="decimal" value="${esc(dollarsField(total))}" placeholder="1190">
 ${d?.paidAt ? `<p class="muted small">The client pays this less their ${esc(formatNzd(d.amount))} deposit.</p>` : ""}</div>
@@ -409,6 +414,7 @@ ${d?.paidAt ? `<p class="muted small">The client pays this less their ${esc(form
 <button>Publish previews</button></form>
 <p class="muted small">Client's review page: <a class="link" href="${esc(previewUrl)}">${esc(previewUrl)}</a></p></section>
 ${commentsSection(job, q)}
+${isPaid(job) ? fourKSection(job, q) : ""}
 <section class="card" id="finish"><p class="label">${step(6, job.status === "delivered")}Finish</p><p class="muted">Use Mark paid only for money that came in outside Stripe, such as a bank transfer. Card payments mark themselves.</p>
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="status">${isPaid(job) ? "" : `<button name="status" value="paid" class="ghost" data-confirm="Mark this job paid? Only do this for money that came in outside Stripe.">Mark paid</button> `}<button name="status" value="delivered" ${job.status === "delivered" ? "disabled" : ""} data-confirm="Mark this job delivered?">${job.status === "delivered" ? "Delivered" : "Mark delivered"}</button></form></section>
 <script>
@@ -419,6 +425,21 @@ document.querySelectorAll("[data-confirm]").forEach(function(b){b.addEventListen
 }
 
 const TITLE = "Renders admin"
+
+/** Paid jobs: which approved images have their 4K file, with a button to make any that are missing. */
+function fourKSection(job: RenderJob, q: (s: string) => string) {
+  const rows = job.previews
+    .map((p, i) => {
+      const done = p.fourK
+      return `<li>Image ${i + 1}: ${esc(p.label)} · ${done ? `<span class="pill done">4K ready${done.width && done.height ? ` · ${done.width} × ${done.height}` : ""}${done.pathname === p.pathname ? " · already 4K" : ""}</span>` : `<span class="pill wait">Not made yet</span>`}</li>`
+    })
+    .join("")
+  const missing = job.previews.some((p) => !p.fourK)
+  return `<section class="card" id="four-k"><p class="label">4K files</p><h2>${missing ? "Some 4K files aren't made yet" : "All 4K files are ready"}</h2>
+<p class="muted">Images below 4K are upscaled by Gemini from the approved image after payment (about US$0.11 each). Check them against the preview, since an AI upscale can shift small details.</p>
+<ul class="plain">${rows}</ul>
+${missing ? `<form method="post" action="${q("")}"><input type="hidden" name="action" value="make-4k"><button>Make missing 4K files</button></form>` : ""}</section>`
+}
 
 /**
  * Makes a NZ$1 job for testing live payments end to end: one sample image published as its
@@ -504,6 +525,13 @@ export async function POST(request: Request) {
   if (action === "publish") {
     const picks = form.getAll("pick").map((v) => Number(v)).filter((n) => job.drafts[n])
     const before = job.previews.map((p) => p.pathname).join("|")
+    // Measure any picked image saved before sizes were recorded, so the 4K check covers it.
+    for (const n of picks) {
+      const d = job.drafts[n]
+      if (d.width && d.height) continue
+      const stored = await readPrivateBlob(d.pathname)
+      if (stored) Object.assign(d, await measureImage(stored.bytes))
+    }
     job.previews = picks.map((n) => job.drafts[n])
     if (!isPaid(job)) {
       const amountBefore = job.amount
@@ -524,6 +552,8 @@ export async function POST(request: Request) {
     setStatus(job, "preview-sent")
     await saveJob(job)
     let flash = `${job.previews.length} preview(s) published${job.amount ? ` at ${formatNzd(job.amount)}` : ", with no price set (the client can't pay until you set one)"}.`
+    const small = job.previews.filter((p) => belowFourK(p))
+    if (small.length) flash += ` ${small.length} of them will get a 4K file made once the client pays (about US$0.11 each).`
     if (form.get("notify") === "1" && job.previews.length > 0) {
       const link = `${siteOrigin()}${rendersPreviewHref(job.id, job.key)}`
       const first = firstName(job.client.name)
@@ -641,13 +671,22 @@ export async function POST(request: Request) {
       const pathname = paths[i]
       if (!pathname.startsWith(prefix) || pathname.includes("..") || job.drafts.some((d) => d.pathname === pathname)) continue
       const file = await uploadedFile(pathname)
-      if (!file || !/^image\/(png|jpeg|webp)$/.test(file.contentType)) continue
+      if (!file || !/^image\/(png|jpeg|webp|tiff)$/.test(file.contentType)) continue
       const label = (names[i] || "").replace(/\.[a-z0-9]+$/i, "").replace(/[^\p{L}\p{N} ,.'()&-]/gu, " ").trim().slice(0, 80)
-      job.drafts.push({ pathname, label: label || "Your render" })
+      const stored = await readPrivateBlob(pathname)
+      const size = stored ? await measureImage(stored.bytes) : {}
+      job.drafts.push({ pathname, label: label || "Your render", ...size })
       added++
     }
     if (added) await saveJob(job)
-    return page(job, `${added} render(s) added. Tick them under Drafts to publish them.`)
+    return page(job, `${added} render(s) added. Tick them under Drafts to publish them. Any below 4K get their 4K file made after the client pays.`)
+  }
+
+  if (action === "make-4k") {
+    if (!isPaid(job)) return page(job, "4K files are only made once the job is paid.")
+    const r = await makeFourK(job.id)
+    job = (await loadJob(job.id)) ?? job
+    return page(job, `${r.made} 4K file(s) made.${r.errors.length ? ` Problems: ${r.errors.join(" | ")}` : ""}`)
   }
 
   if (action === "status") {
@@ -659,8 +698,9 @@ export async function POST(request: Request) {
         job.paidVia = "manual"
       }
       await saveJob(job)
+      if (needsFourK(job)) after(() => makeFourK(job.id).catch((err) => console.error("Render 4K error", err)))
     }
-    return page(job, `Marked ${job.status}.`)
+    return page(job, `Marked ${job.status}.${needsFourK(job) ? " The 4K files are being made now." : ""}`)
   }
   return page(job)
 }

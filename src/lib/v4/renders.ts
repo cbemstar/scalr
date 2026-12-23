@@ -12,6 +12,7 @@
 import { randomBytes } from "node:crypto"
 
 import { get, head, list, put } from "@vercel/blob"
+import sharp from "sharp"
 import { z } from "zod"
 
 export const RENDER_UPLOAD_PREFIX = "renders/uploads/"
@@ -89,7 +90,32 @@ export const RENDER_COMMENTS_PER_JOB = 300
 export type RenderImage = {
   pathname: string
   label: string
+  /** Pixel size, measured when the image is saved (older images may not have it). */
+  width?: number
+  height?: number
+  /** The 4K file clients download, made after payment (or this image itself when it's already 4K). */
+  fourK?: { pathname: string; width?: number; height?: number }
 }
+
+/** The packs promise 4K files: at least this many pixels on the long edge (UHD 3840 × 2160). */
+export const FOUR_K_LONG_EDGE = 3840
+
+/** Reads an image's pixel size. Returns {} for a file sharp can't read. */
+export async function measureImage(bytes: Buffer): Promise<{ width?: number; height?: number }> {
+  try {
+    const m = await sharp(bytes).metadata()
+    return m.width && m.height ? { width: m.width, height: m.height } : {}
+  } catch {
+    return {}
+  }
+}
+
+/** True when the image is known to be smaller than 4K, false when it's 4K or more, undefined if unknown. */
+export const belowFourK = (img: RenderImage) =>
+  img.width && img.height ? Math.max(img.width, img.height) < FOUR_K_LONG_EDGE : undefined
+
+/** "5504 × 3072" for an image with a known size. */
+export const pixelSize = (img: RenderImage) => (img.width && img.height ? `${img.width} × ${img.height}` : "")
 
 export type RenderJob = {
   id: string
@@ -122,6 +148,8 @@ export type RenderJob = {
   comments?: RenderComment[]
   /** When the client approved the current previews. Cleared when Karan republishes. */
   approvedAt?: string
+  /** Set while the 4K files are being made after payment, so two runs don't pay for the same image. */
+  fourKStartedAt?: string
   /** Latest Stripe Checkout session made for this job. */
   checkoutSessionId?: string
   /** How the job was paid, and Stripe's record of it. */
@@ -287,6 +315,16 @@ export async function readPrivateBlob(pathname: string): Promise<{ bytes: Buffer
   if (!res || res.statusCode !== 200 || !res.stream) return null
   const bytes = Buffer.from(await new Response(res.stream).arrayBuffer())
   return { bytes, contentType: res.blob.contentType || "application/octet-stream" }
+}
+
+/**
+ * Opens a private blob as a stream, for responses that may be bigger than a function can return
+ * in one piece (a 4K PNG is often 15–40 MB; buffered responses are capped at 4.5 MB).
+ */
+export async function openPrivateBlob(pathname: string) {
+  const res = await get(pathname, { access: "private", useCache: false })
+  if (!res || res.statusCode !== 200 || !res.stream) return null
+  return { stream: res.stream, contentType: res.blob.contentType || "application/octet-stream", size: res.blob.size }
 }
 
 export async function loadJob(id: string): Promise<RenderJob | null> {

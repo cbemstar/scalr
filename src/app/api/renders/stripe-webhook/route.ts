@@ -4,9 +4,13 @@
  * and checkout.session.async_payment_succeeded, then put its signing secret in
  * STRIPE_WEBHOOK_SECRET. Unsigned or mismatched calls get a 400 and change nothing.
  */
-import { NextResponse } from "next/server"
+import { after, NextResponse } from "next/server"
 
+import { makeFourK } from "@/lib/v4/render-4k"
 import { confirmSession, verifyWebhook } from "@/lib/v4/render-stripe"
+import { isPaid } from "@/lib/v4/renders"
+
+export const maxDuration = 300
 
 export async function POST(request: Request) {
   const body = await request.text()
@@ -16,7 +20,9 @@ export async function POST(request: Request) {
     const session = event.data.object
     if (session.metadata?.job_id) {
       try {
-        await confirmSession(session, { notify: true })
+        const { job } = await confirmSession(session, { notify: true })
+        // Paid: make the 4K files now, after Stripe has its answer.
+        if (job && isPaid(job) && session.metadata?.kind !== "deposit") after(() => makeFourK(job.id).catch((err) => console.error("Render 4K error", err)))
       } catch (err) {
         console.error("Render webhook error", event.id, err)
         // A 500 makes Stripe retry later.

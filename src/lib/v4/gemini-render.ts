@@ -7,7 +7,9 @@
  *                          uploads to improve its models, which isn't OK for clients' plans.
  *   GEMINI_IMAGE_MODEL   — model id; defaults to the Nano Banana 3 id below. Check the id in
  *                          AI Studio's model list before going live.
- *   GEMINI_IMAGE_SIZE    — "1K" | "2K" | "4K" (default "2K": about US$0.05 an image).
+ *   GEMINI_IMAGE_SIZE    — size of drafts and previews: "1K" | "2K" | "4K" (default "2K", about
+ *                          US$0.05 an image on Nano Banana 3, Dec 2026). The 4K file of each approved
+ *                          image is only made after the client pays (render-4k.ts), about US$0.11 each.
  *
  * Only images (PNG, JPEG, WEBP) and PDFs are sent as references. CAD/BIM files are kept for
  * Karan to export to an image or PDF first.
@@ -35,11 +37,36 @@ export function buildRenderPrompt(clientNotes: string, view: string) {
     .join("\n")
 }
 
-export async function draftRender(refs: ReferenceFile[], prompt: string, aspectRatio = "16:9"): Promise<DraftResult> {
+/** The instruction for turning an approved image into its 4K file without changing it. */
+export const UPSCALE_PROMPT = [
+  "Upscale the attached image to 4K.",
+  "Keep it exactly the same picture: the same composition, camera angle, building, materials, colours, light, planting, people and every detail.",
+  "Do not add, remove, move or restyle anything. Only increase resolution and fine detail so it holds up in print.",
+  "No text, labels, logos or watermarks.",
+].join(" ")
+
+const ASPECTS = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"]
+
+/** The supported aspect ratio closest to an image's own shape. */
+export function nearestAspect(width?: number, height?: number) {
+  if (!width || !height) return "16:9"
+  const r = width / height
+  return ASPECTS.reduce((best, a) => {
+    const [w, h] = a.split(":").map(Number)
+    const [bw, bh] = best.split(":").map(Number)
+    return Math.abs(Math.log(w / h / r)) < Math.abs(Math.log(bw / bh / r)) ? a : best
+  })
+}
+
+export async function draftRender(
+  refs: ReferenceFile[],
+  prompt: string,
+  aspectRatio = "16:9",
+  imageSize = process.env.GEMINI_IMAGE_SIZE || "2K"
+): Promise<DraftResult> {
   const key = process.env.GEMINI_API_KEY
   if (!key) return { ok: false, error: "GEMINI_API_KEY is not set" }
   const model = process.env.GEMINI_IMAGE_MODEL || DEFAULT_MODEL
-  const imageSize = process.env.GEMINI_IMAGE_SIZE || "2K"
   const usable = refs.filter((r) => GEMINI_INPUT_TYPES.includes(r.contentType)).slice(0, 6)
   if (usable.length === 0) return { ok: false, error: "No image or PDF reference to send (CAD files need exporting first)" }
 

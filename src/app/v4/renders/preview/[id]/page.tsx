@@ -12,6 +12,7 @@
  * whichever comes first unlocks the files.
  */
 import type { Metadata } from "next"
+import { after } from "next/server"
 import { cookies } from "next/headers"
 import { notFound, redirect } from "next/navigation"
 
@@ -20,8 +21,9 @@ import { RendersReviewBoard } from "@/components/v4/renders/review-board"
 import { BracketLabel } from "@/components/v4/section-intro"
 import { StripeBadge } from "@/components/v4/stripe-badge"
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
+import { makeFourK, needsFourK } from "@/lib/v4/render-4k"
 import { confirmSession, retrieveSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
-import { balanceDue, depositPaid, firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderJob } from "@/lib/v4/renders"
+import { balanceDue, depositPaid, FOUR_K_LONG_EDGE, firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderImage, type RenderJob } from "@/lib/v4/renders"
 
 export const dynamic = "force-dynamic"
 
@@ -76,7 +78,13 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
   const deposit = job.deposit
   const depositDue = Boolean(deposit && !deposit.paidAt && !paid)
   const canPay = stripeConfigured()
-  const src = (i: number, full = false) => `/api/renders/file?job=${job.id}&i=${i}${full ? "&full=1" : ""}`
+  // "&paid=1" gives the unwatermarked view its own address, so a cached watermarked copy isn't shown.
+  const src = (i: number, full = false) => `/api/renders/file?job=${job.id}&i=${i}${full ? "&full=1" : paid ? "&paid=1" : ""}`
+  // A paid job whose 4K files aren't all made yet (say the webhook timed out) carries on here.
+  if (paid && needsFourK(job)) after(() => makeFourK(job.id).catch((err) => console.error("Render 4K error", err)))
+  const isFourK = (p: RenderImage) =>
+    Boolean(p.fourK) || Boolean(p.width && p.height && Math.max(p.width, p.height) >= FOUR_K_LONG_EDGE)
+  const fourKPending = paid && job.previews.some((p) => !isFourK(p))
   const first = firstName(job.client.name)
   const notice = !paid && checkout ? NOTICES[checkout] : undefined
 
@@ -131,7 +139,18 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
       {job.previews.length > 0 ? <RendersReviewBoard
         jobId={job.id}
         clientName={first}
-        images={job.previews.map((p, i) => ({ key: p.pathname, label: p.label, src: src(i), full: src(i, true) }))}
+        images={job.previews.map((p, i) => ({
+          key: p.pathname,
+          label: p.label,
+          src: src(i),
+          full: `${src(i, true)}&size=4k`,
+          fullLabel: isFourK(p) ? "Download 4K" : "Download full size",
+          smaller: [
+            { label: "Full HD", href: `${src(i, true)}&size=hd` },
+            { label: "Web", href: `${src(i, true)}&size=web` },
+          ],
+        }))}
+        fourKPending={fourKPending}
         comments={(job.comments ?? []).map((c) => ({ id: c.id, when: when(c.at), from: c.from, image: c.image, text: c.text }))}
         approved={Boolean(job.approvedAt)}
         paid={paid}

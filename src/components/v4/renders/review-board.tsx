@@ -14,7 +14,16 @@ import { Button } from "../button"
 import { CheckCircle } from "../icons"
 import { StripeBadge } from "../stripe-badge"
 
-export type ReviewImage = { key: string; label: string; src: string; full: string }
+export type ReviewImage = {
+  key: string
+  label: string
+  src: string
+  /** The 4K file (or the full-size original until the 4K one is made). */
+  full: string
+  fullLabel?: string
+  /** Free smaller sizes, e.g. Full HD and Web. */
+  smaller?: { label: string; href: string }[]
+}
 export type ReviewComment = { id: string; when: string; from: "client" | "scalr"; image: string; text: string }
 
 type Props = {
@@ -30,6 +39,8 @@ type Props = {
   canCheckout: boolean
   fallbackPayUrl: string | null
   testMode: boolean
+  /** Paid, and some 4K files are still being made. */
+  fourKPending?: boolean
 }
 
 const MAX = 2000
@@ -108,24 +119,36 @@ export function RendersReviewBoard(p: Props) {
                   <span className="font-semibold">Image {i + 1}</span> <span className="text-sk-muted">{img.label}</span>
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
-                  {!p.paid ? (
-                    <button
-                      type="button"
-                      onClick={() => commentOn(img.key)}
-                      className="sk-small rounded-sk-pill bg-sk-bg px-4 py-2.5 transition-colors hover:bg-sk-line focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
-                    >
-                      Comment{count ? ` (${count})` : ""}
-                    </button>
-                  ) : (
-                    // A plain link, not next/link, so the full-size file isn't prefetched.
-                    <a
-                      href={img.full}
-                      download
-                      className="sk-label inline-flex min-h-[50px] min-w-[160px] items-center justify-center rounded-sk-button bg-sk-ink px-4 text-sk-paper transition-opacity hover:opacity-90 focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
-                    >
-                      Download
-                    </a>
-                  )}
+                  {/* Comments stay open after payment, for any changes. */}
+                  <button
+                    type="button"
+                    onClick={() => commentOn(img.key)}
+                    className="sk-small rounded-sk-pill bg-sk-bg px-4 py-2.5 transition-colors hover:bg-sk-line focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+                  >
+                    Comment{count ? ` (${count})` : ""}
+                  </button>
+                  {p.paid ? (
+                    // Plain links, not next/link, so the full-size files aren't prefetched.
+                    <>
+                      {(img.smaller ?? []).map((s) => (
+                        <a
+                          key={s.label}
+                          href={s.href}
+                          download
+                          className="sk-small rounded-sk-pill bg-sk-bg px-4 py-2.5 transition-colors hover:bg-sk-line focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+                        >
+                          {s.label}
+                        </a>
+                      ))}
+                      <a
+                        href={img.full}
+                        download
+                        className="sk-label inline-flex min-h-[50px] min-w-[160px] items-center justify-center rounded-sk-button bg-sk-ink px-4 text-sk-paper transition-opacity hover:opacity-90 focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none"
+                      >
+                        {img.fullLabel || "Download"}
+                      </a>
+                    </>
+                  ) : null}
                 </div>
               </div>
             </li>
@@ -153,40 +176,39 @@ export function RendersReviewBoard(p: Props) {
               ))
             )}
           </ul>
-          {!p.paid ? (
-            <form onSubmit={onComment} className="flex flex-col gap-3">
-              <label htmlFor="rv-image" className="sr-only">
-                Which image
-              </label>
-              <select
-                id="rv-image"
-                value={image}
-                onChange={(e) => setImage(e.target.value)}
-                className="sk-body rounded-sk-pill bg-sk-bg px-4 py-3 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)]"
-              >
-                <option value="">General comment</option>
-                {p.images.map((img, i) => (
-                  <option key={img.key} value={img.key}>
-                    Image {i + 1}: {img.label}
-                  </option>
-                ))}
-              </select>
-              <label htmlFor="rv-text" className="sr-only">
-                Your comment
-              </label>
-              <textarea
-                id="rv-text"
-                ref={box}
-                rows={3}
-                maxLength={MAX}
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                placeholder="e.g. Darker cladding on the front, and more planting by the drive"
-                className="sk-body min-h-[96px] resize-y rounded-sk-panel bg-sk-bg px-4 py-3 outline-none placeholder:text-sk-muted focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)]"
-              />
-              <Button type="submit" label={pending ? "Sending…" : "Send comment"} disabled={pending || !text.trim()} block className="justify-center disabled:opacity-60" />
-            </form>
-          ) : null}
+          {p.paid ? <p className="sk-small text-sk-muted">Need a change? Leave a comment and I&apos;ll get back to you.</p> : null}
+          <form onSubmit={onComment} className="flex flex-col gap-3">
+            <label htmlFor="rv-image" className="sr-only">
+              Which image
+            </label>
+            <select
+              id="rv-image"
+              value={image}
+              onChange={(e) => setImage(e.target.value)}
+              className="sk-body rounded-sk-pill bg-sk-bg px-4 py-3 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)]"
+            >
+              <option value="">General comment</option>
+              {p.images.map((img, i) => (
+                <option key={img.key} value={img.key}>
+                  Image {i + 1}: {img.label}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="rv-text" className="sr-only">
+              Your comment
+            </label>
+            <textarea
+              id="rv-text"
+              ref={box}
+              rows={3}
+              maxLength={MAX}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="e.g. Darker cladding on the front, and more planting by the drive"
+              className="sk-body min-h-[96px] resize-y rounded-sk-panel bg-sk-bg px-4 py-3 outline-none placeholder:text-sk-muted focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)]"
+            />
+            <Button type="submit" label={pending ? "Sending…" : "Send comment"} disabled={pending || !text.trim()} block className="justify-center disabled:opacity-60" />
+          </form>
           {error ? (
             <p role="alert" className="sk-small text-sk-error">
               {error}
@@ -201,7 +223,11 @@ export function RendersReviewBoard(p: Props) {
               <p className="sk-h5 flex items-center gap-2">
                 <CheckCircle className="size-5 shrink-0" /> Paid, thank you
               </p>
-              <p className="sk-body text-sk-muted-dark">Download each render at full resolution from its card.</p>
+              <p className="sk-body text-sk-muted-dark">
+                {p.fourKPending
+                  ? "Your 4K files are being made now and take a few minutes. Refresh this page to get them; Full HD and Web sizes are ready already."
+                  : "Download each render in 4K from its card, or pick Full HD or Web for a smaller file."}
+              </p>
             </>
           ) : !p.approved ? (
             <>
