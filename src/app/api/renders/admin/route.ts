@@ -19,6 +19,7 @@
  * long and private.
  */
 import { NextResponse } from "next/server"
+import { put } from "@vercel/blob"
 
 import { rendersPreviewHref, rendersRoute } from "@/content/v4/renders"
 import { expireSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
@@ -33,8 +34,11 @@ import {
   geminiConfigured,
   isPaid,
   newCommentId,
+  newJobId,
+  newJobKey,
   packAmount,
   RENDER_COMMENT_MAX,
+  RENDER_TERMS_VERSION,
   renderFinalsPrefix,
   uploadedFile,
   listJobs,
@@ -308,6 +312,7 @@ function jobList(jobs: RenderJob[], url: URL) {
       `<p class="label">[ Render jobs ]</p><h1>${counts.needs ? `${counts.needs} job${counts.needs === 1 ? "" : "s"} need${counts.needs === 1 ? "s" : ""} you` : "You're all caught up"}</h1>
 <p class="meta">${jobs.length} job${jobs.length === 1 ? "" : "s"} in total · Payments: ${stripeConfigured() ? `Stripe${stripeTestMode() ? ` <span class="pill test">Test mode</span>` : ` <span class="pill done">Live</span>`}` : "Stripe not set up"}</p>
 ${tiles}
+<form method="post" action="/api/renders/admin" onsubmit="return confirm('Make a NZ$1 test job and open its payment page?')"><input type="hidden" name="action" value="payment-test"><button class="ghost">Make a $1 payment test</button> <span class="muted small">Opens a private review page priced at $1, paid through the real checkout. Refund it in Stripe after.</span></form>
 <div class="toolbar"><nav class="tabs" aria-label="Filter jobs">${tabs}</nav>
 <form class="search" method="get"><input type="hidden" name="view" value="all"><input type="text" name="q" value="${esc(q)}" placeholder="Search name, email or job" aria-label="Search jobs"><button>Search</button></form></div>
 <section class="card">${rows ? `<table><tr><th>Client</th><th>Next step</th><th>Pack</th><th>Price</th><th>Updated</th></tr>${rows}</table>` : `<p class="muted">${empty}</p>`}</section>
@@ -415,6 +420,47 @@ document.querySelectorAll("[data-confirm]").forEach(function(b){b.addEventListen
 
 const TITLE = "Renders admin"
 
+/**
+ * Makes a NZ$1 job for testing live payments end to end: one sample image published as its
+ * preview, priced at $1, with Karan as the client. It then opens the client's review page, where
+ * he approves and pays through the same checkout and webhook as a real job. Admin only, so the
+ * page can't be found or used by anyone else.
+ */
+async function paymentTest(request: Request) {
+  const origin = new URL(request.url).origin
+  const sample = await fetch(`${origin}/v4/render-examples/example-street-render.webp`, { cache: "no-store" })
+  if (!sample.ok) return html(shell("Payment test", `<h1>Couldn't make the test job</h1><p class="muted">The sample image didn't load (${sample.status}). Try again.</p>`, true))
+  const id = newJobId()
+  const pathname = `${renderFinalsPrefix(id)}payment-test.webp`
+  await put(pathname, Buffer.from(await sample.arrayBuffer()), { access: "private", addRandomSuffix: false, contentType: "image/webp" })
+  const image = { pathname, label: "Payment test image" }
+  const now = new Date().toISOString()
+  const job: RenderJob = {
+    id,
+    key: newJobKey(),
+    createdAt: now,
+    updatedAt: now,
+    status: "preview-sent",
+    client: {
+      name: "Payment test",
+      email: process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz",
+      business: "Scalr",
+    },
+    pack: "single",
+    notes: "NZ$1 live payment test. Refund it in Stripe afterwards.",
+    files: [],
+    termsAcceptedAt: now,
+    termsVersion: RENDER_TERMS_VERSION,
+    drafts: [image],
+    previews: [image],
+    amount: 100,
+    price: formatNzd(100),
+    message: "Live payment test: approve this preview, then pay NZ$1. Refund it in Stripe afterwards.",
+  }
+  await saveJob(job)
+  return NextResponse.redirect(new URL(rendersPreviewHref(job.id, job.key), origin), { status: 303 })
+}
+
 export async function GET(request: Request) {
   const url = new URL(request.url)
   if (url.searchParams.has("logout")) return logout(request, "/api/renders/admin")
@@ -430,12 +476,12 @@ export async function POST(request: Request) {
     const login = await request.formData().catch(() => null)
     return login?.get("action") === "send-link" ? sendSignInLink(request, TITLE) : deny()
   }
-  const found = await loadJob(new URL(request.url).searchParams.get("job") || "")
-  if (!found) return deny()
-  const a = { job: found }
   const form = await request.formData()
   const action = String(form.get("action") || "")
-  let job = a.job
+  if (action === "payment-test") return paymentTest(request)
+  const found = await loadJob(new URL(request.url).searchParams.get("job") || "")
+  if (!found) return deny()
+  let job = found
 
   if (action === "draft") {
     const views = String(form.get("views") || "")
