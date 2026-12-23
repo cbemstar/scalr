@@ -24,6 +24,9 @@ const V4_PAGES = [
   "/google-ads-christchurch",
   "/websites-for-tradies",
   "/email-marketing",
+  "/terms",
+  "/security",
+  "/legal/business",
 ];
 
 const nextConfig: NextConfig = {

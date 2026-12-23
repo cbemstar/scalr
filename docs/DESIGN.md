@@ -5,7 +5,7 @@ The whole site uses one design system, STORCK. Its tokens and type classes live 
 ## Building a page
 
 - **Pages** live in `src/app/v4/` and are served at clean addresses through `V4_PAGES` in `next.config.ts`. `src/app/v4/layout.tsx` adds the header, menu, contact block, footer and chat.
-- **Policy pages** (`/privacy`, `/cookies`, `/terms`, `/security`, `/legal/business`) sit in `src/app/` and use `LegalPageShell`, which wraps them in that same layout. Their text styles are `.sk-legal`.
+- **Policy pages** use `LegalPage` (`src/components/v4/legal-page.tsx`).
 - **Copy** lives in `src/content/v4/`.
 - **Components** live in `src/components/v4/`. Reuse them before writing a new one.
 

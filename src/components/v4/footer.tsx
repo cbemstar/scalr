@@ -90,6 +90,9 @@ export function Footer() {
           · {v4Contact.location}
         </p>
         <p className="flex gap-4">
+          <Link href="/terms" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+            Terms
+          </Link>
           <Link href="/privacy" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
             Privacy
           </Link>

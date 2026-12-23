@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { LegalPageShell } from "@/components/layout/legal-page-shell"
+
+import { LegalPage } from "@/components/v4/legal-page"
 import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
-  title: "Business information",
+  title: { absolute: `Business information | ${siteConfig.name}` },
   description: `NZBN and registration details for ${siteConfig.name} — New Zealand business you can verify.`,
-  alternates: { canonical: `${siteConfig.url}/legal/business` },
+  alternates: { canonical: siteConfig.legal.business },
 }
 
 export default function BusinessDetailsPage() {
@@ -14,7 +15,7 @@ export default function BusinessDetailsPage() {
   const trading = [...business.tradingNames].join(" · ")
 
   return (
-    <LegalPageShell
+    <LegalPage
       title="Business information"
       lead={`${siteConfig.name} is operated by a New Zealand registered business. Details below match the public NZBN record — useful for invoices, procurement, and peace of mind.`}
     >
@@ -84,6 +85,6 @@ export default function BusinessDetailsPage() {
         NZBN is administered by the New Zealand government. Crown copyright applies to the
         register; we do not claim ownership of NZBN data.
       </p>
-    </LegalPageShell>
+    </LegalPage>
   )
 }

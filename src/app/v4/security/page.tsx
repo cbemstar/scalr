@@ -1,21 +1,20 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { LegalPageShell } from "@/components/layout/legal-page-shell"
+
+import { LegalPage } from "@/components/v4/legal-page"
 import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
-  title: "Security",
+  title: { absolute: `Security | ${siteConfig.name}` },
   description: `Security practices and reporting for ${siteConfig.name}.`,
-  alternates: { canonical: `${siteConfig.url}/security` },
+  alternates: { canonical: siteConfig.legal.security },
 }
 
 export default function SecurityPage() {
-  const updated = siteConfig.legalLastUpdated
-
   return (
-    <LegalPageShell
+    <LegalPage
       title="Security"
-      lead={`Last updated ${updated}. We take reasonable steps to protect this site, our tooling, and client data.`}
+      lead={`We take reasonable steps to protect this site, our tooling, and client data.`}
     >
       <h2>How we protect data</h2>
       <ul>
@@ -66,8 +65,10 @@ export default function SecurityPage() {
       <h2>Related</h2>
       <p>
         <Link href={siteConfig.legal.privacy}>Privacy Policy</Link> ·{" "}
-        <Link href={siteConfig.legal.cookies}>Cookie Policy</Link>
+        <Link href={siteConfig.legal.cookies}>Cookie Policy</Link> ·{" "}
+        <Link href={siteConfig.legal.terms}>Terms of service</Link> ·{" "}
+        <Link href={siteConfig.legal.business}>Business information</Link>
       </p>
-    </LegalPageShell>
+    </LegalPage>
   )
 }

@@ -1,21 +1,20 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { LegalPageShell } from "@/components/layout/legal-page-shell"
+
+import { LegalPage } from "@/components/v4/legal-page"
 import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: { absolute: `Terms of service | ${siteConfig.name}` },
   description: `Terms for using ${siteConfig.name} websites, services, and this site.`,
-  alternates: { canonical: `${siteConfig.url}/terms` },
+  alternates: { canonical: siteConfig.legal.terms },
 }
 
 export default function TermsPage() {
-  const updated = siteConfig.legalLastUpdated
-
   return (
-    <LegalPageShell
-      title="Terms of Service"
-      lead={`Last updated ${updated}. These terms apply to your use of this website and to engagements with ${siteConfig.name} unless we agree otherwise in writing.`}
+    <LegalPage
+      title="Terms of service"
+      lead={`These terms apply to your use of this website and to engagements with ${siteConfig.name} unless we agree otherwise in writing.`}
     >
       <p>
         By using <Link href="/">this website</Link> or submitting a project brief, you agree to
@@ -79,6 +78,6 @@ export default function TermsPage() {
         Questions about these terms:{" "}
         <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
       </p>
-    </LegalPageShell>
+    </LegalPage>
   )
 }
