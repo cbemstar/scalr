@@ -43,6 +43,8 @@ export const aboutPage = {
 /* ─── “Team” grid → founder card + fact cards ──────────────── */
 
 export type FactCard = {
+  /** Picture on the card (components/v4/illustrations/facts.tsx). */
+  art: "rings" | "map" | "tag" | "quotes"
   value: string
   title: string
   body: string
@@ -62,22 +64,26 @@ export const people = {
   },
   facts: [
     {
+      art: "rings",
       value: "8+",
       title: "Years in digital marketing",
       body: "Campaigns, funnels and website delivery — not just templates.",
     },
     {
+      art: "map",
       value: "NZ",
       title: "Based in Christchurch",
       body: "Working remotely, by video call — NZ-wide and beyond.",
     },
     {
+      art: "tag",
       value: "NZBN",
       title: "Registered since 2023",
       body: "Sole trader, trading as Scalr · Logicstar.",
       link: { label: "Verify on NZBN", href: v4Contact.nzbnUrl, external: true },
     },
     {
+      art: "quotes",
       value: "5",
       title: "LinkedIn recommendations",
       body: "From a manager, colleagues and a client.",
