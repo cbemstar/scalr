@@ -23,7 +23,7 @@ export function AdsNotice() {
   return (
     <section
       aria-labelledby="ads-notice-title"
-      className="fixed inset-x-2 bottom-20 z-[55] rounded-sk-card bg-sk-note p-5 text-sk-ink shadow-lg min-[810px]:right-auto min-[810px]:bottom-6 min-[810px]:left-6 min-[810px]:w-[360px]"
+      className="fixed inset-x-2 bottom-20 z-[55] rounded-sk-card bg-sk-note p-5 text-sk-ink shadow-lg min-[810px]:right-6 min-[810px]:bottom-[92px] min-[810px]:left-auto min-[810px]:w-[360px]"
     >
       <Paperclip className="absolute -top-3 right-6 h-12 w-5" />
       <h2 id="ads-notice-title" className="pr-10 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em]">
