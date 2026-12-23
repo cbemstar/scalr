@@ -1,25 +1,26 @@
 "use client"
 
 /**
- * The visitor's answer to "Can I see if my ads work?". Nothing from Meta loads until it's yes.
+ * The visitor's answer to the cookie notice. One answer covers everything on the site that tracks:
+ * Google Analytics, Google Tag Manager, PostHog and Meta's pixel. None of them loads until it's yes.
  * Kept in localStorage for a year, then asked again. A browser that sends Global Privacy Control
  * has already said no, so it isn't asked.
  */
 import { useSyncExternalStore } from "react"
 
-export type AdsChoice = "granted" | "denied"
+export type CookieChoice = "granted" | "denied"
 
-const KEY = "scalr_ads_choice"
+const KEY = "scalr_cookie_choice"
 const YEAR = 365 * 24 * 60 * 60 * 1000
 
 const listeners = new Set<() => void>()
 /** Used when storage is blocked: the answer then lasts for this page load. */
-let memory: AdsChoice | null = null
+let memory: CookieChoice | null = null
 
 export const browserSaysNo = () =>
   typeof navigator !== "undefined" && (navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl === true
 
-export function adsChoice(): AdsChoice | null {
+export function cookieChoice(): CookieChoice | null {
   if (typeof window === "undefined") return null
   if (browserSaysNo()) return "denied"
   try {
@@ -31,7 +32,7 @@ export function adsChoice(): AdsChoice | null {
   return memory
 }
 
-export function setAdsChoice(choice: AdsChoice) {
+export function setCookieChoice(choice: CookieChoice) {
   memory = choice
   try {
     localStorage.setItem(KEY, JSON.stringify({ choice, at: Date.now() }))
@@ -52,4 +53,4 @@ function subscribe(listener: () => void) {
 }
 
 /** "unknown" while the page is still server HTML, so the notice never flashes for someone who has answered. */
-export const useAdsChoice = () => useSyncExternalStore<AdsChoice | null | "unknown">(subscribe, adsChoice, () => "unknown")
+export const useCookieChoice = () => useSyncExternalStore<CookieChoice | null | "unknown">(subscribe, cookieChoice, () => "unknown")

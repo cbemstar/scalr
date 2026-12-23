@@ -1,21 +1,20 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { LegalPageShell } from "@/components/layout/legal-page-shell"
+
+import { LegalPage } from "@/components/v4/legal-page"
 import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: { absolute: `Privacy policy | ${siteConfig.name}` },
   description: `How ${siteConfig.name} collects, uses, and protects your information.`,
-  alternates: { canonical: `${siteConfig.url}/privacy` },
+  alternates: { canonical: siteConfig.legal.privacy },
 }
 
 export default function PrivacyPage() {
-  const updated = siteConfig.legalLastUpdated
-
   return (
-    <LegalPageShell
-      title="Privacy Policy"
-      lead={`Last updated ${updated}. ${siteConfig.name} is committed to handling personal information responsibly and in line with New Zealand law.`}
+    <LegalPage
+      title="Privacy policy"
+      lead={`${siteConfig.name} is committed to handling personal information responsibly and in line with New Zealand law.`}
     >
       <p>
         This policy explains what we collect when you use{" "}
@@ -52,17 +51,21 @@ export default function PrivacyPage() {
           conversation is emailed to him. Please don&apos;t share sensitive information in the chat.
         </li>
         <li>
-          <strong>Analytics:</strong> we use PostHog to understand how visitors use the site
-          (for example, which sections are helpful). Data is processed according to{" "}
+          <strong>Visitor statistics:</strong> only if you accept cookies. Google Analytics and PostHog then collect
+          the pages you open and what you do on them, how you found us, your IP address, your approximate location, and
+          details of your browser and device. We use this to improve the site and see what brings enquiries. See{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">
+            how Google uses this information
+          </a>{" "}
+          and{" "}
           <a href="https://posthog.com/privacy" rel="noopener noreferrer">
             PostHog&apos;s privacy policy
           </a>
-          . You can opt out of non-essential cookies via the cookie information in our{" "}
-          <Link href={siteConfig.legal.cookies}>Cookie Policy</Link>.
+          , or change your answer on our <Link href={`${siteConfig.legal.cookies}#choice`}>cookie policy</Link> page.
         </li>
         <li>
           <strong>Ads on Facebook and Instagram:</strong> what you tell us in a form inside one of our ads and, only if
-          you say yes, information Meta&apos;s pixel collects on this site. See{" "}
+          you accept cookies, information Meta&apos;s pixel collects on this site. See{" "}
           <a href="#meta-ads">Facebook and Instagram ads</a> below.
         </li>
         <li>
@@ -104,15 +107,15 @@ export default function PrivacyPage() {
         you across other sites. See also our <Link href="/renders/terms">render terms</Link>.
       </p>
 
-      <h2 id="meta-ads" className="scroll-mt-28">Facebook and Instagram ads</h2>
+      <h2 id="meta-ads">Facebook and Instagram ads</h2>
       <p>
         We advertise on Facebook and Instagram, which Meta runs, and we&apos;d like to know which ads lead to enquiries
         and orders.
       </p>
       <h3>When you visit this site</h3>
       <p>
-        We ask before Meta&apos;s pixel loads. If you say no, or your browser sends a Global Privacy Control signal, it
-        doesn&apos;t load and we send Meta nothing about your visit. If you say yes, Meta receives:
+        Meta&apos;s pixel only loads if you accept cookies. If you reject them, or your browser sends a Global Privacy Control signal, it
+        doesn&apos;t load and we send Meta nothing about your visit. If you accept, Meta receives:
       </p>
       <ul>
         <li>the public pages you visit here and when, your IP address, and details of your browser and device;</li>
@@ -144,8 +147,8 @@ export default function PrivacyPage() {
         Zealand&apos;s.
       </p>
       <p>
-        You can change your answer at any time on our <Link href={`${siteConfig.legal.cookies}#ads`}>Cookie Policy</Link>{" "}
-        page. Saying no stops anything more from that browser. A render order you sent after saying yes is still counted
+        You can change your answer at any time on our <Link href={`${siteConfig.legal.cookies}#choice`}>cookie policy</Link>{" "}
+        page. Rejecting cookies stops anything more from that browser. A render order you sent after accepting is still counted
         when it&apos;s paid, unless you ask us not to.
       </p>
       <h3>When you fill in a form inside an ad</h3>
@@ -162,7 +165,7 @@ export default function PrivacyPage() {
         Form and questionnaire submissions, and chats where you leave contact details, are emailed to
         us through <strong>Resend</strong>. These and all chats are stored privately in <strong>Vercel Blob</strong> storage under our account (both in the
         United States). We don&apos;t add you to a mailing list or share your answers.{" "}
-        <a href="#meta-ads">Facebook and Instagram ads</a> above says what Meta receives. Analytics may be processed in the region configured for our PostHog project.
+        <a href="#meta-ads">Facebook and Instagram ads</a> above says what Meta receives. Visitor statistics are stored by PostHog in the United States, and by Google in the United States and other countries.
         We choose providers that meet reasonable security standards; cross-border disclosure is
         limited to what is needed to run the site and respond to you.
       </p>
@@ -171,7 +174,7 @@ export default function PrivacyPage() {
       <p>
         We process personal information to pursue legitimate interests (responding to inquiries,
         operating and improving the website, measuring marketing effectiveness) and, where
-        required, with your consent (for example Meta&apos;s pixel, which only loads if you say yes). We do
+        required, with your consent (for example statistics and ad cookies, which only load if you accept them). We do
         not sell your personal information.
       </p>
 
@@ -201,10 +204,10 @@ export default function PrivacyPage() {
 
       <h2>Updates</h2>
       <p>
-        We may update this policy from time to time. The &quot;Last updated&quot; date at the top
+        We may update this policy from time to time. The &quot;Last updated&quot; date
         will change when we do. Continued use of the site after changes means you accept the
         revised policy.
       </p>
-    </LegalPageShell>
+    </LegalPage>
   )
 }

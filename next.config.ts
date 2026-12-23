@@ -19,6 +19,8 @@ const V4_PAGES = [
   "/work/:slug",
   "/nz-small-business-statistics",
   "/clients/:id",
+  "/privacy",
+  "/cookies",
   "/web-design-christchurch",
   "/seo-christchurch",
   "/google-ads-christchurch",

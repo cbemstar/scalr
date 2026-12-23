@@ -17,9 +17,10 @@ Karan's $1 payment test and Stripe test payments are never counted.
 ## Rules in the code
 
 - **Ask first.** Nothing from Meta loads, and nothing goes to Meta, until the visitor says yes on the
-  notice (`src/components/meta/ads-notice.tsx`). One rule for every country: UK and EU law need a yes
-  first, and Australia's regulator found in July 2026 that a privacy policy alone isn't enough notice.
-  Global Privacy Control counts as no. The answer lasts a year and can be changed on `/cookies#ads`.
+  cookie notice (`src/components/cookies/cookie-notice.tsx`). The same answer covers Google Analytics,
+  Tag Manager and PostHog (`src/lib/site-analytics.ts`). One rule for every country: UK and EU law need
+  a yes first, and Australia's regulator found in 2026 that a privacy policy alone isn't enough notice.
+  Global Privacy Control counts as no. The answer lasts a year and can be changed on `/cookies#choice`.
 - **Private pages.** `PRIVATE_PATHS` in `src/lib/meta/shared.ts`. Add any new client or admin page there.
 - **Only what we send.** Meta's automatic events and automatic page views are off (`src/lib/meta/pixel.ts`),
   because they'd pick up file names and private addresses.
