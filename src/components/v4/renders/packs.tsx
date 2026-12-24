@@ -11,7 +11,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Maximize2 } from "lucide-react"
 
-import { rendersPacks as p, rendersRoute } from "@/content/v4/renders"
+import { rendersInteractive, rendersPacks as p, rendersRoute } from "@/content/v4/renders"
 import { v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 
@@ -23,8 +23,16 @@ import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
 import { Viewer, type View } from "./gallery"
 
-/** `basePath` keeps the pack buttons on the page they're on; `featured` picks the highlighted pack. */
-export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?: string; featured?: string } = {}) {
+/**
+ * `basePath` keeps the pack buttons on the page they're on; `featured` picks the highlighted pack;
+ * `showInteractive` adds the interactive 3D add-on under the packs (preview deployments only).
+ */
+export function RendersPacks({
+  basePath = rendersRoute,
+  featured,
+  showInteractive = false,
+}: { basePath?: string; featured?: string; showInteractive?: boolean } = {}) {
+  const addOn = rendersInteractive.addOn
   const withImage = p.packs.filter((pack) => pack.image)
   const [open, setOpen] = useState<{ index: number; view: View } | null>(null)
   return (
@@ -97,6 +105,20 @@ export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?:
           )
         })}
       </ul>
+      {showInteractive ? (
+        <Reveal className="mt-4 min-[1200px]:mt-6">
+          <div className="flex flex-col gap-6 rounded-sk-large bg-sk-surface p-6 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between min-[810px]:p-8">
+            <div className="flex flex-col gap-2">
+              <h3 className="sk-h5">{addOn.title}</h3>
+              <p className="sk-body max-w-[620px] text-sk-muted">{addOn.body}</p>
+            </div>
+            <div className="flex flex-col gap-4 min-[810px]:flex-row min-[810px]:items-center min-[810px]:gap-6">
+              <p className="sk-small w-fit rounded-sk-pill bg-sk-note px-3 py-2">{addOn.price}</p>
+              <Button href={addOn.link.href} label={addOn.link.label} variant="dark" />
+            </div>
+          </div>
+        </Reveal>
+      ) : null}
       <div className="mt-6 flex flex-col gap-3 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between">
         <p className="sk-body max-w-[820px] text-sk-muted">
           {p.footnote}{" "}

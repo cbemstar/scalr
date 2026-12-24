@@ -72,6 +72,49 @@ export const rendersExamples: {
   },
 }
 
+/**
+ * Interactive 3D: a trial add-on, shown on preview deployments only. The model is built from the same sample elevation as "Elevation to street
+ * view"; its front windows and doors were measured against that drawing.
+ */
+export const rendersInteractive = {
+  label: "Interactive 3D",
+  title: "Turn the homes around before they're built",
+  lead: "The elevation above, built as a 3D model. Buyers can turn it, move closer, and see it from the street, the air or the back gardens.",
+  drawing: {
+    src: "/v4/render-examples/example-elevation.svg",
+    alt: "Architect's front elevation drawing of four two-storey gabled townhouses",
+  },
+  model: "/v4/render-examples/interactive/townhouses-v1.glb",
+  modelAlt: "3D model of the four townhouses: light brick below, dark vertical cladding and four gabled roofs above. Drag to turn it.",
+  open: "Build it in 3D",
+  loading: "Loading the model",
+  retry: "Try again",
+  error: "The 3D model didn't load. Check your connection, then try again.",
+  slider: {
+    label: "From drawing to 3D",
+    from: "Drawing",
+    to: "3D",
+    value: (percent: number) => (percent === 0 ? "Drawing" : percent === 100 ? "Finished 3D model" : `${percent}% built`),
+  },
+  views: [
+    { value: "street", label: "Street" },
+    { value: "aerial", label: "Aerial" },
+    { value: "garden", label: "Gardens" },
+  ],
+  facts: [
+    { title: "What you get", body: "A link to share, a version for your own website and a QR code for the signboard." },
+    { title: "What to send", body: "Floor plans, elevations, a site plan and your colour schedule." },
+    { title: "How it's checked", body: "Against your drawings, opening by opening. All 20 front windows and doors on this sample match the elevation." },
+  ],
+  note: "Made from sample drawings, not a client project. They don't show the back of the homes, so the back windows, fences, planting and cladding colour are assumed. An artist's impression, not for construction.",
+  addOn: {
+    title: "Add interactive 3D",
+    body: "A 3D model buyers can turn around, added to a Builder plan or Developer campaign.",
+    price: "Preview only: price to be set",
+    link: { label: "Try the sample", href: "#interactive" },
+  },
+}
+
 export type RenderGalleryType = "street" | "interior" | "aerial" | "floor-plan"
 
 /** A gallery item: a sample drawing and, once it exists, its render (same name, .webp). */
