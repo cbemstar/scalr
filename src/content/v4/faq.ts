@@ -2,6 +2,8 @@
  * FAQ — adapted from the live site's FAQ (scalr.co.nz #faq) for the AI-first offer.
  * Pricing questions are left out on purpose. Guardrails: no guaranteed savings or results.
  */
+import { show3d } from "@/lib/v4/flags"
+
 export type FaqItem = { id: string; question: string; answer: string }
 
 export const faqs: FaqItem[] = [
@@ -35,6 +37,16 @@ export const faqs: FaqItem[] = [
     answer:
       "Yes. Scalr makes photoreal street, interior and aerial renders, walkthroughs and 3D floor plans for homes sold off the plan in New Zealand, Australia and elsewhere. You send your drawings, and I check every image against them before you see it. Prices and examples are on the renders page.",
   },
+  ...(show3d
+    ? [
+        {
+          id: "interactive-3d",
+          question: "Can buyers change the finishes on a home before it's built?",
+          answer:
+            "Yes. I turn a builder's drawings into a 3D home that opens in a browser. Buyers can swap the brick, cladding and roof, choose between the plan options you offer, step inside and send you the version they made. You can try six sample homes on the interactive 3D page.",
+        },
+      ]
+    : []),
   {
     id: "areas",
     question: "What areas do you serve?",

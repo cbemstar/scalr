@@ -31,7 +31,18 @@ const V4_PAGES = [
   "/legal/business",
 ];
 
+/**
+ * Interactive 3D (the /renders/interactive-3d page, the 3D prices, and its links and mentions on
+ * other pages) shows on previews only. Change to true to put it on the live site.
+ */
+const INTERACTIVE_3D_LIVE = false;
+const isReview = process.env.VERCEL_ENV !== "production";
+
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_REVIEW: isReview ? "1" : "",
+    NEXT_PUBLIC_INTERACTIVE_3D: INTERACTIVE_3D_LIVE || isReview ? "1" : "",
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },
@@ -127,6 +138,10 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
     }));
 
+    // One home on its own page, made to sit inside a client's website. This header takes over from
+    // X-Frame-Options in every browser that knows it.
+    const embeds = [{ source: "/3d/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }] }];
+
     if (process.env.NODE_ENV === "production") {
       return [
         {
@@ -140,10 +155,11 @@ const nextConfig: NextConfig = {
           ],
         },
         ...noReferrer,
+        ...embeds,
       ];
     }
 
-    return [{ source: "/:path*", headers: [...security] }, ...noReferrer];
+    return [{ source: "/:path*", headers: [...security] }, ...noReferrer, ...embeds];
   },
   skipTrailingSlashRedirect: true,
 };

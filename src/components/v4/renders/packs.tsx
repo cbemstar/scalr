@@ -11,34 +11,48 @@ import Image from "next/image"
 import Link from "next/link"
 import { Maximize2 } from "lucide-react"
 
-import { rendersInteractive, rendersPacks as p, rendersRoute } from "@/content/v4/renders"
+import { offerTabs, pricesAreProposed, pricing3d, type OfferId } from "@/content/v4/interactive-3d"
+import { rendersPacks as p, rendersRoute } from "@/content/v4/renders"
 import { v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
 import { StripeBadge } from "../stripe-badge"
 import { BorderBeam } from "../craftwork/border-beam"
+import { FilterPills } from "../filter-pills"
 import { CheckCircle, Flag, Star } from "../icons"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
 import { Viewer, type View } from "./gallery"
+import { LaunchKit, Packs3d } from "./packs-3d"
 
 /**
  * `basePath` keeps the pack buttons on the page they're on; `featured` picks the highlighted pack;
- * `showInteractive` adds the interactive 3D add-on under the packs (preview deployments only).
+ * `showInteractive` adds a switch above the packs for interactive 3D and for both together, plus the
+ * launch kit; `startWith` is the one shown first.
  */
 export function RendersPacks({
   basePath = rendersRoute,
   featured,
   showInteractive = false,
-}: { basePath?: string; featured?: string; showInteractive?: boolean } = {}) {
-  const addOn = rendersInteractive.addOn
+  startWith = "renders",
+}: { basePath?: string; featured?: string; showInteractive?: boolean; startWith?: OfferId } = {}) {
+  const [offer, setOffer] = useState<OfferId>(startWith)
   const withImage = p.packs.filter((pack) => pack.image)
   const [open, setOpen] = useState<{ index: number; view: View } | null>(null)
   return (
     <section id="packs" aria-labelledby="packs-title" className="sk-container sk-section scroll-mt-24">
       <SectionIntro label={p.label} title={p.title} lead={p.lead} titleId="packs-title" />
-      <ul className="mt-12 grid gap-4 min-[1200px]:mt-16 min-[1200px]:grid-cols-3 min-[1200px]:gap-6">
+      {showInteractive ? (
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 min-[1200px]:mt-16">
+          <FilterPills label={pricing3d.pickLabel} options={offerTabs} value={offer} onChange={(v) => setOffer(v as OfferId)} />
+          {pricesAreProposed && offer !== "renders" ? (
+            <p className="sk-small rounded-sk-pill bg-sk-note px-3 py-2">{pricing3d.proposed}</p>
+          ) : null}
+        </div>
+      ) : null}
+      {offer !== "renders" ? <Packs3d offer={offer} /> : null}
+      <ul className={cn("grid gap-4 min-[1200px]:grid-cols-3 min-[1200px]:gap-6", showInteractive ? "mt-6" : "mt-12 min-[1200px]:mt-16", offer !== "renders" && "hidden")}>
         {p.packs.map((pack, i) => {
           const dark = featured ? pack.id === featured : pack.featured
           const Icon = dark ? Star : Flag
@@ -105,29 +119,16 @@ export function RendersPacks({
           )
         })}
       </ul>
-      {showInteractive ? (
-        <Reveal className="mt-4 min-[1200px]:mt-6">
-          <div className="flex flex-col gap-6 rounded-sk-large bg-sk-surface p-6 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between min-[810px]:p-8">
-            <div className="flex flex-col gap-2">
-              <h3 className="sk-h5">{addOn.title}</h3>
-              <p className="sk-body max-w-[620px] text-sk-muted">{addOn.body}</p>
-            </div>
-            <div className="flex flex-col gap-4 min-[810px]:flex-row min-[810px]:items-center min-[810px]:gap-6">
-              <p className="sk-small w-fit rounded-sk-pill bg-sk-note px-3 py-2">{addOn.price}</p>
-              <Button href={addOn.link.href} label={addOn.link.label} variant="dark" />
-            </div>
-          </div>
-        </Reveal>
-      ) : null}
       <div className="mt-6 flex flex-col gap-3 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between">
         <p className="sk-body max-w-[820px] text-sk-muted">
-          {p.footnote}{" "}
+          {offer === "renders" ? p.footnote : `${pricing3d.terms} ${pricing3d.hosting}`}{" "}
           <Link href={v4Routes.renderCost} className="underline underline-offset-4 hover:text-sk-ink">
             See what other studios charge
           </Link>
         </p>
         <StripeBadge />
       </div>
+      {showInteractive ? <LaunchKit /> : null}
       {open && withImage.length > 0 ? (
         <Viewer
           items={withImage.map((pack) => ({ title: `${pack.name} pack`, drawing: pack.image!, drawingLabel: pack.name }))}

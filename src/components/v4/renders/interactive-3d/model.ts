@@ -1,17 +1,24 @@
 /**
- * Reads the townhouses' own compact model file and builds the three.js meshes. Sun, shadows, sky
- * light and bounced light are worked out ahead of time and stored with the model (a light map for
- * the big surfaces, vertex colours for the small ones), so a phone only has to draw it.
+ * Reads a home's own compact model file and builds the three.js meshes. Sun, shadows, sky light and
+ * bounced light are worked out ahead of time and stored with the model (a light map for the big
+ * surfaces, vertex colours for the small ones), so a phone only has to draw it. Light is kept
+ * apart from colour, which is what lets a buyer change a finish without lighting the home again.
  *
  * File (gzipped): "SC3D", header length, JSON header, then the arrays each batch points into.
  */
 import * as THREE from "three"
+
+import { FIXED, PLAIN, type Surface } from "./setup"
 
 type Batch = {
   group: "homes" | "site" | "land"
   mat: string
   /** 1 when the batch uses the light map, 0 when its light is in the vertex colours. */
   lit: 0 | 1
+  /** "option:choice" when the batch belongs to one choice, else "". */
+  alt: string
+  /** 1 front, -1 back, 0 not split. */
+  side: -1 | 0 | 1
   verts: number
   count: number
   center: [number, number, number]
@@ -28,7 +35,19 @@ type Batch = {
 
 type Header = { lightScale: number; batches: Batch[] }
 
-const TILED = ["brick", "clad", "fence", "floor", "aggregate", "concrete", "asphalt", "grass", "mulch", "bark"]
+export type Piece = { mesh: THREE.Mesh; mat: string; alt: string; side: number; moves: boolean }
+
+export type HomeModel = {
+  homes: THREE.Group
+  site: THREE.Group
+  pieces: Piece[]
+  sky: THREE.Texture
+  /** Puts a finish on a material. Resolves once its picture is on screen. */
+  setSurface: (mat: string, surface: Surface) => Promise<void>
+  /** Turns a material into plain card (1), so the others stand out, or back to its finish (0). */
+  setFade: (mat: string, fade: number) => void
+  dispose: () => void
+}
 
 const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
 
@@ -47,34 +66,75 @@ function readModel(file: ArrayBuffer): { header: Header; data: number } {
   return { header, data: 8 + length }
 }
 
-export type Homes = {
-  homes: THREE.Group
-  site: THREE.Group
-  sky: THREE.Texture
-  dispose: () => void
+type Fade = { value: number }
+
+/**
+ * Adds the "plain card" fade to a material. Where the finish is separate from the light, only the
+ * finish fades; where both are in the vertex colours, the colour drains out instead.
+ */
+function fadeable(material: THREE.Material, colourInVertices: boolean): Fade {
+  const fade: Fade = { value: 0 }
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uFade = fade
+    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uFade;")
+    shader.fragmentShader = colourInVertices
+      ? shader.fragmentShader.replace(
+          "#include <color_fragment>",
+          `#include <color_fragment>
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) * 0.5 + 0.175), uFade);`
+        )
+      : shader.fragmentShader.replace(
+          "#include <map_fragment>",
+          `#include <map_fragment>
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62), uFade);`
+        )
+  }
+  material.customProgramCacheKey = () => `fade-${colourInVertices}`
+  return fade
 }
 
-/** `base` is the folder that holds the model, its light map and its surface pictures. */
-export async function loadHomes(base: string, anisotropy: number): Promise<Homes> {
+/**
+ * `base` is the folder that holds the models and their surface pictures. `surfaces` gives the
+ * finish each changeable material starts with; other pictures load when they're chosen.
+ */
+export async function loadHome(
+  base: string,
+  name: string,
+  surfaces: Record<string, Surface>,
+  anisotropy: number
+): Promise<HomeModel> {
   const loader = new THREE.TextureLoader()
-  const picture = async (name: string) => {
-    const texture = await loader.loadAsync(`${base}/${name}.webp`)
-    texture.colorSpace = THREE.SRGBColorSpace
-    texture.anisotropy = anisotropy
-    return texture
+  const textures = new Map<string, Promise<THREE.Texture>>()
+  let disposed = false
+
+  function picture(file: string, tiled: boolean) {
+    let made = textures.get(file)
+    if (!made) {
+      made = loader.loadAsync(`${base}/${file}.webp`).then((texture) => {
+        texture.colorSpace = THREE.SRGBColorSpace
+        texture.anisotropy = anisotropy
+        if (tiled) {
+          texture.wrapS = THREE.RepeatWrapping
+          texture.wrapT = THREE.RepeatWrapping
+        }
+        if (disposed) texture.dispose()
+        return texture
+      })
+      // A picture that failed can be asked for again.
+      made.catch(() => textures.delete(file))
+      textures.set(file, made)
+    }
+    return made
   }
+
+  const surfaceOf = (mat: string): Surface => surfaces[mat] ?? FIXED[mat] ?? { map: mat }
+
   const fetchModel = async () => {
-    const res = await fetch(`${base}/townhouses-v2.sc3d`)
+    const res = await fetch(`${base}/${name}.sc3d`)
     if (!res.ok) throw new Error(`Model: ${res.status}`)
     return unzip(await res.arrayBuffer())
   }
-  const [file, light, sky, leaf, ...tiled] = await Promise.all([
-    fetchModel(),
-    picture("light-v2"),
-    picture("sky"),
-    picture("leaf"),
-    ...TILED.map(picture),
-  ])
+  const [file, light, sky] = await Promise.all([fetchModel(), picture(`${name}-light`, false), picture("sky", false)])
 
   light.channel = 1
   light.generateMipmaps = false
@@ -82,54 +142,72 @@ export async function loadHomes(base: string, anisotropy: number): Promise<Homes
   sky.mapping = THREE.EquirectangularReflectionMapping
   sky.generateMipmaps = false
   sky.minFilter = THREE.LinearFilter
-  const maps = new Map<string, THREE.Texture>([["leaf", leaf]])
-  TILED.forEach((name, i) => {
-    tiled[i].wrapS = THREE.RepeatWrapping
-    tiled[i].wrapT = THREE.RepeatWrapping
-    maps.set(name, tiled[i])
-  })
+
+  // One white dot stands in where a finish is a flat colour, so changing finish never rebuilds a shader.
+  const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1)
+  white.colorSpace = THREE.SRGBColorSpace
+  white.needsUpdate = true
 
   const { header, data } = readModel(file)
+  const mats = [...new Set(header.batches.map((b) => b.mat))]
+  const maps = new Map<string, THREE.Texture>()
+  await Promise.all(
+    mats
+      .filter((mat) => !PLAIN.has(mat))
+      .map(async (mat) => {
+        const { map } = surfaceOf(mat)
+        maps.set(mat, map ? await picture(map, mat !== "leaf") : white)
+      })
+  )
+
   const materials = new Map<string, THREE.Material>()
+  const byMat = new Map<string, { material: THREE.MeshBasicMaterial | THREE.MeshStandardMaterial; fade: Fade | null }[]>()
+
   const material = (batch: Batch) => {
     const key = `${batch.mat}-${batch.lit}`
-    let made = materials.get(key)
-    if (!made) {
-      if (batch.mat === "glass") {
-        made = new THREE.MeshStandardMaterial({
-          color: "#ffffff",
-          metalness: 1,
-          roughness: 0.02,
-          envMap: sky,
-          transparent: true,
-          opacity: 0.24,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-        })
-      } else if (batch.mat === "leaf") {
-        made = new THREE.MeshBasicMaterial({
-          map: leaf,
-          vertexColors: true,
-          alphaTest: 0.38,
-          alphaToCoverage: true,
-          side: THREE.DoubleSide,
-        })
-      } else {
-        made = new THREE.MeshBasicMaterial({
-          map: maps.get(batch.mat) ?? null,
-          vertexColors: true,
-          lightMap: batch.lit ? light : null,
-          // The basic material divides light by pi.
-          lightMapIntensity: Math.PI * header.lightScale,
-        })
-      }
-      materials.set(key, made)
+    const known = materials.get(key)
+    if (known) return known
+    let made: THREE.MeshBasicMaterial | THREE.MeshStandardMaterial
+    let fade: Fade | null = null
+    if (batch.mat === "glass") {
+      made = new THREE.MeshStandardMaterial({
+        color: "#ffffff",
+        metalness: 1,
+        roughness: 0.02,
+        envMap: sky,
+        transparent: true,
+        opacity: 0.24,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    } else if (batch.mat === "leaf") {
+      made = new THREE.MeshBasicMaterial({
+        map: maps.get("leaf"),
+        vertexColors: true,
+        alphaTest: 0.38,
+        alphaToCoverage: true,
+        side: THREE.DoubleSide,
+      })
+      fade = fadeable(made, true)
+    } else {
+      made = new THREE.MeshBasicMaterial({
+        map: maps.get(batch.mat) ?? null,
+        color: surfaceOf(batch.mat).color ?? "#ffffff",
+        vertexColors: true,
+        lightMap: batch.lit ? light : null,
+        // The basic material divides light by pi.
+        lightMapIntensity: Math.PI * header.lightScale,
+      })
+      fade = fadeable(made, batch.mat === "plain")
     }
+    materials.set(key, made)
+    byMat.set(batch.mat, [...(byMat.get(batch.mat) ?? []), { material: made, fade }])
     return made
   }
 
   const homes = new THREE.Group()
   const site = new THREE.Group()
+  const pieces: Piece[] = []
   const geometries: THREE.BufferGeometry[] = []
   for (const batch of header.batches) {
     const at = (offset: number) => data + offset
@@ -161,17 +239,41 @@ export async function loadHomes(base: string, anisotropy: number): Promise<Homes
     if (batch.mat === "glass") geometry.computeVertexNormals()
 
     geometries.push(geometry)
-    ;(batch.group === "homes" ? homes : site).add(new THREE.Mesh(geometry, material(batch)))
+    const mesh = new THREE.Mesh(geometry, material(batch))
+    const moves = batch.group === "homes"
+    ;(moves ? homes : site).add(mesh)
+    pieces.push({ mesh, mat: batch.mat, alt: batch.alt, side: batch.side, moves })
   }
+
+  /** The latest finish asked for on each material, so a slow picture can't replace a newer choice. */
+  const wanted = new Map<string, Surface>()
 
   return {
     homes,
     site,
+    pieces,
     sky,
+    setSurface: async (mat, surface) => {
+      wanted.set(mat, surface)
+      const map = surface.map ? await picture(surface.map, true) : white
+      if (disposed || wanted.get(mat) !== surface) return
+      for (const { material: m } of byMat.get(mat) ?? []) {
+        m.map = map
+        m.color.set(surface.color ?? "#ffffff")
+      }
+    },
+    setFade: (mat, value) => {
+      for (const { material: m, fade } of byMat.get(mat) ?? []) {
+        if (fade) fade.value = value
+        else m.opacity = 0.24 - 0.16 * value
+      }
+    },
     dispose: () => {
+      disposed = true
       geometries.forEach((g) => g.dispose())
       materials.forEach((m) => m.dispose())
-      ;[light, sky, leaf, ...tiled].forEach((t) => t.dispose())
+      white.dispose()
+      textures.forEach((t) => t.then((texture) => texture.dispose()).catch(() => {}))
     },
   }
 }

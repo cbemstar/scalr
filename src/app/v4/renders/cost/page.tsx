@@ -3,6 +3,8 @@
  * sources live in src/content/v4/render-cost.ts; the fact-check is in
  * docs/seo/fact-checks/render-cost.md.
  */
+import Link from "next/link"
+
 import { JsonLd } from "@/components/seo/json-ld"
 import { Button } from "@/components/v4/button"
 import { PageHeader } from "@/components/v4/page-header"
@@ -24,6 +26,8 @@ import {
   READ_ON_ISO,
 } from "@/content/v4/render-cost"
 import { rendersRoute } from "@/content/v4/renders"
+import { v4Routes } from "@/content/v4/site"
+import { show3d } from "@/lib/v4/flags"
 import { guideJsonLd } from "@/lib/v4/guide-json-ld"
 import { pageMeta } from "@/lib/v4/page-meta"
 
@@ -98,7 +102,16 @@ export default function RenderCostPage() {
         lead={costPacks.lead}
         columns={costPacks.columns}
         rows={costPacks.rows.map((r) => [r.name, r.price, r.get, r.per])}
-      />
+      >
+        {show3d ? (
+          <p className="sk-body text-sk-muted">
+            These packs are stills, video and floor plans. A 3D home that buyers can change themselves is priced separately.{" "}
+            <Link href={`${v4Routes.interactive3d}#packs`} className="underline underline-offset-4 hover:text-sk-ink">
+              See interactive 3D
+            </Link>
+          </p>
+        ) : null}
+      </GuideTable>
 
       <GuidePoints id="drivers" {...costDrivers} />
 
