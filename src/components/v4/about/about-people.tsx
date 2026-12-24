@@ -18,10 +18,11 @@ import { LinkedInCard } from "../linkedin-card"
 import { Wordmark } from "../logo"
 import { Reveal } from "../reveal"
 
-const card = "flex h-full min-h-[340px] min-[810px]:min-h-[420px] flex-col rounded-sk-large bg-sk-surface p-4 min-[1200px]:min-h-[520px]"
+/** Every card is as tall as the tallest one (`auto-rows-fr` on the grid) and every picture has the same shape. */
+const card = "flex h-full flex-col rounded-sk-large bg-sk-surface p-4"
 
 const tile =
-  "relative flex-1 overflow-hidden rounded-sk-image max-[809px]:aspect-square max-[809px]:max-h-[440px] max-[809px]:w-full max-[809px]:flex-none"
+  "relative aspect-square max-h-[440px] w-full flex-none overflow-hidden rounded-sk-image min-[810px]:aspect-[6/5]"
 
 function FactArt({ art }: { art: FactCard["art"] }) {
   const fill = "absolute inset-0 size-full overflow-visible"
@@ -44,9 +45,9 @@ export function AboutPeople() {
       <h2 id="people-title" className="sr-only">
         {people.srTitle}
       </h2>
-      <ul className="grid gap-4 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3 min-[1200px]:gap-8">
+      <ul className="grid auto-rows-fr gap-4 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3 min-[1200px]:gap-8">
         <Reveal as="li">
-          <div className="sk-on-dark relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-sk-large bg-sk-ink p-6 text-sk-paper min-[1200px]:min-h-[520px] min-[1200px]:p-8">
+          <div className="sk-on-dark relative flex h-full flex-col overflow-hidden rounded-sk-large bg-sk-ink p-6 text-sk-paper min-[1200px]:p-8">
             <div aria-hidden="true" className="sk-noise absolute inset-0 opacity-30" />
             <Wordmark className="relative text-[28px]" />
             <div className="relative mt-auto flex flex-col gap-4">
