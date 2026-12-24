@@ -107,7 +107,7 @@ export function NzbnTag({ number, className }: SceneProps & { number: string }) 
         <rect x="48" y="54" width="304" height="288" rx="26" fill={C.card} />
         <rect x="172" y="70" width="56" height="16" rx="8" fill={C.panel} />
         <Label x={76} y={126} size={14}>NZ BUSINESS NUMBER</Label>
-        <text x="76" y="164" fontSize="34" fontWeight="600" fill={C.ink} letterSpacing="-1.4" style={{ fontFamily: "var(--sk-font-sans)" }}>
+        <text x="76" y="166" fontSize="40" fill={C.ink} className="font-logo tracking-tight">
           Scalr
         </text>
         {[...bars.matchAll(/1+/g)].map((run) => (
