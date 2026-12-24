@@ -5,7 +5,8 @@
 import { put } from "@vercel/blob"
 
 import { buildRenderPrompt, draftRender, GEMINI_INPUT_TYPES, type ReferenceFile } from "./gemini-render"
-import { esc, loadJob, measureImage, readPrivateBlob, saveJob, sendEmail, setStatus, siteOrigin, type RenderImage, type RenderJob } from "./renders"
+import { readStored } from "./render-drive"
+import { esc, loadJob, measureImage, saveJob, sendEmail, setStatus, siteOrigin, type RenderImage, type RenderJob } from "./renders"
 import { brandEmail } from "@/lib/v4/render-email"
 
 /** Gemini takes about 100 MB of inline data per request, and base64 adds a third, so cap the raw total. */
@@ -41,7 +42,7 @@ export async function makeDrafts(jobId: string, views: string[] = DEFAULT_VIEWS,
   for (const f of job.files) {
     const contentType = guessType(f.name, f.contentType)
     if (!GEMINI_INPUT_TYPES.includes(contentType)) continue
-    const file = await readPrivateBlob(f.pathname).catch(() => null)
+    const file = await readStored(job, f.pathname).catch(() => null)
     if (!file) continue
     if (file.bytes.length > 20 * 1024 * 1024) {
       errors.push(`${f.name}: too large to send as a reference (over 20 MB)`)

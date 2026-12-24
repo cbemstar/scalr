@@ -41,6 +41,8 @@ type Props = {
   testMode: boolean
   /** Paid, and some 4K files are still being made. */
   fourKPending?: boolean
+  /** The job's shared Google Drive folder, once every file is in it. */
+  driveUrl?: string | null
 }
 
 const MAX = 2000
@@ -228,6 +230,11 @@ export function RendersReviewBoard(p: Props) {
                   ? "Your 4K files are being made now and take a few minutes. Refresh this page to get them; Full HD and Web sizes are ready already."
                   : "Download each render in 4K from its card, or pick Full HD or Web for a smaller file."}
               </p>
+              {p.driveUrl ? (
+                <a href={p.driveUrl} target="_blank" rel="noopener noreferrer" className="sk-body underline underline-offset-4">
+                  Open all files in Google Drive
+                </a>
+              ) : null}
             </>
           ) : !p.approved ? (
             <>

@@ -6,7 +6,7 @@
  */
 import { after, NextResponse } from "next/server"
 
-import { makeFourK } from "@/lib/v4/render-4k"
+import { finishPaidJobQuietly } from "@/lib/v4/render-finish"
 import { confirmSession, verifyWebhook } from "@/lib/v4/render-stripe"
 import { isPaid } from "@/lib/v4/renders"
 
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       try {
         const { job } = await confirmSession(session, { notify: true })
         // Paid: make the 4K files now, after Stripe has its answer.
-        if (job && isPaid(job) && session.metadata?.kind !== "deposit") after(() => makeFourK(job.id).catch((err) => console.error("Render 4K error", err)))
+        if (job && isPaid(job) && session.metadata?.kind !== "deposit") after(() => finishPaidJobQuietly(job.id))
       } catch (err) {
         console.error("Render webhook error", event.id, err)
         // A 500 makes Stripe retry later.

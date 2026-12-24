@@ -95,6 +95,8 @@ export type RenderImage = {
   height?: number
   /** The 4K file clients download, made after payment (or this image itself when it's already 4K). */
   fourK?: { pathname: string; width?: number; height?: number }
+  /** Drive file ids of the delivered 4K, Full HD and Web files (render-drive.ts). */
+  delivery?: { fourK: string; hd: string; web: string; at: string }
 }
 
 /** The packs promise 4K files: at least this many pixels on the long edge (UHD 3840 × 2160). */
@@ -155,6 +157,21 @@ export type RenderJob = {
   approvedAt?: string
   /** Set while the 4K files are being made after payment, so two runs don't pay for the same image. */
   fourKStartedAt?: string
+  /** Google Drive copy of the job (render-drive.ts). */
+  drive?: {
+    folderId?: string
+    workingFolderId?: string
+    /** Shared with anyone who has the link; holds the client's downloads. */
+    deliveryFolderId?: string
+    /** Blob pathname -> Drive file id, for every file with a Drive copy. */
+    files?: Record<string, string>
+    /** Blob files that were already gone, with no Drive copy. */
+    missing?: string[]
+    busyAt?: string
+    deliveredAt?: string
+    workingClearedAt?: string
+    archivedAt?: string
+  }
   /** Latest Stripe Checkout session made for this job. */
   checkoutSessionId?: string
   /** How the job was paid, and Stripe's record of it. */
