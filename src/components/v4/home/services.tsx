@@ -11,9 +11,17 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { services } from "@/content/v4/home"
+import { readyExamples } from "@/content/v4/renders"
 import { logo, type ServiceLogo } from "@/content/v4/service-logos"
 import { v4Contact, type NavLink } from "@/content/v4/site"
 
+import {
+  CompareSlider,
+  CompareSliderAfter,
+  CompareSliderBefore,
+  CompareSliderHandle,
+  CompareSliderLabel,
+} from "../craftwork/compare-slider"
 import { GiantTitle } from "../giant-title"
 
 /** Accent taken from the AI tile, so the whole grid shares one highlight. */
@@ -325,9 +333,21 @@ function StackRows({ title, rows }: { title: string; rows: { l: ServiceLogo; use
   )
 }
 
-/** Off-plan renders for builders and developers: the drawing they send and the picture they get. */
+const PAIR_SIZES = "(min-width: 1200px) 50vw, 100vw"
+/** Smaller on phones, so the two labels never meet. */
+const PAIR_LABEL = "max-[480px]:px-2 max-[480px]:text-[12px]"
+
+/** The render example shown in the tile's before and after slider. */
+function rendersPair() {
+  const pair = readyExamples().find((e) => e.id === services.renders.pairId)
+  if (!pair?.after) throw new Error(`services: no finished render example "${services.renders.pairId}"`)
+  return { ...pair, after: pair.after }
+}
+
+/** Off-plan renders for builders and developers: drag between the drawing they send and the picture they get. */
 function RendersTile() {
   const r = services.renders
+  const pair = rendersPair()
   return (
     <Tile
       labelledBy="service-renders"
@@ -352,21 +372,22 @@ function RendersTile() {
             ))}
           </div>
         </div>
-        <div className="grid gap-3 min-[810px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="flex items-center rounded-sk-panel bg-[#f6f6f4] p-4">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static SVG drawing */}
-            <img src={r.before.src} alt={r.before.alt} loading="lazy" className="h-auto w-full" />
-          </div>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-sk-panel">
-            <Image
-              src={r.after.src}
-              alt={r.after.alt}
-              fill
-              sizes="(min-width: 1200px) 34vw, (min-width: 810px) 56vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
+        {/* pan-y: a finger moving up or down still scrolls the page; sideways moves the divider. */}
+        <CompareSlider
+          defaultValue={42}
+          aria-label={`${pair.title}: drag to compare`}
+          className="aspect-[7/5] touch-pan-y self-center bg-[#f6f6f4] ring-white/10"
+        >
+          <CompareSliderAfter>
+            <Image src={pair.after.src} alt={pair.after.alt} fill sizes={PAIR_SIZES} draggable={false} />
+          </CompareSliderAfter>
+          <CompareSliderBefore className="bg-[#f6f6f4]">
+            <Image src={pair.before.src} alt={pair.before.alt} fill sizes={PAIR_SIZES} draggable={false} />
+          </CompareSliderBefore>
+          <CompareSliderHandle />
+          <CompareSliderLabel side="before" className={PAIR_LABEL}>{pair.beforeLabel}</CompareSliderLabel>
+          <CompareSliderLabel side="after" className={PAIR_LABEL}>{pair.afterLabel}</CompareSliderLabel>
+        </CompareSlider>
       </div>
     </Tile>
   )

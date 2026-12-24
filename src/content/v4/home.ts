@@ -199,16 +199,8 @@ export const services = {
       { label: "See off-plan renders", href: v4Routes.aiRenders },
       { label: "What renders cost", href: v4Routes.renderCost },
     ] satisfies NavLink[],
-    before: {
-      src: "/v4/render-examples/example-elevation.svg",
-      alt: "Front elevation drawing of four two-storey townhouses",
-    },
-    after: {
-      src: "/v4/render-examples/example-street-render.webp",
-      alt: "Street-level render of the same four townhouses, finished and landscaped",
-      width: 1800,
-      height: 1012,
-    } satisfies ImageAsset,
+    /** Drawing and render in the slider, by id in render-examples.json. Pick a pair marked `aligned`, so the walls line up. */
+    pairId: "plan-to-inside-out",
   },
 } as const
 
