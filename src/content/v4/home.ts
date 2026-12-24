@@ -190,6 +190,18 @@ export const services = {
       },
     },
   ] satisfies ServiceCard[],
+  /** Wide tile under the four services: a different service for a different client. */
+  renders: {
+    eyebrow: "For builders and developers",
+    title: "Off-plan renders",
+    body: "Send your elevations, floor plans or site plan and get photoreal pictures of the finished homes. I check each one against your drawings before you see it. For projects in New Zealand, Australia and beyond.",
+    links: [
+      { label: "See off-plan renders", href: v4Routes.aiRenders },
+      { label: "What renders cost", href: v4Routes.renderCost },
+    ] satisfies NavLink[],
+    /** Drawing and render in the slider, by id in render-examples.json. Pick a pair marked `aligned`, so the walls line up. */
+    pairId: "plan-to-inside-out",
+  },
 } as const
 
 /* ─── 6. Testimonials ─────────────────────────────────────── */

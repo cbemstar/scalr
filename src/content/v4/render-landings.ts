@@ -7,6 +7,8 @@
  * page's copy distinct: these pages exist because each matches a different search, not to repeat
  * the main page.
  */
+import { accuracyPage, accuracyRoute } from "./render-accuracy"
+import { costPage, costRoute } from "./render-cost"
 import { rendersHero, rendersRoute, type RenderPack } from "./renders"
 
 export type RenderLanding = {
@@ -19,6 +21,8 @@ export type RenderLanding = {
   /** Example pair to show in the hero, when it has a render. */
   pairId: string
   points: { label: string; title: string; items: string[] }
+  /** Advice only this page gives, so each page answers its own search. */
+  guide: { label: string; title: string; lead: string; columns: readonly [string, string]; rows: { name: string; body: string }[] }
   featuredPack: RenderPack["id"]
   /** Questions shown first, before the general ones. */
   faq: { q: string; a: string }[]
@@ -50,6 +54,21 @@ export const renderLandings: RenderLanding[] = [
         "Listing heroes, signboards, brochures and ads from the same set",
         "Your real site photo or drone shot, with the finished development placed in it",
         "A walkthrough buyers can watch on their phone",
+      ],
+    },
+    guide: {
+      label: "The shot list",
+      title: "Which renders a townhouse development needs",
+      lead: "For a block of four to eight townhouses, start with a street view, an aerial, the kitchen and living of each layout and a 3D floor plan for each layout. Add the rest if the campaign needs it.",
+      columns: ["Render", "What it answers for a buyer"],
+      rows: [
+        { name: "Street view", body: "What will it look like when I pull up? This is the main picture for the listing and the signboard." },
+        { name: "Aerial", body: "Which one is mine, and where do I park?" },
+        { name: "Kitchen and living", body: "Could I live here? Do one for each different layout, not one for each townhouse." },
+        { name: "Main bedroom", body: "How could I set the room up?" },
+        { name: "Courtyard or deck", body: "How could we use the space outside?" },
+        { name: "3D floor plan", body: "How do the rooms connect? It helps buyers who can't read a plan." },
+        { name: "Walkthrough video", body: "What is it like to move through? It suits ads and buyers who live elsewhere." },
       ],
     },
     featuredPack: "developer",
@@ -91,6 +110,20 @@ export const renderLandings: RenderLanding[] = [
         "Ready for your website, listings and site signboards",
       ],
     },
+    guide: {
+      label: "The set",
+      title: "What to order for one house design",
+      lead: "One exterior render sells the front of the house. A set sells the design. With the Builder plan, you can use it again on every build of the same plan.",
+      columns: ["Render", "What it's for"],
+      rows: [
+        { name: "Front exterior, from the street", body: "The picture on your website, the listing and the site sign. Send the front elevation and the colour schedule." },
+        { name: "A second façade or colour scheme", body: "The same house in another cladding, brick or roof colour, so buyers can compare. Extra stills are $220 each once the pack exists." },
+        { name: "Kitchen and living", body: "The main inside view. Mark on the floor plan where you'd stand." },
+        { name: "Main bedroom or ensuite", body: "Worth adding when the finishes are part of the price." },
+        { name: "Back of the house and outdoor living", body: "Shows how the living room opens to the section." },
+        { name: "3D floor plan", body: "The whole layout in one picture, furnished, for the brochure." },
+      ],
+    },
     featuredPack: "builder",
     faq: [
       {
@@ -100,6 +133,62 @@ export const renderLandings: RenderLanding[] = [
       {
         q: "Can you work from a hand sketch?",
         a: "Yes, as long as it shows the shape of the house and where the windows go. The more you send, like the floor plan, roof pitch and colours, the closer the first draft is.",
+      },
+    ],
+  },
+  {
+    slug: "interior-renders",
+    linkLabel: "Interior renders",
+    linkBlurb: "Kitchens, living rooms and bedrooms at eye level, from your floor plan and colour schedule.",
+    seo: {
+      title: "Interior renders from your floor plan, Australia & NZ | Scalr",
+      description:
+        "Photoreal 3D interior renders of kitchens, living rooms and bedrooms that aren't built yet, made from your floor plan and finishes, for Australia and NZ.",
+    },
+    hero: {
+      ...rendersHero,
+      eyebrow: "Interior renders",
+      title: "Show the kitchen before the walls are up",
+      lead: "Send the floor plan and your finishes. Get eye-level renders of the rooms buyers ask about, checked against your drawings.",
+      cta: { label: "Upload your floor plan", href: "#upload" },
+      word: "Inside",
+    },
+    pairId: "plan-to-interior",
+    points: {
+      label: "From plan to room",
+      title: "The rooms you're selling, before you can photograph them",
+      items: [
+        "New homes, townhouses and apartments sold off the plan",
+        "Walls, doors and windows taken from your floor plan",
+        "Benchtops, cabinets and floors from your colour schedule",
+        "Furnished, so buyers can picture living there",
+      ],
+    },
+    guide: {
+      label: "What to send",
+      title: "Getting an interior render right the first time",
+      lead: "A floor plan is enough to start. These four things cut down the back and forth.",
+      columns: ["Send", "Why it helps"],
+      rows: [
+        { name: "A mark on the plan", body: "Put a dot where you'd stand and an arrow for the way you'd look. That sets the view." },
+        { name: "The finishes", body: "Benchtop, cabinets, splashback, floor and wall colour. A photo of each sample works if you have no schedule." },
+        { name: "Ceiling height and window sizes", body: "Sections or elevations show these. Without them, the room can look taller or brighter than it will be." },
+        { name: "Who it's for", body: "A first home and a downsizer's townhouse need different furniture. One line is enough." },
+      ],
+    },
+    featuredPack: "single",
+    faq: [
+      {
+        q: "Which rooms should I render first?",
+        a: "The open-plan kitchen and living, then the main bedroom. The Single home pack includes two interiors along with a street view and an outdoor view.",
+      },
+      {
+        q: "Can I change the furniture or colours?",
+        a: "Yes. Furniture, materials, colours and lighting can all be adjusted within the two rounds of changes included for each image.",
+      },
+      {
+        q: "Can I order interiors only?",
+        a: "Yes. Pick 'Not sure yet' on the form and say which rooms you need, and I'll quote it before I start.",
       },
     ],
   },
@@ -131,6 +220,18 @@ export const renderLandings: RenderLanding[] = [
         "Included for each house type in the builder plan",
       ],
     },
+    guide: {
+      label: "Which plan",
+      title: "2D plan, 3D floor plan or inside-out view",
+      lead: "They all show the same rooms. Pick by who's looking and where they'll see it.",
+      columns: ["Type", "Best for"],
+      rows: [
+        { name: "2D floor plan", body: "Buyers who want room sizes. Keep one on every listing, because a 3D plan doesn't replace dimensions." },
+        { name: "3D floor plan", body: "Buyers who can't picture a flat plan. You look straight down on furnished rooms, with the walls and doors checked against your plan." },
+        { name: "Inside-out view", body: "Brochures and social posts. The same home from above or at an angle with a see-through roof, more like a model than a plan." },
+        { name: "Interior render", body: "One room at eye level, once someone already likes the layout." },
+      ],
+    },
     featuredPack: "builder",
     faq: [
       {
@@ -153,3 +254,9 @@ export const renderLandingLinks = {
   label: "By project",
   title: "Renders for your kind of project",
 }
+
+/** Guides that belong with the render pages; linked from every one of them. */
+export const renderGuides = [
+  { href: costRoute, label: costPage.linkLabel, blurb: costPage.linkBlurb },
+  { href: accuracyRoute, label: accuracyPage.linkLabel, blurb: accuracyPage.linkBlurb },
+]

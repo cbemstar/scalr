@@ -29,10 +29,19 @@ export function buildOrganizationJsonLd(config: SiteConfig) {
       addressLocality: "Christchurch",
       addressCountry: "NZ",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "New Zealand",
-    },
+    areaServed: [
+      { "@type": "Country", name: "New Zealand" },
+      { "@type": "Country", name: "Australia" },
+    ],
+    // What Scalr does, in words search engines and AI assistants can match to a question.
+    knowsAbout: [
+      "Website design",
+      "Google Ads",
+      "Local SEO",
+      "Email marketing",
+      "Architectural renders for builders and property developers",
+      "3D floor plans",
+    ],
     sameAs: socialProfiles,
   }
 }

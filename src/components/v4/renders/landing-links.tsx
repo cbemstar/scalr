@@ -1,10 +1,11 @@
 /**
  * Links between /renders and its focused pages (src/content/v4/render-landings.ts), so search
- * engines and visitors can reach each one. `current` leaves out the page it's on.
+ * engines and visitors can reach each one. `current` leaves out the page it's on: a landing slug,
+ * or the address of a guide.
  */
 import Link from "next/link"
 
-import { renderLandingHref, renderLandingLinks as l, renderLandings } from "@/content/v4/render-landings"
+import { renderGuides, renderLandingHref, renderLandingLinks as l, renderLandings } from "@/content/v4/render-landings"
 import { rendersRoute } from "@/content/v4/renders"
 
 import { ArrowRight } from "../icons"
@@ -17,6 +18,7 @@ export function RendersLandingLinks({ current }: { current?: string }) {
     ...renderLandings
       .filter((p) => p.slug !== current)
       .map((p) => ({ href: renderLandingHref(p.slug), label: p.linkLabel, blurb: p.linkBlurb })),
+    ...renderGuides.filter((g) => g.href !== current),
   ]
   return (
     <section aria-labelledby="landing-links-title" className="sk-container sk-section">

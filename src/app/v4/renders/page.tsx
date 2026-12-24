@@ -40,7 +40,7 @@ const jsonLd = [
     serviceType: "Architectural visualisation",
     description: rendersSeo.description,
     url: `${siteConfig.url}${rendersRoute}`,
-    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    provider: { "@type": "Organization", "@id": `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url },
     areaServed: "Worldwide",
     offers: rendersPacks.packs.map((p) => ({
       "@type": "Offer",
@@ -49,6 +49,14 @@ const jsonLd = [
       priceCurrency: "NZD",
       description: p.includes.join(", "),
     })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "AI renders", item: `${siteConfig.url}${rendersRoute}` },
+    ],
   },
   {
     "@context": "https://schema.org",

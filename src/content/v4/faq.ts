@@ -30,6 +30,12 @@ export const faqs: FaqItem[] = [
       "Yes. Every automation comes with plain-English instructions, and websites come with a handover so your team can update content. For ongoing changes, monthly support covers upkeep and a set number of improvements each month, agreed with you — month to month, cancel any time.",
   },
   {
+    id: "renders",
+    question: "Does Scalr make renders for builders and developers?",
+    answer:
+      "Yes. Scalr makes photoreal street, interior and aerial renders, walkthroughs and 3D floor plans for homes sold off the plan in New Zealand, Australia and elsewhere. You send your drawings, and I check every image against them before you see it. Prices and examples are on the renders page.",
+  },
+  {
     id: "areas",
     question: "What areas do you serve?",
     answer:

@@ -11,6 +11,7 @@ import { RendersExamples } from "@/components/v4/renders/examples"
 import { RendersFaq } from "@/components/v4/renders/faq"
 import { RendersFinalCta } from "@/components/v4/renders/final-cta"
 import { RendersHero } from "@/components/v4/renders/hero"
+import { GuideTable } from "@/components/v4/renders/guide-table"
 import { RendersLandingLinks } from "@/components/v4/renders/landing-links"
 import { RendersLandingPoints } from "@/components/v4/renders/landing-points"
 import { RendersPacks } from "@/components/v4/renders/packs"
@@ -62,7 +63,7 @@ export default async function V4RendersLandingPage({ params }: Props) {
       serviceType: "Architectural visualisation",
       description: page.seo.description,
       url,
-      provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+      provider: { "@type": "Organization", "@id": `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url },
       areaServed: "Worldwide",
       offers: rendersPacks.packs.map((p) => ({
         "@type": "Offer",
@@ -95,6 +96,14 @@ export default async function V4RendersLandingPage({ params }: Props) {
       ))}
       <RendersHero copy={page.hero} pairId={page.pairId} />
       <RendersLandingPoints points={page.points} />
+      <GuideTable
+        id="guide"
+        label={page.guide.label}
+        title={page.guide.title}
+        lead={page.guide.lead}
+        columns={page.guide.columns}
+        rows={page.guide.rows.map((r) => [r.name, r.body])}
+      />
       <RendersExamples showPending={process.env.VERCEL_ENV !== "production"} />
       <RendersSteps />
       <RendersReview />

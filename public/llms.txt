@@ -20,7 +20,10 @@ Scalr (scalr.co.nz) is run by Karan, a Christchurch marketer who does the work h
 - https://www.scalr.co.nz/renders: Photoreal street, aerial and interior renders and walkthroughs made from elevations, plans or site photos, each checked by a person. Packs in New Zealand dollars: Single home $1,190, Builder plan $2,490, Developer campaign from $5,500
 - https://www.scalr.co.nz/renders/off-plan-marketing: Marketing renders for multi-unit developments
 - https://www.scalr.co.nz/renders/house-renders: House renders for new homes and repeat designs
+- https://www.scalr.co.nz/renders/interior-renders: Eye-level interior renders from a floor plan and finishes
 - https://www.scalr.co.nz/renders/3d-floor-plans: Furnished 3D floor plans from PDF or CAD floor plans
+- https://www.scalr.co.nz/renders/cost: What 3D renders cost in Australia and New Zealand, from eight studios' published prices and Scalr's packs
+- https://www.scalr.co.nz/renders/ai-accuracy: Whether AI renders are accurate enough for off-plan sales, how each image is checked, and the rules in Australia and New Zealand
 
 ## Company and guides
 
