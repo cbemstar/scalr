@@ -143,7 +143,7 @@ export const costFaq = [
 export const sourcesIntro = {
   label: "Sources",
   title: "Each studio's own prices",
-  lead: `Read on ${READ_ON}. Open a studio to see its list. They set their own prices and can change them at any time.`,
+  lead: `Read on ${READ_ON}. The price on each row is where one outside view of a house starts. Open a studio to see the rest. They set their own prices and can change them at any time.`,
 }
 
 export type CostSource = {
