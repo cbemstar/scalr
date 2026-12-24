@@ -1,7 +1,7 @@
 # Brief: What do 3D renders cost in Australia and New Zealand?
 
-- **Article:** not started (new topic)
-- **Status:** awaiting Karan's input
+- **Article:** built as a page, `/renders/cost` (PR #52)
+- **Status:** awaiting Karan's yes. Question 5 below (naming other studios) is still his call; the page names eight.
 - **Target keyword:** 3d render cost (Australia 50/mo, KD 0)
 - **Links to:** `/renders`, `/renders/house-renders`, `/renders/off-plan-marketing`
 
