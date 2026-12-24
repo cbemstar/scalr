@@ -207,6 +207,7 @@ export function RealStreet() {
   }
 
   // ─── Drag the home along the ground ───────────────────────
+  // An up or down swipe still scrolls the page; the distance slider covers that direction.
   function onPointerDown(e: React.PointerEvent<HTMLCanvasElement>) {
     const at = overlay.current?.groundAt(e.clientX, e.clientY)
     if (!at) return
@@ -286,7 +287,7 @@ export function RealStreet() {
               className={cn(
                 "absolute inset-0 size-full",
                 // Street View keeps its own drag to look around, and its logo stays in view.
-                mode === "street" ? "pointer-events-none [clip-path:inset(0_0_28px_0)]" : "cursor-move touch-none",
+                mode === "street" ? "pointer-events-none [clip-path:inset(0_0_28px_0)]" : "cursor-move touch-pan-y",
                 (!showHome || status !== "ready") && "invisible"
               )}
             />
