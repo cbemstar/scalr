@@ -73,8 +73,9 @@ export const rendersExamples: {
 }
 
 /**
- * Interactive 3D: a trial add-on, shown on preview deployments only. The model is built from the same sample elevation as "Elevation to street
- * view"; its front windows and doors were measured against that drawing.
+ * Interactive 3D: a trial add-on, shown on preview deployments only. The model is built from the
+ * same sample elevation as "Elevation to street view"; its front windows and doors were measured
+ * against that drawing.
  */
 export const rendersInteractive = {
   label: "Interactive 3D",
@@ -84,7 +85,7 @@ export const rendersInteractive = {
     src: "/v4/render-examples/example-elevation.svg",
     alt: "Architect's front elevation drawing of four two-storey gabled townhouses",
   },
-  model: "/v4/render-examples/interactive/townhouses-v1.glb",
+  model: "/v4/render-examples/interactive",
   modelAlt: "3D model of the four townhouses: light brick below, dark vertical cladding and four gabled roofs above. Drag to turn it.",
   open: "Build it in 3D",
   loading: "Loading the model",
@@ -106,7 +107,7 @@ export const rendersInteractive = {
     { title: "What to send", body: "Floor plans, elevations, a site plan and your colour schedule." },
     { title: "How it's checked", body: "Against your drawings, opening by opening. All 20 front windows and doors on this sample match the elevation." },
   ],
-  note: "Made from sample drawings, not a client project. They don't show the back of the homes, so the back windows, fences, planting and cladding colour are assumed. An artist's impression, not for construction.",
+  note: "Made from sample drawings, not a client project. They don't show the back of the homes, so the back windows, rooms, gardens, street and colours are assumed. An artist's impression, not for construction.",
   addOn: {
     title: "Add interactive 3D",
     body: "A 3D model buyers can turn around, added to a Builder plan or Developer campaign.",

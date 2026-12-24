@@ -1,6 +1,6 @@
 /**
- * Camera maths for the /renders 3D demo. No three.js in here, so the page can use it before the
- * 3D library has loaded. Metres, Y up, the homes' front wall on z = 0 facing +z.
+ * Camera maths for the /renders 3D demo. No three.js in here, so it can be tested on its own.
+ * Metres, Y up, the homes' front wall on z = 0 facing +z (the street).
  */
 
 export type Vec3 = [number, number, number]
@@ -11,7 +11,7 @@ export type Pose = { azimuth: number; elevation: number; distance: number; targe
 
 export type ViewId = "street" | "aerial" | "garden"
 
-export const FOV = 28
+export const FOV = 38
 
 /** The elevation drawing at the model's scale: 285 px on the drawing is one 5.1 m wide home. */
 export const PX_PER_M = 285 / 5.1
@@ -23,17 +23,24 @@ export const drawingPlane = {
   y: (DRAWING.groundY - DRAWING.height / 2) / PX_PER_M,
 }
 
+/** Each view frames `box` from its angle. `margin` below 1 lets the street run out of frame. */
 const VIEWS: Record<ViewId, { azimuth: number; elevation: number; box: Box; margin: number }> = {
-  street: { azimuth: 30, elevation: 8, margin: 1.04, box: { min: [-10.4, 0, -11.2], max: [10.4, 8.6, 1] } },
-  aerial: { azimuth: 36, elevation: 38, margin: 1, box: { min: [-15.5, 0, -14], max: [15.5, 7, 7] } },
-  garden: { azimuth: 152, elevation: 24, margin: 1.05, box: { min: [-10.4, 0, -15], max: [10.4, 8.6, 0] } },
+  street: { azimuth: -34, elevation: -3, margin: 1.04, box: { min: [-10.4, 0, -4], max: [10.4, 8.6, 1] } },
+  aerial: { azimuth: -36, elevation: 31, margin: 1, box: { min: [-11.5, 0, -11.2], max: [11.5, 8, 6] } },
+  garden: { azimuth: -158, elevation: 27, margin: 1, box: { min: [-10.6, 0, -17.6], max: [10.6, 7.5, -6] } },
 }
 
-export const ELEVATION_LIMITS = [3, 78] as const
-/** How close and how far the visitor can zoom, as a share of the current view's distance. */
-const ZOOM_LIMITS = [0.35, 1.35] as const
+/** Space the camera keeps clear of: the homes and their roofs. */
+const HOMES: Box = { min: [-12, 0, -12.6], max: [12, 9.6, 3.4] }
+const EYE_LEVEL = 1.6
+const MAX_ELEVATION = 78
+/** From the side and the back the camera stays above the neighbours' roofs and trees. */
+const SIDE_ELEVATION = 20
+/** How far the visitor can move back, as a share of the current view's distance. */
+const FARTHEST = 1.25
 
 const rad = (deg: number) => (deg * Math.PI) / 180
+const deg = (r: number) => (r * 180) / Math.PI
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
@@ -53,6 +60,21 @@ function direction(azimuth: number, elevation: number): Vec3 {
 export function cameraPosition(p: Pose): Vec3 {
   const d = direction(p.azimuth, p.elevation)
   return [p.target[0] + d[0] * p.distance, p.target[1] + d[1] * p.distance, p.target[2] + d[2] * p.distance]
+}
+
+/** Keeps the camera above the ground and the neighbours, and out of the homes. */
+export function settle(p: Pose): Pose {
+  const fromStreet = Math.abs((((p.azimuth % 360) + 540) % 360) - 180)
+  const eye = deg(Math.asin(clamp((EYE_LEVEL - p.target[1]) / p.distance, -1, 1)))
+  const lowest = eye + (SIDE_ELEVATION - eye) * ramp(fromStreet, 44, 72)
+  const elevation = clamp(p.elevation, lowest, MAX_ELEVATION)
+  const d = direction(p.azimuth, elevation)
+  let exit = Infinity
+  for (let i = 0; i < 3; i++) {
+    const wall = d[i] > 0 ? HOMES.max[i] : HOMES.min[i]
+    if (Math.abs(d[i]) > 1e-6) exit = Math.min(exit, (wall - p.target[i]) / d[i])
+  }
+  return { ...p, elevation, distance: Math.max(p.distance, exit) }
 }
 
 /** The shortest distance that keeps every corner of `box` in frame. */
@@ -88,7 +110,7 @@ export function viewPose(id: ViewId, aspect: number): Pose {
   const v = VIEWS[id]
   const target = centre(v.box)
   const distance = fitDistance(v.box, target, v.azimuth, v.elevation, aspect) * v.margin
-  return { azimuth: v.azimuth, elevation: v.elevation, target, distance }
+  return settle({ azimuth: v.azimuth, elevation: v.elevation, target, distance })
 }
 
 /** Straight on to the drawing, filling the frame exactly as `object-fit: contain` does. */
@@ -115,10 +137,10 @@ export function mixPose(a: Pose, b: Pose, t: number): Pose {
 }
 
 export function orbit(p: Pose, turnDeg: number, tiltDeg: number): Pose {
-  return { ...p, azimuth: p.azimuth + turnDeg, elevation: clamp(p.elevation + tiltDeg, ...ELEVATION_LIMITS) }
+  return settle({ ...p, azimuth: p.azimuth + turnDeg, elevation: p.elevation + tiltDeg })
 }
 
 /** `base` is the distance of the view the visitor started from. */
 export function zoom(p: Pose, factor: number, base: number): Pose {
-  return { ...p, distance: clamp(p.distance * factor, base * ZOOM_LIMITS[0], base * ZOOM_LIMITS[1]) }
+  return settle({ ...p, distance: Math.min(p.distance * factor, base * FARTHEST) })
 }

@@ -1,13 +1,12 @@
 /**
- * The three.js half of the /renders 3D demo: loads the townhouses, lines the elevation drawing up
- * with their front walls and draws only when something changes. Loaded on demand by index.tsx, so
+ * The three.js half of the /renders 3D demo: shows the townhouses in their street, lines the
+ * elevation drawing up with their front walls and draws only when something changes. Loaded on demand by index.tsx, so
  * three.js never reaches visitors who don't open the model.
  *
  * `build` runs from 0 (the flat drawing) to 1 (the finished homes): the front walls start pressed
- * flat behind the drawing and pull back to their real depth as the drawing fades.
+ * flat behind the drawing, and the homes pull back to their real depth as the drawing fades.
  */
 import * as THREE from "three"
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
 
 import {
   FOV,
@@ -20,11 +19,13 @@ import {
   nearestTurn,
   orbit,
   ramp,
+  settle,
   viewPose,
   zoom,
   type Pose,
   type ViewId,
 } from "./camera"
+import { loadHomes } from "./model"
 
 export type HomesScene = {
   /** Plays the drawing into the finished homes. */
@@ -40,6 +41,7 @@ export type HomesScene = {
 
 type Options = {
   canvas: HTMLCanvasElement
+  /** Folder with the model, its light map and its surface pictures. */
   modelSrc: string
   drawingSrc: string
   reducedMotion: boolean
@@ -49,7 +51,9 @@ type Options = {
   onLost: () => void
 }
 
-const PLAY_MS = 2600
+/** The colour of the drawing's sheet and of the frame around it. */
+const PAPER = "#f6f6f4"
+const PLAY_MS = 3200
 const MOVE_MS = 900
 
 /** The SVG has only a viewBox; some browsers won't draw one to a canvas without a set size. */
@@ -83,74 +87,39 @@ async function loadDrawing(src: string): Promise<THREE.CanvasTexture> {
 export async function createHomesScene(options: Options): Promise<HomesScene> {
   const { canvas, reducedMotion, onBuild, onMoved, onLost } = options
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-  renderer.shadowMap.enabled = true
-  renderer.shadowMap.autoUpdate = false
+  renderer.setClearColor(PAPER)
 
-  const [gltf, drawingTexture] = await Promise.all([
-    new GLTFLoader().loadAsync(options.modelSrc),
+  const [model, drawingTexture] = await Promise.all([
+    loadHomes(options.modelSrc, Math.min(8, renderer.capabilities.getMaxAnisotropy())),
     loadDrawing(options.drawingSrc),
   ]).catch((error: unknown) => {
     renderer.dispose()
     throw error
   })
+  const { homes } = model
 
   const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 400)
+  scene.background = model.sky
+  scene.fog = new THREE.Fog("#b0bbb6", 65, 165)
+  scene.add(homes, model.site)
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 400)
 
-  const homes = gltf.scene.getObjectByName("homes")
-  const site = gltf.scene.getObjectByName("site")
-  if (!homes || !site) {
-    renderer.dispose()
-    throw new Error("Model: homes or site missing")
-  }
-
-  // Matt surfaces, like a card model; the windows let the curtains show through.
-  const materials = new Map<string, THREE.Material>()
-  gltf.scene.traverse((node) => {
-    if (!(node instanceof THREE.Mesh)) return
-    const source = node.material as THREE.MeshStandardMaterial
-    const isGlass = source.name === "glass"
-    let material = materials.get(source.name)
-    if (!material) {
-      material = isGlass
-        ? new THREE.MeshLambertMaterial({ color: "#7f9dab", transparent: true, opacity: 0.45, depthWrite: false })
-        : new THREE.MeshLambertMaterial({ color: source.color })
-      materials.set(source.name, material)
-    }
-    node.material = material
-    node.castShadow = !isGlass
-    node.receiveShadow = !isGlass
-  })
-
-  const base = new THREE.Mesh(
-    new THREE.BoxGeometry(36.4, 0.5, 22.9),
-    new THREE.MeshLambertMaterial({ color: "#dfe2da" })
+  // The sheet the elevation is drawn on: blank paper out to every edge, then the drawing itself,
+  // both in the plane of the front walls and painted over everything until they fade.
+  const paper = new THREE.Mesh(
+    new THREE.PlaneGeometry(600, 600),
+    new THREE.MeshBasicMaterial({ color: PAPER, transparent: true, depthTest: false, depthWrite: false, fog: false })
   )
-  base.position.set(0, -0.25, -3.95)
-  base.receiveShadow = true
-  site.add(base)
-  scene.add(gltf.scene)
-
+  paper.renderOrder = 9
   const drawing = new THREE.Mesh(
     new THREE.PlaneGeometry(drawingPlane.width, drawingPlane.height),
-    new THREE.MeshBasicMaterial({ map: drawingTexture, transparent: true, depthTest: false, depthWrite: false })
+    new THREE.MeshBasicMaterial({ map: drawingTexture, transparent: true, depthTest: false, depthWrite: false, fog: false })
   )
-  drawing.position.set(drawingPlane.x, drawingPlane.y, 0.02)
+  drawing.position.set(drawingPlane.x, drawingPlane.y, 0)
   drawing.renderOrder = 10
-  scene.add(drawing)
-
-  scene.add(new THREE.HemisphereLight("#ffffff", "#dcd8ce", 2))
-  const sun = new THREE.DirectionalLight("#fffaf2", 2.1)
-  sun.position.set(-20, 34, 22)
-  sun.target.position.set(0, 0, -4)
-  sun.castShadow = true
-  sun.shadow.mapSize.set(2048, 2048)
-  sun.shadow.normalBias = 0.03
-  sun.shadow.bias = -0.0005
-  Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 5, far: 90 })
-  scene.add(sun, sun.target)
+  scene.add(paper, drawing)
 
   // ─── State ────────────────────────────────────────────────
   let aspect = 1
@@ -164,14 +133,12 @@ export async function createHomesScene(options: Options): Promise<HomesScene> {
   let disposed = false
 
   function applyBuild() {
-    homes!.scale.z = Math.max(0.002, ramp(build, 0.12, 0.7))
-    const grown = ramp(build, 0.55, 0.95)
-    site!.visible = grown > 0
-    site!.scale.y = Math.max(0.002, grown)
-    const paper = 1 - ramp(build, 0.1, 0.5)
-    drawing.visible = paper > 0
-    drawing.material.opacity = paper
-    renderer.shadowMap.needsUpdate = true
+    homes.scale.z = Math.max(0.002, ramp(build, 0.12, 0.75))
+    const sheet = 1 - ramp(build, 0.08, 0.5)
+    paper.visible = sheet > 0
+    drawing.visible = sheet > 0
+    paper.material.opacity = sheet
+    drawing.material.opacity = sheet
   }
 
   function draw(now: number) {
@@ -188,7 +155,7 @@ export async function createHomesScene(options: Options): Promise<HomesScene> {
       pose = mixPose(move.from, move.to, ramp(t, 0, 1))
       if (t >= 1) move = null
     }
-    const shown = build < 1 ? mixPose(drawingPose(aspect), nearestTurn(0, pose), ramp(build, 0.15, 1)) : pose
+    const shown = build < 1 ? mixPose(drawingPose(aspect), nearestTurn(0, pose), ramp(build, 0.15, 1)) : settle(pose)
     camera.position.set(...cameraPosition(shown))
     camera.lookAt(...shown.target)
     renderer.render(scene, camera)
@@ -336,13 +303,12 @@ export async function createHomesScene(options: Options): Promise<HomesScene> {
       canvas.removeEventListener("pointercancel", onPointerEnd)
       canvas.removeEventListener("wheel", onWheel)
       canvas.removeEventListener("webglcontextlost", onContextLost)
-      scene.traverse((node) => {
-        if (!(node instanceof THREE.Mesh)) return
-        node.geometry.dispose()
-        for (const m of Array.isArray(node.material) ? node.material : [node.material]) m.dispose()
-      })
+      model.dispose()
+      for (const sheet of [paper, drawing]) {
+        sheet.geometry.dispose()
+        sheet.material.dispose()
+      }
       drawingTexture.dispose()
-      sun.shadow.map?.dispose()
       renderer.dispose()
     },
   }
