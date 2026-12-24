@@ -122,6 +122,8 @@ export type AdsClient = {
   /** What a conversion is for this client, singular: "booking", "enquiry", "lead". */
   leadWord: string
   stage: ClientStage
+  /** Which service they signed up for, a SERVICE_PRESETS id. Older clients have none: Google Ads. */
+  service?: ServiceId
   /** What the monthly fee covers, one line each. */
   scope: string[]
   /** Karan's note in the welcome email about what he needs from the client first. */
@@ -145,6 +147,49 @@ export const DEFAULT_SCOPE = [
   "Landing page suggestions to turn more clicks into enquiries",
   "A monthly report in plain English, and every change logged on your dashboard",
 ]
+
+export type ServiceId = "google-ads" | "website" | "ai" | "email"
+
+/**
+ * The services a client can sign up for. Each one sets the welcome email's wording and the
+ * standard "what's included" list, taken from how the homepage describes that service. Karan can
+ * still edit the list per client.
+ */
+export const SERVICE_PRESETS: Record<ServiceId, { label: string; scope: string[]; aside?: string }> = {
+  "google-ads": { label: "Google Ads management", scope: DEFAULT_SCOPE, aside: "Your ad spend is paid straight to Google and isn't part of the monthly fee." },
+  website: {
+    label: "Website design",
+    scope: [
+      "A fast, well-structured Webflow site designed around how your customers decide",
+      "Clear pages, quick load times and enquiry forms that land in the right inbox",
+      "CMS set up so your team can update content without calling me",
+      "Technical SEO set up from the start",
+      "You own the site and every account behind it",
+    ],
+  },
+  ai: {
+    label: "AI follow-up and admin",
+    scope: [
+      "An AI time audit of where your week goes",
+      "Automations set up in the tools you already use, with Zapier or Make",
+      "Claude and ChatGPT assistants for instant replies, quote drafts and reminders",
+      "A person checking anything customer-facing",
+      "Training for you and your team",
+    ],
+  },
+  email: {
+    label: "Email marketing",
+    scope: [
+      "Branded email templates that look right in every inbox",
+      "Automated flows: a welcome series, enquiry nurture and re-booking reminders",
+      "Set up in Klaviyo or Mailchimp",
+      "List setup included",
+    ],
+  },
+}
+
+export const isServiceId = (v: string): v is ServiceId => v in SERVICE_PRESETS
+export const serviceOf = (c: Pick<AdsClient, "service">): ServiceId => c.service ?? "google-ads"
 
 export const DEFAULT_WELCOME_NOTE =
   "If you haven't already, please accept my access request to your Google Ads account so I can start the audit."
