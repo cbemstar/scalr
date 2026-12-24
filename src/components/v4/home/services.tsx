@@ -7,6 +7,7 @@
  * for email) and the call tile uses the site's own light CTA.
  * Every chart-like mark here is decoration: no tile shows a number or a client result.
  */
+import Image from "next/image"
 import Link from "next/link"
 
 import { services } from "@/content/v4/home"
@@ -324,6 +325,53 @@ function StackRows({ title, rows }: { title: string; rows: { l: ServiceLogo; use
   )
 }
 
+/** Off-plan renders for builders and developers: the drawing they send and the picture they get. */
+function RendersTile() {
+  const r = services.renders
+  return (
+    <Tile
+      labelledBy="service-renders"
+      className="bg-sk-dark-4 ring-1 ring-white/10 min-[810px]:col-span-6 min-[1200px]:col-span-12"
+    >
+      <div className="grid gap-8 min-[1200px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[1200px]:gap-10">
+        <div className="flex flex-col">
+          <Eyebrow className="text-white/75">{r.eyebrow}</Eyebrow>
+          <h3 id="service-renders" className="sk-h3 mt-4 text-white">
+            {r.title}
+          </h3>
+          <p className="sk-body mt-3 max-w-[560px] text-white/85">{r.body}</p>
+          <div className="mt-6 flex flex-col items-start gap-3 min-[1200px]:mt-auto min-[1200px]:pt-8">
+            {r.links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="sk-label w-fit text-white underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+              >
+                {l.label} →
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="grid gap-3 min-[810px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div className="flex items-center rounded-sk-panel bg-[#f6f6f4] p-4">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static SVG drawing */}
+            <img src={r.before.src} alt={r.before.alt} loading="lazy" className="h-auto w-full" />
+          </div>
+          <div className="relative aspect-[16/9] overflow-hidden rounded-sk-panel">
+            <Image
+              src={r.after.src}
+              alt={r.after.alt}
+              fill
+              sizes="(min-width: 1200px) 34vw, (min-width: 810px) 56vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </Tile>
+  )
+}
+
 /* ---------------------------------------------------------------- section */
 
 const BG = {
@@ -485,6 +533,8 @@ export function Services() {
             </div>
             <FlowBars />
           </Tile>
+
+          <RendersTile />
         </div>
       </div>
     </section>

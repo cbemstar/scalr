@@ -190,6 +190,26 @@ export const services = {
       },
     },
   ] satisfies ServiceCard[],
+  /** Wide tile under the four services: a different service for a different client. */
+  renders: {
+    eyebrow: "For builders and developers",
+    title: "Off-plan renders",
+    body: "Send your elevations, floor plans or site plan and get photoreal pictures of the finished homes. I check each one against your drawings before you see it. For projects in New Zealand, Australia and beyond.",
+    links: [
+      { label: "See off-plan renders", href: v4Routes.aiRenders },
+      { label: "What renders cost", href: v4Routes.renderCost },
+    ] satisfies NavLink[],
+    before: {
+      src: "/v4/render-examples/example-elevation.svg",
+      alt: "Front elevation drawing of four two-storey townhouses",
+    },
+    after: {
+      src: "/v4/render-examples/example-street-render.webp",
+      alt: "Street-level render of the same four townhouses, finished and landscaped",
+      width: 1800,
+      height: 1012,
+    } satisfies ImageAsset,
+  },
 } as const
 
 /* ─── 6. Testimonials ─────────────────────────────────────── */
