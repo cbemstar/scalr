@@ -7,12 +7,21 @@
  * for email) and the call tile uses the site's own light CTA.
  * Every chart-like mark here is decoration: no tile shows a number or a client result.
  */
+import Image from "next/image"
 import Link from "next/link"
 
 import { services } from "@/content/v4/home"
+import { readyExamples } from "@/content/v4/renders"
 import { logo, type ServiceLogo } from "@/content/v4/service-logos"
 import { v4Contact, type NavLink } from "@/content/v4/site"
 
+import {
+  CompareSlider,
+  CompareSliderAfter,
+  CompareSliderBefore,
+  CompareSliderHandle,
+  CompareSliderLabel,
+} from "../craftwork/compare-slider"
 import { GiantTitle } from "../giant-title"
 
 /** Accent taken from the AI tile, so the whole grid shares one highlight. */
@@ -324,6 +333,66 @@ function StackRows({ title, rows }: { title: string; rows: { l: ServiceLogo; use
   )
 }
 
+const PAIR_SIZES = "(min-width: 1200px) 50vw, 100vw"
+/** Smaller on phones, so the two labels never meet. */
+const PAIR_LABEL = "max-[480px]:px-2 max-[480px]:text-[12px]"
+
+/** The render example shown in the tile's before and after slider. */
+function rendersPair() {
+  const pair = readyExamples().find((e) => e.id === services.renders.pairId)
+  if (!pair?.after) throw new Error(`services: no finished render example "${services.renders.pairId}"`)
+  return { ...pair, after: pair.after }
+}
+
+/** Off-plan renders for builders and developers: drag between the drawing they send and the picture they get. */
+function RendersTile() {
+  const r = services.renders
+  const pair = rendersPair()
+  return (
+    <Tile
+      labelledBy="service-renders"
+      className="bg-sk-dark-4 ring-1 ring-white/10 min-[810px]:col-span-6 min-[1200px]:col-span-12"
+    >
+      <div className="grid gap-8 min-[1200px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[1200px]:gap-10">
+        <div className="flex flex-col">
+          <Eyebrow className="text-white/75">{r.eyebrow}</Eyebrow>
+          <h3 id="service-renders" className="sk-h3 mt-4 text-white">
+            {r.title}
+          </h3>
+          <p className="sk-body mt-3 max-w-[560px] text-white/85">{r.body}</p>
+          <div className="mt-6 flex flex-col items-start gap-3 min-[1200px]:mt-auto min-[1200px]:pt-8">
+            {r.links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="sk-label w-fit text-white underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+              >
+                {l.label} →
+              </Link>
+            ))}
+          </div>
+        </div>
+        {/* pan-y: a finger moving up or down still scrolls the page; sideways moves the divider. */}
+        <CompareSlider
+          defaultValue={42}
+          aria-label={`${pair.title}: drag to compare`}
+          className="aspect-[7/5] touch-pan-y self-center bg-[#f6f6f4] ring-white/10"
+        >
+          <CompareSliderAfter>
+            <Image src={pair.after.src} alt={pair.after.alt} fill sizes={PAIR_SIZES} draggable={false} />
+          </CompareSliderAfter>
+          <CompareSliderBefore className="bg-[#f6f6f4]">
+            <Image src={pair.before.src} alt={pair.before.alt} fill sizes={PAIR_SIZES} draggable={false} />
+          </CompareSliderBefore>
+          <CompareSliderHandle />
+          <CompareSliderLabel side="before" className={PAIR_LABEL}>{pair.beforeLabel}</CompareSliderLabel>
+          <CompareSliderLabel side="after" className={PAIR_LABEL}>{pair.afterLabel}</CompareSliderLabel>
+        </CompareSlider>
+      </div>
+    </Tile>
+  )
+}
+
 /* ---------------------------------------------------------------- section */
 
 const BG = {
@@ -485,6 +554,8 @@ export function Services() {
             </div>
             <FlowBars />
           </Tile>
+
+          <RendersTile />
         </div>
       </div>
     </section>

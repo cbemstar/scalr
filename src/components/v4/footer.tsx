@@ -39,7 +39,8 @@ function FooterColumn({ title, links }: { title: string; links: readonly NavLink
 
 export function Footer() {
   return (
-    <footer className="sk-container overflow-hidden pt-10 pb-6 min-[1200px]:pt-[100px]">
+    // Bottom padding keeps the last line (Stripe logo) clear of the fixed "Ask about Scalr" button.
+    <footer className="sk-container overflow-hidden pt-10 pb-24 min-[1200px]:pt-[100px]">
       <div className="grid gap-12 min-[810px]:grid-cols-[1fr_auto_auto] min-[810px]:gap-16 min-[1200px]:gap-28">
         <div className="flex flex-col gap-2">
           <a href={v4Contact.tel} className="text-[20px] leading-[1.4] font-medium text-sk-muted transition-colors hover:text-sk-ink">

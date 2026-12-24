@@ -32,6 +32,28 @@ export type GuideItem = {
   source?: { label: string; href: string }
 }
 
+/** Icon beside each "what's included" item (components/v4/service-icon.tsx). */
+export type ServiceIcon =
+  | "bell"
+  | "chart"
+  | "contact"
+  | "edit"
+  | "filter"
+  | "health"
+  | "list"
+  | "mail"
+  | "map"
+  | "pages"
+  | "phone"
+  | "reply"
+  | "search"
+  | "shield"
+  | "star"
+  | "store"
+  | "target"
+  | "template"
+  | "wallet"
+
 export type ServicePage = {
   slug: ServicePageSlug
   path: `/${ServicePageSlug}`
@@ -44,7 +66,7 @@ export type ServicePage = {
   included: {
     label: string
     title: string
-    items: { title: string; body: string }[]
+    items: { icon: ServiceIcon; title: string; body: string }[]
   }
   /** Practical advice, shown as a list of short reads. */
   guide: { label: string; title: string; items: GuideItem[] }
@@ -116,26 +138,32 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       title: "A website set up to win work, not just look good",
       items: [
         {
+          icon: "pages",
           title: "Pages built around your services",
           body: "A clear page for each main service and the areas you cover, so people and Google can see exactly what you do and where.",
         },
         {
+          icon: "contact",
           title: "Easy ways to get in touch",
           body: "Click-to-call on mobile, a short quote form and enquiries that land in the right inbox.",
         },
         {
+          icon: "map",
           title: "Local SEO basics",
           body: "Page titles, descriptions, structured data and a tidy Google Business Profile, so the site starts with good foundations.",
         },
         {
+          icon: "chart",
           title: "Tracking from day one",
           body: "Google Analytics and conversion tracking for forms and calls, so you know how many enquiries the site sends you.",
         },
         {
+          icon: "phone",
           title: "Fast on a phone",
           body: "Quick load times and layouts that work on a small screen, which is where most local searches happen.",
         },
         {
+          icon: "edit",
           title: "You can update it",
           body: "Change text, photos and services yourself in a visual editor, with a short handover so you’re not waiting on anyone.",
         },
@@ -275,26 +303,32 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       title: "The local SEO work that makes the biggest difference",
       items: [
         {
+          icon: "store",
           title: "Google Business Profile",
           body: "Categories, services, service areas, photos and regular posts, so your listing is complete and active.",
         },
         {
+          icon: "pages",
           title: "Service and suburb pages",
           body: "Pages written for the searches your customers actually use, such as a service plus the suburbs you cover.",
         },
         {
+          icon: "star",
           title: "A simple reviews routine",
           body: "An easy way to ask customers for a Google review after each job, and help replying to them.",
         },
         {
+          icon: "health",
           title: "Technical health",
           body: "Search Console set up, pages indexed, broken links fixed and site speed checked.",
         },
         {
+          icon: "list",
           title: "Local listings",
           body: "Your business details kept consistent across the directories and listing sites that matter in NZ.",
         },
         {
+          icon: "chart",
           title: "Monthly report",
           body: "Which searches you show up for, how many calls and enquiries came from search, and what I’m doing next.",
         },
@@ -431,26 +465,32 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       title: "Everything needed to run Ads that pay their way",
       items: [
         {
+          icon: "target",
           title: "Conversion tracking first",
           body: "Form submissions and calls tracked properly, so the campaigns learn from real enquiries rather than clicks.",
         },
         {
+          icon: "search",
           title: "Search campaigns",
           body: "Campaigns grouped by service, with ads written for the way local customers search.",
         },
         {
+          icon: "filter",
           title: "Search terms checked",
           body: "Regular reviews of what people actually typed, with wasted searches blocked so budget goes to the right people.",
         },
         {
+          icon: "pages",
           title: "Pages that match the ad",
           body: "Ads point to the page for that service, and I suggest or build changes when a page lets enquiries slip away.",
         },
         {
+          icon: "wallet",
           title: "Budget and bidding",
           body: "A daily budget you agree to, and bidding adjusted as the account learns.",
         },
         {
+          icon: "chart",
           title: "Monthly review",
           body: "Spend, enquiries and cost per enquiry in plain English, plus what I’m changing next month.",
         },
@@ -580,26 +620,32 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       title: "What a tradie website needs to win the job",
       items: [
         {
+          icon: "pages",
           title: "A page for each service",
           body: "Separate pages for each job you want more of, so customers and Google find the right one.",
         },
         {
+          icon: "map",
           title: "The areas you cover",
           body: "Suburbs and towns listed clearly, with pages for your main areas.",
         },
         {
+          icon: "contact",
           title: "Call and quote buttons",
           body: "Click-to-call and a short quote form that works on a phone.",
         },
         {
+          icon: "shield",
           title: "Proof that builds trust",
           body: "Licences, guarantees, before-and-after photos and Google reviews where people will see them.",
         },
         {
+          icon: "store",
           title: "Google Business Profile",
           body: "Set up or tidied, with your services and areas, so you can show on Google Maps.",
         },
         {
+          icon: "bell",
           title: "No missed enquiries",
           body: "Optional follow-up: an instant reply to web enquiries and a text back when you miss a call on the tools.",
         },
@@ -725,12 +771,12 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
       label: "What’s included",
       title: "Set up once, then kept useful",
       items: [
-        { title: "Branded templates", body: "Emails that match your website, read well on a phone and are easy for you to reuse." },
-        { title: "Welcome emails", body: "A short series for new subscribers or customers that explains what you do and what happens next." },
-        { title: "Quote and enquiry follow-up", body: "A friendly nudge when a quote goes quiet, so you don’t have to remember to send it." },
-        { title: "Review and re-booking emails", body: "A thank you after the job with a review link, and a reminder when it’s due again." },
-        { title: "A tidy list", body: "Contacts imported, duplicates cleaned up and people grouped, so the right email goes to the right customers." },
-        { title: "Sending setup and reports", body: "Your domain set up so emails are trusted, and a plain-English look at what people opened and clicked." },
+        { icon: "template", title: "Branded templates", body: "Emails that match your website, read well on a phone and are easy for you to reuse." },
+        { icon: "mail", title: "Welcome emails", body: "A short series for new subscribers or customers that explains what you do and what happens next." },
+        { icon: "reply", title: "Quote and enquiry follow-up", body: "A friendly nudge when a quote goes quiet, so you don’t have to remember to send it." },
+        { icon: "star", title: "Review and re-booking emails", body: "A thank you after the job with a review link, and a reminder when it’s due again." },
+        { icon: "list", title: "A tidy list", body: "Contacts imported, duplicates cleaned up and people grouped, so the right email goes to the right customers." },
+        { icon: "shield", title: "Sending setup and reports", body: "Your domain set up so emails are trusted, and a plain-English look at what people opened and clicked." },
       ],
     },
     guide: {

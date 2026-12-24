@@ -1,12 +1,15 @@
 /**
  * Local service page template (website design, local SEO, Google Ads, websites for tradies, email marketing).
- * Copy comes from src/content/v4/service-pages.ts. Order: header with call/book buttons, an
+ * Copy comes from src/content/v4/service-pages.ts and pictures from illustrations/services.tsx.
+ * Order: header with call/book buttons, a wide picture, an
  * at-a-glance row, what's included, real results where there are any, practical advice, Karan's background, who it suits, how it works, related work, FAQs, then links to
  * the other service pages. The layout adds the shared contact block (#contact) and footer.
  */
+import Image from "next/image"
 import Link from "next/link"
 
 import { siteConfig } from "@/config/site"
+import { aboutPage } from "@/content/v4/about"
 import { getProject } from "@/content/v4/projects"
 import { servicePageCtas, servicePageNav, servicePages, type ServicePage as ServicePageData } from "@/content/v4/service-pages"
 import { v4Contact } from "@/content/v4/site"
@@ -14,11 +17,13 @@ import { v4Contact } from "@/content/v4/site"
 import { Accordion } from "./accordion"
 import { Button } from "./button"
 import { CheckCircle } from "./icons"
+import { serviceArt } from "./illustrations/services"
 import { PageHeader } from "./page-header"
 import { ResultsFigures } from "./project/results-figures"
 import { ProjectCard } from "./project-card"
 import { Reveal } from "./reveal"
 import { SectionIntro } from "./section-intro"
+import { ServiceIcon } from "./service-icon"
 
 function serviceJsonLd(page: ServicePageData) {
   const url = siteConfig.url
@@ -54,6 +59,8 @@ function serviceJsonLd(page: ServicePageData) {
 
 export function ServicePage({ page }: { page: ServicePageData }) {
   const work = page.work.map(getProject).filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const art = serviceArt[page.slug]
+  const portrait = aboutPage.founder.image
   const proof = page.proof ? getProject(page.proof.project) : undefined
 
   return (
@@ -86,8 +93,16 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         </div>
       </PageHeader>
 
+      {/* Opening picture: two drawings on one panel, the second from tablet up */}
+      <div aria-hidden="true" className="sk-container">
+        <div className="sk-rise grid overflow-hidden rounded-sk-hero bg-[#ebebeb] min-[810px]:grid-cols-[640fr_480fr]">
+          <art.Main className="block h-auto w-full" />
+          <art.Side className="hidden h-auto w-full min-[810px]:block" />
+        </div>
+      </div>
+
       {/* At a glance */}
-      <section aria-label="At a glance" className="sk-container">
+      <section aria-label="At a glance" className="sk-container pt-2.5">
         <dl className="grid gap-2.5 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-4">
           {page.glance.map((g) => (
             <Reveal key={g.label} className="flex flex-col gap-2 rounded-sk-card bg-sk-surface p-6">
@@ -104,6 +119,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         <ul className="mt-12 grid gap-2.5 min-[810px]:grid-cols-2 min-[1200px]:mt-16 min-[1200px]:grid-cols-3">
           {page.included.items.map((item) => (
             <Reveal as="li" key={item.title} className="flex flex-col gap-3 rounded-sk-card bg-sk-surface p-6">
+              <ServiceIcon name={item.icon} />
               <h3 className="sk-h5">{item.title}</h3>
               <p className="sk-body text-sk-muted">{item.body}</p>
             </Reveal>
@@ -128,7 +144,16 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 
       {/* Practical advice */}
       <section aria-labelledby={`${page.slug}-guide`} className="sk-container sk-section">
-        <SectionIntro label={page.guide.label} title={page.guide.title} titleId={`${page.slug}-guide`}>
+        <SectionIntro
+          label={page.guide.label}
+          title={page.guide.title}
+          titleId={`${page.slug}-guide`}
+          aside={
+            <div className="min-[1200px]:flex-1">
+              <art.Guide className="block h-auto w-full max-w-[480px] rounded-sk-large bg-[#ebebeb] min-[1200px]:sticky min-[1200px]:top-28" />
+            </div>
+          }
+        >
           <ul className="mt-4 flex flex-col">
             {page.guide.items.map((item) => (
               <li key={item.title} className="flex flex-col gap-3 border-t border-sk-line py-8 last:pb-0">
@@ -160,7 +185,21 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 
       {/* Karan's background in this kind of work */}
       <section aria-labelledby={`${page.slug}-experience`} className="sk-container sk-section">
-        <SectionIntro label="Experience" title={page.experience.title} titleId={`${page.slug}-experience`}>
+        <SectionIntro
+          label="Experience"
+          title={page.experience.title}
+          titleId={`${page.slug}-experience`}
+          aside={
+            <Image
+              src={portrait.src}
+              alt={portrait.alt}
+              width={portrait.width}
+              height={portrait.height}
+              sizes="(min-width: 1200px) 320px, 240px"
+              className="aspect-square w-[240px] rounded-sk-image object-cover min-[1200px]:w-[320px]"
+            />
+          }
+        >
           {page.experience.body.map((text) => (
             <p key={text} className="sk-lead max-w-[845px]">
               {text}

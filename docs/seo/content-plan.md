@@ -50,7 +50,7 @@ title ≤ 60 chars, meta description ≤ 155 chars; FAQ block with 3–5 Q&As (a
    kw: google ads for small business, google ads agency nz · commercial.
 10. **Webflow vs WordPress for NZ small businesses** — status: planned
     kw: webflow vs wordpress · commercial.
-11. **What do 3D renders cost in Australia and New Zealand?** — status: brief ready, awaiting Karan's input · brief: `docs/seo/briefs/render-cost-australia-nz.md`
+11. **What do 3D renders cost in Australia and New Zealand?** — status: built as the page `/renders/cost` in PR #52, live on Karan's yes; don't write a second article on it · brief: `docs/seo/briefs/render-cost-australia-nz.md`
     kw: 3d render cost (Australia) · commercial · Links: /renders.
 
 Niche expansions after the first 10 (one article each, same template): AI for accountants & bookkeepers, AI for clinics/allied health, AI for hospitality, AI for real estate, AI for professional services; Canterbury town pages only when there's genuine local substance (no doorway pages).

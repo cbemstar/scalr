@@ -8,9 +8,11 @@
  */
 import { useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Maximize2 } from "lucide-react"
 
 import { rendersPacks as p, rendersRoute } from "@/content/v4/renders"
+import { v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
@@ -96,7 +98,12 @@ export function RendersPacks({ basePath = rendersRoute, featured }: { basePath?:
         })}
       </ul>
       <div className="mt-6 flex flex-col gap-3 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between">
-        <p className="sk-body max-w-[820px] text-sk-muted">{p.footnote}</p>
+        <p className="sk-body max-w-[820px] text-sk-muted">
+          {p.footnote}{" "}
+          <Link href={v4Routes.renderCost} className="underline underline-offset-4 hover:text-sk-ink">
+            See what other studios charge
+          </Link>
+        </p>
         <StripeBadge />
       </div>
       {open && withImage.length > 0 ? (
