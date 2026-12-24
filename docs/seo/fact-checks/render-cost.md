@@ -5,6 +5,8 @@
 - **Checker:** independent agent (did not write the page)
 - **Method:** each studio's page in `costSources` was opened on 24 December 2026 and every price, unit and GST wording compared. `costRanges` was then recomputed from those pages, and the per-still sums from `src/content/v4/renders.ts`. Claims about Scalr were compared with `renders.ts`, the render terms and `src/lib/v4/render-stripe.ts`. Some studio pages were read through a tool that returns quoted extracts rather than the full page; 3D Design Studios, Cleanpix, 3D Model Perspectives, 3DAV and JMDesign were also read in full.
 
+**Layout change, 25 December 2026:** the page was redesigned with the same figures. The hero chart plots the eight house prices from `costSources` and Scalr's NZ$1,190 divided by four. Long notes moved out of the table into the line under it, and each studio's prices are now an itemised list.
+
 **Totals (45 claims):** 29 supported · 14 partly supported · 1 unsupported · 1 could not check
 
 ## The eight studios (`costSources`)
