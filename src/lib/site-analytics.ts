@@ -20,12 +20,19 @@ const setGaDisabled = (off: boolean) => {
   ;(window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = off
 }
 
-let started = false
+let googleStarted = false
+let posthogStarted = false
+
+const pageLoaded = () =>
+  new Promise<void>((resolve) => {
+    if (document.readyState === "complete") resolve()
+    else window.addEventListener("load", () => resolve(), { once: true })
+  })
 
 export async function startAnalytics() {
   setGaDisabled(false)
-  if (!started) {
-    started = true
+  if (!googleStarted) {
+    googleStarted = true
     // Google counts the live site only, so previews don't inflate the numbers.
     if (isLive()) {
       const layer = (window.dataLayer ??= [])
@@ -41,10 +48,15 @@ export async function startAnalytics() {
       addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`)
     }
   }
+  // posthog-init waits for the page to load before it starts. Wait here too, so a no given in the
+  // meantime means it never starts.
+  await pageLoaded()
+  if (cookieChoice() !== "granted") return
   try {
     // Importing the module starts PostHog.
     await import("@/lib/posthog-init")
     const { default: posthog } = await import("posthog-js")
+    posthogStarted = true
     if (posthog.has_opted_out_capturing()) {
       posthog.set_config({ disable_persistence: false })
       posthog.opt_in_capturing({ captureEventName: false })
@@ -58,7 +70,7 @@ export async function startAnalytics() {
 /** The visitor said no, now or earlier: stop what is running and remove what it stored. */
 export async function stopAnalytics() {
   setGaDisabled(true)
-  if (started) {
+  if (posthogStarted) {
     try {
       const { default: posthog } = await import("posthog-js")
       posthog.opt_out_capturing()
@@ -85,7 +97,7 @@ function clearStored() {
   }
   try {
     for (const store of [localStorage, sessionStorage]) {
-      for (const key of Object.keys(store)) if (OURS.test(key) && !(started && OPT_OUT.test(key))) store.removeItem(key)
+      for (const key of Object.keys(store)) if (OURS.test(key) && !(posthogStarted && OPT_OUT.test(key))) store.removeItem(key)
     }
   } catch {
     // Storage blocked: nothing was kept there.
