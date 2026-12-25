@@ -300,7 +300,7 @@ export function ClientDashboard({
       {adminView ? (
         <p role="note" className="sk-body mb-8 max-w-[760px] rounded-sk-panel bg-sk-note px-5 py-4">
           You&apos;re signed in as admin, so you can see this page. {first} sees the same page, without this note.{" "}
-          <a href={`/api/clients/admin?client=${encodeURIComponent(client.id)}`} className="underline underline-offset-4">
+          <a href={`/admin/clients/${encodeURIComponent(client.id)}`} className="underline underline-offset-4">
             Back to admin
           </a>
         </p>

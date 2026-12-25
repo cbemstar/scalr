@@ -41,11 +41,11 @@ copy in `src/content/v4/render-landings.ts`):
    `RENDER_AUTO_DRAFT=1` to start them on arrival). Images and PDFs are sent to Gemini as
    references; CAD/BIM files (DWG, IFC, SKP, RVT) need exporting to a PDF or image first.
    Drafts are private to Karan.
-4. **Review.** Open `/api/renders/admin` and press "Email me a sign-in link": the link goes to
+4. **Review.** Open `/admin` and press "Email me a sign-in link": the link goes to
    `RENDERS_TO_EMAIL` and works for 15 minutes. One sign-in covers the renders and client admins
-   for 90 days. `/api/renders/admin` then lists recent jobs; open one to see drafts, make more with extra direction, or upload your own
-   finished renders ("Upload renders" opens `/renders/studio/<id>`; clients download exactly
-   those files). Tick the ones to show, set the price in NZD, and publish. That emails the client a private link
+   for 90 days. `/admin` then lists what needs you and `/admin/renders` every job; open one to see
+   drafts, make more with extra direction, or upload your own finished renders on its Images tab
+   (clients download exactly those files). Tick the ones to show, set the price in NZD, and publish. That emails the client a private link
    (`/api/renders/open?job=<id>&k=<key>`), which stores their key in a cookie and opens the clean
    page `/renders/preview/<id>`, so keys never reach analytics or other sites.
 5. **Review.** The client sees watermarked, downscaled previews and a comment panel (per image or

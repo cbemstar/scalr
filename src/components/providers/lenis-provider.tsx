@@ -2,6 +2,7 @@
 
 import type { LenisOptions } from "lenis"
 import { ReactLenis } from "lenis/react"
+import { usePathname } from "next/navigation"
 import { useEffect, useMemo, useState } from "react"
 
 function shouldPreventLenis(node: Node) {
@@ -17,7 +18,9 @@ function shouldPreventLenis(node: Node) {
   return allowsVerticalScroll && isActuallyScrollable
 }
 
+/** Smooth scrolling for the public site. The admin scrolls natively, so it feels immediate. */
 export function LenisProvider({ children }: { children: React.ReactNode }) {
+  const isAdminPage = /^\/admin(\/|$)/.test(usePathname() ?? "")
   const [reduceMotion, setReduceMotion] = useState(() =>
     typeof window === "undefined"
       ? false
@@ -48,6 +51,8 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     }),
     [reduceMotion]
   )
+
+  if (isAdminPage) return children
 
   return (
     <ReactLenis root options={options}>

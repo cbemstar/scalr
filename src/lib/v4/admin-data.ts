@@ -1,0 +1,51 @@
+/**
+ * Reads jobs and clients for the admin pages while keeping Vercel Blob use low. Every record is
+ * read from storage once, then kept in this server's memory until storage says it has changed, so
+ * opening a list costs one listing plus only the records that are new. Read-only: anything that
+ * saves a job or client loads its own fresh copy (loadJob, loadClient).
+ */
+import { cache } from "react"
+import { list } from "@vercel/blob"
+
+import { loadClient, type AdsClient } from "@/lib/v4/clients"
+import { blobConfigured, loadJob, type RenderJob } from "@/lib/v4/renders"
+
+type Kept = { stamp: string; value: unknown }
+const store = globalThis as typeof globalThis & { __scalrAdminRecords?: Map<string, Kept> }
+const kept = (store.__scalrAdminRecords ??= new Map())
+
+export type Records<T> = {
+  items: T[]
+  /** Records that are in storage but couldn't be read just now. */
+  failed: number
+  /** Older records left out because of the limit. */
+  older: number
+}
+
+async function readAll<T>(prefix: string, load: (id: string) => Promise<T | null>, limit: number): Promise<Records<T>> {
+  if (!blobConfigured()) return { items: [], failed: 0, older: 0 }
+  const { blobs } = await list({ prefix, limit: 1000 })
+  const records = blobs.filter((b) => b.pathname.endsWith(".json"))
+  const newest = records.sort((a, b) => +new Date(b.uploadedAt) - +new Date(a.uploadedAt)).slice(0, limit)
+  let failed = 0
+  const items = await Promise.all(
+    newest.map(async (b) => {
+      const stamp = `${+new Date(b.uploadedAt)}:${b.size}`
+      const have = kept.get(b.pathname)
+      if (have?.stamp === stamp) return have.value as T
+      const value = await load(b.pathname.slice(prefix.length, -".json".length))
+      if (value) kept.set(b.pathname, { stamp, value })
+      else failed++
+      return value
+    })
+  )
+  return { items: items.filter((v) => v !== null) as T[], failed, older: records.length - newest.length }
+}
+
+export const adminJobs = cache(() => readAll<RenderJob>("renders/jobs/", loadJob, 200))
+
+export const adminClients = cache(async () => {
+  const all = await readAll<AdsClient>("clients/accounts/", loadClient, 500)
+  all.items.sort((a, b) => a.client.business.localeCompare(b.client.business))
+  return all
+})
