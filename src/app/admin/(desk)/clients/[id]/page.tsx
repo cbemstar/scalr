@@ -296,8 +296,9 @@ function CheckupTab({ c }: { c: AdsClient }) {
           {a.summary ? <EmailPreview href={preview(c, "audit")}>Preview saved email</EmailPreview> : null}
         </div>
         <CheckupEditor
-          // Start again from what's saved when the saved check-up changes, and only then.
-          key={JSON.stringify([a.summary, a.wins, a.findings])}
+          // Start again when the saved wording changes, and only then: saving statuses above keeps
+          // whatever is being typed here, and the editor takes the new statuses on by itself.
+          key={JSON.stringify([a.summary, a.wins, a.findings.map((f) => [f.id, f.title, f.meaning, f.action])])}
           endpoint={endpoint(c)}
           summary={a.summary}
           wins={a.wins.join("\n")}

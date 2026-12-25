@@ -9,7 +9,7 @@
  */
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Search, SearchX } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
@@ -62,8 +62,13 @@ export function DataTable<Row extends { id: string }>({
   empty: { title: string; text: string }
 }) {
   const router = useRouter()
-  const [filter, setFilter] = useState(initialFilter)
-  const [query, setQuery] = useState(initialQuery)
+  // The address wins over the page's own values: after Back, those can be from an earlier visit.
+  const address = useSearchParams()
+  const [filter, setFilter] = useState(() => {
+    const asked = address.get("view")
+    return filters.some((f) => f.id === asked) ? asked! : initialFilter
+  })
+  const [query, setQuery] = useState(() => address.get("q") ?? initialQuery)
   const [sort, setSort] = useState<{ id: string; dir: "asc" | "desc" } | null>(null)
   const [page, setPage] = useState(0)
   const search = useRef<HTMLInputElement>(null)

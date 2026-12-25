@@ -144,7 +144,8 @@ export async function GET(request: Request) {
             : null
   if (!built) return adminDeny(request, false)
   return previewPage(
-    built.html.replace(
+    // Links open in a new tab here, not inside the preview. The email that's sent doesn't have this.
+    built.html.replace(/<head([^>]*)>/, '<head$1><base target="_blank">').replace(
       /<body([^>]*)>/,
       `<body$1><p style="margin:0;padding:12px 16px;background:#fdebb4;color:#111212;font:500 14px/1.4 sans-serif">Preview only, not sent. Subject: ${esc(built.subject)}</p>`
     )
@@ -289,7 +290,9 @@ export async function POST(request: Request) {
       const publish = String(form.get("publish") || "0")
       const previous = new Map((c.audit?.findings ?? []).map((f) => [f.title.toLowerCase(), f]))
       const kept = new Map((c.audit?.findings ?? []).map((f) => [f.id, f]))
-      const findings: AuditFinding[] = readFindings(form)
+      // A form without the problem fields (an admin tab from before they existed) leaves them alone.
+      const fromForm = form.has("has-findings") ? readFindings(form) : (c.audit?.findings ?? [])
+      const findings: AuditFinding[] = fromForm
         .map((f) => {
           // The id keeps a problem the same one when its wording changes.
           const before = kept.get(f.id) ?? previous.get(f.title.toLowerCase())

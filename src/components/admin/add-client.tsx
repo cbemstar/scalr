@@ -4,6 +4,7 @@
 import { Dialog } from "@base-ui/react/dialog"
 import { Tabs } from "@base-ui/react/tabs"
 import { Plus, X } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 import { ActionForm, Submit } from "./action-form"
@@ -13,7 +14,13 @@ import { Field } from "./ui"
 const ENDPOINT = "/api/clients/admin"
 
 export function AddClient({ open: startOpen }: { open: boolean }) {
-  const [open, setOpen] = useState(startOpen)
+  const [open, setOpenState] = useState(startOpen)
+  const router = useRouter()
+  /** Closing also clears ?add=1, so the search can open this again and a reload doesn't. */
+  const setOpen = (to: boolean) => {
+    setOpenState(to)
+    if (!to && startOpen) router.replace("/admin/clients", { scroll: false })
+  }
   const [json, setJson] = useState("")
   return (
     <Dialog.Root open={open} onOpenChange={(o) => setOpen(o)}>
@@ -45,7 +52,7 @@ export function AddClient({ open: startOpen }: { open: boolean }) {
               </Tabs.Tab>
             </Tabs.List>
             <Tabs.Panel value="form" keepMounted className="outline-none">
-              <ActionForm endpoint={ENDPOINT} action="create" className="ad-form" onDone={() => setOpen(false)}>
+              <ActionForm endpoint={ENDPOINT} action="create" className="ad-form" onDone={() => setOpenState(false)}>
                 <div className="ad-fields ad-fields--2">
                   <Field id="new-business" label="Business">
                     <input id="new-business" name="business" className="ad-input" required maxLength={160} />
@@ -79,7 +86,7 @@ export function AddClient({ open: startOpen }: { open: boolean }) {
               </ActionForm>
             </Tabs.Panel>
             <Tabs.Panel value="import" keepMounted className="outline-none">
-              <ActionForm endpoint={ENDPOINT} action="import" className="ad-form" onDone={() => setOpen(false)}>
+              <ActionForm endpoint={ENDPOINT} action="import" className="ad-form" onDone={() => setOpenState(false)}>
                 <Field
                   id="new-json"
                   label="Client file (JSON)"

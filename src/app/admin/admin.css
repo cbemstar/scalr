@@ -398,9 +398,6 @@
   .ad-queue a:hover {
     background: var(--sk-surface-2);
   }
-  .ad-queue a:focus-visible {
-    outline-offset: -3px;
-  }
   .ad-queue b {
     display: block;
     font-weight: 600;
@@ -453,9 +450,6 @@
   }
   .ad-filter:hover {
     background: rgb(255 255 255 / 0.7);
-  }
-  .ad-filter:focus-visible {
-    outline-offset: -2px;
   }
   .ad-filter[aria-pressed="true"],
   .ad-filter[aria-selected="true"] {
@@ -757,7 +751,6 @@
   }
   .ad-input:focus-visible {
     border-color: var(--sk-accent);
-    outline-offset: 0;
   }
   textarea.ad-input {
     min-height: 92px;
@@ -813,9 +806,6 @@
   .ad-pick:has(input:focus-visible) {
     outline: 2px solid var(--sk-accent);
     outline-offset: 4px;
-  }
-  .ad-pick input:focus-visible {
-    outline: none;
   }
   .ad-pick label {
     display: block;
@@ -1122,6 +1112,9 @@
       content: attr(data-label) " ";
       color: var(--sk-muted);
     }
+    .ad-table--wide .ad-sort {
+      visibility: hidden;
+    }
     .ad-table--wide .ad-hide-card {
       display: none;
     }
@@ -1328,6 +1321,27 @@
       grid-area: 2 / 2;
     }
   }
+}
+
+/* Focus rings. Outside the layer, because the site's own focus rule (v4.css) is too, and drawn inside
+ * anything that clips its edges. */
+.ad .ad-queue a:focus-visible,
+.ad .ad-figure:focus-visible {
+  outline-offset: -3px;
+}
+.ad .ad-filter:focus-visible {
+  outline-offset: -4px;
+}
+.ad .ad-filter:is([aria-pressed="true"], [aria-selected="true"]):focus-visible {
+  outline-color: #fff;
+}
+.ad .ad-input:focus-visible {
+  outline-offset: 0;
+}
+.ad .ad-pick input:focus-visible,
+.ad .ad-find input:focus-visible,
+.ad .ad-main:focus-visible {
+  outline: none;
 }
 
 @keyframes ad-spin {

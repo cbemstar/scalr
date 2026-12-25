@@ -84,6 +84,8 @@ export function PublishPreviews({
       <div className="ad-fields ad-fields--2">
         <Field id="amount" label="Total price, NZD (no GST)" hint={priceLocked ? "Paid, so the price can't change now." : depositNote || undefined}>
           <input
+            // Follows the price when it's changed on the Money tab.
+            key={price}
             id="amount"
             name="amount"
             className="ad-input"

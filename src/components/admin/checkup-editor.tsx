@@ -38,6 +38,19 @@ export function CheckupEditor({
   hasEmail: boolean
 }) {
   const [findings, setFindings] = useState(saved)
+  // A status saved in the list above replaces the one here, so saving this form can't undo it.
+  const savedStatuses = saved.map((f) => `${f.id}:${f.status}`).join("|")
+  const [seen, setSeen] = useState(savedStatuses)
+  if (seen !== savedStatuses) {
+    const before = new Map(seen.split("|").map((s) => s.split(":") as [string, string]))
+    setSeen(savedStatuses)
+    setFindings((all) =>
+      all.map((f) => {
+        const now = saved.find((s) => s.id === f.id)
+        return now && before.get(f.id) !== now.status ? { ...f, status: now.status } : f
+      })
+    )
+  }
   const list = useRef<HTMLOListElement>(null)
   const edit = (key: string, patch: Partial<EditFinding>) => setFindings((all) => all.map((f) => (f.key === key ? { ...f, ...patch } : f)))
 
@@ -81,6 +94,7 @@ export function CheckupEditor({
         <h3 className="ad-h3">What you&apos;re fixing</h3>
         <p className="ad-hint">Most important first. You can paste lines written as problem | why it matters | what you&apos;re doing | status.</p>
       </div>
+      <input type="hidden" name="has-findings" value="1" />
       <ol className="ad-stack" ref={list}>
         {findings.map((f, i) => (
           <li key={f.key} className="ad-finding">

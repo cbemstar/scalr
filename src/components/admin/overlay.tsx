@@ -3,7 +3,7 @@
 /** Dialogs open inside the admin's own wrapper, where the brand's colours and fonts are defined. */
 import { useSyncExternalStore } from "react"
 
-export const ADMIN_ROOT_ID = "admin-root"
+import { ADMIN_ROOT_ID } from "./root-id"
 
 export const adminRoot = {
   get current() {

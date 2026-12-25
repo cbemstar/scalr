@@ -39,7 +39,11 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function StoragePage({ searchParams }: Props) {
   await requireAdmin("/admin/storage")
   const said = one((await searchParams).drive)
-  const [storage] = await Promise.all([blobConfigured() ? storageState().catch(() => null) : null, loadDriveToken()])
+  const [storage] = await Promise.all([
+    blobConfigured() ? storageState().catch(() => null) : null,
+    // Just connected: read the new access again, not what this server remembers.
+    loadDriveToken(said === "connected"),
+  ])
   const limit = blobLimitBytes()
   const share = storage ? storage.bytes / limit : 0
   const connected = driveConfigured()

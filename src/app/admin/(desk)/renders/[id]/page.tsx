@@ -141,7 +141,7 @@ function CommentsTab({ j }: { j: RenderJob }) {
       <ActionForm endpoint={endpoint(j)} action="reply" reset className="ad-form">
         {j.previews.length ? (
           <Field id="image" label="Reply about">
-            <select id="image" name="image" className="ad-input" defaultValue={comments.at(-1)?.from === "client" ? comments.at(-1)!.image : ""}>
+            <select key={comments.at(-1)?.id ?? "none"} id="image" name="image" className="ad-input" defaultValue={comments.at(-1)?.from === "client" ? comments.at(-1)!.image : ""}>
               <option value="">The whole job</option>
               {j.previews.map((p, i) => (
                 <option key={p.pathname} value={p.pathname}>
@@ -203,10 +203,11 @@ function MoneyTab({ j }: { j: RenderJob }) {
           <ActionForm endpoint={endpoint(j)} action="deposit" className="ad-form">
             <div className="ad-fields ad-fields--2">
               <Field id="total" label="Total price, NZD">
-                <input id="total" name="total" className="ad-input" inputMode="decimal" defaultValue={dollars(total)} placeholder="2490" required />
+                <input key={dollars(total)} id="total" name="total" className="ad-input" inputMode="decimal" defaultValue={dollars(total)} placeholder="2490" required />
               </Field>
               <Field id="deposit" label="Deposit, NZD">
                 <input
+                  key={`${dollars(total)}:${dollars(d?.amount)}`}
                   id="deposit"
                   name="deposit"
                   className="ad-input"

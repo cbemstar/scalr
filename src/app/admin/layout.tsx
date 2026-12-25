@@ -6,7 +6,7 @@
 import type { Metadata } from "next"
 
 import { storckFonts } from "@/app/v4/fonts"
-import { ADMIN_ROOT_ID } from "@/components/admin/overlay"
+import { ADMIN_ROOT_ID } from "@/components/admin/root-id"
 import { cn } from "@/lib/utils"
 import "../v4/v4.css"
 import "./admin.css"

@@ -62,7 +62,7 @@ export async function GET(request: Request) {
         : null
       if (small) {
         return new NextResponse(new Uint8Array(small), {
-          headers: { "Content-Type": "image/webp", "Cache-Control": "private, max-age=604800", "X-Robots-Tag": "noindex" },
+          headers: { "Content-Type": "image/webp", "Cache-Control": "private, max-age=604800", Vary: "Cookie", "X-Robots-Tag": "noindex" },
         })
       }
     }

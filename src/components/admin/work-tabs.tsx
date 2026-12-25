@@ -6,6 +6,7 @@
  * after looking at another, and the open tab is kept in the address for reloads and links.
  */
 import { Tabs } from "@base-ui/react/tabs"
+import { useSearchParams } from "next/navigation"
 import { createContext, useCallback, useContext, useState } from "react"
 
 import { StickyNote, type NoteIcon, type NoteTone } from "@/components/v4/sticky-note"
@@ -38,7 +39,8 @@ function NextNote({ next }: { next: NextStep }) {
 }
 
 export function WorkRecord({ tabs, initial, next, rail, label }: { tabs: WorkTab[]; initial: string; next: NextStep; rail: React.ReactNode; label: string }) {
-  const [tab, setTab] = useState(initial)
+  const asked = useSearchParams().get("tab")
+  const [tab, setTab] = useState(() => (tabs.some((t) => t.id === asked) ? asked! : initial))
 
   const change = useCallback((to: string) => {
     setTab(to)
