@@ -1,0 +1,232 @@
+[
+ {
+  "name": "sign-in returns to the job asked for",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/renders/20261204-a0000003"
+ },
+ {
+  "name": "sign-in email title unchanged",
+  "pass": true,
+  "detail": "Sign in to Renders admin"
+ },
+ {
+  "name": "publish previews",
+  "pass": true,
+  "detail": "[2,125000,\"preview-sent\"]"
+ },
+ {
+  "name": "publish emails the client once",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "reply",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "reply box empties",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "deposit",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "deposit larger than the total is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "mark paid: Escape changes nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "mark paid",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "mark delivered",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "upload renders",
+  "pass": true,
+  "detail": "[{\"pathname\":\"renders/finals/20261209-a0000008/example-interior-render.webp\",\"label\":\"example-interior-render\",\"width\":1800,\"height\":1012}]"
+ },
+ {
+  "name": "make drafts reports the problem",
+  "pass": true,
+  "detail": "0 draft(s) made. Problems: front exterior view from the street: No image or PDF reference to send (CAD files need exporting first) | interior view of the main living area: No image or PDF reference to send (CAD files need exporting first)"
+ },
+ {
+  "name": "no 4K button before payment",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "storage recount",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "payment test",
+  "pass": true,
+  "detail": "53"
+ },
+ {
+  "name": "add client",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "bad import keeps the text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "import client",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "log a change",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "remove a change",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "send changes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "month",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "remove month",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "fix statuses",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "editor follows the saved status",
+  "pass": true,
+  "detail": "fixed"
+ },
+ {
+  "name": "saving statuses keeps unsaved words",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "price follows across tabs",
+  "pass": true,
+  "detail": "1300"
+ },
+ {
+  "name": "Back keeps the list",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/renders?view=done"
+ },
+ {
+  "name": "pasted lines become problems",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "check-up draft",
+  "pass": true,
+  "detail": "{\"summary\":\"Made-up summary.\",\"wins\":[],\"findings\":[{\"id\":\"1cb12aaf7bb6\",\"title\":\"First problem\",\"meaning\":\"why one\",\"action\":\"doing one\",\"status\":\"doing\"},{\"id\":\"9da3cffa4f1b\",\"title\":\"Second problem\",\"meaning\":\"why two\",\"action\":\"doing two\",\"status\":\"fixed\"}]}"
+ },
+ {
+  "name": "check-up publish keeps ids",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "welcome: Cancel sends nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "welcome email",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "email preview",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "details",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "email failure is said",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "keyboard search",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "keyboard tabs",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "tab kept in the address",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/renders/20261201-a0000000?tab=comments"
+ },
+ {
+  "name": "table: search, sort, pages",
+  "pass": true,
+  "detail": "[4,\"Wainuiomata-Papaioea Regional Residential Developments & Construction Partnership Limited\\n\\nBartholomew Featherstonehaugh-Cholmondeley\\n\\n\\tWaiting on the client's review\\tPreview sent\\tDeveloper campaign\\t$7,250\\nDeposit in\\n\\tJust now\",1]"
+ },
+ {
+  "name": "row opens the job",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no intro, no smooth scrolling in the admin",
+  "pass": true,
+  "detail": "{\"html\":\"h-full antialiased font-sans yYmvIW_variable\",\"pre\":false,\"head\":false,\"scroll\":\"auto\"}"
+ },
+ {
+  "name": "moving between pages",
+  "pass": true,
+  "detail": "831,796,799,802"
+ },
+ {
+  "name": "public site keeps smooth scrolling",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no script or hydration errors",
+  "pass": true,
+  "detail": ""
+ }
+]

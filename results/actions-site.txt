@@ -1,0 +1,7 @@
+▲ Next.js 16.5.3
+- Local:         http://localhost:3000
+- Network:       http://10.1.0.239:3000
+✓ Ready in 99ms
+✓ Running next.config.ts took 31ms
+Render 4K job 20261205-a0000004: Image 2: Gemini 503: {"error":"not available in the test"}
+Resend send failed 500 {"message":"no"}

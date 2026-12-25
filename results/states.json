@@ -1,0 +1,192 @@
+[
+ {
+  "name": "signed out /admin shows nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out /admin returns after",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/sign-in?to=%2Fadmin"
+ },
+ {
+  "name": "signed out /admin/renders shows nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out /admin/renders returns after",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/sign-in?to=%2Fadmin%2Frenders"
+ },
+ {
+  "name": "signed out /admin/renders/20261201-a0000000 shows nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out /admin/renders/20261201-a0000000 returns after",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/sign-in?to=%2Fadmin%2Frenders%2F20261201-a0000000"
+ },
+ {
+  "name": "signed out /admin/clients shows nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out /admin/clients returns after",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/sign-in?to=%2Fadmin%2Fclients"
+ },
+ {
+  "name": "signed out /admin/clients/20261217-a0000064 shows nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out /admin/clients/20261217-a0000064 returns after",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/sign-in?to=%2Fadmin%2Fclients%2F20261217-a0000064"
+ },
+ {
+  "name": "signed out /admin/storage shows nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out /admin/storage returns after",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/sign-in?to=%2Fadmin%2Fstorage"
+ },
+ {
+  "name": "sign-in fits a phone",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out POST /api/renders/admin",
+  "pass": true,
+  "detail": "401 404"
+ },
+ {
+  "name": "signed out POST /api/clients/admin",
+  "pass": true,
+  "detail": "401 404"
+ },
+ {
+  "name": "signed out changed nothing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "signed out GET /api/admin/find",
+  "pass": true,
+  "detail": "404"
+ },
+ {
+  "name": "signed out GET /api/renders/file?job=20261201",
+  "pass": true,
+  "detail": "404"
+ },
+ {
+  "name": "signed out GET /api/clients/admin?client=2026",
+  "pass": true,
+  "detail": "404"
+ },
+ {
+  "name": "old address /api/renders/admin",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/renders/20261201-a0000000"
+ },
+ {
+  "name": "old address /api/renders/admin",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/renders"
+ },
+ {
+  "name": "old address /api/clients/admin",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/clients"
+ },
+ {
+  "name": "old address /clients",
+  "pass": true,
+  "detail": "/admin/clients"
+ },
+ {
+  "name": "old address /renders/studio/20261201-a0000000",
+  "pass": true,
+  "detail": "/admin/renders/20261201-a0000000?tab=images"
+ },
+ {
+  "name": "old address /api/renders/admin",
+  "pass": true,
+  "detail": "http://localhost:3000/admin/storage?drive=connected"
+ },
+ {
+  "name": "older sign-in is carried over",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "a sign-in can't be sent elsewhere",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "loading shows at once",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "storage down, then Try again",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "missing job",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "dialog on a phone",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "a second look at the list reads no job again",
+  "pass": true,
+  "detail": "55 then 55"
+ },
+ {
+  "name": "signed out part-way keeps the words",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "empty today",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "empty renders",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "empty clients",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "empty storage",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no script or hydration errors",
+  "pass": true,
+  "detail": ""
+ }
+]

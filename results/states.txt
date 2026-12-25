@@ -1,0 +1,41 @@
+PASS signed out /admin shows nothing 
+PASS signed out /admin returns after 
+PASS signed out /admin/renders shows nothing 
+PASS signed out /admin/renders returns after 
+PASS signed out /admin/renders/20261201-a0000000 shows nothing 
+PASS signed out /admin/renders/20261201-a0000000 returns after 
+PASS signed out /admin/clients shows nothing 
+PASS signed out /admin/clients returns after 
+PASS signed out /admin/clients/20261217-a0000064 shows nothing 
+PASS signed out /admin/clients/20261217-a0000064 returns after 
+PASS signed out /admin/storage shows nothing 
+PASS signed out /admin/storage returns after 
+PASS sign-in fits a phone 
+PASS signed out POST /api/renders/admin 
+PASS signed out POST /api/clients/admin 
+PASS signed out changed nothing 
+PASS signed out GET /api/admin/find 
+PASS signed out GET /api/renders/file?job=20261201 
+PASS signed out GET /api/clients/admin?client=2026 
+PASS old address /api/renders/admin 
+PASS old address /api/renders/admin 
+PASS old address /api/clients/admin 
+PASS old address /clients 
+PASS old address /renders/studio/20261201-a0000000 
+PASS old address /api/renders/admin 
+PASS older sign-in is carried over 
+PASS a sign-in can't be sent elsewhere 
+PASS loading shows at once 
+PASS storage down, then Try again 
+PASS missing job 
+PASS dialog on a phone 
+NET late reads  | twice before: -a0000000,-a0000003,-a0000004
+PASS a second look at the list reads no job again 
+NET 401 POST http://localhost:3000/api/renders/admin?job=20261201-a0000000
+PASS signed out part-way keeps the words 
+PASS empty today 
+PASS empty renders 
+PASS empty clients 
+PASS empty storage 
+PASS no script or hydration errors 
+38 of 38 passed

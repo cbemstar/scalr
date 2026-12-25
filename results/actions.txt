@@ -1,0 +1,68 @@
+PASS sign-in returns to the job asked for 
+PASS sign-in email title unchanged 
+NET GET http://localhost:3000/api/renders/file?job=20261204-a0000003&d=0&w=800 net::ERR_ABORTED
+NET GET http://localhost:3000/api/renders/file?job=20261204-a0000003&d=1&w=800 net::ERR_ABORTED
+NET GET http://localhost:3000/api/renders/file?job=20261204-a0000003&d=2&w=800 net::ERR_ABORTED
+PASS publish previews 
+PASS publish emails the client once 
+NET GET http://localhost:3000/api/renders/file?job=20261204-a0000003&d=0&w=800 net::ERR_ABORTED
+NET GET http://localhost:3000/api/renders/file?job=20261204-a0000003&d=1&w=800 net::ERR_ABORTED
+NET GET http://localhost:3000/api/renders/file?job=20261204-a0000003&d=2&w=800 net::ERR_ABORTED
+PASS reply 
+PASS reply box empties 
+PASS deposit 
+NET 422 POST http://localhost:3000/api/renders/admin?job=20261202-a0000001
+PASS deposit larger than the total is refused 
+PASS mark paid: Escape changes nothing 
+PASS mark paid 
+PASS mark delivered 
+NET 200 POST http://localhost:3000/api/renders/admin-upload
+NET 200 PUT http://localhost:4010/api/blob/?pathname=renders%2Ffinals%2F20261209-a0000008%2Fexample-interior-render.webp
+PASS upload renders 
+NET GET http://localhost:3000/api/renders/file?job=20261209-a0000008&d=0&w=800 net::ERR_ABORTED
+PASS make drafts reports the problem 
+PASS no 4K button before payment 
+PASS storage recount 
+PASS payment test 
+PASS add client 
+NET 422 POST http://localhost:3000/api/clients/admin
+PASS bad import keeps the text 
+PASS import client 
+PASS log a change 
+PASS remove a change 
+PASS send changes 
+PASS month 
+PASS remove month 
+PASS fix statuses 
+PASS editor follows the saved status 
+PASS saving statuses keeps unsaved words 
+PASS price follows across tabs 
+PASS Back keeps the list 
+NET GET http://localhost:3000/api/renders/file?job=20261205-a0000004&d=0&w=160 net::ERR_ABORTED
+NET GET http://localhost:3000/api/renders/file?job=20261206-a0000005&d=0&w=160 net::ERR_ABORTED
+PASS pasted lines become problems 
+PASS check-up draft 
+PASS check-up publish keeps ids 
+PASS welcome: Cancel sends nothing 
+PASS welcome email 
+PASS email preview 
+PASS details 
+PASS email failure is said 
+PASS keyboard search 
+PASS keyboard tabs 
+PASS tab kept in the address 
+PASS table: search, sort, pages 
+PASS row opens the job 
+PASS no intro, no smooth scrolling in the admin 
+NET moves /admin/clients/20261218-a0000065 13 15, /admin/clients/20261219-a0000066 5 10, /admin/clients/20261221-a0000068 7 10, /admin/clients/20261217-a0000064 8 9, /admin 6 19, /admin/renders 7 20
+PASS moving between pages 
+page moves ms 831,796,799,802
+NET inside /admin/renders {"url":1}
+NET inside /admin/clients {"url":15,"skel":15,"ready":315}
+NET inside /admin {"url":14,"skel":14,"ready":317}
+NET inside /admin/storage {"url":13,"skel":13,"ready":311}
+NET inside /admin/renders {"url":14,"skel":14,"ready":315}
+NET GET http://localhost:3000/api/renders/file?job=20261209-a0000008&d=0&w=160 net::ERR_ABORTED
+PASS public site keeps smooth scrolling 
+PASS no script or hydration errors 
+46 of 46 passed
