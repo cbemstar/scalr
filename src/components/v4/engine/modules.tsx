@@ -54,7 +54,7 @@ function ModuleCard({ m, index }: { m: EngineModule; index: number }) {
           className={cn(
             "relative overflow-hidden rounded-sk-panel bg-sk-surface-2 min-[810px]:h-[300px] min-[1200px]:h-[340px]",
             // Phones show the whole drawing under the tag; wider cards have room to crop it.
-            portrait ? "h-[260px]" : "max-[809px]:aspect-[3/2] max-[809px]:bg-[#ebebeb]",
+            portrait ? "h-[260px]" : "max-[809px]:aspect-[3/2] max-[809px]:bg-[#ececec]",
             wide && "min-[810px]:order-2 min-[810px]:h-full min-[810px]:min-h-[340px]"
           )}
         >

@@ -190,7 +190,7 @@ export function PriceTable() {
 
 function Price({ value }: { value: string | null }) {
   return (
-    <td className={cn("sk-body py-4 pr-3 align-top tabular-nums last:pr-0 max-[374px]:text-[14px] min-[810px]:py-5 min-[810px]:text-[20px]", !value && "text-sk-muted")}>
+    <td className={cn("sk-body py-4 pr-3 align-top tabular-nums last:pr-0 max-[374px]:text-[14px] min-[810px]:py-5 min-[810px]:text-[18px] min-[1200px]:text-[20px]", !value && "text-sk-muted")}>
       {value ?? "None published"}
     </td>
   )
