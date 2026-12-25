@@ -108,7 +108,7 @@ export const briefFaq = [
   },
   {
     q: "What happens to my drawings?",
-    a: "They're stored privately, used only for your job and never used to train AI. They're kept for 12 months after your order is complete, then deleted, or sooner if you ask.",
+    a: "They're stored privately, used only for your job and never used to train AI. After your order is complete they're kept in our private archive, and deleted whenever you ask.",
   },
 ]
 

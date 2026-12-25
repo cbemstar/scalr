@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${rendersRoute}/terms` },
 }
 
-const UPDATED = "17 December 2026"
+const UPDATED = "25 December 2026"
 
 type Section = { title: string; body: (string | string[])[] }
 
@@ -119,7 +119,7 @@ const sections: Section[] = [
   {
     title: "13. Files and how long we keep them",
     body: [
-      "We keep your uploads, previews and final files for 12 months after your order is complete so you can download them again, then delete them. You can ask us to delete them sooner. Keep your own copies. Our privacy policy explains who processes your files for us.",
+      "After your order is complete, we keep your uploads, previews and final files in our private archive, so you can download them again and we can pick up later changes. Ask us at any time and we'll delete them. Keep your own copies too. Our privacy policy explains who processes your files for us.",
     ],
   },
   {

@@ -104,7 +104,8 @@ export default function PrivacyPage() {
       </ul>
       <p>
         These companies process your information on our behalf and don&apos;t use it for their own purposes. We
-        keep order files for 12 months after your order is complete, then delete them; payment and invoice
+        keep order files in our private archive after your order is complete, so clients can download them
+        again and we can pick up later changes, and we delete them whenever a client asks; payment and invoice
         records are kept for 7 years, as New Zealand tax law requires. You don&apos;t have to upload anything,
         but we can&apos;t make renders without your drawings. Our forms use Vercel BotID and, where enabled,
         Cloudflare Turnstile to block automated spam; they check signals from your browser and don&apos;t track

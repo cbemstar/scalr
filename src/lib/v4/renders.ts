@@ -200,7 +200,7 @@ export type RenderJob = {
 }
 
 /** Version of the render terms at /renders/terms that new orders agree to. */
-export const RENDER_TERMS_VERSION = "2026-12-17"
+export const RENDER_TERMS_VERSION = "2026-12-25"
 
 /** Packs that take a 50% deposit before work starts (Karan's terms, Dec 2026). */
 export const DEPOSIT_PACKS: RenderOrder["pack"][] = ["builder", "developer"]
