@@ -57,6 +57,11 @@ export const accuracyRules = {
       source: { label: "Commerce Commission, AI and the Fair Trading Act", href: "https://www.comcom.govt.nz/business/your-obligations-as-a-business/ai-guidance-for-businesses/ai-and-the-fair-trading-act/" },
     },
     {
+      title: "Say when AI made the picture",
+      body: "The ACCC's advice on advertising tells businesses to clearly disclose where images have been digitally created or enhanced using AI. A short line under the image is enough to read on a phone.",
+      source: { label: "ACCC, False or misleading claims", href: "https://www.accc.gov.au/consumers/advertising-and-promotions/false-or-misleading-claims" },
+    },
+    {
       title: "\"Artist's impression\" doesn't fix a wrong picture",
       body: "In Ripani v Century Legend, a render marked \"Artist Impression\" showed a wide opening to a terrace that couldn't be built. The Federal Court found it misleading, and said those words didn't fix it. On appeal in 2022 the Full Court agreed the disclaimers in the contract didn't either, but ordered a new trial on whether the buyers had kept relying on the image. In 2024 the court found that they had.",
       source: { label: "Ripani v Century Legend Pty Ltd (No 4) [2024] FCA 1211", href: "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2024/2024fca1211" },

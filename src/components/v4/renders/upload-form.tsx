@@ -11,6 +11,7 @@ import { upload } from "@vercel/blob/client"
 import { UploadIcon } from "lucide-react"
 
 import { TurnstileField } from "@/components/common/turnstile-field"
+import { BRIEF_STORAGE_KEY } from "@/content/v4/render-brief"
 import { rendersPacks, rendersUpload as u } from "@/content/v4/renders"
 import { metaLead, metaMatch } from "@/lib/meta/pixel"
 import { track } from "@/lib/track"
@@ -96,6 +97,16 @@ export function RendersUploadForm() {
     readSource() // keeps the ad tags of the landing page for the rest of the visit
     const q = new URLSearchParams(window.location.search).get("pack")
     if (q && packOptions.some((p) => p.id === q)) setPack(q as Pack)
+    // A brief built on /renders/what-to-send waits in this tab; it only fills an empty notes box.
+    try {
+      const brief = sessionStorage.getItem(BRIEF_STORAGE_KEY)
+      if (brief) {
+        sessionStorage.removeItem(BRIEF_STORAGE_KEY)
+        setValues((s) => (s.notes ? s : { ...s, notes: brief.slice(0, 4000) }))
+      }
+    } catch {
+      // Storage blocked: the notes box starts empty.
+    }
   }, [])
 
   useEffect(() => {

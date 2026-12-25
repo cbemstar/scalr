@@ -8,6 +8,7 @@
  * the main page.
  */
 import { accuracyPage, accuracyRoute } from "./render-accuracy"
+import { briefPage, briefRoute } from "./render-brief"
 import { costPage, costRoute } from "./render-cost"
 import { rendersHero, rendersRoute, type RenderPack } from "./renders"
 
@@ -137,6 +138,68 @@ export const renderLandings: RenderLanding[] = [
     ],
   },
   {
+    slug: "artist-impressions",
+    linkLabel: "Artist's impressions",
+    linkBlurb: "A picture of the finished home for the listing and signboard, before it's built.",
+    seo: {
+      title: "Artist's impressions of homes from your plans | Scalr",
+      description:
+        "Photoreal artist's impressions of homes and developments sold off the plan in Australia and NZ, made from your drawings and checked against them by a person.",
+    },
+    hero: {
+      ...rendersHero,
+      eyebrow: "Artist's impressions",
+      title: "An artist's impression that matches the drawings",
+      lead: "Send your elevations, floor plan or site plan. Get a photoreal picture of the finished home for the listing, the signboard and the brochure.",
+      word: "Impression",
+    },
+    pairId: "elevation-to-street",
+    points: {
+      label: "Same thing, two names",
+      title: "A picture of a home that isn't built yet",
+      items: [
+        "Agents often say artist's impression, builders often say render",
+        "Street, aerial, interior and outdoor views from the same drawings",
+        "Photoreal, not watercolour or pencil",
+        "Checked against your elevations and plans before you see it",
+      ],
+    },
+    guide: {
+      label: "What's an impression",
+      title: "What should match the plans, and what can be styled",
+      lead: "The label tells buyers the home isn't built. It doesn't excuse a picture that's wrong, so the building itself should match your drawings.",
+      columns: ["In the picture", "How close it should be"],
+      rows: [
+        { name: "Rooflines, windows and doors", body: "The same as the elevations." },
+        { name: "Brick, cladding and joinery", body: "The same as the schedule buyers will sign." },
+        { name: "Rooms and walls", body: "The same as the floor plan." },
+        { name: "Driveways and boundaries", body: "The same as the site plan." },
+        { name: "Views and neighbours", body: "What's really there. If it isn't, say so next to the picture." },
+        { name: "Trees and lawn", body: "Shown grown in. That part is the impression." },
+        { name: "Furniture and cars", body: "Styling. Say if they aren't part of the price." },
+      ],
+    },
+    featuredPack: "single",
+    faq: [
+      {
+        q: "Is an artist's impression the same as a 3D render?",
+        a: "For a home sold off the plan, usually yes: both are a picture of the finished building made from the drawings. Some studios still draw them by hand or in watercolour. Mine are photoreal.",
+      },
+      {
+        q: "Does the label protect me if the picture is wrong?",
+        a: "Not on its own. In 2022 an Australian court found a render marked \"Artist Impression\" misleading because it showed an opening that couldn't be built. My guide on AI renders and accuracy has the case and the rules. It's general information, not legal advice.",
+      },
+      {
+        q: "What should I write under the image?",
+        a: "Say it's an artist's impression, and that it was made with AI. The ACCC tells businesses to clearly disclose images created or enhanced with AI, and I use AI for the drafts.",
+      },
+      {
+        q: "How much does an artist's impression cost?",
+        a: "The Single home pack is $1,190 in New Zealand dollars for four images of one home. The guide on what renders cost lists what eight studios publish for a single image.",
+      },
+    ],
+  },
+  {
     slug: "interior-renders",
     linkLabel: "Interior renders",
     linkBlurb: "Kitchens, living rooms and bedrooms at eye level, from your floor plan and colour schedule.",
@@ -258,5 +321,6 @@ export const renderLandingLinks = {
 /** Guides that belong with the render pages; linked from every one of them. */
 export const renderGuides = [
   { href: costRoute, label: costPage.linkLabel, blurb: costPage.linkBlurb },
+  { href: briefRoute, label: briefPage.linkLabel, blurb: briefPage.linkBlurb },
   { href: accuracyRoute, label: accuracyPage.linkLabel, blurb: accuracyPage.linkBlurb },
 ]

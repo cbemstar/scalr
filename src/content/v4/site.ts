@@ -30,6 +30,7 @@ export const v4Routes = {
   interactive3d: "/renders/interactive-3d",
   renderCost: "/renders/cost",
   renderAccuracy: "/renders/ai-accuracy",
+  renderBrief: "/renders/what-to-send",
   renderTerms: "/renders/terms",
   work: "/work",
   services: "/#services",
