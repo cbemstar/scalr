@@ -13,6 +13,7 @@ import { WorkRecord, type WorkTab } from "@/components/admin/work-tabs"
 import { CLIENT_TABS, clientNextStep, clientRow, lastMonth, type ClientTab } from "@/lib/v4/admin-clients"
 import { when } from "@/lib/v4/admin-jobs"
 import { one, requireAdmin, signedIn } from "@/lib/v4/admin-page"
+import { seenClient } from "@/lib/v4/admin-data"
 import {
   CLIENT_STAGES,
   clientDashboardHref,
@@ -39,7 +40,8 @@ const client = cache(loadClient)
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const c = (await signedIn()) ? await client((await params).id) : null
+  const { id } = await params
+  const c = (await signedIn()) ? (seenClient(id) ?? (await client(id))) : null
   return { title: c?.client.business || "Client" }
 }
 

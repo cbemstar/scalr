@@ -61,6 +61,13 @@ async function readAll<T>(prefix: string, load: (id: string) => Promise<T | null
   return { items: items.filter((v) => v !== null) as T[], failed, older: records.length - newest.length }
 }
 
+/**
+ * A record as the last list saw it, without reading storage. For page titles: Next asks for those
+ * ahead of time for every link in view, which would otherwise read each job on the list again.
+ */
+export const seenJob = (id: string) => kept.get(`renders/jobs/${id}.json`)?.value as RenderJob | undefined
+export const seenClient = (id: string) => kept.get(`clients/accounts/${id}.json`)?.value as AdsClient | undefined
+
 export const adminJobs = cache(() => readAll<RenderJob>("renders/jobs/", loadJob, 200))
 
 export const adminClients = cache(async () => {

@@ -13,6 +13,7 @@ import { WorkRecord, type WorkTab } from "@/components/admin/work-tabs"
 import { rendersPreviewHref } from "@/content/v4/renders"
 import { ago, JOB_STATUS, JOB_TABS, jobActivity, jobBalance, jobStages, nextStep, packName, received, totalOf, when, type JobTab } from "@/lib/v4/admin-jobs"
 import { one, requireAdmin, signedIn } from "@/lib/v4/admin-page"
+import { seenJob } from "@/lib/v4/admin-data"
 import { DEFAULT_VIEWS } from "@/lib/v4/render-drafts"
 import { driveConfigured, driveFolderUrl, loadDriveToken, needsHandover, WORKING_KEEP_DAYS } from "@/lib/v4/render-drive"
 import { stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
@@ -37,7 +38,8 @@ const job = cache(loadJob)
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const j = (await signedIn()) ? await job((await params).id) : null
+  const { id } = await params
+  const j = (await signedIn()) ? (seenJob(id) ?? (await job(id))) : null
   return { title: j ? j.client.business || j.client.name : "Render job" }
 }
 
