@@ -107,7 +107,10 @@ export function TurnstileField({ siteKey, onToken, onError, className }: Turnsti
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         strategy="lazyOnload"
+        // onLoad covers a second form waiting on the same script. onReady also runs each time a form
+        // mounts again (coming back from another page, or after a failed send), when onLoad doesn't.
         onLoad={() => setApiReady(true)}
+        onReady={() => setApiReady(true)}
         onError={() => onErrorRef.current?.()}
       />
       <div
