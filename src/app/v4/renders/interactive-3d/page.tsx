@@ -16,7 +16,6 @@ import { RendersLandingLinks } from "@/components/v4/renders/landing-links"
 import { RendersPacks } from "@/components/v4/renders/packs"
 import { SectionIntro } from "@/components/v4/section-intro"
 import { siteConfig } from "@/config/site"
-import { homeDesigns } from "@/content/v4/homes-3d"
 import { interactive3d as c, packs3d, pricesAreProposed } from "@/content/v4/interactive-3d"
 import { rendersRoute } from "@/content/v4/renders"
 import { v4Routes } from "@/content/v4/site"
@@ -90,8 +89,7 @@ export default function Interactive3dPage() {
 
       <section id="interactive" aria-label={c.studio.title} className="sk-container scroll-mt-24">
         <HomeStudio />
-        <div className="mt-4 flex flex-col gap-2 px-2 min-[1024px]:flex-row min-[1024px]:justify-between min-[1024px]:gap-10">
-          <p className="sk-body max-w-[760px] text-sk-muted">{homeDesigns[0].note}</p>
+        <div className="mt-4 flex px-2 min-[1024px]:justify-end">
           <Link href={c.studio.alone.href} target="_blank" className="sk-body shrink-0 underline underline-offset-4 hover:text-sk-muted">
             {c.studio.alone.label}
             <span className="sr-only"> (opens in a new tab)</span>

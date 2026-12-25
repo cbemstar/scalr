@@ -788,6 +788,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
                         </label>
                       ) : null}
                       <p className="sk-small px-1 text-sk-muted">{c.summary.note}</p>
+                      {wide ? <p className="sk-small px-1 text-sk-muted">{home.note}</p> : null}
                     </div>
                   ) : null}
                 </div>
@@ -859,6 +860,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
           }}
         />
       </div>
+      {!wide ? <p className="sk-body max-w-[820px] px-3 pt-3 pb-3 text-sk-muted min-[810px]:px-4">{home.note}</p> : null}
       <p aria-live="polite" className="sr-only">
         {said}
       </p>

@@ -104,7 +104,7 @@ export const realStreet = {
   loading: "Loading the home…",
   retry: "Try again",
   error: "The home didn't load. Check your connection and try again.",
-  flat: "This browser can't show 3D, so the home can't be placed here. Try another browser or your phone.",
+  flat: "This browser can't show 3D, so the home can't be placed here. Try another browser or device.",
   sliders: {
     ahead: "Distance from the camera",
     across: "Left or right",
