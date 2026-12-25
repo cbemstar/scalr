@@ -16,6 +16,7 @@ export const studioCopy = {
   loading: "Loading the home…",
   retry: "Try again",
   error: "The 3D view didn't load. Check your connection and try again.",
+  flat: "This browser can't show 3D, so this is a picture of the original look. You can still choose finishes and share your list.",
   finishError: "That finish didn't load. Try again.",
   upgrade: "Upgrade",
 
@@ -80,9 +81,10 @@ export const studioCopy = {
       "Swap brick, cladding, roof and paint",
       "Try different rooflines and room layouts",
       "See each material on its own",
-      "Walk through the single-level home",
       "Share a link to the version you made",
     ],
+    /** Only one sample home has an inside, so a page showing just one of the others leaves this out. */
+    walk: "Walk through the single-level home",
   },
 }
 
@@ -101,6 +103,8 @@ export const realStreet = {
   place: "Place the home",
   loading: "Loading the home…",
   retry: "Try again",
+  error: "The home didn't load. Check your connection and try again.",
+  flat: "This browser can't show 3D, so the home can't be placed here. Try another browser or your phone.",
   sliders: {
     ahead: "Distance from the camera",
     across: "Left or right",
@@ -321,5 +325,5 @@ export const homeInteractive = {
   ],
   primary: { label: "Try it in 3D", href: interactive3dPath },
   secondary: { label: "See renders", href: "/renders" },
-  note: "Our own sample design, not a client project.",
+  note: "My own sample design, not a client project.",
 }

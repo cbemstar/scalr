@@ -228,7 +228,7 @@ const STREET_VIEWS = [
 ]
 
 const ELEVATION_NOTE =
-  "Our own sample design, not a client project. The drawing shows only the front, so the back, rooms, garden and street are assumed. An artist's impression, not for construction."
+  "My own sample design, not a client project. The drawing shows only the front, so the back, rooms, garden and street are assumed. An artist's impression, not for construction."
 
 const LOOKS = {
   coastal: { brick: "white", cladding: "white", roof: "light", joinery: "white", garage: "white", door: "sage", trim: "white", drive: "concrete", fence: "natural" },

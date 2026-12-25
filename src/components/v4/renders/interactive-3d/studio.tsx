@@ -37,8 +37,10 @@ import { cn } from "@/lib/utils"
 import { Button } from "../../button"
 import { FilterPills } from "../../filter-pills"
 import type { HomeScene, Picked } from "./scene"
+import { canDraw3d } from "./support"
 
-type Status = "drawing" | "loading" | "ready" | "error"
+/** "flat" is a browser that can't draw 3D: it gets a picture, and the choices still work. */
+type Status = "drawing" | "loading" | "ready" | "error" | "flat"
 type Tab = "finishes" | "plan" | "apart" | "summary"
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -148,18 +150,22 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
   const options = inScene(home.options, place.id)
   const selection = selections[homeId]
   const ready = status === "ready"
+  const flat = status === "flat"
+  const choosing = ready || flat
   const wide = full || fill
 
   // ─── Opening a home ───────────────────────────────────────
   const start = useCallback((next: HomeId, scene: SceneId = "outside") => {
+    const drawable = canDraw3d()
     setHomeId(next)
-    setSceneId(scene)
-    setStatus("loading")
+    setSceneId(drawable ? scene : "outside")
+    setStatus(drawable ? "loading" : "flat")
     setBuild(0)
     setApart(0)
     setOnly(null)
     setOpenPart(null)
     setView("")
+    if (!drawable) return setTab((t) => (t === "apart" ? "finishes" : t))
     setRun((n) => n + 1)
   }, [])
 
@@ -412,7 +418,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
             </select>
           </label>
         ) : null}
-        {home.scenes.length > 1 ? (
+        {home.scenes.length > 1 && !flat ? (
           <FilterPills
             label={c.pickScene}
             options={home.scenes.map((x) => ({ value: x.id, label: x.label }))}
@@ -425,7 +431,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
         {!wide ? <p className="sk-body text-sk-muted max-[809px]:hidden">{home.madeFrom}</p> : null}
         {wide ? (
           <div className="ml-auto flex gap-2">
-            {ready ? (
+            {choosing ? (
               <button
                 type="button"
                 aria-pressed={showPanel}
@@ -461,10 +467,11 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={home.drawing.src}
-            alt={ready ? "" : home.drawing.alt}
+            alt={choosing ? "" : home.drawing.alt}
             loading="lazy"
-            className={cn("absolute inset-0 size-full object-contain", (ready || inside) && "invisible")}
+            className={cn("absolute inset-0 size-full object-contain", (choosing || inside) && "invisible")}
           />
+          {flat ? <Image src={home.poster} alt={sceneOf(home, "outside").modelAlt} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" /> : null}
           <canvas
             key={`${homeId}-${place.id}-${run}`}
             ref={canvasRef}
@@ -500,6 +507,10 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
                 </IconButton>
               </div>
             </>
+          ) : flat ? (
+            <p role="status" className="sk-small absolute inset-x-3 bottom-3 rounded-sk-pill bg-white/95 px-3 py-2 min-[810px]:right-auto min-[810px]:bottom-4 min-[810px]:left-4 min-[810px]:max-w-[420px]">
+              {c.flat}
+            </p>
           ) : (
             <div className="absolute inset-x-3 bottom-3 flex flex-col items-center gap-3 min-[810px]:bottom-6">
               {status === "error" ? (
@@ -519,10 +530,10 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
         {/* ─── The choices ─── */}
         {panelOpen ? (
           <div className={cn("flex min-h-0 flex-col rounded-sk-large bg-sk-surface-2", !wide && "min-[1024px]:h-[680px]")}>
-            {ready ? (
+            {choosing ? (
               <>
                 <div role="group" aria-label={c.panelLabel} className="flex gap-1 p-2">
-                  {c.tabs.filter((t) => !(inside && t.id === "apart")).map((t) => (
+                  {c.tabs.filter((t) => !((inside || flat) && t.id === "apart")).map((t) => (
                     <button
                       key={t.id}
                       type="button"
@@ -612,15 +623,17 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
                                       />
                                     ))}
                                   </fieldset>
-                                  <button
-                                    type="button"
-                                    aria-pressed={only === part.id}
-                                    onClick={() => isolate(only === part.id ? null : part.id)}
-                                    className="sk-small mt-1 flex min-h-11 items-center gap-2 rounded-sk-pill px-2 underline underline-offset-4 hover:bg-sk-surface-2"
-                                  >
-                                    <Eye className="size-4" aria-hidden="true" />
-                                    {only === part.id ? c.showAll : c.showOnly}
-                                  </button>
+                                  {flat ? null : (
+                                    <button
+                                      type="button"
+                                      aria-pressed={only === part.id}
+                                      onClick={() => isolate(only === part.id ? null : part.id)}
+                                      className="sk-small mt-1 flex min-h-11 items-center gap-2 rounded-sk-pill px-2 underline underline-offset-4 hover:bg-sk-surface-2"
+                                    >
+                                      <Eye className="size-4" aria-hidden="true" />
+                                      {only === part.id ? c.showAll : c.showOnly}
+                                    </button>
+                                  )}
                                 </div>
                               ) : null}
                             </li>
@@ -777,7 +790,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
                 <div>
                   <h3 className="sk-h5">{c.intro.title}</h3>
                   <ul className="mt-4 flex flex-col gap-3">
-                    {c.intro.points.map((p) => (
+                    {[...c.intro.points, ...(!onlyHome || home.scenes.some((x) => x.id === "inside") ? [c.intro.walk] : [])].map((p) => (
                       <li key={p} className="sk-body flex gap-3">
                         <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                         {p}

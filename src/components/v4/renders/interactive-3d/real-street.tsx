@@ -19,6 +19,7 @@ import { FilterPills } from "../../filter-pills"
 import { SectionIntro } from "../../section-intro"
 import { CAR_HEIGHT, fovAt, googleKey, openStreet, type Street } from "./google-street"
 import type { Lens, Overlay, Place } from "./overlay"
+import { canDraw3d } from "./support"
 
 type Mode = "photo" | "street"
 type Picture = { src: string; width: number; height: number; own: boolean }
@@ -76,7 +77,7 @@ export function RealStreet() {
   const [picture, setPicture] = useState<Picture>(SAMPLE.picture)
   const [place, setPlace] = useState<Place>(SAMPLE.place)
   const [lens, setLens] = useState<Lens>(SAMPLE.lens)
-  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle")
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error" | "flat">("idle")
   const [address, setAddress] = useState("")
   const [message, setMessage] = useState("")
   const [streetOpen, setStreetOpen] = useState(false)
@@ -107,7 +108,7 @@ export function RealStreet() {
         void o.setSelection(latest.current.selection).catch(() => {})
         setStatus("ready")
       })
-      .catch(() => live && setStatus("error"))
+      .catch(() => live && setStatus(canDraw3d() ? "error" : "flat"))
     return () => {
       live = false
       made?.dispose()
@@ -297,16 +298,23 @@ export function RealStreet() {
                   <p className="sk-body max-w-[460px] rounded-sk-pill bg-white px-4 py-3 text-center">{c.street.needsKey}</p>
                 ) : mode === "street" && !streetOpen ? (
                   <p className="sk-body rounded-sk-pill bg-white px-4 py-3 text-center">{c.street.start}</p>
+                ) : status === "flat" ? (
+                  <p role="status" className="sk-body max-w-[460px] rounded-sk-pill bg-white px-4 py-3 text-center">{c.flat}</p>
                 ) : (
-                  <Button
-                    label={status === "loading" ? c.loading : status === "error" ? c.retry : c.place}
-                    aria-busy={status === "loading"}
-                    onClick={() => {
-                      if (status === "loading") return
-                      setStatus("idle")
-                      requestAnimationFrame(() => setStatus("loading"))
-                    }}
-                  />
+                  <>
+                    {status === "error" ? (
+                      <p role="alert" className="sk-body rounded-sk-pill bg-white px-3 py-2 text-center">{c.error}</p>
+                    ) : null}
+                    <Button
+                      label={status === "loading" ? c.loading : status === "error" ? c.retry : c.place}
+                      aria-busy={status === "loading"}
+                      onClick={() => {
+                        if (status === "loading") return
+                        setStatus("idle")
+                        requestAnimationFrame(() => setStatus("loading"))
+                      }}
+                    />
+                  </>
                 )}
               </div>
             ) : mode === "photo" ? (
