@@ -52,7 +52,7 @@ export function Blog() {
             </ul>
             <p className="sk-body-l">{blog.bar}</p>
           </div>
-          <Button href={blog.seeAll.href} label={blog.seeAll.label} />
+          <Button href={blog.seeAll.href} label={blog.seeAll.label} className="shrink-0" />
         </div>
       </Reveal>
     </section>

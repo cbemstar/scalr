@@ -6,6 +6,7 @@
  */
 import { cn } from "@/lib/utils"
 
+import { keepWords } from "./keep-words"
 import { Reveal } from "./reveal"
 import { BracketLabel } from "./section-intro"
 
@@ -37,7 +38,7 @@ export function PageHeader({ label, title, heading, lead, aside, children, class
         </Reveal>
         <div className="flex min-w-0 flex-col gap-6 min-[1200px]:col-start-2 min-[1200px]:row-span-2 min-[1200px]:row-start-1 min-[1200px]:gap-8">
           {heading ?? (
-            <h1 className="sk-h1 sk-indent sk-rise">{title}</h1>
+            <h1 className="sk-h1 sk-indent sk-rise">{title ? keepWords(title) : null}</h1>
           )}
           {lead ? (
             <p className="sk-lead sk-rise max-w-[845px]">{lead}</p>

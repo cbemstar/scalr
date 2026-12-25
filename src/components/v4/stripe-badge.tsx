@@ -38,7 +38,7 @@ export function StripeBadge({ tone = "light", className }: { tone?: "light" | "d
           alt="Stripe"
           width={STRIPE_WORDMARK.width}
           height={STRIPE_WORDMARK.height}
-          className="h-7 w-auto"
+          className="h-7 w-[67px] shrink-0"
         />
       ) : (
         <span className={cn("font-semibold", dark ? "text-sk-paper" : "text-sk-ink")}>Stripe</span>

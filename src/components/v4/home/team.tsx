@@ -43,8 +43,8 @@ export function Team() {
           </div>
           <ul className="grid gap-3 min-[810px]:grid-cols-3 min-[810px]:gap-6">
             {team.stats.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={0.2 + i * 0.1} className="flex gap-1.5">
-                <span className="flex w-[100px] shrink-0 items-center justify-center rounded-sk-panel border border-white/10 bg-sk-glass text-[40px] leading-none font-semibold tracking-[-0.03em] backdrop-blur-md min-[1200px]:w-[112px] min-[1200px]:text-[48px]">
+              <Reveal as="li" key={s.title} delay={0.2 + i * 0.1} className="flex gap-1.5 min-[810px]:max-[1199px]:flex-col">
+                <span className="flex w-[100px] shrink-0 items-center justify-center rounded-sk-panel border border-white/10 bg-sk-glass text-[40px] leading-none font-semibold tracking-[-0.03em] backdrop-blur-md min-[810px]:max-[1199px]:w-full min-[810px]:max-[1199px]:py-5 min-[1200px]:w-[112px] min-[1200px]:text-[48px]">
                   {s.value}
                 </span>
                 <span className="flex flex-1 flex-col justify-center rounded-sk-panel border border-white/10 bg-sk-glass px-5 py-5 backdrop-blur-md">

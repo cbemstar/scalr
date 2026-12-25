@@ -56,7 +56,7 @@ export function Collapsible({
         >
           <span className="flex min-w-0 flex-col gap-1.5">
             <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className={big ? "sk-h5" : "sk-h6"}>{title}</span>
+              <span className={cn("min-w-0 wrap-anywhere", big ? "sk-h5" : "sk-h6")}>{title}</span>
               {badge}
             </span>
             {summary ? <span className="sk-body text-sk-muted">{summary}</span> : null}

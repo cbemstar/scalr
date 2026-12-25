@@ -71,7 +71,7 @@ export function LinkedInCard({ layout = "wide", tone = "light", className, as: N
           </span>
         )}
         <div className="flex min-w-0 flex-col gap-1">
-          <p className={cn("sk-label", dark ? "text-sk-note" : "text-sk-muted")}>{c.eyebrow}</p>
+          <p className={cn("sk-label leading-[1.35]", dark ? "text-sk-note" : "text-sk-muted")}>{c.eyebrow}</p>
           <Name className="sk-h5">{c.name}</Name>
           <p className={cn("sk-small", dark ? "text-sk-paper/75" : "text-sk-muted")}>{c.location}</p>
         </div>
@@ -105,7 +105,7 @@ export function RecommendationsNote({ className }: { className?: string }) {
         href={c.readLink.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-1 text-sk-ink underline decoration-1 underline-offset-4 hover:text-sk-muted"
+        className="group -my-2 inline-flex items-center gap-1 py-2 text-sk-ink underline decoration-1 underline-offset-4 hover:text-sk-muted"
       >
         {c.readLink.label}
         <ArrowRight className="size-3.5 -rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
