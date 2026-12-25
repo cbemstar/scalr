@@ -12,7 +12,7 @@ import { cookieFrom, safeEqual, siteOrigin } from "@/lib/v4/renders"
 export const dynamic = "force-dynamic"
 
 const back = (result: string) => {
-  const res = NextResponse.redirect(new URL(`/api/renders/admin?drive=${result}`, siteOrigin()), { status: 303 })
+  const res = NextResponse.redirect(new URL(`/admin/storage?drive=${result}`, siteOrigin()), { status: 303 })
   res.headers.set("Cache-Control", "no-store")
   res.cookies.set(DRIVE_STATE_COOKIE, "", { httpOnly: true, secure: true, sameSite: "lax", path: "/api/renders", maxAge: 0 })
   return res

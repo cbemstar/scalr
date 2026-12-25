@@ -13,7 +13,6 @@ const V4_PAGES = [
   "/monthly-support",
   "/renders",
   "/renders/preview/:id",
-  "/renders/studio/:id",
   "/renders/:slug",
   "/work",
   "/work/:slug",
@@ -89,12 +88,11 @@ const nextConfig: NextConfig = {
         // Old Claude article draft, replaced by the client-info guide.
         ["/blog/anthropic-claude-for-business-nz", "/blog/client-info-chatgpt-claude-safe-nz"],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
-      // Short, easy-to-remember addresses for Karan's admin pages. Not permanent, so they can change.
+      // Other addresses for Karan's admin pages (src/app/admin). Not permanent, so they can change.
       ...[
-        ["/admin", "/api/clients/admin"],
-        ["/admin/clients", "/api/clients/admin"],
-        ["/admin/renders", "/api/renders/admin"],
-        ["/clients", "/api/clients/admin"],
+        ["/clients", "/admin/clients"],
+        // Uploading finished renders is part of the job's own page now.
+        ["/renders/studio/:id", "/admin/renders/:id?tab=images"],
       ].map(([source, destination]) => ({ source, destination, permanent: false })),
     ];
   },
@@ -133,7 +131,7 @@ const nextConfig: NextConfig = {
     ] as const;
 
     // Render previews and the review tools: never pass the page address on to another site.
-    const noReferrer = ["/renders/preview/:path*", "/v4/renders/preview/:path*", "/renders/studio/:path*", "/ai-renders/preview/:path*", "/api/renders/:path*", "/clients/:path*", "/api/clients/:path*"].map((source) => ({
+    const noReferrer = ["/renders/preview/:path*", "/v4/renders/preview/:path*", "/admin/:path*", "/ai-renders/preview/:path*", "/api/renders/:path*", "/clients/:path*", "/api/clients/:path*"].map((source) => ({
       source,
       headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
     }));

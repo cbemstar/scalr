@@ -13,9 +13,9 @@ import { siteOrigin } from "@/lib/v4/renders"
 export const dynamic = "force-dynamic"
 
 export function GET(request: Request) {
-  if (!isAdmin(request)) return NextResponse.redirect(new URL("/api/renders/admin", siteOrigin()), { status: 303 })
+  if (!isAdmin(request)) return NextResponse.redirect(new URL("/admin/storage", siteOrigin()), { status: 303 })
   if (!driveClientConfigured()) {
-    return NextResponse.redirect(new URL("/api/renders/admin?drive=no-client", siteOrigin()), { status: 303 })
+    return NextResponse.redirect(new URL("/admin/storage?drive=no-client", siteOrigin()), { status: 303 })
   }
   const state = randomBytes(24).toString("base64url")
   const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth")

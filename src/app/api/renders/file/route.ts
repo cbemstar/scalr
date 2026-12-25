@@ -6,6 +6,8 @@
  *                          untouched; WebP turned into a lossless PNG). size=hd or web: a smaller
  *                          JPEG (1920 or 1280 px on the long edge), made on the fly at no cost.
  *   ?job=<id>&d=<n>        Karan: draft n, full size, no watermark
+ *   ...&w=160 or 800       the same draft small, for the admin's lists and picker. The browser keeps
+ *                          it, so a page of drafts doesn't pull every 4K file out of storage again.
  *
  * Once a paid job's files are in Google Drive (render-drive.ts), downloads send the client to the
  * Drive file and views are read from Drive, so nothing big is kept or served from Vercel.
@@ -22,6 +24,7 @@ import { cookieFrom, isPaid, loadJob, previewCookie, safeEqual } from "@/lib/v4/
 import { WATERMARK_BADGE_PNG, WATERMARK_BADGE_SIZE, WATERMARK_TILE_PNG } from "@/lib/v4/watermark-assets"
 
 const PREVIEW_WIDTH = 1400
+const ADMIN_WIDTHS = [160, 800]
 
 /** Free smaller sizes clients can pick on download, long edge in pixels. */
 const SMALLER: Record<string, { edge: number; quality: number; suffix: string }> = {
@@ -51,6 +54,18 @@ export async function GET(request: Request) {
   if (draft !== null) {
     if (!isAdmin(request)) return NextResponse.json({ error: "Not found" }, { status: 404 })
     const item = job.drafts[Number(draft)]
+    const width = Number(url.searchParams.get("w"))
+    if (item && ADMIN_WIDTHS.includes(width)) {
+      const stored = await readStored(job, item.pathname)
+      const small = stored
+        ? await sharp(stored.bytes).resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer().catch(() => null)
+        : null
+      if (small) {
+        return new NextResponse(new Uint8Array(small), {
+          headers: { "Content-Type": "image/webp", "Cache-Control": "private, max-age=604800", Vary: "Cookie", "X-Robots-Tag": "noindex" },
+        })
+      }
+    }
     const file = item ? await openStored(job, item.pathname) : null
     if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })
     return new NextResponse(file.stream, {
