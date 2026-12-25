@@ -198,7 +198,7 @@ export function ChatWidget() {
               <div
                 key={i}
                 className={cn(
-                  "max-w-[88%] rounded-2xl px-4 py-2.5 text-[14.5px] leading-[1.5] whitespace-pre-wrap",
+                  "max-w-[88%] rounded-2xl px-4 py-2.5 text-[14.5px] leading-[1.5] wrap-anywhere whitespace-pre-wrap",
                   m.role === "user" ? "ml-auto bg-sk-ink text-white" : "bg-sk-bg"
                 )}
               >

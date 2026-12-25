@@ -99,9 +99,9 @@ function Tile({
   change?: { text: string; better: boolean }
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-sk-panel bg-sk-bg p-5">
+    <div className="@container flex flex-col gap-3 rounded-sk-panel bg-sk-bg p-5">
       <span className="sk-label text-sk-muted">{label}</span>
-      <span className="sk-stat">{value}</span>
+      <span className="sk-stat text-[clamp(28px,17cqw,48px)]">{value}</span>
       {change ? (
         <span className={cn("sk-small font-semibold", change.better ? "text-[#1f7a3d]" : "text-sk-error")}>{change.text}</span>
       ) : null}
@@ -202,7 +202,7 @@ function Audit({ client }: { client: AdsClient }) {
           <h3 className="sk-label text-sk-muted">Going well</h3>
           <ul className="grid gap-2 min-[810px]:grid-cols-2">
             {a.wins.map((w, i) => (
-              <li key={i} className="sk-body flex gap-3 rounded-sk-panel bg-sk-bg p-4">
+              <li key={i} className="sk-body flex gap-3 rounded-sk-panel bg-sk-bg p-4 wrap-anywhere">
                 <CheckCircle className="mt-0.5 size-5 shrink-0 text-[#1f7a3d]" />
                 {w}
               </li>
@@ -346,7 +346,7 @@ export function ClientDashboard({
         <Collapsible title="What's included" summary={`Google Ads management, ${nzd(client.fee)} a month`}>
           <ul className="flex flex-col gap-3">
             {client.scope.map((s, i) => (
-              <li key={i} className="sk-body flex gap-3">
+              <li key={i} className="sk-body flex gap-3 wrap-anywhere">
                 <CheckCircle className="mt-0.5 size-5 shrink-0 text-sk-ink" />
                 {s}
               </li>
@@ -373,11 +373,11 @@ export function ClientDashboard({
             <p className="sk-h6">Questions about anything here?</p>
             <p className="sk-body text-sk-muted-dark">Reply to any of my emails, or get in touch.</p>
           </div>
-          <div className="flex flex-col gap-1 min-[810px]:items-end">
-            <a href={v4Contact.mailto} className="sk-body underline underline-offset-4">
+          <div className="flex flex-col items-start min-[810px]:items-end">
+            <a href={v4Contact.mailto} className="sk-body inline-flex min-h-11 items-center underline underline-offset-4">
               {v4Contact.email}
             </a>
-            <a href={v4Contact.tel} className="sk-body underline underline-offset-4">
+            <a href={v4Contact.tel} className="sk-body inline-flex min-h-11 items-center underline underline-offset-4">
               {v4Contact.phone}
             </a>
           </div>

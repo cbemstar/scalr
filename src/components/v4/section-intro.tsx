@@ -16,10 +16,11 @@ export function BracketLabel({
   as?: "p" | "span"
 }) {
   return (
-    <Tag className={cn("sk-label flex gap-1.5", className)}>
-      <span aria-hidden="true">[</span>
-      <span>{children}</span>
-      <span aria-hidden="true">]</span>
+    // Plain inline text, so the closing bracket stays with the last word when a label wraps.
+    <Tag className={cn("sk-label block leading-[1.35]", className)}>
+      <span aria-hidden="true" className="mr-1.5">[</span>
+      {children}
+      <span aria-hidden="true" className="ml-1.5">]</span>
     </Tag>
   )
 }

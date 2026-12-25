@@ -73,6 +73,8 @@
   color: var(--sk-ink);
   font-family: var(--sk-font-sans);
   font-weight: 500;
+  /* A long link, email or file name wraps instead of running past the edge (inherited). */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -249,25 +251,25 @@ html.sk-preload .sk-preloader {
   }
 
   /* ─── Roll-up label (buttons, menu rows) ─────────────────
-   * The label is drawn twice in a one-line window: on hover the first copy rolls up and the
-   * second rises in from below-left. */
+   * The label is drawn twice in the same grid cell: on hover the first copy rolls up and the
+   * second rises in from below. The window grows with the text, so a long label wraps on a
+   * narrow phone instead of being cut off. */
   .sk-roll {
-    position: relative;
-    display: block;
+    display: grid;
+    min-width: 0;
     overflow: hidden;
-    height: 1.25em;
     line-height: 1.25;
   }
   .sk-roll > span {
     display: block;
-    white-space: nowrap;
+    grid-area: 1 / 1;
+    min-width: 0;
+    text-wrap-style: balance;
     transition:
       transform var(--sk-duration-roll) var(--sk-ease-spring),
       opacity var(--sk-duration-roll) var(--sk-ease-out);
   }
   .sk-roll > span + span {
-    position: absolute;
-    inset: 0;
     transform: translateY(110%);
     opacity: 0;
   }

@@ -52,14 +52,15 @@ export function Hero() {
             <motion.ul
               data-sk-reveal=""
               aria-label="Services"
-              className="sk-label flex flex-wrap gap-x-2 gap-y-1 text-white/75"
+              /* Each dot sits before its item; the list is clipped on the left so a new line never starts with one. */
+              className="sk-label -ml-5 flex flex-wrap gap-y-1.5 text-white/75 [clip-path:inset(0_0_0_20px)]"
               initial={{ opacity: 0, y: -60 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...skSpring.hero, delay: d.categories }}
             >
-              {hero.categories.map((c, i) => (
-                <li key={c} className="flex items-center gap-2 whitespace-nowrap">
-                  {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-white/40" />}
+              {hero.categories.map((c) => (
+                <li key={c} className="relative pl-5 whitespace-nowrap">
+                  <span aria-hidden="true" className="absolute top-1/2 left-2 size-1 -translate-y-1/2 rounded-full bg-white/40" />
                   {c}
                 </li>
               ))}

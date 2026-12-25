@@ -49,7 +49,7 @@ export function Engage() {
                   </h3>
                   <div className="grid gap-6 min-[810px]:items-end min-[810px]:gap-8 min-[810px]:max-[1199px]:grid-cols-2 min-[1440px]:grid-cols-2">
                     <div className="flex flex-col gap-4">
-                      <p className="flex items-baseline gap-3">
+                      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <span className="sk-stat">{c.slot}</span>
                         <span className={cn("sk-body-l whitespace-nowrap", dark ? "text-sk-muted-dark" : "text-sk-muted")}>/ {c.slotNote}</span>
                       </p>

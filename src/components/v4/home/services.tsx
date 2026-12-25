@@ -55,14 +55,14 @@ function ServiceLink({ item, className = "" }: { item: ServiceItem; className?: 
   if ("more" in item && item.more) links.push(item.more)
   if (links.length === 0) return null
   return (
-    <div className={`mt-4 flex flex-col items-start gap-3 ${className}`}>
+    <div className={`mt-4 flex flex-col items-start ${className}`}>
       {links.map((l) => (
         <Link
           key={l.href}
           href={l.href}
-          className="sk-label w-fit underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+          className="sk-label w-fit py-2 leading-[1.35] underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
         >
-          {l.label} →
+          {l.label}{"\u00a0"}→
         </Link>
       ))}
     </div>
@@ -324,8 +324,8 @@ function StackRows({ title, rows }: { title: string; rows: { l: ServiceLogo; use
         {rows.map(({ l, use }) => (
           <li key={l.name} className="flex items-center gap-3">
             <LogoChip l={l} size={26} />
-            <span className="min-w-0 flex-1 truncate text-[14.5px] font-semibold text-white">{l.name}</span>
-            <span className="sk-label text-[11px] text-white/50">{use}</span>
+            <span className="min-w-0 flex-1 text-[14.5px] leading-[1.25] font-semibold text-white">{l.name}</span>
+            <span className="sk-label shrink-0 text-[11px] text-white/50">{use}</span>
           </li>
         ))}
       </ul>
@@ -334,8 +334,9 @@ function StackRows({ title, rows }: { title: string; rows: { l: ServiceLogo; use
 }
 
 const PAIR_SIZES = "(min-width: 1200px) 50vw, 100vw"
-/** Smaller on phones, so the two labels never meet. */
-const PAIR_LABEL = "max-[480px]:px-2 max-[480px]:text-[12px]"
+/** Smaller on phones, and in opposite corners on the narrowest, so the two labels never meet. */
+const PAIR_LABEL =
+  "max-[480px]:px-2 max-[480px]:text-[12px] max-[379px]:data-[side=after]:top-auto max-[379px]:data-[side=after]:bottom-3"
 
 /** The render example shown in the tile's before and after slider. */
 function rendersPair() {
@@ -360,14 +361,14 @@ function RendersTile() {
             {r.title}
           </h3>
           <p className="sk-body mt-3 max-w-[560px] text-white/85">{r.body}</p>
-          <div className="mt-6 flex flex-col items-start gap-3 min-[1200px]:mt-auto min-[1200px]:pt-8">
+          <div className="mt-4 flex flex-col items-start min-[1200px]:mt-auto min-[1200px]:pt-8">
             {r.links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="sk-label w-fit text-white underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
+                className="sk-label w-fit py-2 leading-[1.35] text-white underline decoration-1 underline-offset-4 transition-opacity hover:opacity-75"
               >
-                {l.label} →
+                {l.label}{"\u00a0"}→
               </Link>
             ))}
           </div>
@@ -443,11 +444,11 @@ export function Services() {
             <ol className="mt-auto divide-y divide-white/10 pt-4">
               {steps.map((s, i) => (
                 <li key={s} className="flex items-center justify-between gap-3 py-2.5">
-                  <span className="flex items-center gap-2.5 text-[14.5px] font-semibold text-white">
+                  <span className="flex shrink-0 items-center gap-2.5 text-[14.5px] font-semibold text-white">
                     <span className="h-2 w-2 rounded-full" style={{ background: STEP_COLOURS[i] }} />
                     {s}
                   </span>
-                  <span className="sk-label truncate text-[11px] text-white/50">{ai.tags[i]}</span>
+                  <span className="sk-label min-w-0 text-right text-[11px] leading-[1.35] text-white/50">{ai.tags[i]}</span>
                 </li>
               ))}
             </ol>

@@ -65,7 +65,7 @@ export function ChangesTimeline({ items, initial = 4 }: { items: TimelineItem[];
             {m.items.map((i) => (
               <li
                 key={i.id}
-                className="grid gap-2 rounded-sk-panel bg-sk-bg p-5 min-[810px]:grid-cols-[150px_1fr] min-[810px]:gap-6"
+                className="grid gap-2 rounded-sk-panel bg-sk-bg p-5 min-[810px]:grid-cols-[150px_minmax(0,1fr)] min-[810px]:gap-6"
               >
                 <div className="flex flex-wrap items-center gap-2 min-[810px]:flex-col min-[810px]:items-start">
                   <time dateTime={i.date} className="sk-small text-sk-muted">
@@ -73,7 +73,7 @@ export function ChangesTimeline({ items, initial = 4 }: { items: TimelineItem[];
                   </time>
                   <span className="sk-label rounded-sk-pill bg-sk-surface px-2.5 py-1.5 text-[11px]">{i.categoryLabel}</span>
                 </div>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5 wrap-anywhere">
                   <p className="sk-h6">{i.title}</p>
                   {i.detail ? <p className="sk-body text-sk-muted">{i.detail}</p> : null}
                 </div>

@@ -206,7 +206,7 @@ function MenuOverlay() {
                   <span>{row.label}</span>
                   <span aria-hidden="true">{row.label}</span>
                 </span>
-                <span className="sk-roll ml-auto">
+                <span className="sk-roll ml-auto shrink-0">
                   <span>
                     <ArrowRight className="size-5" />
                   </span>

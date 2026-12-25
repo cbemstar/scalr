@@ -75,7 +75,7 @@ export function Footer() {
 
       <FooterWordmark />
 
-      <div className="sk-body flex flex-col gap-2 border-t border-sk-line pt-6 min-[810px]:flex-row min-[810px]:items-center min-[810px]:justify-between">
+      <div className="sk-body flex flex-col gap-2 border-t border-sk-line pt-6 min-[810px]:flex-row min-[810px]:flex-wrap min-[810px]:items-center min-[810px]:justify-between min-[810px]:gap-x-8">
         <p>{footer.copyright}</p>
         <p>
           {footer.nzbnLabel}{" "}
@@ -90,14 +90,14 @@ export function Footer() {
           </a>{" "}
           · {v4Contact.location}
         </p>
-        <p className="flex gap-4">
-          <Link href="/terms" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+        <p className="flex gap-5">
+          <Link href="/terms" className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:text-sk-muted min-[810px]:min-h-0">
             Terms
           </Link>
-          <Link href="/privacy" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+          <Link href="/privacy" className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:text-sk-muted min-[810px]:min-h-0">
             Privacy
           </Link>
-          <Link href="/cookies#choice" className="underline decoration-1 underline-offset-4 hover:text-sk-muted">
+          <Link href="/cookies#choice" className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:text-sk-muted min-[810px]:min-h-0">
             Cookies
           </Link>
         </p>
