@@ -92,6 +92,10 @@ export default function PrivacyPage() {
           them for up to 55 days to check for misuse.
         </li>
         <li>
+          <strong>Google Drive</strong> (USA and other countries): storage for finished renders and order
+          archives. Your download links for finished renders point to files in our Google Drive.
+        </li>
+        <li>
           <strong>Stripe</strong> (USA and other countries): payments.
         </li>
         <li>
