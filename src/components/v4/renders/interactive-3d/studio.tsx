@@ -119,6 +119,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
   const frameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const stripRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<HomeScene | null>(null)
   const lenis = useLenis()
 
@@ -250,6 +251,16 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
     return () => clearTimeout(timer)
   }, [start, onlyHome])
 
+  // On a phone the homes sit in a strip that scrolls sideways, so keep the picked one in view.
+  useEffect(() => {
+    const strip = stripRef.current
+    const card = strip?.querySelector('[aria-pressed="true"]')
+    if (!strip || !card || strip.scrollWidth <= strip.clientWidth) return
+    const frame = strip.getBoundingClientRect()
+    const box = card.getBoundingClientRect()
+    if (box.left < frame.left || box.right > frame.right) strip.scrollBy({ left: box.left - frame.left - 24, behavior: "smooth" })
+  }, [homeId])
+
   // ─── Choices ──────────────────────────────────────────────
   function choose(next: Selection, message: string) {
     latest.current = { ...latest.current, [homeId]: next }
@@ -375,6 +386,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
     >
       {!wide && !onlyHome ? (
         <div
+          ref={stripRef}
           role="group"
           aria-label={c.pickHome}
           data-lenis-prevent-touch
