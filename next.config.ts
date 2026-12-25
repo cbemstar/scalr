@@ -35,12 +35,21 @@ const V4_PAGES = [
  * other pages) is on the live site. Change to false to take it off; previews still show it.
  */
 const INTERACTIVE_3D_LIVE = true;
+/**
+ * The 3D home configurator page for small-home builders (/renders/3d-home-configurator) and the links
+ * to it. Off on the live site until Karan says to put it live; previews always show it.
+ */
+const HOME_CONFIGURATOR_LIVE = false;
+/** Where the pull-apart 3D home is served from: the address of its embed.js. Empty shows a picture. */
+const HOME_3D_URL = process.env.HOME_3D_URL ?? "";
 const isReview = process.env.VERCEL_ENV !== "production";
 
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_REVIEW: isReview ? "1" : "",
     NEXT_PUBLIC_INTERACTIVE_3D: INTERACTIVE_3D_LIVE || isReview ? "1" : "",
+    NEXT_PUBLIC_HOME_CONFIGURATOR: HOME_CONFIGURATOR_LIVE || isReview ? "1" : "",
+    NEXT_PUBLIC_HOME_3D_URL: HOME_3D_URL,
   },
   turbopack: {
     root: path.resolve(__dirname),

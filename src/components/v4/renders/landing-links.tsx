@@ -7,9 +7,10 @@ import Link from "next/link"
 
 import { renderGuides, renderLandingHref, renderLandingLinks as l, renderLandings } from "@/content/v4/render-landings"
 import { rendersRoute } from "@/content/v4/renders"
+import { homeConfigurator } from "@/content/v4/home-configurator"
 import { rendersInteractive } from "@/content/v4/interactive-3d"
 import { v4Routes } from "@/content/v4/site"
-import { show3d } from "@/lib/v4/flags"
+import { show3d, showConfigurator } from "@/lib/v4/flags"
 
 import { ArrowRight } from "../icons"
 import { Reveal } from "../reveal"
@@ -20,6 +21,9 @@ export function RendersLandingLinks({ current }: { current?: string }) {
     ...(current ? [{ href: rendersRoute, label: "All off-plan renders", blurb: "Packs, examples and how the service works." }] : []),
     ...(show3d && current !== v4Routes.interactive3d
       ? [{ href: v4Routes.interactive3d, label: rendersInteractive.linkLabel, blurb: rendersInteractive.linkBlurb }]
+      : []),
+    ...(showConfigurator && current !== v4Routes.homeConfigurator
+      ? [{ href: v4Routes.homeConfigurator, label: homeConfigurator.linkLabel, blurb: homeConfigurator.linkBlurb }]
       : []),
     ...renderLandings
       .filter((p) => p.slug !== current)

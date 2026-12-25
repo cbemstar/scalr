@@ -28,6 +28,7 @@ export const v4Routes = {
   monthlySupport: "/monthly-support",
   aiRenders: "/renders",
   interactive3d: "/renders/interactive-3d",
+  homeConfigurator: "/renders/3d-home-configurator",
   renderCost: "/renders/cost",
   renderAccuracy: "/renders/ai-accuracy",
   renderBrief: "/renders/what-to-send",

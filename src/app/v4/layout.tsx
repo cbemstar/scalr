@@ -57,8 +57,8 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
-          {/* /v4/contact has its own form — don’t repeat it above the footer. */}
-          <HideOn paths={[v4Routes.contact, v4Routes.start]}>
+          {/* These pages have their own form, so it isn’t repeated above the footer. */}
+          <HideOn paths={[v4Routes.contact, v4Routes.start, v4Routes.homeConfigurator]}>
             <ContactBlock />
           </HideOn>
           <Footer />
