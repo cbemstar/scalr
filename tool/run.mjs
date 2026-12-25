@@ -54,7 +54,8 @@ const states = [
   ["3d home opened", "/renders/interactive-3d", async (p) => { const b = p.locator("main canvas").first(); const o = p.getByRole("button", { name: /open|start|3d|load/i }).first(); if (await o.count()) await click(p, o); await p.waitForTimeout(4000) }],
   ["work filter", "/work", async (p) => { const b = p.locator("main [role=group] button").last(); await click(p, b); await p.waitForTimeout(1800) }],
 ].map(([name, path, act, o]) => ({ name, path, act, widths: SOME, ...o }))
-const all = [...pages, ...states]
+const SH = +(process.env.SHARD || 0), SHN = +(process.env.SHARDS || 1)
+const all = [...pages, ...states].filter((_, i) => i % SHN === SH)
 const found = new Map(), errors = [], visited = []
 async function visit(browser, engine, job) {
   const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: "reduce", serviceWorkers: "block" })
@@ -105,7 +106,7 @@ async function visit(browser, engine, job) {
   } catch (e) { errors.push({ engine, name: job.name, error: String(e).slice(0, 400) }) } finally { await ctx.close() }
 }
 const t0 = Date.now()
-for (const [engine, type, conc] of [["chromium", chromium, 4], ["webkit", webkit, 4]]) {
+for (const [engine, type, conc] of [["chromium", chromium, 4], ["webkit", webkit, 4]].filter(([n]) => !process.env.ENGINE || n === process.env.ENGINE)) {
   const b = await type.launch(); const q = [...all]
   await Promise.all(Array.from({ length: conc }, async () => { while (q.length) await visit(b, engine, q.shift()) }))
   await b.close(); console.log(engine, "done", Math.round((Date.now() - t0) / 1000) + "s")
