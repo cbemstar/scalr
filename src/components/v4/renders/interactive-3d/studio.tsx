@@ -154,6 +154,15 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
   const choosing = ready || flat
   const wide = full || fill
 
+  /** Scrolls a material to the top of the panel, so its finishes are in view as it opens. */
+  const bringUp = useCallback((partId: string) => {
+    requestAnimationFrame(() => {
+      const panel = panelRef.current
+      const row = panel?.querySelector<HTMLElement>(`[data-part="${partId}"]`)
+      if (row && panel) panel.scrollTo({ top: row.offsetTop - 12, behavior: "smooth" })
+    })
+  }, [])
+
   // ─── Opening a home ───────────────────────────────────────
   const start = useCallback((next: HomeId, scene: SceneId = "outside") => {
     const drawable = canDraw3d()
@@ -190,11 +199,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
       setTab("finishes")
       setOpenPart(what)
       sceneRef.current?.pointOut(what)
-      requestAnimationFrame(() => {
-        const row = panelRef.current?.querySelector<HTMLElement>(`[data-part="${what}"]`)
-        const panel = panelRef.current
-        if (row && panel) panel.scrollTo({ top: row.offsetTop - 12, behavior: "smooth" })
-      })
+      bringUp(what)
     }
     import("./scene")
       .then(({ createHomeScene }) =>
@@ -229,7 +234,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
       scene?.dispose()
       if (sceneRef.current === scene) sceneRef.current = null
     }
-  }, [run, homeId, sceneId])
+  }, [run, homeId, sceneId, bringUp])
 
   // A shared link opens the home it was made on, with the choices already in place.
   useEffect(() => {
@@ -259,7 +264,9 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
     const next = openPart === partId ? null : partId
     setOpenPart(next)
     if (only && only !== next) isolate(null)
-    if (next) sceneRef.current?.pointOut(next)
+    if (!next) return
+    sceneRef.current?.pointOut(next)
+    bringUp(next)
   }
 
   function isolate(partId: string | null) {
@@ -471,7 +478,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
             loading="lazy"
             className={cn("absolute inset-0 size-full object-contain", (choosing || inside) && "invisible")}
           />
-          {flat ? <Image src={home.poster} alt={sceneOf(home, "outside").modelAlt} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" /> : null}
+          {flat ? <Image src={home.poster} alt={`${home.label}, original look`} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" /> : null}
           <canvas
             key={`${homeId}-${place.id}-${run}`}
             ref={canvasRef}
