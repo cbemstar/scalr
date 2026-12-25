@@ -162,7 +162,7 @@ function Columns({ spec }: { spec: Extract<ChartSpec, { kind: "columns" }> }) {
   const max = Math.max(...spec.data.map((d) => d.value))
   return (
     <div ref={ref}>
-      <div className="flex h-[260px] items-end gap-2 border-b-2 border-sk-line pb-1 min-[810px]:gap-4">
+      <div className="flex h-[260px] items-end gap-1.5 border-b-2 border-sk-line pb-1 min-[810px]:gap-4">
         {spec.data.map((d, i) => {
           const label = d.display ?? fmt(d.value)
           return (
@@ -173,7 +173,7 @@ function Columns({ spec }: { spec: Extract<ChartSpec, { kind: "columns" }> }) {
               {...bind(i)}
               className="relative flex h-full flex-1 cursor-default flex-col items-center justify-end"
             >
-              <span className="sk-small mb-2 font-semibold tabular-nums text-sk-ink">{label}</span>
+              <span className="sk-small mb-2 font-semibold tabular-nums text-sk-ink max-[374px]:text-[12px]">{label}</span>
               <span
                 className={cn("block w-full max-w-[88px] rounded-[10px] transition-[transform,opacity]", EASE)}
                 style={{

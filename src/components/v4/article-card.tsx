@@ -17,7 +17,7 @@ function Avatar() {
 
 function Meta({ card }: { card: BlogCard }) {
   return (
-    <p className="sk-label text-sk-muted">
+    <p className="sk-label leading-[1.35] text-sk-muted">
       <time dateTime={card.date}>{formatDate(card.date)}</time> · {card.readingMinutes} min read
     </p>
   )

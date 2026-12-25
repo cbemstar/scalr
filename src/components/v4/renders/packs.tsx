@@ -126,7 +126,7 @@ export function RendersPacks({
             See what other studios charge
           </Link>
         </p>
-        <StripeBadge />
+        <StripeBadge className="shrink-0" />
       </div>
       {showInteractive ? <LaunchKit /> : null}
       {open && withImage.length > 0 ? (

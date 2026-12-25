@@ -32,7 +32,7 @@ export function Logo({
         className
       )}
     >
-      <Wordmark className="text-[34px] min-[810px]:text-[40px]" />
+      <Wordmark className="text-[34px] max-[359px]:text-[30px] min-[810px]:text-[40px]" />
     </Link>
   )
 }

@@ -162,7 +162,7 @@ export default function NzSmallBusinessStatisticsPage() {
         lead={nzStatsPage.lead}
         aside={<HeroIllustration className="hidden w-full max-w-[420px] min-[1200px]:block" />}
       >
-        <p className="sk-label text-sk-muted">
+        <p className="sk-label leading-[1.35] text-sk-muted">
           {statCount} statistics · {chartCount} charts · {statSources.length} sources · Updated{" "}
           <time dateTime={UPDATED_ISO}>{UPDATED}</time>
         </p>

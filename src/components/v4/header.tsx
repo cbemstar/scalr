@@ -62,7 +62,7 @@ function NavPill({ inverted }: { inverted: boolean }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-1.5 rounded-sk-panel p-1",
+        "flex shrink-0 items-center gap-1.5 rounded-sk-panel p-1",
         inverted ? "bg-sk-ink" : "bg-white"
       )}
     >
@@ -71,7 +71,7 @@ function NavPill({ inverted }: { inverted: boolean }) {
         href={headerCta.href}
         label={headerCta.label}
         variant={inverted ? "light" : "dark"}
-        className="min-w-0 gap-3 px-4 min-[810px]:min-w-[140px] min-[810px]:gap-4"
+        className="min-w-0 shrink-0 gap-3 px-4 whitespace-nowrap max-[399px]:[&>span:last-child]:hidden min-[810px]:min-w-[140px] min-[810px]:gap-4"
       />
     </div>
   )
@@ -111,7 +111,7 @@ export function Header() {
     <header>
       {/* 1. Main nav (scrolls with the page) */}
       <div className="absolute inset-x-0 top-0 z-40">
-        <div className="mx-auto flex h-[58px] max-w-[1440px] items-center justify-between px-6 pt-0 mt-6 min-[810px]:mt-10 min-[810px]:px-10">
+        <div className="mx-auto flex h-[58px] max-w-[1440px] items-center justify-between gap-3 px-3 pt-0 mt-6 min-[360px]:px-4 min-[400px]:px-6 min-[810px]:mt-10 min-[810px]:px-10">
           <Logo tone={onHero ? "light" : "dark"} />
           <NavPill inverted={false} />
         </div>
@@ -127,7 +127,7 @@ export function Header() {
         inert={!shown}
         aria-hidden={!shown}
       >
-        <div className="sk-container flex h-[90px] items-center justify-between">
+        <div className="sk-container flex h-[90px] items-center justify-between gap-3">
           <Logo tone="dark" />
           <NavPill inverted />
         </div>

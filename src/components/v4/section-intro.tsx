@@ -4,6 +4,7 @@
  */
 import { cn } from "@/lib/utils"
 
+import { keepWords } from "./keep-words"
 import { Reveal } from "./reveal"
 
 export function BracketLabel({
@@ -16,10 +17,11 @@ export function BracketLabel({
   as?: "p" | "span"
 }) {
   return (
-    <Tag className={cn("sk-label flex gap-1.5", className)}>
-      <span aria-hidden="true">[</span>
-      <span>{children}</span>
-      <span aria-hidden="true">]</span>
+    // Plain inline text, so the closing bracket stays with the last word when a label wraps.
+    <Tag className={cn("sk-label block leading-[1.35]", className)}>
+      <span aria-hidden="true" className="mr-1.5">[</span>
+      {children}
+      <span aria-hidden="true" className="ml-1.5">]</span>
     </Tag>
   )
 }
@@ -56,7 +58,7 @@ export function SectionIntro({ label, title, lead, titleId, aside, children, cla
       <div className="flex flex-col gap-6">
         <Reveal>
           <Heading id={titleId} className={cn(as === "h1" ? "sk-h1" : "sk-h2", "sk-indent")}>
-            {title}
+            {keepWords(title)}
           </Heading>
         </Reveal>
         {lead ? (

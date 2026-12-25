@@ -47,19 +47,21 @@ export function Hero() {
         />
         <div aria-hidden="true" className="sk-noise absolute inset-0 -z-10 opacity-[0.22]" />
 
-        <div className="flex flex-1 flex-col justify-end gap-10 px-6 pt-[112px] pb-6 min-[810px]:flex-row min-[810px]:items-end min-[810px]:justify-between min-[810px]:px-8 min-[810px]:pt-[150px] min-[810px]:pb-8 min-[1200px]:px-12 min-[1200px]:pb-12">
+        {/* The bottom padding keeps the buttons and the call card clear of the fixed "Ask about Scalr" button. */}
+        <div className="flex flex-1 flex-col justify-end gap-10 px-6 pt-[112px] pb-[76px] min-[810px]:flex-row min-[810px]:items-end min-[810px]:justify-between min-[810px]:px-8 min-[810px]:pt-[150px] min-[1200px]:px-12">
           <div className="flex max-w-[760px] flex-col gap-6 min-[810px]:gap-8">
             <motion.ul
               data-sk-reveal=""
               aria-label="Services"
-              className="sk-label flex flex-wrap gap-x-2 gap-y-1 text-white/75"
+              /* Each dot sits before its item; the list is clipped on the left so a new line never starts with one. */
+              className="sk-label -ml-5 flex flex-wrap gap-y-1.5 text-white/75 [clip-path:inset(0_0_0_20px)]"
               initial={{ opacity: 0, y: -60 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...skSpring.hero, delay: d.categories }}
             >
-              {hero.categories.map((c, i) => (
-                <li key={c} className="flex items-center gap-2 whitespace-nowrap">
-                  {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-white/40" />}
+              {hero.categories.map((c) => (
+                <li key={c} className="relative pl-5 whitespace-nowrap">
+                  <span aria-hidden="true" className="absolute top-1/2 left-2 size-1 -translate-y-1/2 rounded-full bg-white/40" />
                   {c}
                 </li>
               ))}

@@ -67,6 +67,8 @@
   list-style: disc;
 }
 .storck .sk-prose ol {
+  /* Room for two-digit numbers inside the page edge on phones. */
+  padding-left: 2.1em;
   list-style: decimal;
 }
 .storck .sk-prose li {

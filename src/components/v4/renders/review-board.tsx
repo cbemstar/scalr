@@ -117,7 +117,7 @@ export function RendersReviewBoard(p: Props) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={img.src} alt={`Render ${i + 1}: ${img.label}`} className="w-full rounded-sk-panel" />
               <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 pb-3">
-                <span className="sk-body">
+                <span className="sk-body min-w-0 wrap-anywhere">
                   <span className="font-semibold">Image {i + 1}</span> <span className="text-sk-muted">{img.label}</span>
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -169,7 +169,7 @@ export function RendersReviewBoard(p: Props) {
               </li>
             ) : (
               comments.map((c) => (
-                <li key={c.id} className={cn("rounded-sk-panel px-4 py-3", c.from === "scalr" ? "bg-sk-bg" : "bg-white")}>
+                <li key={c.id} className={cn("wrap-anywhere rounded-sk-panel px-4 py-3", c.from === "scalr" ? "bg-sk-bg" : "bg-white")}>
                   <p className="sk-small text-sk-muted">
                     {c.from === "scalr" ? "Karan, Scalr" : p.clientName} · {tag(c.image)} · {c.when}
                   </p>
@@ -187,7 +187,7 @@ export function RendersReviewBoard(p: Props) {
               id="rv-image"
               value={image}
               onChange={(e) => setImage(e.target.value)}
-              className="sk-body rounded-sk-pill bg-sk-bg px-4 py-3 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)]"
+              className="sk-body w-full min-w-0 truncate rounded-sk-pill bg-sk-bg px-4 py-3 outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)]"
             >
               <option value="">General comment</option>
               {p.images.map((img, i) => (
@@ -246,7 +246,7 @@ export function RendersReviewBoard(p: Props) {
               {confirming ? (
                 <div className="flex flex-col gap-2">
                   <Button type="button" variant="light" label="Yes, approve these" onClick={() => void onApprove()} disabled={pending} block className="justify-center" />
-                  <button type="button" onClick={() => setConfirming(false)} className="sk-small text-sk-muted-dark underline">
+                  <button type="button" onClick={() => setConfirming(false)} className="sk-small min-h-11 text-sk-muted-dark underline">
                     Not yet
                   </button>
                 </div>
