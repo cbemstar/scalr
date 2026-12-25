@@ -1,0 +1,961 @@
+[
+ {
+  "page": "/ fresh 320",
+  "type": "label-wraps",
+  "sec": "hero-title",
+  "el": "div.flex.flex-col.gap-3 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start here — 4 minutes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/ fresh 320",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Website design in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/ fresh 320",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Google Ads in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/ fresh 320",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Email marketing for small business →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/ fresh 320",
+  "type": "label-wraps",
+  "sec": "testimonials-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/ fresh 320",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Local SEO in Christchurch →",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/ fresh 360",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Email marketing for small business →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/ fresh 360",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Website design in Christchurch →",
+  "by": 2,
+  "at": {
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support fresh 320",
+  "type": "label-wraps",
+  "sec": "engine-title",
+  "el": "div.flex.flex-col.gap-3 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start here — 4 minutes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support fresh 320",
+  "type": "label-wraps",
+  "sec": "proof-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support fresh 320",
+  "type": "label-wraps",
+  "sec": "tiers",
+  "el": "div.flex.flex-col.gap-8 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Book a free intro call",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    320
+   ],
+   "webkit": [
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support fresh 320",
+  "type": "label-wraps",
+  "sec": "final-title",
+  "el": "div.flex.flex-wrap.items-center > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Book a free intro call",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 320",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 360",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 430",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 430",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 430",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 430",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 430",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 430",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders fresh 430",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 320",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 360",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 430",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 430",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 430",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 430",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 430",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 430",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d fresh 430",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    430
+   ],
+   "webkit": [
+    430
+   ]
+  }
+ }
+]

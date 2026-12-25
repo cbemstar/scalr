@@ -1,0 +1,167 @@
+{
+ "visited": [
+  {
+   "engine": "chromium",
+   "name": "/renders/interactive-3d fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders fresh 430",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/monthly-support fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/interactive-3d fresh 430",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/monthly-support fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/ fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/monthly-support fresh 430",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/ fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/interactive-3d fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/ fresh 430",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/interactive-3d fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders fresh 430",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/monthly-support fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/interactive-3d fresh 430",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/monthly-support fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/ fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/ fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/monthly-support fresh 430",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders fresh 360",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/interactive-3d fresh 320",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/ fresh 430",
+   "status": 200
+  }
+ ],
+ "errors": [],
+ "widths": [
+  320,
+  344,
+  360,
+  375,
+  393,
+  412,
+  430,
+  480,
+  540,
+  600,
+  700,
+  768,
+  809,
+  810,
+  912,
+  1024,
+  1112,
+  1199,
+  1200,
+  1280,
+  1366,
+  1440,
+  1728,
+  1920,
+  2560
+ ],
+ "stateWidths": [
+  320,
+  360,
+  393,
+  430,
+  540,
+  768,
+  810,
+  1024,
+  1199,
+  1200,
+  1440
+ ],
+ "pages": 58,
+ "states": 28
+}
