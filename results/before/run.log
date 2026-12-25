@@ -1,0 +1,7 @@
+chromium done 260s
+webkit done 476s
+813 issues, 4 errors
+ERR chromium dashboard long content open TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+ERR chromium dashboard everything open TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+ERR webkit dashboard everything open TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+ERR webkit dashboard long content open TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.

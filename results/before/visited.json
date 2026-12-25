@@ -1,0 +1,908 @@
+{
+ "widths": [
+  320,
+  344,
+  360,
+  375,
+  393,
+  412,
+  430,
+  480,
+  540,
+  600,
+  700,
+  768,
+  809,
+  810,
+  912,
+  1024,
+  1112,
+  1199,
+  1200,
+  1280,
+  1366,
+  1440,
+  1728,
+  1920,
+  2560
+ ],
+ "stateWidths": [
+  320,
+  360,
+  393,
+  430,
+  540,
+  768,
+  810,
+  1024,
+  1199,
+  1200,
+  1440
+ ],
+ "pages": 58,
+ "states": 28,
+ "visited": [
+  {
+   "engine": "chromium",
+   "name": "/renders/interactive-3d",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/monthly-support",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/off-plan-marketing",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/house-renders",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/artist-impressions",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/interior-renders",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/3d-floor-plans",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/cost",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/ai-accuracy",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/what-to-send",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/web-design-christchurch",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/websites-for-tradies",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/google-ads-christchurch",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/seo-christchurch",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/email-marketing",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/work",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/blog",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/about",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/contact",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/start",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/nz-small-business-statistics",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/blog/client-info-chatgpt-claude-safe-nz",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/blog/how-nz-small-businesses-use-ai",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/blog/missed-calls-ai-receptionist-or-text-back",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/work/jetmaxx",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/work/signature-homes",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/work/madras-square",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/work/ask-for-licensed",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/work/made-of-gold",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/work/colouring-nest",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/terms",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/privacy",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/cookies",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/security",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/legal/business",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/terms",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/studio/20261201-aaaaaaa1",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/clients/sample",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/clients/20261201-ccccccc1",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/clients/20261201-ccccccc2",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/clients/20261201-ccccccc9",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/no-such-page",
+   "status": 404
+  },
+  {
+   "engine": "chromium",
+   "name": "/blog/no-such-article",
+   "status": 404
+  },
+  {
+   "engine": "chromium",
+   "name": "/3d/home",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/3d/family",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/3d/townhouses",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/3d/duplex",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/3d/small",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/preview/20261201-aaaaaaa1",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/preview/20261201-aaaaaaa2",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/3d/apartments",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/preview/20261201-aaaaaaa3",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/preview/20261201-aaaaaaa4",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/preview/20261201-aaaaaaa5",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/preview/20261201-aaaaaaa6",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "home with cookie notice",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "cookies page unanswered",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "menu open",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "renders with cookie notice",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "chat open",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "chat with long messages",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "contact errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "contact long values",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "contact fallback",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start step 1 with errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start step 2 with errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start step 3 with errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start step 4 with errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start step 5 with errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start step 6 with errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start result sent",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "upload errors",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "start result fallback",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "upload long files",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "brief builder all picked",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "brief builder views only",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "faqs open",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "upload sent",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "review approve step",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "work filter",
+   "status": 200
+  },
+  {
+   "engine": "chromium",
+   "name": "3d home opened",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/interactive-3d",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/monthly-support",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/off-plan-marketing",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/house-renders",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/artist-impressions",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/interior-renders",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/cost",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/3d-floor-plans",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/ai-accuracy",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/what-to-send",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/web-design-christchurch",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/websites-for-tradies",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/google-ads-christchurch",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/seo-christchurch",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/work",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/email-marketing",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/about",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/blog",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/contact",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/start",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/blog/client-info-chatgpt-claude-safe-nz",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/nz-small-business-statistics",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/blog/how-nz-small-businesses-use-ai",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/blog/missed-calls-ai-receptionist-or-text-back",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/work/jetmaxx",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/work/signature-homes",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/work/madras-square",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/work/ask-for-licensed",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/work/made-of-gold",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/work/colouring-nest",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/terms",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/privacy",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/cookies",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/security",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/legal/business",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/terms",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/studio/20261201-aaaaaaa1",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/clients/sample",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/clients/20261201-ccccccc1",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/clients/20261201-ccccccc2",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/clients/20261201-ccccccc9",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/no-such-page",
+   "status": 404
+  },
+  {
+   "engine": "webkit",
+   "name": "/blog/no-such-article",
+   "status": 404
+  },
+  {
+   "engine": "webkit",
+   "name": "/3d/home",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/3d/family",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/3d/townhouses",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/3d/duplex",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/3d/small",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/3d/apartments",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/preview/20261201-aaaaaaa1",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/preview/20261201-aaaaaaa2",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/preview/20261201-aaaaaaa3",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/preview/20261201-aaaaaaa4",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/preview/20261201-aaaaaaa5",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/preview/20261201-aaaaaaa6",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "cookies page unanswered",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "home with cookie notice",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "menu open",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "chat open",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "renders with cookie notice",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "chat with long messages",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "contact errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "contact long values",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "contact fallback",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start step 1 with errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start step 2 with errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start step 3 with errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start step 4 with errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start step 5 with errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start step 6 with errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start result sent",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "start result fallback",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "upload errors",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "upload long files",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "brief builder all picked",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "brief builder views only",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "upload sent",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "faqs open",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "review approve step",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "work filter",
+   "status": 200
+  },
+  {
+   "engine": "webkit",
+   "name": "3d home opened",
+   "status": 200
+  }
+ ],
+ "errors": [
+  {
+   "engine": "chromium",
+   "name": "dashboard long content open",
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('main button[aria-expanded=false]').nth(3)\n"
+  },
+  {
+   "engine": "chromium",
+   "name": "dashboard everything open",
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('main button[aria-expanded=false]').nth(5)\n"
+  },
+  {
+   "engine": "webkit",
+   "name": "dashboard everything open",
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('main button[aria-expanded=false]').nth(5)\n"
+  },
+  {
+   "engine": "webkit",
+   "name": "dashboard long content open",
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('main button[aria-expanded=false]').nth(3)\n"
+  }
+ ]
+}

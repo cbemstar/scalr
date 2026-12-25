@@ -1,0 +1,94 @@
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 65ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 17.9s
+  Running TypeScript ...
+  Finished TypeScript in 13.1s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/65) ...
+  Generating static pages using 3 workers (16/65) 
+  Generating static pages using 3 workers (32/65) 
+  Generating static pages using 3 workers (48/65) 
+✓ Generating static pages using 3 workers (65/65) in 1444ms
+  Finalizing page optimization ...
+
+Route (app)                                               Revalidate  Expire
+┌ ○ /_not-found
+├   /3d/[home]
+│ ├ ● /3d/home
+│ ├ ● /3d/family
+│ ├ ● /3d/townhouses
+│ └ ● [+3 more paths]
+├ ƒ /api/admin/signin
+├ ƒ /api/chat
+├ ƒ /api/clients/admin
+├ ƒ /api/clients/open
+├ ƒ /api/clients/weekly
+├ ƒ /api/contact
+├ ƒ /api/inquiry
+├ ƒ /api/renders/admin
+├ ƒ /api/renders/admin-upload
+├ ƒ /api/renders/checkout
+├ ƒ /api/renders/drive-connect
+├ ƒ /api/renders/drive-connect/callback
+├ ƒ /api/renders/file
+├ ƒ /api/renders/open
+├ ƒ /api/renders/order
+├ ƒ /api/renders/review
+├ ƒ /api/renders/stripe-webhook
+├ ƒ /api/renders/tidy
+├ ƒ /api/renders/upload
+├ ƒ /api/start
+├ ○ /apple-icon.png
+├ ○ /icon.png
+├ ○ /robots.txt
+├ ○ /sitemap.xml                                                  1h      1y
+├ ○ /v4                                                           1h      1y
+├ ○ /v4/about
+├ ○ /v4/blog                                                      1h      1y
+├   /v4/blog/[slug]
+│ ├ ● /v4/blog/client-info-chatgpt-claude-safe-nz                 1h      1y
+│ ├ ● /v4/blog/how-nz-small-businesses-use-ai                     1h      1y
+│ └ ● /v4/blog/missed-calls-ai-receptionist-or-text-back          1h      1y
+├ ƒ /v4/clients/[id]
+├ ○ /v4/contact
+├ ○ /v4/cookies
+├ ○ /v4/email-marketing
+├ ○ /v4/google-ads-christchurch
+├ ○ /v4/legal/business
+├ ○ /v4/monthly-support
+├ ○ /v4/nz-small-business-statistics
+├ ○ /v4/privacy
+├ ○ /v4/renders
+├   /v4/renders/[slug]
+│ ├ ● /v4/renders/off-plan-marketing
+│ ├ ● /v4/renders/house-renders
+│ ├ ● /v4/renders/artist-impressions
+│ └ ● [+2 more paths]
+├ ○ /v4/renders/ai-accuracy
+├ ○ /v4/renders/cost
+├ ○ /v4/renders/interactive-3d
+├ ƒ /v4/renders/preview/[id]
+├ ƒ /v4/renders/studio/[id]
+├ ○ /v4/renders/terms
+├ ○ /v4/renders/what-to-send
+├ ○ /v4/security
+├ ○ /v4/seo-christchurch
+├ ○ /v4/start
+├ ○ /v4/terms
+├ ○ /v4/web-design-christchurch
+├ ○ /v4/websites-for-tradies
+├ ○ /v4/work
+└   /v4/work/[slug]
+  ├ ● /v4/work/jetmaxx
+  ├ ● /v4/work/signature-homes
+  ├ ● /v4/work/madras-square
+  └ ● [+3 more paths]
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
