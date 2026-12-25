@@ -111,7 +111,7 @@ export function Header() {
     <header>
       {/* 1. Main nav (scrolls with the page) */}
       <div className="absolute inset-x-0 top-0 z-40">
-        <div className="mx-auto flex h-[58px] max-w-[1440px] items-center justify-between gap-3 px-4 pt-0 mt-6 min-[400px]:px-6 min-[810px]:mt-10 min-[810px]:px-10">
+        <div className="mx-auto flex h-[58px] max-w-[1440px] items-center justify-between gap-3 px-3 pt-0 mt-6 min-[360px]:px-4 min-[400px]:px-6 min-[810px]:mt-10 min-[810px]:px-10">
           <Logo tone={onHero ? "light" : "dark"} />
           <NavPill inverted={false} />
         </div>
