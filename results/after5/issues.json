@@ -1,0 +1,7216 @@
+[
+ {
+  "page": "upload long files",
+  "type": "ellipsis",
+  "sec": "upload",
+  "el": "ul.gap-2.flex.flex-col > li.group/file-upload-item.animate-in.gap-x-3 > div.min-w-0.gap-0.5.flex > span.text-sm.font-medium.truncate",
+  "text": "Whare-Pukapuka-Development-Stage-2-Elevations-and-Site-Plan-FINAL-revision-C-approved-for-",
+  "by": 690,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "/nz-small-business-statistics",
+  "type": "heading-orphan",
+  "sec": "header",
+  "el": "header.sk-container.pb-12 > div.grid.gap-6 > div.flex.min-w-0.flex-col > h1.sk-h1.sk-indent.sk-rise",
+  "text": "AI … NZ small business statistics: websites, digital marketing and AI",
+  "by": 37,
+  "at": {
+   "chromium": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/",
+  "type": "label-wraps",
+  "sec": "hero-title",
+  "el": "div.flex.flex-col.gap-3 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start here — 4 minutes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Website design in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375
+   ]
+  }
+ },
+ {
+  "page": "/",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Google Ads in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Email marketing for small business →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/",
+  "type": "label-wraps",
+  "sec": "testimonials-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    344
+   ]
+  }
+ },
+ {
+  "page": "/",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Local SEO in Christchurch →",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/about",
+  "type": "label-wraps",
+  "sec": "people-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    344
+   ]
+  }
+ },
+ {
+  "page": "/about",
+  "type": "label-wraps",
+  "sec": "background-title",
+  "el": "div.relative.mt-6.border-t > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Full history on LinkedIn",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    344
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "8 changes so far, latest 17 Dec 2026",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "Plain answers to the terms on this page",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc2",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "Plain answers to the terms on this page",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393
+   ]
+  }
+ },
+ {
+  "page": "/clients/sample",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "2 fixed · 2 in progress · 1 up next",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344
+   ],
+   "webkit": [
+    320,
+    344
+   ]
+  }
+ },
+ {
+  "page": "/clients/sample",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "6 changes so far, latest 9 Dec 2026",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375
+   ],
+   "webkit": [
+    320,
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/clients/sample",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "Google Ads management, $1,200 a month",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430
+   ]
+  }
+ },
+ {
+  "page": "/clients/sample",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "Plain answers to the terms on this page",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support",
+  "type": "label-wraps",
+  "sec": "engine-title",
+  "el": "div.flex.flex-col.gap-3 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start here — 4 minutes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support",
+  "type": "label-wraps",
+  "sec": "proof-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    344
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support",
+  "type": "label-wraps",
+  "sec": "tiers",
+  "el": "div.flex.flex-col.gap-8 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Book a free intro call",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    320
+   ],
+   "webkit": [
+    320,
+    320,
+    344,
+    344
+   ]
+  }
+ },
+ {
+  "page": "/monthly-support",
+  "type": "label-wraps",
+  "sec": "final-title",
+  "el": "div.flex.flex-wrap.items-center > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Book a free intro call",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344
+   ],
+   "webkit": [
+    320,
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344
+   ],
+   "webkit": [
+    320,
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/3d-floor-plans",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/artist-impressions",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/house-renders",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    344
+   ],
+   "webkit": [
+    320,
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "/renders/interior-renders",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/off-plan-marketing",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "label-wraps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "brief builder all picked",
+  "type": "label-wraps",
+  "sec": "brief",
+  "el": "div.mt-5.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Take it to the upload form",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "brief builder views only",
+  "type": "label-wraps",
+  "sec": "brief",
+  "el": "div.mt-5.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Take it to the upload form",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "chat open",
+  "type": "label-wraps",
+  "sec": "people-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "chat open",
+  "type": "label-wraps",
+  "sec": "background-title",
+  "el": "div.relative.mt-6.border-t > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Full history on LinkedIn",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "chat with long messages",
+  "type": "label-wraps",
+  "sec": "people-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "chat with long messages",
+  "type": "label-wraps",
+  "sec": "background-title",
+  "el": "div.relative.mt-6.border-t > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Full history on LinkedIn",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "contact fallback",
+  "type": "label-wraps",
+  "sec": "Contact form and details",
+  "el": "div.flex.flex-wrap.gap-3 > button.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Write another message",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard everything open",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "2 fixed · 2 in progress · 1 up next",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard everything open",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "6 changes so far, latest 9 Dec 2026",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard everything open",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "Google Ads management, $1,200 a month",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430
+   ]
+  }
+ },
+ {
+  "page": "dashboard everything open",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "Plain answers to the terms on this page",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393
+   ],
+   "webkit": [
+    320,
+    360,
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "8 changes so far, latest 17 Dec 2026",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "label-wraps",
+  "sec": "",
+  "el": "h2 > button.group.flex.w-full > span.flex.min-w-0.flex-col > span.sk-body.text-sk-muted",
+  "text": "Plain answers to the terms on this page",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393
+   ],
+   "webkit": [
+    320,
+    360,
+    393
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "home with cookie notice",
+  "type": "label-wraps",
+  "sec": "hero-title",
+  "el": "div.flex.flex-col.gap-3 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start here — 4 minutes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "home with cookie notice",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Website design in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "home with cookie notice",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Google Ads in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "home with cookie notice",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Email marketing for small business →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "home with cookie notice",
+  "type": "label-wraps",
+  "sec": "testimonials-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "home with cookie notice",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Local SEO in Christchurch →",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "menu open",
+  "type": "label-wraps",
+  "sec": "hero-title",
+  "el": "div.flex.flex-col.gap-3 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start here — 4 minutes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "menu open",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Website design in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "menu open",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Google Ads in Christchurch →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "menu open",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Email marketing for small business →",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "menu open",
+  "type": "label-wraps",
+  "sec": "testimonials-title",
+  "el": "div.relative.flex.flex-col > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "View my LinkedIn profile",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "menu open",
+  "type": "label-wraps",
+  "sec": "services",
+  "el": "div.grid.gap-3.p-3 > article.relative.isolate.flex > div.mt-4.flex.flex-col > a.sk-label.w-fit.py-2",
+  "text": "Local SEO in Christchurch →",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "3 bedrooms, 140 m² floor plan",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Standalone, double garage",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "A row of four, two storeys",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Two homes side by side",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Small second home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "60 m² for the back of a section",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-small.text-sk-muted",
+  "text": "Three levels, six homes",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.mt-6.flex > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "What builders can offer with it",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Ask about the launch kit",
+  "by": 2,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Single-level home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "interactive",
+  "el": "div.flex.snap-x.gap-2 > button.flex.shrink-0.snap-start > span.flex.flex-col.px-1 > span.sk-body.leading-tight",
+  "text": "Two-storey home",
+  "by": 2,
+  "at": {
+   "chromium": [
+    1024
+   ],
+   "webkit": [
+    1024
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "label-wraps",
+  "sec": "packs",
+  "el": "div.flex.flex-col.gap-6 > a.sk-roll-trigger.sk-label.inline-flex > span.sk-roll > span",
+  "text": "Start with this pack",
+  "by": 2,
+  "at": {
+   "webkit": [
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "/nz-small-business-statistics",
+  "type": "small-tap-target",
+  "sec": "sources",
+  "el": "li.flex.gap-4.rounded-sk-large > div > p.sk-body.text-sk-ink > a.underline.underline-offset-2",
+  "text": "Business Digital Capability: Annual Report",
+  "by": 21,
+  "at": {
+   "chromium": [
+    430,
+    480
+   ],
+   "webkit": [
+    430,
+    480
+   ]
+  }
+ },
+ {
+  "page": "/nz-small-business-statistics",
+  "type": "small-tap-target",
+  "sec": "sources",
+  "el": "li.flex.gap-4.rounded-sk-large > div > p.sk-body.text-sk-ink > a.underline.underline-offset-2",
+  "text": "2025 .nz consumers and businesses research",
+  "by": 21,
+  "at": {
+   "chromium": [
+    480
+   ],
+   "webkit": [
+    480
+   ]
+  }
+ },
+ {
+  "page": "/nz-small-business-statistics",
+  "type": "small-tap-target",
+  "sec": "sources",
+  "el": "li.flex.gap-4.rounded-sk-large > div > p.sk-body.text-sk-ink > a.underline.underline-offset-2",
+  "text": "Small business in New Zealand 2025 factsheet",
+  "by": 21,
+  "at": {
+   "chromium": [
+    480
+   ],
+   "webkit": [
+    480
+   ]
+  }
+ },
+ {
+  "page": "/nz-small-business-statistics",
+  "type": "small-tap-target",
+  "sec": "sources",
+  "el": "li.flex.gap-4.rounded-sk-large > div > p.sk-body.text-sk-ink > a.underline.underline-offset-2",
+  "text": "Quarter Three Cyber Security Insights 2026",
+  "by": 21,
+  "at": {
+   "chromium": [
+    480
+   ],
+   "webkit": [
+    430,
+    480
+   ]
+  }
+ },
+ {
+  "page": "/renders/studio/20261201-aaaaaaa1",
+  "type": "small-tap-target",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-6 > div.flex.flex-col.gap-6 > div.flex.flex-wrap.items-center > a.sk-body.underline",
+  "text": "Back to the job",
+  "by": 22,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480
+   ]
+  }
+ },
+ {
+  "page": "/renders/cost",
+  "type": "squeezed",
+  "sec": "published-prices",
+  "el": "tbody > tr.border-t.border-sk-line > th.py-4.pr-3.align-top > span.sk-small.mt-1.block",
+  "text": "Kitchens and living rooms can cost more than bedrooms",
+  "by": 108,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/cost",
+  "type": "squeezed",
+  "sec": "published-prices",
+  "el": "tbody > tr.border-t.border-sk-line > th.py-4.pr-3.align-top > span.sk-small.mt-1.block",
+  "text": "About 60 seconds. The NZ price gives no length",
+  "by": 108,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320,
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "section#interactive > div.mt-12 > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320,
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "text-overlaps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/interactive-3d",
+  "type": "text-overlaps",
+  "sec": "Pick a home and make it yours",
+  "el": "main#main > section#interactive > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "text-overlaps",
+  "sec": "Pick a home and make it yours",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "3d home opened",
+  "type": "text-overlaps",
+  "sec": "Pick a home and make it yours",
+  "el": "main#main > section#interactive > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "faqs open",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "section#interactive > div.mt-12 > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "renders with cookie notice",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "section#interactive > div.mt-12 > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload errors",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "section#interactive > div.mt-12 > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "section#interactive > div.mt-12 > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "div.grid.gap-2 > div.flex.min-h-0.flex-col > div.flex.flex-col.justify-between > p.sk-body.text-sk-muted",
+  "text": "Every wall, window and door sits where t × Made from a sample drawing, not a client",
+  "by": 215,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "text-overlaps",
+  "sec": "interactive",
+  "el": "section#interactive > div.mt-12 > div.bg-sk-surface.text-sk-ink.rounded-sk-hero > p.sk-body.px-3.pt-3",
+  "text": "Made from a sample drawing, not a client × Every wall, window and door sits where t",
+  "by": 204,
+  "at": {
+   "webkit": [
+    320,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-lead",
+  "text": "averyverylongwordaveryverylongwordaveryverylongwordaveryverylongword … Bookings are counte",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-body.text-sk-muted > span.text-sk-ink",
+  "text": "made … More bookings through https://example.co.nz/a/very/long/made-up/address/for/testing",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-body.text-sk-muted > span.text-sk-ink",
+  "text": "wrap … More bookings through https://example.co.nz/a/very/long/made-up/address/for/testing",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-body.text-sk-muted > span.text-sk-ink",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … More bookings through https://ex",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "very … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Checked against https://example.",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "very … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … The big gap was https://example.",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Clicks from https://example.co.n",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "button.group.flex.w-full > span.flex.min-w-0.flex-col > span.flex.flex-wrap.items-center > span.min-w-0.wrap-anywhere.sk-h6",
+  "text": "averyverylongwordaveryverylongwordaveryverylongwordaveryverylongword … Bookings through av",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "links … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "long … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "links … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344
+   ],
+   "webkit": [
+    344
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "very … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/links",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344
+   ],
+   "webkit": [
+    344
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "long … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "long … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/links",
+  "by": 0,
+  "at": {
+   "chromium": [
+    375,
+    393
+   ],
+   "webkit": [
+    375,
+    393
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "links … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/link",
+  "by": 0,
+  "at": {
+   "chromium": [
+    375
+   ],
+   "webkit": [
+    360,
+    375
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "wrap … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393,
+    412
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "wrap … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "made … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    412
+   ],
+   "webkit": [
+    412
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "made … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    412
+   ],
+   "webkit": [
+    412
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "wrap … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/links",
+  "by": 0,
+  "at": {
+   "chromium": [
+    412,
+    430,
+    810
+   ],
+   "webkit": [
+    412,
+    430,
+    810
+   ]
+  }
+ },
+ {
+  "page": "/clients/20261201-ccccccc1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "made … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/links",
+  "by": 0,
+  "at": {
+   "chromium": [
+    430,
+    810
+   ],
+   "webkit": [
+    430,
+    810
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "long … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Here are the first views. Tell m",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "li.rounded-sk-large.bg-sk-surface.p-2 > div.flex.flex-wrap.items-center > span.sk-body.min-w-0.wrap-anywhere > span.text-sk-muted",
+  "text": "Averyveryverylongunbrokenlabelwithnospacesatallthatcannotwrapanywhere … Averyveryverylongu",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "very … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Could the cladding be darker? Li",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "averyveryverylongunbrokenwordthatneverendsforatestofwrapping@averyveryverylongdomainname.c",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "wrap … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "links … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/mad",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "made … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360,
+    375
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "long … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "wrap … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393,
+    412
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa1",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "made … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    412
+   ],
+   "webkit": [
+    412
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "long … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Here are the first views. Tell m",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "li.rounded-sk-large.bg-sk-surface.p-2 > div.flex.flex-wrap.items-center > span.sk-body.min-w-0.wrap-anywhere > span.text-sk-muted",
+  "text": "Averyveryverylongunbrokenlabelwithnospacesatallthatcannotwrapanywhere … Averyveryverylongu",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "very … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Could the cladding be darker? Li",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "averyveryverylongunbrokenwordthatneverendsforatestofwrapping@averyveryverylongdomainname.c",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "wrap … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "links … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/mad",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "made … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360,
+    375
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "long … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "wrap … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393,
+    412
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "made … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    412
+   ],
+   "webkit": [
+    412
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "long … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Here are the first views. Tell m",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1024,
+    1112,
+    1199,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "li.rounded-sk-large.bg-sk-surface.p-2 > div.flex.flex-wrap.items-center > span.sk-body.min-w-0.wrap-anywhere > span.text-sk-muted",
+  "text": "Averyveryverylongunbrokenlabelwithnospacesatallthatcannotwrapanywhere … Averyveryverylongu",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "very … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Could the cladding be darker? Li",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "averyveryverylongunbrokenwordthatneverendsforatestofwrapping@averyveryverylongdomainname.c",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "wrap … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "links … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/mad",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-6 > p.sk-lead.text-sk-muted",
+  "text": "made … Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360,
+    375
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "long … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "wrap … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393,
+    412
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa3?checkout=error",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "made … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    412
+   ],
+   "webkit": [
+    412
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "li.rounded-sk-large.bg-sk-surface.p-2 > div.flex.flex-wrap.items-center > span.sk-body.min-w-0.wrap-anywhere > span.text-sk-muted",
+  "text": "Averyveryverylongunbrokenlabelwithnospacesatallthatcannotwrapanywhere … Averyveryverylongu",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "very … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Could the cladding be darker? Li",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "averyveryverylongunbrokenwordthatneverendsforatestofwrapping@averyveryverylongdomainname.c",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ],
+   "webkit": [
+    320,
+    344,
+    360,
+    375,
+    393,
+    412,
+    430,
+    480,
+    540,
+    600,
+    700,
+    768,
+    809,
+    810,
+    912,
+    1200,
+    1280,
+    1366,
+    1440,
+    1728,
+    1920,
+    2560
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "links … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/mad",
+  "by": 0,
+  "at": {
+   "chromium": [
+    344,
+    360
+   ],
+   "webkit": [
+    344,
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "long … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    375
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "wrap … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393,
+    412
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "/renders/preview/20261201-aaaaaaa4",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.min-h-0.flex-1 > ul.flex.flex-col.gap-2 > li.wrap-anywhere.rounded-sk-panel.px-4 > p.sk-body.mt-1.whitespace-pre-line",
+  "text": "made … Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made",
+  "by": 0,
+  "at": {
+   "chromium": [
+    412
+   ],
+   "webkit": [
+    412
+   ]
+  }
+ },
+ {
+  "page": "brief builder all picked",
+  "type": "word-broken",
+  "sec": "brief",
+  "el": "section#brief > div.mt-10.grid.gap-2 > div.sk-on-dark.rounded-sk-large.bg-sk-ink > pre.ph-no-capture.mt-3.rounded-sk-panel",
+  "text": "averyveryverylongunbrokenwordthatneverendsforatestofwrapping … Views: Street view, Aerial,",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "brief builder all picked",
+  "type": "word-broken",
+  "sec": "brief",
+  "el": "section#brief > div.mt-10.grid.gap-2 > div.sk-on-dark.rounded-sk-large.bg-sk-ink > pre.ph-no-capture.mt-3.rounded-sk-panel",
+  "text": "very … Views: Street view, Aerial, Interior, Deck or courtyard, 3D floor plan, Walkthrough",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "brief builder all picked",
+  "type": "word-broken",
+  "sec": "brief",
+  "el": "section#brief > div.mt-10.grid.gap-2 > div.sk-on-dark.rounded-sk-large.bg-sk-ink > pre.ph-no-capture.mt-3.rounded-sk-panel",
+  "text": "address … Views: Street view, Aerial, Interior, Deck or courtyard, 3D floor plan, Walkthro",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "brief builder all picked",
+  "type": "word-broken",
+  "sec": "brief",
+  "el": "section#brief > div.mt-10.grid.gap-2 > div.sk-on-dark.rounded-sk-large.bg-sk-ink > pre.ph-no-capture.mt-3.rounded-sk-panel",
+  "text": "wrapping … Views: Street view, Aerial, Interior, Deck or courtyard, 3D floor plan, Walkthr",
+  "by": 0,
+  "at": {
+   "chromium": [
+    1200
+   ],
+   "webkit": [
+    1200
+   ]
+  }
+ },
+ {
+  "page": "chat with long messages",
+  "type": "word-broken",
+  "sec": "Chat with Scalr's AI assistant",
+  "el": "section.fixed.inset-x-2.bottom-2 > div.flex-1.space-y-3.overflow-y-auto > div.rounded-2xl.px-4.py-2.5 > a.break-words.underline.underline-offset-2",
+  "text": "exterior … https://www.a-very-long-made-up-business-name-for-testing.co.nz/services/exteri",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "chat with long messages",
+  "type": "word-broken",
+  "sec": "Chat with Scalr's AI assistant",
+  "el": "section.fixed.inset-x-2.bottom-2 > div.flex-1.space-y-3.overflow-y-auto > div.rounded-2xl.px-4.py-2.5 > a.break-words.underline.underline-offset-2",
+  "text": "christchurch?utm_source=newsletter … https://www.a-very-long-made-up-business-name-for-tes",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "chat with long messages",
+  "type": "word-broken",
+  "sec": "Chat with Scalr's AI assistant",
+  "el": "section.fixed.inset-x-2.bottom-2 > div.flex-1.space-y-3.overflow-y-auto > div.rounded-2xl.px-4.py-2.5 > span",
+  "text": "averyveryverylongunbrokenwordthatneverends@example.co.nz … and averyveryverylongunbrokenwo",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "chat with long messages",
+  "type": "word-broken",
+  "sec": "Chat with Scalr's AI assistant",
+  "el": "section.fixed.inset-x-2.bottom-2 > div.flex-1.space-y-3.overflow-y-auto > div.rounded-2xl.px-4.py-2.5 > span",
+  "text": "averyveryverylongunbrokenwordthatneverendsforatest. … and an averyveryverylongunbrokenword",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "main#main > div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-lead",
+  "text": "averyverylongwordaveryverylongwordaveryverylongwordaveryverylongword … Bookings are counte",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-body.text-sk-muted > span.text-sk-ink",
+  "text": "made … More bookings through https://example.co.nz/a/very/long/made-up/address/for/testing",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-body.text-sk-muted > span.text-sk-ink",
+  "text": "wrap … More bookings through https://example.co.nz/a/very/long/made-up/address/for/testing",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.sk-container.pb-16 > div.flex.flex-col.gap-5 > p.sk-body.text-sk-muted > span.text-sk-ink",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … More bookings through https://ex",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "very … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Checked against https://example.",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "very … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … The big gap was https://example.",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Clicks from https://example.co.n",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "button.group.flex.w-full > span.flex.min-w-0.flex-col > span.flex.flex-wrap.items-center > span.min-w-0.wrap-anywhere.sk-h6",
+  "text": "averyverylongwordaveryverylongwordaveryverylongwordaveryverylongword … Bookings through av",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "very … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … See https://example.co.nz/a/very",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "very … Fixed on https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wr",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Fixed on https://example.co.nz/a",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "very … Please send me the login for https://example.co.nz/a/very/long/made-up/address/for/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Please send me the login for htt",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024,
+    1199,
+    1200,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "ol.flex.flex-col.gap-2 > li.grid.gap-2.rounded-sk-panel > div.flex.min-w-0.flex-col > p.sk-body.text-sk-muted",
+  "text": "very … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320
+   ],
+   "webkit": [
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "ol.flex.flex-col.gap-2 > li.grid.gap-2.rounded-sk-panel > div.flex.min-w-0.flex-col > p.sk-body.text-sk-muted",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … See https://example.co.nz/a/very",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    430,
+    430,
+    430,
+    430,
+    430,
+    430,
+    430,
+    430,
+    540,
+    540,
+    540,
+    540,
+    540,
+    540,
+    540,
+    540,
+    768,
+    768,
+    768,
+    768,
+    768,
+    768,
+    768,
+    768,
+    810,
+    810,
+    810,
+    810,
+    810,
+    810,
+    810,
+    810,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440
+   ],
+   "webkit": [
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    320,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    430,
+    430,
+    430,
+    430,
+    430,
+    430,
+    430,
+    430,
+    540,
+    540,
+    540,
+    540,
+    540,
+    540,
+    540,
+    540,
+    768,
+    768,
+    768,
+    768,
+    768,
+    768,
+    768,
+    768,
+    810,
+    810,
+    810,
+    810,
+    810,
+    810,
+    810,
+    810,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1199,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1200,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440,
+    1440
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "ol.flex.flex-col.gap-2 > li.grid.gap-2.rounded-sk-panel > div.flex.min-w-0.flex-col > p.sk-h6",
+  "text": "“campervanhirecampervanhirecampervanhirecampervanhirecampervanhire” … Stopped paying for “",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1024
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > ul.flex.flex-col.gap-3 > li.sk-body.flex.gap-3",
+  "text": "very … Keyword research for https://example.co.nz/a/very/long/made-up/address/for/testing/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320
+   ],
+   "webkit": [
+    320
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > ul.flex.flex-col.gap-3 > li.sk-body.flex.gap-3",
+  "text": "comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 … Keyword research for https://exa",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810,
+    1199,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    768,
+    810
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "long … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "links … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "long … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "long … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "links … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-i",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "long … Fixed on https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wr",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "links … Fixed on https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/w",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "long … Please send me the login for https://example.co.nz/a/very/long/made-up/address/for/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "links … Please send me the login for https://example.co.nz/a/very/long/made-up/address/for",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "ol.flex.flex-col.gap-2 > li.grid.gap-2.rounded-sk-panel > div.flex.min-w-0.flex-col > p.sk-body.text-sk-muted",
+  "text": "long … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360
+   ],
+   "webkit": [
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "ol.flex.flex-col.gap-2 > li.grid.gap-2.rounded-sk-panel > div.flex.min-w-0.flex-col > p.sk-body.text-sk-muted",
+  "text": "links … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-i",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360
+   ],
+   "webkit": [
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360,
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > ul.flex.flex-col.gap-3 > li.sk-body.flex.gap-3",
+  "text": "long … Keyword research for https://example.co.nz/a/very/long/made-up/address/for/testing/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    360
+   ],
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-4 > p.sk-body.rounded-sk-panel.bg-sk-note",
+  "text": "wrap … Checked against https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > div.flex.flex-col.gap-8 > p.sk-body-l",
+  "text": "wrap … The big gap was https://example.co.nz/a/very/long/made-up/address/for/testing/how/l",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "long … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/links",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "wrap … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "wrap … Fixed on https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wr",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.px-5.pb-5 > dl.grid.gap-4 > div.flex.flex-col.gap-1 > dd.sk-body",
+  "text": "wrap … Please send me the login for https://example.co.nz/a/very/long/made-up/address/for/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "ol.flex.flex-col.gap-2 > li.grid.gap-2.rounded-sk-panel > div.flex.min-w-0.flex-col > p.sk-body.text-sk-muted",
+  "text": "wrap … See https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393
+   ],
+   "webkit": [
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393,
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > ul.flex.flex-col.gap-3 > li.sk-body.flex.gap-3",
+  "text": "made … Keyword research for https://example.co.nz/a/very/long/made-up/address/for/testing/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.overflow-hidden > div.px-6.pb-7 > ul.flex.flex-col.gap-3 > li.sk-body.flex.gap-3",
+  "text": "wrap … Keyword research for https://example.co.nz/a/very/long/made-up/address/for/testing/",
+  "by": 0,
+  "at": {
+   "chromium": [
+    393
+   ],
+   "webkit": [
+    393
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "made … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/links",
+  "by": 0,
+  "at": {
+   "chromium": [
+    430,
+    810
+   ],
+   "webkit": [
+    430,
+    810
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "wrap … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/links",
+  "by": 0,
+  "at": {
+   "chromium": [
+    430,
+    810
+   ],
+   "webkit": [
+    430,
+    810
+   ]
+  }
+ },
+ {
+  "page": "dashboard long content open",
+  "type": "word-broken",
+  "sec": "",
+  "el": "div.flex.flex-col.gap-8 > div.flex.flex-col.gap-3 > ul.grid.gap-2 > li.sk-body.flex.gap-3",
+  "text": "links … Clicks from https://example.co.nz/a/very/long/made-up/address/for/testing/how/link",
+  "by": 0,
+  "at": {
+   "webkit": [
+    360
+   ]
+  }
+ },
+ {
+  "page": "upload long files",
+  "type": "word-broken",
+  "sec": "upload",
+  "el": "form.grid.gap-2 > div.flex.flex-col.gap-4 > ul.sk-small.flex.flex-col > li",
+  "text": "Averyveryverylongunbrokenfilenamewithnospacesordashesatallthatcannotwrapanywhere.exe: … Av",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    1200
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    540,
+    1200
+   ]
+  }
+ },
+ {
+  "page": "upload sent",
+  "type": "word-broken",
+  "sec": "upload",
+  "el": "div.relative.overflow-hidden.rounded-sk-panel > dl.mt-10.grid.gap-px > div.flex.flex-col.gap-1 > dd.sk-body-l.break-words.text-white",
+  "text": "averyveryverylongaddress.for.testing@a … averyveryverylongaddress.for.testing@a-very-long-",
+  "by": 0,
+  "at": {
+   "chromium": [
+    320,
+    360,
+    393,
+    430,
+    810,
+    1200,
+    1440
+   ],
+   "webkit": [
+    320,
+    360,
+    393,
+    430,
+    810,
+    1200,
+    1440
+   ]
+  }
+ }
+]
