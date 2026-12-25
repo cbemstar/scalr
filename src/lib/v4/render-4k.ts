@@ -14,13 +14,13 @@ import { put } from "@vercel/blob"
 import sharp from "sharp"
 
 import { draftRender, GEMINI_INPUT_TYPES, nearestAspect, UPSCALE_PROMPT } from "./gemini-render"
+import { readStored } from "./render-drive"
 import {
   FOUR_K_LONG_EDGE,
   geminiConfigured,
   isPaid,
   loadJob,
   measureImage,
-  readPrivateBlob,
   renderFinalsPrefix,
   saveJob,
   type RenderJob,
@@ -55,7 +55,7 @@ export async function makeFourK(id: string): Promise<{ made: number; errors: str
   try {
     for (const [i, p] of job.previews.entries()) {
       if (p.fourK) continue
-      const file = await readPrivateBlob(p.pathname)
+      const file = await readStored(job, p.pathname)
       if (!file) {
         errors.push(`Image ${i + 1}: file not found`)
         continue
