@@ -45,8 +45,8 @@ export function ContactBlock({ id = "contact" }: { id?: string }) {
                   className="group inline-flex w-fit max-w-full items-center gap-3 rounded-sk-pill bg-white px-5 py-3 text-sk-ink transition-colors hover:bg-sk-surface-2"
                 >
                   <span className="flex flex-col leading-[1.3]">
-                    <span className="text-[17px] font-semibold">{c.start.label}</span>
-                    <span className="sk-small text-sk-muted">{c.start.note}</span>
+                    <span className="text-[17px] font-semibold text-balance">{c.start.label}</span>
+                    <span className="sk-small text-balance text-sk-muted">{c.start.note}</span>
                   </span>
                   <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1">
                     <ArrowRight className="size-4" />

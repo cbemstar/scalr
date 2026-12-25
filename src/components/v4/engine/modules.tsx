@@ -27,7 +27,7 @@ function TierTag({ tier, className }: { tier: EngineModule["tier"]; className?: 
   return (
     <span
       className={cn(
-        "sk-label inline-flex items-center gap-2 rounded-sk-pill px-3 py-2",
+        "sk-label inline-flex shrink-0 items-center gap-2 rounded-sk-pill px-3 py-2 whitespace-nowrap",
         core ? "bg-sk-ink text-white" : "bg-sk-note text-sk-ink",
         className
       )}
@@ -52,7 +52,9 @@ function ModuleCard({ m, index }: { m: EngineModule; index: number }) {
       {m.image ? (
         <div
           className={cn(
-            "relative h-[260px] overflow-hidden rounded-sk-panel bg-sk-surface-2 min-[810px]:h-[300px] min-[1200px]:h-[340px]",
+            "relative overflow-hidden rounded-sk-panel bg-sk-surface-2 min-[810px]:h-[300px] min-[1200px]:h-[340px]",
+            // Phones show the whole drawing; wider cards have room to crop it.
+            portrait ? "h-[260px]" : "max-[809px]:aspect-[5/3]",
             wide && "min-[810px]:order-2 min-[810px]:h-full min-[810px]:min-h-[340px]"
           )}
         >

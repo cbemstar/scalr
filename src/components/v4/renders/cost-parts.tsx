@@ -86,7 +86,7 @@ function PriceScale() {
       <ul className="mt-7 flex flex-col gap-7">
         {chart.rows.map((row) => (
           <li key={row.name} className={cn(row.own && "border-t border-sk-line pt-6")}>
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex items-baseline justify-between gap-4 max-[374px]:flex-col max-[374px]:gap-1">
               <p className="min-w-0">
                 <span className="sk-body-l font-semibold">{row.name}</span>{" "}
                 <span className="sk-small block text-sk-muted min-[480px]:ml-1 min-[480px]:inline">{row.detail}</span>
@@ -168,7 +168,7 @@ export function PriceTable() {
             {costRanges.map((r) => (
               <tr key={r.item} className="border-t border-sk-line">
                 <th scope="row" className="py-4 pr-3 align-top min-[810px]:py-5">
-                  <span className="sk-body block font-semibold min-[810px]:text-[20px]">{r.item}</span>
+                  <span className="sk-body block font-semibold max-[374px]:text-[15px] min-[810px]:text-[20px]">{r.item}</span>
                   {r.note ? <span className="sk-small mt-1 block text-sk-muted">{r.note}</span> : null}
                 </th>
                 <Price value={r.au} />
@@ -190,7 +190,7 @@ export function PriceTable() {
 
 function Price({ value }: { value: string | null }) {
   return (
-    <td className={cn("sk-body py-4 pr-3 align-top tabular-nums last:pr-0 min-[810px]:py-5 min-[810px]:text-[20px]", !value && "text-sk-muted")}>
+    <td className={cn("sk-body py-4 pr-3 align-top tabular-nums last:pr-0 max-[374px]:text-[14px] min-[810px]:py-5 min-[810px]:text-[20px]", !value && "text-sk-muted")}>
       {value ?? "None published"}
     </td>
   )

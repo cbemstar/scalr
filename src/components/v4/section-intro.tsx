@@ -4,6 +4,7 @@
  */
 import { cn } from "@/lib/utils"
 
+import { keepWords } from "./keep-words"
 import { Reveal } from "./reveal"
 
 export function BracketLabel({
@@ -57,7 +58,7 @@ export function SectionIntro({ label, title, lead, titleId, aside, children, cla
       <div className="flex flex-col gap-6">
         <Reveal>
           <Heading id={titleId} className={cn(as === "h1" ? "sk-h1" : "sk-h2", "sk-indent")}>
-            {title}
+            {keepWords(title)}
           </Heading>
         </Reveal>
         {lead ? (

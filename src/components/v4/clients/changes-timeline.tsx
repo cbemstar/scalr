@@ -71,7 +71,7 @@ export function ChangesTimeline({ items, initial = 4 }: { items: TimelineItem[];
                   <time dateTime={i.date} className="sk-small text-sk-muted">
                     {i.dateLabel}
                   </time>
-                  <span className="sk-label rounded-sk-pill bg-sk-surface px-2.5 py-1.5 text-[11px]">{i.categoryLabel}</span>
+                  <span className="sk-label rounded-sk-pill bg-sk-surface px-2.5 py-1.5 text-[11px] whitespace-nowrap">{i.categoryLabel}</span>
                 </div>
                 <div className="flex min-w-0 flex-col gap-1.5 wrap-anywhere">
                   <p className="sk-h6">{i.title}</p>

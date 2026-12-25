@@ -100,7 +100,7 @@ function Tile({
 }) {
   return (
     <div className="@container flex flex-col gap-3 rounded-sk-panel bg-sk-bg p-5">
-      <span className="sk-label text-sk-muted">{label}</span>
+      <span className="sk-label leading-[1.35] text-sk-muted">{label}</span>
       <span className="sk-stat text-[clamp(28px,17cqw,48px)]">{value}</span>
       {change ? (
         <span className={cn("sk-small font-semibold", change.better ? "text-[#1f7a3d]" : "text-sk-error")}>{change.text}</span>
@@ -156,10 +156,10 @@ function Results({ client }: { client: AdsClient }) {
               <caption className="sr-only">Results by month</caption>
               <thead>
                 <tr className="sk-label text-sk-muted">
-                  <th className="pb-3 font-medium">Month</th>
-                  <th className="pb-3 font-medium">{cap(plural(word))}</th>
-                  <th className="pb-3 font-medium">Cost per {word}</th>
-                  <th className="pb-3 font-medium">Ad spend</th>
+                  <th className="pr-4 pb-3 align-bottom leading-[1.35] font-medium">Month</th>
+                  <th className="pr-4 pb-3 align-bottom leading-[1.35] font-medium">{cap(plural(word))}</th>
+                  <th className="pr-4 pb-3 align-bottom leading-[1.35] font-medium">Cost per {word}</th>
+                  <th className="pr-4 pb-3 align-bottom leading-[1.35] font-medium">Ad spend</th>
                 </tr>
               </thead>
               <tbody className="sk-body tabular-nums">

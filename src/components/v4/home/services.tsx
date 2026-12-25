@@ -23,6 +23,7 @@ import {
   CompareSliderLabel,
 } from "../craftwork/compare-slider"
 import { GiantTitle } from "../giant-title"
+import { keepWords } from "../keep-words"
 
 /** Accent taken from the AI tile, so the whole grid shares one highlight. */
 const ACCENT = "#C8CEFF"
@@ -428,7 +429,7 @@ export function Services() {
               AI
             </Eyebrow>
             <h3 id={`service-${ai.id}`} className="sk-h3 mt-4 text-white">
-              {ai.title}
+              {keepWords(ai.title)}
             </h3>
             <p className="sk-body mt-3 max-w-[560px] text-white/85">{ai.body}</p>
             <AdminStreams />

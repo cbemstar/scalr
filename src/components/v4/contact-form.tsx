@@ -229,7 +229,7 @@ export function ContactForm({
                 {...a11y("topic")}
                 value={values.topic}
                 onChange={(e) => update("topic", e.target.value)}
-                className={cn(fieldCls, "appearance-none bg-[length:12px] bg-[right_16px_center] bg-no-repeat pr-10", !values.topic && "text-sk-muted")}
+                className={cn(fieldCls, "appearance-none bg-[length:12px] bg-[position:right_16px_center] bg-no-repeat pr-10", !values.topic && "text-sk-muted")}
                 style={{
                   backgroundImage:
                     "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23111212' stroke-width='1.6'/></svg>\")",

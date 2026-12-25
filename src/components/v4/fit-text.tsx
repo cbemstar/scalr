@@ -56,7 +56,7 @@ export function FitText({ children, className, estimate, as = "span", max, style
     <div className="w-full [container-type:inline-size]">
       <Tag
         ref={ref as React.Ref<HTMLSpanElement>}
-        className={cn("block whitespace-nowrap", className)}
+        className={cn("block wrap-normal whitespace-nowrap", className)}
         style={{ fontSize: max != null ? `min(${size}, ${typeof max === "number" ? `${max}px` : max})` : size, ...style }}
         {...rest}
       >

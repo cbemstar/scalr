@@ -323,7 +323,7 @@ export function RealStreet() {
           </div>
 
           <div className="flex flex-col gap-5 rounded-sk-large bg-sk-surface-2 p-4 min-[810px]:p-5">
-            <div className="grid grid-cols-2 gap-3 min-[1024px]:grid-cols-1">
+            <div className="grid gap-3 min-[480px]:grid-cols-2 min-[1024px]:grid-cols-1">
               <label className="sk-small flex flex-col gap-1.5">
                 {c.home}
                 <select value={homeId} onChange={(e) => { setHomeId(e.target.value as HomeId); if (opened) setStatus("loading") }} className="sk-body min-h-11 rounded-sk-pill bg-sk-surface px-3">

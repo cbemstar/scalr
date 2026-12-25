@@ -71,7 +71,7 @@ export function LinkedInCard({ layout = "wide", tone = "light", className, as: N
           </span>
         )}
         <div className="flex min-w-0 flex-col gap-1">
-          <p className={cn("sk-label", dark ? "text-sk-note" : "text-sk-muted")}>{c.eyebrow}</p>
+          <p className={cn("sk-label leading-[1.35]", dark ? "text-sk-note" : "text-sk-muted")}>{c.eyebrow}</p>
           <Name className="sk-h5">{c.name}</Name>
           <p className={cn("sk-small", dark ? "text-sk-paper/75" : "text-sk-muted")}>{c.location}</p>
         </div>
