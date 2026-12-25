@@ -1,0 +1,46 @@
+{
+ "id": "20261201-aaaaaaa2",
+ "key": "madeupkey",
+ "createdAt": "2026-12-01T01:00:00.000Z",
+ "updatedAt": "2026-12-10T01:00:00.000Z",
+ "status": "preview-sent",
+ "client": {
+  "name": "Alexandria-Christabelle Featherstonehaugh-Cholmondeley",
+  "email": "a@example.co.nz",
+  "business": "x"
+ },
+ "pack": "builder",
+ "notes": "",
+ "files": [],
+ "drafts": [
+  {
+   "pathname": "renders/drafts/test/1.jpg",
+   "label": "Street view from the front gate, late afternoon",
+   "width": 5504,
+   "height": 3072
+  },
+  {
+   "pathname": "renders/drafts/test/2.jpg",
+   "label": "Whare-Pukapuka-Development-Stage-2-street-elevation-from-the-north-east-corner-at-dusk",
+   "width": 5504,
+   "height": 3072
+  },
+  {
+   "pathname": "renders/drafts/test/3.jpg",
+   "label": "Averyveryverylongunbrokenlabelwithnospacesatallthatcannotwrapanywhere",
+   "width": 5504,
+   "height": 3072
+  }
+ ],
+ "previews": [
+  {
+   "pathname": "renders/drafts/test/1.jpg",
+   "label": "Street view from the front gate, late afternoon",
+   "width": 5504,
+   "height": 3072
+  }
+ ],
+ "message": "",
+ "amount": 249000,
+ "comments": []
+}

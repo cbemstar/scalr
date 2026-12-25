@@ -1,0 +1,25 @@
+{
+ "id": "20261201-ccccccc2",
+ "key": "madeupkey",
+ "createdAt": "2026-11-03T00:00:00.000Z",
+ "updatedAt": "2026-12-16T00:00:00.000Z",
+ "client": {
+  "name": "Sam Sample",
+  "email": "",
+  "business": "Sample Campers",
+  "website": ""
+ },
+ "fee": 120050,
+ "startDate": "2026-11-03",
+ "goal": "",
+ "headline": "",
+ "leadWord": "booking",
+ "stage": "welcome",
+ "scope": [
+  "A monthly report in plain English"
+ ],
+ "welcomeNote": "",
+ "weeklyEmails": true,
+ "updates": [],
+ "months": []
+}

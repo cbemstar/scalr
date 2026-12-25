@@ -1,0 +1,80 @@
+{
+ "id": "20261201-aaaaaaa1",
+ "key": "madeupkey",
+ "createdAt": "2026-12-01T01:00:00.000Z",
+ "updatedAt": "2026-12-10T01:00:00.000Z",
+ "status": "preview-sent",
+ "client": {
+  "name": "Sam Sample",
+  "email": "sam@example.co.nz",
+  "business": "Sample Homes"
+ },
+ "pack": "builder",
+ "notes": "",
+ "files": [],
+ "drafts": [
+  {
+   "pathname": "renders/drafts/test/1.jpg",
+   "label": "Street view from the front gate, late afternoon",
+   "width": 5504,
+   "height": 3072
+  },
+  {
+   "pathname": "renders/drafts/test/2.jpg",
+   "label": "Whare-Pukapuka-Development-Stage-2-street-elevation-from-the-north-east-corner-at-dusk",
+   "width": 5504,
+   "height": 3072
+  },
+  {
+   "pathname": "renders/drafts/test/3.jpg",
+   "label": "Averyveryverylongunbrokenlabelwithnospacesatallthatcannotwrapanywhere",
+   "width": 5504,
+   "height": 3072
+  }
+ ],
+ "previews": [
+  {
+   "pathname": "renders/drafts/test/1.jpg",
+   "label": "Street view from the front gate, late afternoon",
+   "width": 5504,
+   "height": 3072
+  },
+  {
+   "pathname": "renders/drafts/test/2.jpg",
+   "label": "Whare-Pukapuka-Development-Stage-2-street-elevation-from-the-north-east-corner-at-dusk",
+   "width": 5504,
+   "height": 3072
+  },
+  {
+   "pathname": "renders/drafts/test/3.jpg",
+   "label": "Averyveryverylongunbrokenlabelwithnospacesatallthatcannotwrapanywhere",
+   "width": 5504,
+   "height": 3072
+  }
+ ],
+ "message": "Here are the first views. Tell me what you'd like changed. https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in-comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+ "amount": 249000,
+ "comments": [
+  {
+   "id": "a",
+   "at": "2026-12-02T01:00:00.000Z",
+   "from": "client",
+   "image": "renders/drafts/test/1.jpg",
+   "text": "Could the cladding be darker? Like this one: https://example.co.nz/a/very/long/made-up/address/for/testing/how/links/wrap-in-comments?reference=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+  },
+  {
+   "id": "b",
+   "at": "2026-12-02T03:00:00.000Z",
+   "from": "scalr",
+   "image": "renders/drafts/test/1.jpg",
+   "text": "Done, take a look."
+  },
+  {
+   "id": "c",
+   "at": "2026-12-03T03:00:00.000Z",
+   "from": "client",
+   "image": "",
+   "text": "averyveryverylongunbrokenwordthatneverendsforatestofwrapping@averyveryverylongdomainname.co.nz\n\nThanks!"
+  }
+ ]
+}

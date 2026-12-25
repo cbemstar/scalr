@@ -1,0 +1,64 @@
+# Builds the site from the branch named in run.json, with made-up data, and measures every page at
+# many widths in Chromium and WebKit. Results are committed to results/. No secrets are used.
+name: Responsive test
+on:
+  push:
+    branches: [responsive-test]
+    paths: ["run.json", "tool/**", ".github/workflows/responsive-test.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: responsive-test
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: |
+          ref=$(jq -r .ref run.json); name=$(jq -r .name run.json)
+          [[ "$ref" =~ ^[A-Za-z0-9._/-]+$ && "$name" =~ ^[a-z0-9-]+$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"; echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.cfg.outputs.ref }}
+          path: site
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install, build, check
+        env:
+          FIXTURE_DIR: ${{ github.workspace }}/tool/fixtures
+          STRIPE_SECRET_KEY: sk_test_made_up
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          mkdir -p "results/${{ steps.cfg.outputs.name }}"
+          out="$PWD/results/${{ steps.cfg.outputs.name }}"
+          (cd tool && npm init -y >/dev/null && npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium webkit) > "$out/tools.log" 2>&1 &
+          tools=$!
+          cd site && npm ci --no-audit --no-fund > "$out/install.log" 2>&1
+          (npx eslint > "$out/lint.log" 2>&1; echo "exit $?" >> "$out/lint.log") &
+          (npx tsc --noEmit > "$out/types.log" 2>&1; echo "exit $?" >> "$out/types.log") &
+          node ../tool/patch.mjs .
+          npx next build > "$out/build.log" 2>&1 || { tail -40 "$out/build.log"; exit 1; }
+          wait
+      - name: Measure
+        env:
+          FIXTURE_DIR: ${{ github.workspace }}/tool/fixtures
+          STRIPE_SECRET_KEY: sk_test_made_up
+          OUT: ${{ github.workspace }}/results/${{ steps.cfg.outputs.name }}
+        run: |
+          (cd site && npx next start -p 3000 > "$OUT/server.log" 2>&1) &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:3000/privacy && break; sleep 1; done
+          cd tool && node run.mjs 2>&1 | tee "$OUT/run.log"
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results && git commit -qm "Results: ${{ steps.cfg.outputs.name }}" && git push || true
