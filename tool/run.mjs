@@ -55,10 +55,12 @@ const states = [
   ["work filter", "/work", async (p) => { const b = p.locator("main [role=group] button").last(); await click(p, b); await p.waitForTimeout(1800) }],
 ].map(([name, path, act, o]) => ({ name, path, act, widths: SOME, ...o }))
 const SH = +(process.env.SHARD || 0), SHN = +(process.env.SHARDS || 1)
-const all = [...pages, ...states].filter((_, i) => i % SHN === SH)
+const FRESH = JSON.parse(fs.readFileSync("../run.json")).fresh
+const jobs = FRESH ? FRESH.flatMap((p) => [320, 360, 430].map((w) => ({ name: p + " fresh " + w, path: p, widths: [w], fresh: w }))) : [...pages, ...states]
+const all = jobs.filter((_, i) => i % SHN === SH)
 const found = new Map(), errors = [], visited = []
 async function visit(browser, engine, job) {
-  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, reducedMotion: "reduce", serviceWorkers: "block" })
+  const ctx = await browser.newContext({ viewport: { width: job.fresh || 393, height: job.fresh ? 800 : 852 }, reducedMotion: "reduce", serviceWorkers: "block" })
   await ctx.addCookies([1, 2, 3, 4, 5, 6].map((n) => ({ name: `scalr_rk_${J}${n}`, value: "madeupkey", url: BASE })).concat([1, 2].map((n) => ({ name: `scalr_ck_20261201-ccccccc${n}`, value: "madeupkey", url: BASE }))))
   if (job.cookie !== false) await ctx.addInitScript(() => { try { localStorage.setItem("scalr_cookie_choice", JSON.stringify({ choice: "denied", at: Date.now() })) } catch {} })
   await ctx.route((u) => u.hostname !== "localhost", (r) => r.abort())
@@ -70,11 +72,12 @@ async function visit(browser, engine, job) {
   await ctx.route(/blob\.vercel-storage\.com|vercel\.com\/api\/blob/, (r) => r.fulfill({ status: 200, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }, contentType: "application/json", body: '{"url":"https://madeup.blob.vercel-storage.com/renders/uploads/a/plan.pdf","downloadUrl":"https://madeup.blob.vercel-storage.com/renders/uploads/a/plan.pdf","pathname":"renders/uploads/a/plan.pdf","contentType":"application/pdf","contentDisposition":"inline"}' }))
   const p = await ctx.newPage()
   try {
+    if (job.fresh) await p.addInitScript(() => { window.__slow = true })
     const res = await p.goto(BASE + job.path, { waitUntil: "load", timeout: 30000 })
     await p.evaluate(() => document.fonts.ready.then(() => 1))
     await p.waitForTimeout(500)
     const reveal = async () => { await p.evaluate(async () => { const h = document.documentElement.scrollHeight; const nap = (n) => new Promise((r) => setTimeout(r, n))
-      for (let pass = 0; pass < 3; pass++) { for (let y = 0; y < h; y += 350) { window.scrollTo(0, y); await nap(60) }
+      for (let pass = 0; pass < 3; pass++) { for (let y = 0; y < h; y += 350) { window.scrollTo(0, y); await nap(document.documentElement.clientWidth && window.__slow ? 200 : 60) }
         if (![...document.querySelectorAll("[data-sk-reveal]")].some((e) => getComputedStyle(e).opacity < 0.9 && e.checkVisibility())) break }
       for (const i of document.images) i.loading = "eager"
       const t = Date.now(); while (Date.now() - t < 6000 && [...document.images].some((i) => i.src && !i.complete)) await nap(100)
@@ -83,7 +86,7 @@ async function visit(browser, engine, job) {
     if (job.act) await job.act(p)
     await p.evaluate(DETECT)
     visited.push({ engine, name: job.name, status: res?.status() })
-    const shots = engine === "webkit" ? [360] : [820, 1280]
+    const shots = job.fresh ? [job.fresh] : engine === "webkit" ? [360] : [820, 1280]
     const h = 900
     for (const w of [...new Set([...job.widths, ...shots])].sort((a, b) => a - b)) {
       await p.setViewportSize({ width: w, height: w < 810 ? 800 : h })
@@ -96,7 +99,7 @@ async function visit(browser, engine, job) {
       }
       if (shots.includes(w)) {
         if (w >= 810 && !job.noscroll && !job.shot) await reveal()
-        const f = `${OUT}/shots/${w}-${job.name.replace(/[^a-z0-9]+/gi, "_") || "home"}.jpg`
+        const f = `${OUT}/shots/${job.fresh ? engine[0] : ""}${w}-${job.name.replace(/[^a-z0-9]+/gi, "_") || "home"}.jpg`
         const target = job.shot && p.locator(job.shot).first()
         const buf = target ? await target.screenshot({ timeout: 15000 }) : await p.screenshot({ fullPage: !job.noscroll && !/^\/3d/.test(job.path), timeout: 30000 })
         const { width, height } = await sharp(buf).metadata(), slice = w < 500 ? 1700 : 2600, n = Math.min(Math.ceil(height / slice), w < 500 ? 12 : 5)
