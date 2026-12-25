@@ -49,7 +49,9 @@ window.__detect = function () {
     const svg = el instanceof SVGElement
     const cr = c.clip && c.clip.getBoundingClientRect()
     if (cr && cr.height < 2) continue // closed panel
+    let vs = null; for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (/auto|scroll/.test(style(e).overflowY) && e.scrollHeight > e.clientHeight + 1) { vs = e.getBoundingClientRect(); break }
     for (const r of rects) {
+      if (style(el).textOverflow === "ellipsis") break
       if (!c.scroll && (r.right > vw + 1 || r.left < -1) && !(c.clip && c.abs)) { add("text-off-screen", el, t, Math.max(r.right - vw, -r.left)); break }
       if (cr && !c.scroll && (r.right > cr.right + 1 || r.left < cr.left - 1)) { add("text-cut-off", el, t, Math.max(r.right - cr.right, cr.left - r.left)); break }
       if (cr && !c.clamp && !c.scroll && !/auto|scroll/.test(style(c.clip).overflowY) && (r.bottom - cr.bottom > r.height * 0.35 || cr.top - r.top > r.height * 0.35)) { add("text-cut-off-vertically", el, t, Math.max(r.bottom - cr.bottom, cr.top - r.top)); break }
@@ -69,7 +71,7 @@ window.__detect = function () {
     }
     let blk = el; while (blk.parentElement && style(blk).display.startsWith("inline") && style(blk).display === "inline") blk = blk.parentElement
     if (!svg) { if (!blocks.has(blk)) blocks.set(blk, []); blocks.get(blk).push(...rects) }
-    if (!c.fixed && !c.clamp && !c.faded && !c.scroll) for (const r of rects) lines.push({ r, el, t, c, svg })
+    if (!c.fixed && !c.clamp && !c.faded && !c.scroll) for (const r of rects) if (!vs || (r.top >= vs.top - 2 && r.bottom <= vs.bottom + 2)) lines.push({ r, el, t, c, svg })
   }
   for (const [b, rs] of blocks) {
     const tops = []; for (const r of [...rs].sort((a, z) => a.top - z.top)) if (!tops.length || r.top - tops[tops.length - 1].top > r.height * 0.5) tops.push({ top: r.top, l: r.left, r: r.right }); else { const l = tops[tops.length - 1]; l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right) }

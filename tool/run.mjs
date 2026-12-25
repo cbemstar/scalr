@@ -88,7 +88,9 @@ async function visit(browser, engine, job) {
     for (const w of [...new Set([...job.widths, ...shots])].sort((a, b) => a - b)) {
       await p.setViewportSize({ width: w, height: w < 810 ? 800 : h })
       await p.waitForTimeout(w % 2 ? 90 : 140)
-      if (job.widths.includes(w)) for (const x of await p.evaluate(() => window.__detect())) {
+      if (job.widths.includes(w)) for (const x of await (async () => {
+        const one = await p.evaluate(() => window.__detect()); if (!one.some((q) => /overlaps|word-broken|off-screen|cut-off|out-of/.test(q.type))) return one
+        await p.waitForTimeout(450); const key = (q) => q.type + q.el + q.text, two = await p.evaluate(() => window.__detect()), was = new Set(one.map(key)); return two.filter((q) => was.has(key(q))) })()) {
         const k = [job.name, x.type, x.el, x.text].join("|"); const e = found.get(k) || { page: job.name, ...x, by: 0, at: {} }
         e.by = Math.max(e.by, x.by); (e.at[engine] ||= []).push(w); found.set(k, e)
       }
