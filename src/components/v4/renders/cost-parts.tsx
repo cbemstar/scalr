@@ -18,6 +18,7 @@ import {
 } from "@/content/v4/render-cost"
 import { rendersPacks, rendersRoute } from "@/content/v4/renders"
 import { v4Routes } from "@/content/v4/site"
+import { show3d } from "@/lib/v4/flags"
 import { cn } from "@/lib/utils"
 
 import { Button } from "../button"
@@ -236,7 +237,17 @@ export function PackBand() {
           ))}
         </ul>
       </Reveal>
-      <p className="sk-body mt-6 px-2 text-sk-muted">{rendersPacks.footnote}</p>
+      <div className="sk-body mt-6 flex max-w-[820px] flex-col gap-2 px-2 text-sk-muted">
+        <p>{rendersPacks.footnote}</p>
+        {show3d ? (
+          <p>
+            These packs are stills, video and floor plans. A 3D home that buyers can change themselves is priced separately.{" "}
+            <Link href={`${v4Routes.interactive3d}#packs`} className="underline underline-offset-4 hover:text-sk-ink">
+              See interactive 3D
+            </Link>
+          </p>
+        ) : null}
+      </div>
     </section>
   )
 }

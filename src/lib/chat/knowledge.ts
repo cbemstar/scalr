@@ -6,6 +6,7 @@
  */
 import * as aboutContent from "@/content/v4/about"
 import { faqs } from "@/content/v4/faq"
+import { interactive3d, rendersInteractive } from "@/content/v4/interactive-3d"
 import * as engine from "@/content/v4/engine"
 import { about, engage, hero, howItWorks, services, team, tools } from "@/content/v4/home"
 import { projects } from "@/content/v4/projects"
@@ -13,6 +14,7 @@ import { v4Contact, v4Routes } from "@/content/v4/site"
 import { startPage, startQuestions, wins } from "@/content/v4/start"
 import { career, strengths, strengthsSection } from "@/content/v4/strengths"
 import { getBlogCards } from "@/content/v4/articles"
+import { show3d } from "@/lib/v4/flags"
 
 /** Keys whose values are layout, media or plumbing rather than copy. */
 const SKIP = new Set([
@@ -81,6 +83,7 @@ export function getSiteKnowledge(): string {
   const text = [
     section("Home page", hero, about.intro, tools, services, howItWorks, engage, team),
     section("Monthly support (page /monthly-support)", ...Object.values(engine)),
+    show3d ? section(`Interactive 3D homes for builders and developers (page ${v4Routes.interactive3d})`, rendersInteractive, interactive3d) : "",
     section("Frequently asked questions", faqs.map((f) => `Q: ${f.question} A: ${f.answer}`)),
     section("About Karan and Scalr (page /about)", ...Object.values(aboutContent), strengthsSection, strengths, career),
     section(

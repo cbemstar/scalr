@@ -7,6 +7,9 @@ import Link from "next/link"
 
 import { renderGuides, renderLandingHref, renderLandingLinks as l, renderLandings } from "@/content/v4/render-landings"
 import { rendersRoute } from "@/content/v4/renders"
+import { rendersInteractive } from "@/content/v4/interactive-3d"
+import { v4Routes } from "@/content/v4/site"
+import { show3d } from "@/lib/v4/flags"
 
 import { ArrowRight } from "../icons"
 import { Reveal } from "../reveal"
@@ -15,6 +18,9 @@ import { SectionIntro } from "../section-intro"
 export function RendersLandingLinks({ current }: { current?: string }) {
   const links = [
     ...(current ? [{ href: rendersRoute, label: "All off-plan renders", blurb: "Packs, examples and how the service works." }] : []),
+    ...(show3d && current !== v4Routes.interactive3d
+      ? [{ href: v4Routes.interactive3d, label: rendersInteractive.linkLabel, blurb: rendersInteractive.linkBlurb }]
+      : []),
     ...renderLandings
       .filter((p) => p.slug !== current)
       .map((p) => ({ href: renderLandingHref(p.slug), label: p.linkLabel, blurb: p.linkBlurb })),
