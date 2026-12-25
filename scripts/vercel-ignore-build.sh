@@ -4,7 +4,7 @@
 
 # Bot branches never need their own deployment.
 case "$VERCEL_GIT_COMMIT_REF" in
-  imgbot | dependabot/* | renovate/*)
+  test/* | imgbot | dependabot/* | renovate/*)
     echo "Skipping build for bot branch $VERCEL_GIT_COMMIT_REF"
     exit 0
     ;;

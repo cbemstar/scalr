@@ -1,0 +1,100 @@
+# Temporary: browser checks of the admin with made-up data. Lives only on the test branch.
+# No secrets are used and nothing is deployed. Results and pictures are committed back to this branch.
+name: Admin check
+on:
+  push:
+    branches: [test/admin-check]
+    paths: [".admin-check/**"]
+permissions:
+  contents: read
+concurrency:
+  group: admin-check
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx eslint src/app/admin src/components/admin src/app/api/renders src/app/api/clients src/app/api/admin src/lib/v4 src/components/providers 2>&1 | tee .admin-check/lint.txt
+      - run: npx next build
+        env: { NEXT_PUBLIC_SITE_URL: "http://localhost:3000" }
+      - run: tar czf /tmp/build.tgz .next
+      - uses: actions/upload-artifact@v4
+        with: { name: build, path: /tmp/build.tgz, retention-days: 1 }
+      - uses: actions/upload-artifact@v4
+        with: { name: out-lint, path: .admin-check/lint.txt, retention-days: 1 }
+  check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix: { part: [widths-a, widths-b, widths-safari, actions, states] }
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      BLOB_READ_WRITE_TOKEN: vercel_blob_rw_teststore_madeup
+      RENDER_ADMIN_TOKEN: made-up-token-for-the-browser-check
+      RENDERS_TO_EMAIL: owner@inbox.invalid
+      RESEND_API_KEY: made-up
+      GEMINI_API_KEY: made-up
+      STRIPE_SECRET_KEY: sk_test_madeup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: /tmp }
+      - run: npm ci --no-audit --no-fund && tar xzf /tmp/build.tgz && npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps ${{ matrix.part == 'widths-safari' && 'webkit' || 'chromium' }}
+      - run: |
+          node .admin-check/fake.mjs . & 
+          NODE_OPTIONS="--import $PWD/.admin-check/preload.mjs" npx next start -p 3000 > /tmp/site.log 2>&1 &
+          for i in $(seq 40); do curl -sf -o /dev/null localhost:3000/admin/sign-in && break; sleep 1; done
+          mkdir -p out && node .admin-check/run.mjs "$PWD" out ${{ matrix.part }} 2>&1 | tee out/${{ matrix.part }}.txt
+          tail -60 /tmp/site.log > out/${{ matrix.part }}-site.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.part }}", path: out, retention-days: 1 }
+  before:
+    if: ${{ !contains(github.event.head_commit.message, '[no-before]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      BLOB_READ_WRITE_TOKEN: vercel_blob_rw_teststore_madeup
+      RENDER_ADMIN_TOKEN: made-up-token-for-the-browser-check
+      RENDERS_TO_EMAIL: owner@inbox.invalid
+      RESEND_API_KEY: made-up
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp -r .admin-check /tmp/kit
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund && npx next build && npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: |
+          node /tmp/kit/fake.mjs . &
+          NODE_OPTIONS="--import /tmp/kit/preload.mjs" npx next start -p 3000 > /tmp/site.log 2>&1 &
+          for i in $(seq 40); do curl -s -o /dev/null localhost:3000/renders && break; sleep 1; done
+          mkdir -p out && node /tmp/kit/before.mjs "$PWD" out 2>&1 | tee out/before.txt
+          tail -40 /tmp/site.log > out/before-site.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out-before, path: out, retention-days: 1 }
+  save:
+    needs: [check, before]
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "out-*", path: results, merge-multiple: true }
+      - run: |
+          git config user.name "admin check"; git config user.email "noreply@anthropic.com"
+          git add results && git commit -qm "Results of the admin check [skip ci]" && git push
