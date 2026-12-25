@@ -6,7 +6,7 @@
  */
 import { X } from "lucide-react"
 import { usePathname } from "next/navigation"
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
 
 import type { ReplyTone } from "@/lib/v4/admin-reply"
 
@@ -18,13 +18,13 @@ export const useToast = () => useContext(ToastContext)
 
 const GOOD_MS = 6000
 
-function ToastCard({ toast, onClose }: { toast: Toast; onClose: () => void }) {
+function ToastCard({ toast, onClose }: { toast: Toast; onClose: (id: number) => void }) {
   const [held, setHeld] = useState(false)
   useEffect(() => {
     if (toast.tone !== "good" || held) return
-    const t = window.setTimeout(onClose, GOOD_MS)
+    const t = window.setTimeout(() => onClose(toast.id), GOOD_MS)
     return () => window.clearTimeout(t)
-  }, [toast.tone, held, onClose])
+  }, [toast.tone, toast.id, held, onClose])
   return (
     <div
       className="ad-toast"
@@ -42,7 +42,7 @@ function ToastCard({ toast, onClose }: { toast: Toast; onClose: () => void }) {
           </a>
         ) : null}
       </div>
-      <button type="button" onClick={onClose} aria-label="Close message">
+      <button type="button" onClick={() => onClose(toast.id)} aria-label="Close message">
         <X aria-hidden="true" className="size-4" />
       </button>
     </div>
@@ -70,20 +70,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     return () => window.clearTimeout(t)
   }, [pathname, show])
 
-  const close = useMemo(() => {
-    const made = new Map<number, () => void>()
-    return (id: number) => {
-      if (!made.has(id)) made.set(id, () => setToasts((all) => all.filter((t) => t.id !== id)))
-      return made.get(id)!
-    }
-  }, [])
+  const close = useCallback((id: number) => setToasts((all) => all.filter((t) => t.id !== id)), [])
 
   return (
     <ToastContext.Provider value={show}>
       {children}
       <div className="ad-toasts" role="status" aria-live="polite">
         {toasts.map((t) => (
-          <ToastCard key={t.id} toast={t} onClose={close(t.id)} />
+          <ToastCard key={t.id} toast={t} onClose={close} />
         ))}
       </div>
     </ToastContext.Provider>

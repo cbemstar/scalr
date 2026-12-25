@@ -375,7 +375,7 @@ export default async function JobPage({ params, searchParams }: Props) {
     { id: "images", label: "Images", count: j.drafts.length, content: <ImagesTab j={j} /> },
     { id: "comments", label: "Comments", count: j.comments?.length, content: <CommentsTab j={j} /> },
     { id: "money", label: "Money", content: <MoneyTab j={j} /> },
-    { id: "files", label: "Files and finish", content: <FilesTab j={j} /> },
+    { id: "files", label: "Files", content: <FilesTab j={j} /> },
   ]
 
   return (
@@ -408,6 +408,7 @@ export default async function JobPage({ params, searchParams }: Props) {
         {jobStages(j).map((s) => (
           <li key={s.label} className="ad-stage" data-state={s.done ? "done" : s.current ? "current" : "todo"} aria-current={s.current ? "step" : undefined}>
             <span>
+              {s.current ? <span className="min-[810px]:hidden">Next: </span> : null}
               {s.label}
               <span className="sr-only">{s.done ? ", done" : s.current ? ", up next" : ", not yet"}</span>
             </span>

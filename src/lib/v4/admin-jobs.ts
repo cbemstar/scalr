@@ -42,7 +42,7 @@ export function ago(iso: string, now = Date.now()) {
   const hrs = Math.round(mins / 60)
   if (hrs < 36) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`
   const days = Math.round(hrs / 24)
-  return days < 14 ? `${days} days ago` : when(iso)
+  return days < 14 ? `${days} days ago` : new Date(iso).toLocaleDateString("en-NZ", { timeZone: "Pacific/Auckland", day: "numeric", month: "short" })
 }
 
 /** "Builder plan", without the price that the full pack label carries. */

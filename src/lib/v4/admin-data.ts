@@ -22,9 +22,20 @@ export type Records<T> = {
   older: number
 }
 
+/**
+ * How long to wait on storage. Left alone, its client retries for minutes while the page shows
+ * nothing, so a list that's stuck becomes the "Try again" page and a stuck record is counted as unread.
+ */
+const PATIENCE_MS = 12_000
+const orNull = <T,>(work: Promise<T | null>) =>
+  new Promise<T | null>((resolve, reject) => {
+    const t = setTimeout(() => resolve(null), PATIENCE_MS)
+    work.then(resolve, reject).finally(() => clearTimeout(t))
+  })
+
 async function readAll<T>(prefix: string, load: (id: string) => Promise<T | null>, limit: number): Promise<Records<T>> {
   if (!blobConfigured()) return { items: [], failed: 0, older: 0 }
-  const { blobs } = await list({ prefix, limit: 1000 })
+  const { blobs } = await list({ prefix, limit: 1000, abortSignal: AbortSignal.timeout(PATIENCE_MS) })
   const records = blobs.filter((b) => b.pathname.endsWith(".json"))
   const newest = records.sort((a, b) => +new Date(b.uploadedAt) - +new Date(a.uploadedAt)).slice(0, limit)
   let failed = 0
@@ -33,7 +44,7 @@ async function readAll<T>(prefix: string, load: (id: string) => Promise<T | null
       const stamp = `${+new Date(b.uploadedAt)}:${b.size}`
       const have = kept.get(b.pathname)
       if (have?.stamp === stamp) return have.value as T
-      const value = await load(b.pathname.slice(prefix.length, -".json".length))
+      const value = await orNull(load(b.pathname.slice(prefix.length, -".json".length)))
       if (value) kept.set(b.pathname, { stamp, value })
       else failed++
       return value

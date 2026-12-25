@@ -502,6 +502,10 @@
   }
   .ad-table .ad-right {
     text-align: right;
+    white-space: nowrap;
+  }
+  .ad-table .ad-badge {
+    white-space: nowrap;
   }
   .ad-table .ad-under {
     display: block;
@@ -1107,6 +1111,7 @@
     }
     .ad-table--wide .ad-under {
       display: inline;
+      margin-left: 4px;
     }
     .ad-table--wide [data-label]::before {
       content: attr(data-label) " ";
@@ -1169,8 +1174,15 @@
       flex-basis: 100%;
       max-width: none;
     }
+    /* Every filter and tab in view, on a second row if they need it: none cut off at the edge. */
     .ad-filters {
+      flex-wrap: wrap;
       width: 100%;
+    }
+    .ad-filter {
+      flex: 1 0 auto;
+      justify-content: center;
+      padding-inline: 10px;
     }
     .ad-stage:not([data-state="current"]) span {
       position: absolute;
@@ -1292,6 +1304,7 @@
     }
     .ad-queue a > :last-child {
       text-align: right;
+      white-space: nowrap;
     }
     .ad-toasts {
       right: 24px;

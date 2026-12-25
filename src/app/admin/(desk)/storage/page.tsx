@@ -62,7 +62,7 @@ export default async function StoragePage({ searchParams }: Props) {
         <Panel title="Vercel storage">
           <p className="mt-4 text-[28px] leading-none font-semibold tracking-tight">
             {storage ? mb(storage.bytes) : "Not counted yet"}
-            {storage ? <span className="ad-muted text-[15px] font-medium tracking-normal"> of {mb(limit)}</span> : null}
+            {storage ? <span className="ad-muted ml-1.5 text-[15px] font-medium tracking-normal"> of {mb(limit)}</span> : null}
           </p>
           {storage ? (
             <>
