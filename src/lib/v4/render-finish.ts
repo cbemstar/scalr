@@ -9,6 +9,7 @@ import {
   blobLimitBytes,
   countStorage,
   driveConfigured,
+  loadDriveToken,
   driveFolderUrl,
   ensureRoot,
   handoverToDrive,
@@ -26,6 +27,7 @@ const DAY = 24 * 60 * 60 * 1000
 
 /** After payment: make the 4K files, then hand everything over to Drive. */
 export async function finishPaidJob(id: string) {
+  await loadDriveToken()
   const job = await loadJob(id)
   if (job && needsFourK(job)) await makeFourK(id)
   const fresh = await loadJob(id)
@@ -44,6 +46,7 @@ export const finishPaidJobQuietly = (id: string) => finishPaidJob(id).catch((err
 export async function tidyRenders(jobs: RenderJob[]) {
   const log: string[] = []
   const now = Date.now()
+  await loadDriveToken()
   if (driveConfigured()) {
     try {
       log.push(`Drive connected: ${driveFolderUrl((await ensureRoot()).id)}`)

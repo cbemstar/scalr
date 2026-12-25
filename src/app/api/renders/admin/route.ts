@@ -33,8 +33,10 @@ import {
   BLOB_WARN_SHARE,
   blobLimitBytes,
   countStorage,
+  driveClientConfigured,
   driveConfigured,
   driveFolderUrl,
+  loadDriveToken,
   mb,
   needsHandover,
   readStored,
@@ -291,7 +293,11 @@ function storageLine(storage: Storage) {
   const used = storage
     ? `Vercel storage: ${esc(mb(storage.bytes))} of ${esc(mb(limit))}${storage.bytes / limit >= BLOB_WARN_SHARE ? ` <span class="pill alert">Over ${Math.round(BLOB_WARN_SHARE * 100)}%</span>` : ""} <span class="muted small">counted ${esc(ago(storage.countedAt))}</span>`
     : `Vercel storage: not counted yet`
-  const drive = driveConfigured() ? `Google Drive <span class="pill done">Connected</span>` : `Google Drive <span class="pill wait">Not connected</span>`
+  const drive = driveConfigured()
+    ? `Google Drive <span class="pill done">Connected</span> <a class="small" href="/api/renders/drive-connect">Reconnect</a>`
+    : driveClientConfigured()
+      ? `Google Drive <span class="pill wait">Not connected</span> <a class="btn" href="/api/renders/drive-connect">Connect Google Drive</a>`
+      : `Google Drive <span class="pill wait">Not connected</span>`
   return `${used} · ${drive}`
 }
 
@@ -350,7 +356,7 @@ function jobList(jobs: RenderJob[], url: URL, storage: Storage = null, flash = "
 ${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
 ${tiles}
 <form method="post" action="/api/renders/admin" onsubmit="return confirm('Make a NZ$1 test job and open its payment page?')"><input type="hidden" name="action" value="payment-test"><button class="ghost">Make a $1 payment test</button> <span class="muted small">Opens a private review page priced at $1, paid through the real checkout. Refund it in Stripe after.</span></form>
-<form method="post" action="/api/renders/admin"><button class="ghost" name="action" value="storage">Recount storage</button> ${driveConfigured() ? `<button class="ghost" name="action" value="tidy">Run the Drive tidy now</button> ` : ""}<span class="muted small">${driveConfigured() ? `The tidy runs daily: paid jobs go to Drive, plans and drafts leave Vercel ${WORKING_KEEP_DAYS} days after payment, unpaid jobs after ${STALE_DAYS} days quiet.` : "Connect Google Drive (docs/renders/google-drive.md) to move finished jobs out of Vercel."}</span></form>
+<form method="post" action="/api/renders/admin"><button class="ghost" name="action" value="storage">Recount storage</button> ${driveConfigured() ? `<button class="ghost" name="action" value="tidy">Run the Drive tidy now</button> ` : ""}<span class="muted small">${driveConfigured() ? `The tidy runs daily: paid jobs go to Drive, plans and drafts leave Vercel ${WORKING_KEEP_DAYS} days after payment, unpaid jobs after ${STALE_DAYS} days quiet.` : driveClientConfigured() ? "Press Connect Google Drive above, sign in with your Google account and allow access. Paid jobs then move out of Vercel by themselves." : "Add the Google client ID and secret in Vercel (docs/renders/google-drive.md), then a Connect Google Drive button appears here."}</span></form>
 <div class="toolbar"><nav class="tabs" aria-label="Filter jobs">${tabs}</nav>
 <form class="search" method="get"><input type="hidden" name="view" value="all"><input type="text" name="q" value="${esc(q)}" placeholder="Search name, email or job" aria-label="Search jobs"><button>Search</button></form></div>
 <section class="card">${rows ? `<table><tr><th>Client</th><th>Next step</th><th>Pack</th><th>Price</th><th>Updated</th></tr>${rows}</table>` : `<p class="muted">${empty}</p>`}</section>
@@ -479,7 +485,7 @@ ${missing ? `<form method="post" action="${q("")}"><input type="hidden" name="ac
 function driveSection(job: RenderJob, q: (s: string) => string) {
   const d = job.drive
   if (!driveConfigured()) {
-    return `<section class="card" id="drive"><p class="label">Google Drive</p><h2>Drive isn't connected</h2><p class="muted">The client downloads from Vercel for now. Connect Drive (docs/renders/google-drive.md) and paid jobs move there by themselves.</p></section>`
+    return `<section class="card" id="drive"><p class="label">Google Drive</p><h2>Drive isn't connected</h2><p class="muted">The client downloads from Vercel for now. Connect Drive from the jobs list and paid jobs move there by themselves.</p></section>`
   }
   const rows = job.previews
     .map((p, i) => `<li>Image ${i + 1}: ${esc(p.label)} · ${p.delivery ? `<span class="pill done">In Drive · 4K, Full HD, Web</span>` : `<span class="pill wait">Not in Drive yet</span>`}</li>`)
@@ -546,12 +552,23 @@ async function paymentTest(request: Request) {
   return NextResponse.redirect(new URL(rendersPreviewHref(job.id, job.key), origin), { status: 303 })
 }
 
+const DRIVE_FLASH: Record<string, string> = {
+  connected: "Google Drive is connected. Press Run the Drive tidy now to check it: a Scalr Renders folder appears in your Drive.",
+  refused: "Google Drive wasn't connected, because access wasn't allowed on Google's page.",
+  "no-permission": "Google Drive wasn't connected: tick the Drive permission on Google's page and try again.",
+  expired: "That Google sign-in took too long or came from another tab. Press Connect Google Drive again.",
+  "no-client": "Add GOOGLE_DRIVE_CLIENT_ID and GOOGLE_DRIVE_CLIENT_SECRET in Vercel first.",
+  failed: "Google didn't return access. Check the redirect address on the Google client, then try again.",
+  "signed-out": "Sign in to admin first, then press Connect Google Drive.",
+}
+
 export async function GET(request: Request) {
   const url = new URL(request.url)
   if (url.searchParams.has("logout")) return logout(request, "/api/renders/admin")
   if (!isAdmin(request)) return loginPage("/api/renders/admin", TITLE)
+  await loadDriveToken()
   const id = url.searchParams.get("job")
-  if (!id) return jobList(await listJobs(), url, await storageState().catch(() => null))
+  if (!id) return jobList(await listJobs(), url, await storageState().catch(() => null), DRIVE_FLASH[url.searchParams.get("drive") || ""] || "")
   const job = await loadJob(id)
   return job ? page(job) : deny()
 }
@@ -561,6 +578,7 @@ export async function POST(request: Request) {
     const login = await request.formData().catch(() => null)
     return login?.get("action") === "send-link" ? sendSignInLink(request, TITLE) : deny()
   }
+  await loadDriveToken()
   const form = await request.formData()
   const action = String(form.get("action") || "")
   if (action === "payment-test") return paymentTest(request)

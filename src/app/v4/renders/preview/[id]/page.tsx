@@ -23,7 +23,7 @@ import { BracketLabel } from "@/components/v4/section-intro"
 import { StripeBadge } from "@/components/v4/stripe-badge"
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
 import { needsFourK } from "@/lib/v4/render-4k"
-import { driveFolderUrl, needsHandover } from "@/lib/v4/render-drive"
+import { driveFolderUrl, loadDriveToken, needsHandover } from "@/lib/v4/render-drive"
 import { finishPaidJobQuietly } from "@/lib/v4/render-finish"
 import { freshPurchase } from "@/lib/v4/render-purchase"
 import { confirmSession, retrieveSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
@@ -86,6 +86,7 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
   // "&paid=1" gives the unwatermarked view its own address, so a cached watermarked copy isn't shown.
   const src = (i: number, full = false) => `/api/renders/file?job=${job.id}&i=${i}${full ? "&full=1" : paid ? "&paid=1" : ""}`
   // A paid job whose 4K files or Drive handover aren't finished (say the webhook timed out) carries on here.
+  if (paid) await loadDriveToken()
   if (paid && (needsFourK(job) || needsHandover(job))) after(() => finishPaidJobQuietly(job.id))
   // Once every image is in Drive, the client can also open the whole Delivery folder.
   const driveUrl =

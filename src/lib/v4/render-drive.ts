@@ -21,7 +21,7 @@
  * GOOGLE_DRIVE_CLIENT_SECRET and GOOGLE_DRIVE_REFRESH_TOKEN; without them nothing here runs and
  * files stay in Blob as before. Setup steps: docs/renders/google-drive.md.
  */
-import { del, list, put } from "@vercel/blob"
+import { del, get, list, put } from "@vercel/blob"
 import sharp from "sharp"
 
 import {
@@ -47,8 +47,53 @@ export const STALE_DAYS = 60
 export const blobLimitBytes = () => (Number(process.env.RENDER_BLOB_LIMIT_MB) || 1024) * 1024 * 1024
 export const BLOB_WARN_SHARE = 0.7
 
-export const driveConfigured = () =>
-  Boolean(process.env.GOOGLE_DRIVE_CLIENT_ID && process.env.GOOGLE_DRIVE_CLIENT_SECRET && process.env.GOOGLE_DRIVE_REFRESH_TOKEN)
+/**
+ * The refresh token comes from GOOGLE_DRIVE_REFRESH_TOKEN or, more simply, from admin's "Connect
+ * Google Drive" button (/api/renders/drive-connect), which saves it privately in Blob here. It is
+ * never shown on a page. Call loadDriveToken() before driveConfigured() in a fresh request.
+ */
+export const DRIVE_TOKEN_PATH = "renders/drive-token.json"
+let stored: { refreshToken: string; connectedAt: string } | null | undefined
+let storedAt = 0
+
+export async function loadDriveToken(force = false) {
+  if (!force && stored !== undefined && Date.now() - storedAt < 5 * 60_000) return
+  try {
+    const res = await get(DRIVE_TOKEN_PATH, { access: "private", useCache: false })
+    stored = res && res.statusCode === 200 && res.stream ? JSON.parse(await new Response(res.stream).text()) : null
+  } catch {
+    stored = null
+  }
+  storedAt = Date.now()
+}
+
+/** Saves a refresh token from the connect button and uses it from now on. */
+export async function saveDriveToken(refreshToken: string) {
+  const value = { refreshToken, connectedAt: new Date().toISOString() }
+  await put(DRIVE_TOKEN_PATH, JSON.stringify(value), {
+    access: "private",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+  })
+  stored = value
+  storedAt = Date.now()
+  token = null
+}
+
+const refreshToken = () => process.env.GOOGLE_DRIVE_REFRESH_TOKEN || stored?.refreshToken || ""
+
+/** The Google client exists in Vercel (ID and secret), so the connect button can work. */
+export const driveClientConfigured = () =>
+  Boolean(process.env.GOOGLE_DRIVE_CLIENT_ID && process.env.GOOGLE_DRIVE_CLIENT_SECRET)
+
+export const driveConfigured = () => Boolean(driveClientConfigured() && refreshToken())
+
+/** Where Google sends Karan back after he allows access. Add this to the Google client. */
+export const driveRedirectUri = (origin: string) => `${origin}/api/renders/drive-connect/callback`
+export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file"
+/** Ties Google's reply to the connect request that started it. */
+export const DRIVE_STATE_COOKIE = "scalr_drive_state"
 
 /* ------------------------------------------------------------------ Drive API */
 
@@ -62,7 +107,7 @@ async function accessToken() {
     body: new URLSearchParams({
       client_id: process.env.GOOGLE_DRIVE_CLIENT_ID || "",
       client_secret: process.env.GOOGLE_DRIVE_CLIENT_SECRET || "",
-      refresh_token: process.env.GOOGLE_DRIVE_REFRESH_TOKEN || "",
+      refresh_token: refreshToken(),
       grant_type: "refresh_token",
     }),
   })
@@ -143,7 +188,10 @@ async function driveStream(id: string) {
 }
 
 /** A Drive file the site made, as a stream (null if Drive isn't set up or the file is gone). */
-export const openDriveFile = (id: string) => (driveConfigured() ? driveStream(id).catch(() => null) : Promise.resolve(null))
+export async function openDriveFile(id: string) {
+  await loadDriveToken()
+  return driveConfigured() ? driveStream(id).catch(() => null) : null
+}
 
 /** Direct download link for a file Drive holds (works for anyone once its folder is shared). */
 export const driveDownloadUrl = (id: string) => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`
@@ -156,7 +204,9 @@ export async function readStored(job: RenderJob, pathname: string) {
   const blob = await readPrivateBlob(pathname).catch(() => null)
   if (blob) return blob
   const id = job.drive?.files?.[pathname]
-  if (!id || !driveConfigured()) return null
+  if (!id) return null
+  await loadDriveToken()
+  if (!driveConfigured()) return null
   const file = await driveStream(id).catch(() => null)
   if (!file) return null
   return { bytes: Buffer.from(await new Response(file.stream).arrayBuffer()), contentType: file.contentType }
@@ -167,7 +217,9 @@ export async function openStored(job: RenderJob, pathname: string) {
   const blob = await openPrivateBlob(pathname).catch(() => null)
   if (blob) return blob
   const id = job.drive?.files?.[pathname]
-  if (!id || !driveConfigured()) return null
+  if (!id) return null
+  await loadDriveToken()
+  if (!driveConfigured()) return null
   return driveStream(id).catch(() => null)
 }
 
@@ -266,6 +318,7 @@ async function deliveryFiles(job: RenderJob, p: RenderImage, n: number) {
 }
 
 export async function handoverToDrive(id: string): Promise<{ delivered: number; removed: number; errors: string[] }> {
+  await loadDriveToken()
   let job = await loadJob(id)
   if (!job || !needsHandover(job)) return { delivered: 0, removed: 0, errors: [] }
   await update(id, (j) => {
