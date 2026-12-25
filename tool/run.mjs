@@ -14,7 +14,7 @@ const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]
 const more = ["/renders/terms", "/renders/studio/20261201-aaaaaaa1", "/clients/sample", "/clients/20261201-ccccccc1", "/clients/20261201-ccccccc2", "/clients/20261201-ccccccc9", "/no-such-page", "/blog/no-such-article",
   ...["home", "family", "townhouses", "duplex", "small", "apartments"].map((h) => "/3d/" + h), ...[1, 2, 3, 4, 5, 6].map((n) => `/renders/preview/${J}${n}`), `/renders/preview/${J}3?checkout=error`]
 const pages = [...new Set([...routes, ...more])].map((p) => ({ name: p, path: p, widths: WIDE }))
-const click = async (p, l) => { await l.scrollIntoViewIfNeeded(); await l.evaluate((e) => e.click()); await p.waitForTimeout(250) }
+const click = async (p, l) => { await l.scrollIntoViewIfNeeded({ timeout: 4000 }); await l.evaluate((e) => e.click()); await p.waitForTimeout(250) }
 const states = [
   ["home with cookie notice", "/", async () => {}, { cookie: false }],
   ["cookies page unanswered", "/cookies", async () => {}, { cookie: false }],
@@ -48,11 +48,11 @@ const states = [
   ["brief builder all picked", "/renders/what-to-send", async (p) => { for (const c of await p.locator("#brief input[type=checkbox]").all()) await c.evaluate((e) => e.click()); await p.locator("#brief-notes").fill("averyveryverylongunbrokenwordthatneverendsforatestofwrapping https://example.co.nz/a/very/long/address/for/a/test/of/wrapping"); await p.waitForTimeout(200) }, { shot: "#brief" }],
   ["brief builder views only", "/renders/what-to-send", async (p) => { for (const c of await p.locator("#brief fieldset").first().locator("input").all()) await c.evaluate((e) => e.click()) }, { shot: "#brief" }],
   ["faqs open", "/renders", async (p) => { for (const b of (await p.locator("main button[aria-expanded=false][aria-controls]").all()).slice(0, 1)) await click(p, b) }],
-  ["dashboard everything open", "/clients/sample", async (p) => { for (let i = 0; i < 3; i++) for (const b of await p.locator("main button[aria-expanded=false]").all()) await click(p, b); const a = p.getByRole("button", { name: /^See all/ }); if (await a.count()) await click(p, a); await p.waitForTimeout(700) }],
-  ["dashboard long content open", "/clients/20261201-ccccccc1", async (p) => { for (let i = 0; i < 3; i++) for (const b of await p.locator("main button[aria-expanded=false]").all()) await click(p, b); const a = p.getByRole("button", { name: /^See all/ }); if (await a.count()) await click(p, a); await p.waitForTimeout(700) }],
+  ["dashboard everything open", "/clients/sample", async (p) => { for (let i = 0; i < 3; i++) { await p.evaluate(() => document.querySelectorAll("main button[aria-expanded=false]").forEach((b) => b.checkVisibility({ visibilityProperty: true }) && b.click())); await p.waitForTimeout(700) } const a = p.getByRole("button", { name: /^See all/ }); if (await a.count()) await click(p, a); await p.waitForTimeout(700) }],
+  ["dashboard long content open", "/clients/20261201-ccccccc1", async (p) => { for (let i = 0; i < 3; i++) { await p.evaluate(() => document.querySelectorAll("main button[aria-expanded=false]").forEach((b) => b.checkVisibility({ visibilityProperty: true }) && b.click())); await p.waitForTimeout(700) } const a = p.getByRole("button", { name: /^See all/ }); if (await a.count()) await click(p, a); await p.waitForTimeout(700) }],
   ["review approve step", `/renders/preview/${J}2`, async (p) => { await click(p, p.getByRole("button", { name: "Approve renders" })) }],
   ["3d home opened", "/renders/interactive-3d", async (p) => { const b = p.locator("main canvas").first(); const o = p.getByRole("button", { name: /open|start|3d|load/i }).first(); if (await o.count()) await click(p, o); await p.waitForTimeout(4000) }],
-  ["work filter", "/work", async (p) => { const b = p.locator("main [role=group] button").last(); await click(p, b) }],
+  ["work filter", "/work", async (p) => { const b = p.locator("main [role=group] button").last(); await click(p, b); await p.waitForTimeout(1800) }],
 ].map(([name, path, act, o]) => ({ name, path, act, widths: SOME, ...o }))
 const all = [...pages, ...states]
 const found = new Map(), errors = [], visited = []
@@ -72,7 +72,12 @@ async function visit(browser, engine, job) {
     const res = await p.goto(BASE + job.path, { waitUntil: "load", timeout: 30000 })
     await p.evaluate(() => document.fonts.ready.then(() => 1))
     await p.waitForTimeout(500)
-    const reveal = async () => { await p.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < h; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 45)) } window.scrollTo(0, 0) }) ; await p.waitForTimeout(700) }
+    const reveal = async () => { await p.evaluate(async () => { const h = document.documentElement.scrollHeight; const nap = (n) => new Promise((r) => setTimeout(r, n))
+      for (let pass = 0; pass < 3; pass++) { for (let y = 0; y < h; y += 350) { window.scrollTo(0, y); await nap(60) }
+        if (![...document.querySelectorAll("[data-sk-reveal]")].some((e) => getComputedStyle(e).opacity < 0.9 && e.checkVisibility())) break }
+      for (const i of document.images) i.loading = "eager"
+      const t = Date.now(); while (Date.now() - t < 6000 && [...document.images].some((i) => i.src && !i.complete)) await nap(100)
+      window.scrollTo(0, 0) }); await p.waitForTimeout(700) }
     if (!job.noscroll) await reveal()
     if (job.act) await job.act(p)
     await p.evaluate(DETECT)

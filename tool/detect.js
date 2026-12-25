@@ -16,17 +16,19 @@ window.__detect = function () {
   const info = new Map()
   const chain = (el) => {
     if (info.has(el)) return info.get(el)
-    let clip = null, scroll = null, fixed = false, abs = false, painted = null, rot = false
+    let clip = null, scroll = null, fixed = false, abs = false, painted = null, rot = false, clamp = false, faded = false
     for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
       const s = style(e)
       if (!painted && s.display !== "inline" && (s.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(s.borderLeftWidth) > 0 || s.backgroundImage !== "none") && !e.classList.contains("storck")) painted = e
-      if (!scroll && !clip && /auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1) scroll = e
+      if (!scroll && /auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1) scroll = e
+      if (s.webkitLineClamp && s.webkitLineClamp !== "none") clamp = true
+      if (parseFloat(s.opacity) < 1) faded = true
       if (!clip && /hidden|clip|auto|scroll/.test(s.overflowX) && !e.classList.contains("storck") && e !== document.body) clip = e
       if (s.position === "fixed" || s.position === "sticky") fixed = true
       if (s.position === "absolute") abs = true
       if (s.transform !== "none" && !/matrix\(1, 0, 0, 1/.test(s.transform)) rot = true
     }
-    const r = { clip, scroll, fixed, abs, painted, rot }
+    const r = { clip, scroll, fixed, abs, painted, rot, clamp, faded }
     info.set(el, r)
     return r
   }
@@ -50,8 +52,8 @@ window.__detect = function () {
     for (const r of rects) {
       if (!c.scroll && (r.right > vw + 1 || r.left < -1) && !(c.clip && c.abs)) { add("text-off-screen", el, t, Math.max(r.right - vw, -r.left)); break }
       if (cr && !c.scroll && (r.right > cr.right + 1 || r.left < cr.left - 1)) { add("text-cut-off", el, t, Math.max(r.right - cr.right, cr.left - r.left)); break }
-      if (cr && !c.scroll && !/auto|scroll/.test(style(c.clip).overflowY) && (r.bottom - cr.bottom > r.height * 0.35 || cr.top - r.top > r.height * 0.35)) { add("text-cut-off-vertically", el, t, Math.max(r.bottom - cr.bottom, cr.top - r.top)); break }
-      if (c.painted && !svg && !c.rot) { const b = c.painted.getBoundingClientRect(); if (r.right > b.right + 1 || r.left < b.left - 1) { add("text-out-of-its-box", el, t, Math.max(r.right - b.right, b.left - r.left)); break }
+      if (cr && !c.clamp && !c.scroll && !/auto|scroll/.test(style(c.clip).overflowY) && (r.bottom - cr.bottom > r.height * 0.35 || cr.top - r.top > r.height * 0.35)) { add("text-cut-off-vertically", el, t, Math.max(r.bottom - cr.bottom, cr.top - r.top)); break }
+      if (c.painted && !svg && !c.rot && !c.scroll) { const b = c.painted.getBoundingClientRect(); if (r.right > b.right + 1 || r.left < b.left - 1) { add("text-out-of-its-box", el, t, Math.max(r.right - b.right, b.left - r.left)); break }
         const pr = parseFloat(style(c.painted).paddingRight); if (pr >= 8 && b.right - r.right < 3 && !c.scroll) { add("text-touches-edge", el, t, b.right - r.right); break } }
     }
     if (phone && rects[0].height < 10 && !c.rot) add("tiny-text", el, t, rects[0].height)
@@ -67,11 +69,14 @@ window.__detect = function () {
     }
     let blk = el; while (blk.parentElement && style(blk).display.startsWith("inline") && style(blk).display === "inline") blk = blk.parentElement
     if (!svg) { if (!blocks.has(blk)) blocks.set(blk, []); blocks.get(blk).push(...rects) }
-    if (!c.fixed) for (const r of rects) lines.push({ r, el, t, c, svg })
+    if (!c.fixed && !c.clamp && !c.faded && !c.scroll) for (const r of rects) lines.push({ r, el, t, c, svg })
   }
   for (const [b, rs] of blocks) {
     const tops = []; for (const r of [...rs].sort((a, z) => a.top - z.top)) if (!tops.length || r.top - tops[tops.length - 1].top > r.height * 0.5) tops.push({ top: r.top, l: r.left, r: r.right }); else { const l = tops[tops.length - 1]; l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right) }
     const w = b.getBoundingClientRect().width, n = tops.length, txt = b.textContent
+    const fs = parseFloat(style(b).fontSize), lh = parseFloat(style(b).lineHeight) / fs
+    if (n >= 2 && lh < 1.15 && fs < 24) add("tight-lines", b, txt, lh * 100)
+    if (vw >= 480 && n >= 2 && b.closest(".sk-roll")) add("button-wraps-wide", b, txt, n)
     if (n >= 4 && w < 110) add("squeezed", b, txt, w)
     if (n >= 2 && b.closest("button,a.sk-label,.sk-roll-trigger,[role=tab]") && txt.trim().length < 40 && style(b).fontSize < "18px") add("label-wraps", b, txt, n)
     if (n >= 2 && /^H[1-6]$/.test(b.tagName)) { const last = tops[n - 1], widest = Math.max(...tops.map((x) => x.r - x.l)); const lw = txt.trim().split(/\s+/).pop(); if ((last.r - last.l) < widest * 0.3 && txt.trim().split(/\s+/).length > 3) add("heading-orphan", b, lw + " … " + txt, (last.r - last.l)) }
