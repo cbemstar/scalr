@@ -95,6 +95,7 @@ async function visit(browser, engine, job) {
         e.by = Math.max(e.by, x.by); (e.at[engine] ||= []).push(w); found.set(k, e)
       }
       if (shots.includes(w)) {
+        if (w >= 810 && !job.noscroll && !job.shot) await reveal()
         const f = `${OUT}/shots/${w}-${job.name.replace(/[^a-z0-9]+/gi, "_") || "home"}.jpg`
         const target = job.shot && p.locator(job.shot).first()
         const buf = target ? await target.screenshot({ timeout: 15000 }) : await p.screenshot({ fullPage: !job.noscroll && !/^\/3d/.test(job.path), timeout: 30000 })
