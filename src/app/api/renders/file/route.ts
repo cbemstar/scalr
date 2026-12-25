@@ -7,6 +7,9 @@
  *                          JPEG (1920 or 1280 px on the long edge), made on the fly at no cost.
  *   ?job=<id>&d=<n>        Karan: draft n, full size, no watermark
  *
+ * Once a paid job's files are in Google Drive (render-drive.ts), downloads send the client to the
+ * Drive file and views are read from Drive, so nothing big is kept or served from Vercel.
+ *
  * The client's key and Karan's admin sign-in come from HttpOnly cookies (set by /api/renders/open
  * and the admin sign-in), so neither sits in an image URL.
  */
@@ -14,7 +17,8 @@ import { NextResponse } from "next/server"
 import sharp, { type OverlayOptions } from "sharp"
 
 import { isAdmin } from "@/lib/v4/admin-auth"
-import { cookieFrom, isPaid, loadJob, openPrivateBlob, previewCookie, readPrivateBlob, safeEqual } from "@/lib/v4/renders"
+import { driveDownloadUrl, openDriveFile, openStored, readStored } from "@/lib/v4/render-drive"
+import { cookieFrom, isPaid, loadJob, previewCookie, safeEqual } from "@/lib/v4/renders"
 import { WATERMARK_BADGE_PNG, WATERMARK_BADGE_SIZE, WATERMARK_TILE_PNG } from "@/lib/v4/watermark-assets"
 
 const PREVIEW_WIDTH = 1400
@@ -47,10 +51,14 @@ export async function GET(request: Request) {
   if (draft !== null) {
     if (!isAdmin(request)) return NextResponse.json({ error: "Not found" }, { status: 404 })
     const item = job.drafts[Number(draft)]
-    const file = item ? await openPrivateBlob(item.pathname) : null
+    const file = item ? await openStored(job, item.pathname) : null
     if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })
     return new NextResponse(file.stream, {
-      headers: { "Content-Type": file.contentType, "Content-Length": String(file.size), "Cache-Control": "private, no-store" },
+      headers: {
+        "Content-Type": file.contentType,
+        ...(file.size ? { "Content-Length": String(file.size) } : {}),
+        "Cache-Control": "private, no-store",
+      },
     })
   }
 
@@ -66,9 +74,15 @@ export async function GET(request: Request) {
     const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" }
     // The best file there is: the 4K one once it's made, the approved original until then.
     const best = item.fourK?.pathname || item.pathname
-    const smaller = SMALLER[url.searchParams.get("size") || ""]
+    const size = url.searchParams.get("size") || ""
+    const smaller = SMALLER[size]
+    // Delivered to Drive: the client downloads straight from there.
+    if (item.delivery) {
+      const id = size === "hd" ? item.delivery.hd : size === "web" ? item.delivery.web : item.delivery.fourK
+      return NextResponse.redirect(driveDownloadUrl(id), { status: 302, headers })
+    }
     if (smaller) {
-      const source = await readPrivateBlob(best)
+      const source = await readStored(job, best)
       if (!source) return NextResponse.json({ error: "Not found" }, { status: 404 })
       const jpg = await sharp(source.bytes)
         .resize({ width: smaller.edge, height: smaller.edge, fit: "inside", withoutEnlargement: true })
@@ -84,7 +98,7 @@ export async function GET(request: Request) {
         },
       })
     }
-    const original = await openPrivateBlob(best)
+    const original = await openStored(job, best)
     if (!original) return NextResponse.json({ error: "Not found" }, { status: 404 })
     const ext = PRINT_READY[original.contentType]
     if (ext) {
@@ -92,7 +106,7 @@ export async function GET(request: Request) {
         headers: {
           ...headers,
           "Content-Type": original.contentType,
-          "Content-Length": String(original.size),
+          ...(original.size ? { "Content-Length": String(original.size) } : {}),
           "Content-Disposition": `attachment; filename="${name}${item.fourK ? "-4k" : ""}.${ext}"`,
         },
       })
@@ -110,7 +124,17 @@ export async function GET(request: Request) {
     })
   }
 
-  const file = await readPrivateBlob(item.pathname)
+  // Paid and delivered: the on-page view is the Web-size file in Drive.
+  if (isPaid(job) && item.delivery) {
+    const web = await openDriveFile(item.delivery.web)
+    if (web) {
+      return new NextResponse(web.stream, {
+        headers: { "Content-Type": web.contentType, "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" },
+      })
+    }
+  }
+
+  const file = await readStored(job, item.pathname)
   if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
   const resized = sharp(file.bytes).resize({ width: PREVIEW_WIDTH, withoutEnlargement: true })

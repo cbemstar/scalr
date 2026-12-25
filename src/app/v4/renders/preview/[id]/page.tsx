@@ -22,7 +22,9 @@ import { RendersReviewBoard } from "@/components/v4/renders/review-board"
 import { BracketLabel } from "@/components/v4/section-intro"
 import { StripeBadge } from "@/components/v4/stripe-badge"
 import { rendersPreviewHref, rendersPreviewPage } from "@/content/v4/renders"
-import { makeFourK, needsFourK } from "@/lib/v4/render-4k"
+import { needsFourK } from "@/lib/v4/render-4k"
+import { driveFolderUrl, loadDriveToken, needsHandover } from "@/lib/v4/render-drive"
+import { finishPaidJobQuietly } from "@/lib/v4/render-finish"
 import { freshPurchase } from "@/lib/v4/render-purchase"
 import { confirmSession, retrieveSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
 import { balanceDue, depositPaid, FOUR_K_LONG_EDGE, firstName, formatNzd, isPaid, loadJob, previewCookie, safeEqual, type RenderImage, type RenderJob } from "@/lib/v4/renders"
@@ -83,8 +85,12 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
   const canPay = stripeConfigured()
   // "&paid=1" gives the unwatermarked view its own address, so a cached watermarked copy isn't shown.
   const src = (i: number, full = false) => `/api/renders/file?job=${job.id}&i=${i}${full ? "&full=1" : paid ? "&paid=1" : ""}`
-  // A paid job whose 4K files aren't all made yet (say the webhook timed out) carries on here.
-  if (paid && needsFourK(job)) after(() => makeFourK(job.id).catch((err) => console.error("Render 4K error", err)))
+  // A paid job whose 4K files or Drive handover aren't finished (say the webhook timed out) carries on here.
+  if (paid) await loadDriveToken()
+  if (paid && (needsFourK(job) || needsHandover(job))) after(() => finishPaidJobQuietly(job.id))
+  // Once every image is in Drive, the client can also open the whole Delivery folder.
+  const driveUrl =
+    paid && job.drive?.deliveryFolderId && job.previews.every((p) => p.delivery) ? driveFolderUrl(job.drive.deliveryFolderId) : null
   const isFourK = (p: RenderImage) =>
     Boolean(p.fourK) || Boolean(p.width && p.height && Math.max(p.width, p.height) >= FOUR_K_LONG_EDGE)
   const fourKPending = paid && job.previews.some((p) => !isFourK(p))
@@ -155,6 +161,7 @@ export default async function RenderPreviewPage({ params, searchParams }: Props)
           ],
         }))}
         fourKPending={fourKPending}
+        driveUrl={driveUrl}
         comments={(job.comments ?? []).map((c) => ({ id: c.id, when: when(c.at), from: c.from, image: c.image, text: c.text }))}
         approved={Boolean(job.approvedAt)}
         paid={paid}

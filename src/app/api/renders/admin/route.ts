@@ -14,6 +14,10 @@
  *     attach  — add renders Karan uploaded himself on the studio page (/renders/studio/<id>)
  *     deposit — set the total price and ask for a deposit (emails the client a link to pay it)
  *     status  — mark the job paid (outside Stripe) or delivered
+ *     make-4k — make missing 4K files, then copy the files to Google Drive
+ *     drive   — copy a paid job's files to Google Drive now (render-drive.ts)
+ *   Without a job: payment-test (NZ$1 live checkout test), storage (recount Vercel storage), tidy
+ *   (run the daily Drive tidy now).
  *
  * Nothing goes to the client except through "publish". The token is the only gate, so keep it
  * long and private.
@@ -24,7 +28,23 @@ import { put } from "@vercel/blob"
 import { rendersPreviewHref, rendersRoute } from "@/content/v4/renders"
 import { sendPurchase } from "@/lib/v4/render-purchase"
 import { expireSession, stripeConfigured, stripeTestMode } from "@/lib/v4/render-stripe"
-import { makeFourK, needsFourK } from "@/lib/v4/render-4k"
+import { needsFourK } from "@/lib/v4/render-4k"
+import {
+  BLOB_WARN_SHARE,
+  blobLimitBytes,
+  countStorage,
+  driveClientConfigured,
+  driveConfigured,
+  driveFolderUrl,
+  loadDriveToken,
+  mb,
+  needsHandover,
+  readStored,
+  storageState,
+  STALE_DAYS,
+  WORKING_KEEP_DAYS,
+} from "@/lib/v4/render-drive"
+import { finishPaidJob, finishPaidJobQuietly, tidyRenders } from "@/lib/v4/render-finish"
 import { DEFAULT_VIEWS, makeDrafts } from "@/lib/v4/render-drafts"
 import {
   balanceDue,
@@ -49,7 +69,6 @@ import {
   loadJob,
   packLabel,
   pixelSize,
-  readPrivateBlob,
   setStatus,
   sourceLine,
   saveJob,
@@ -266,7 +285,23 @@ function moneyCell(j: RenderJob) {
   return `<span class="money">${total ? esc(formatNzd(total)) : `<span class="muted">No price</span>`}</span>${state ? `<div>${state}</div>` : ""}`
 }
 
-function jobList(jobs: RenderJob[], url: URL) {
+type Storage = Awaited<ReturnType<typeof storageState>>
+
+/** "Storage: 312 MB of 1024 MB" with a warning past 70%, and whether Google Drive is connected. */
+function storageLine(storage: Storage) {
+  const limit = blobLimitBytes()
+  const used = storage
+    ? `Vercel storage: ${esc(mb(storage.bytes))} of ${esc(mb(limit))}${storage.bytes / limit >= BLOB_WARN_SHARE ? ` <span class="pill alert">Over ${Math.round(BLOB_WARN_SHARE * 100)}%</span>` : ""} <span class="muted small">counted ${esc(ago(storage.countedAt))}</span>`
+    : `Vercel storage: not counted yet`
+  const drive = driveConfigured()
+    ? `Google Drive <span class="pill done">Connected</span> <a class="small" href="/api/renders/drive-connect">Reconnect</a>`
+    : driveClientConfigured()
+      ? `Google Drive <span class="pill wait">Not connected</span> <a class="btn" href="/api/renders/drive-connect">Connect Google Drive</a>`
+      : `Google Drive <span class="pill wait">Not connected</span>`
+  return `${used} · ${drive}`
+}
+
+function jobList(jobs: RenderJob[], url: URL, storage: Storage = null, flash = "") {
   const q = (url.searchParams.get("q") || "").trim().toLowerCase()
   const asked = url.searchParams.get("view") as ListView | null
   const counts = Object.fromEntries(VIEWS.map(([v]) => [v, jobs.filter((j) => inView(j, v)).length])) as Record<ListView, number>
@@ -317,8 +352,11 @@ function jobList(jobs: RenderJob[], url: URL) {
       "Render jobs",
       `<p class="label">[ Render jobs ]</p><h1>${counts.needs ? `${counts.needs} job${counts.needs === 1 ? "" : "s"} need${counts.needs === 1 ? "s" : ""} you` : "You're all caught up"}</h1>
 <p class="meta">${jobs.length} job${jobs.length === 1 ? "" : "s"} in total · Payments: ${stripeConfigured() ? `Stripe${stripeTestMode() ? ` <span class="pill test">Test mode</span>` : ` <span class="pill done">Live</span>`}` : "Stripe not set up"}</p>
+<p class="meta">${storageLine(storage)}</p>
+${flash ? `<p class="flash">${esc(flash)}</p>` : ""}
 ${tiles}
 <form method="post" action="/api/renders/admin" onsubmit="return confirm('Make a NZ$1 test job and open its payment page?')"><input type="hidden" name="action" value="payment-test"><button class="ghost">Make a $1 payment test</button> <span class="muted small">Opens a private review page priced at $1, paid through the real checkout. Refund it in Stripe after.</span></form>
+<form method="post" action="/api/renders/admin"><button class="ghost" name="action" value="storage">Recount storage</button> ${driveConfigured() ? `<button class="ghost" name="action" value="tidy">Run the Drive tidy now</button> ` : ""}<span class="muted small">${driveConfigured() ? `The tidy runs daily: paid jobs go to Drive, plans and drafts leave Vercel ${WORKING_KEEP_DAYS} days after payment, unpaid jobs after ${STALE_DAYS} days quiet.` : driveClientConfigured() ? "Press Connect Google Drive above, sign in with your Google account and allow access. Paid jobs then move out of Vercel by themselves." : "Add the Google client ID and secret in Vercel (docs/renders/google-drive.md), then a Connect Google Drive button appears here."}</span></form>
 <div class="toolbar"><nav class="tabs" aria-label="Filter jobs">${tabs}</nav>
 <form class="search" method="get"><input type="hidden" name="view" value="all"><input type="text" name="q" value="${esc(q)}" placeholder="Search name, email or job" aria-label="Search jobs"><button>Search</button></form></div>
 <section class="card">${rows ? `<table><tr><th>Client</th><th>Next step</th><th>Pack</th><th>Price</th><th>Updated</th></tr>${rows}</table>` : `<p class="muted">${empty}</p>`}</section>
@@ -416,6 +454,7 @@ ${d?.paidAt ? `<p class="muted small">The client pays this less their ${esc(form
 <p class="muted small">Client's review page: <a class="link" href="${esc(previewUrl)}">${esc(previewUrl)}</a></p></section>
 ${commentsSection(job, q)}
 ${isPaid(job) ? fourKSection(job, q) : ""}
+${job.drive?.folderId || isPaid(job) ? driveSection(job, q) : ""}
 <section class="card" id="finish"><p class="label">${step(6, job.status === "delivered")}Finish</p><p class="muted">Use Mark paid only for money that came in outside Stripe, such as a bank transfer. Card payments mark themselves.</p>
 <form method="post" action="${q("")}"><input type="hidden" name="action" value="status">${isPaid(job) ? "" : `<button name="status" value="paid" class="ghost" data-confirm="Mark this job paid? Only do this for money that came in outside Stripe.">Mark paid</button> `}<button name="status" value="delivered" ${job.status === "delivered" ? "disabled" : ""} data-confirm="Mark this job delivered?">${job.status === "delivered" ? "Delivered" : "Mark delivered"}</button></form></section>
 <script>
@@ -440,6 +479,36 @@ function fourKSection(job: RenderJob, q: (s: string) => string) {
 <p class="muted">Images below 4K are upscaled by Gemini from the approved image after payment (about US$0.11 each). Check them against the preview, since an AI upscale can shift small details.</p>
 <ul class="plain">${rows}</ul>
 ${missing ? `<form method="post" action="${q("")}"><input type="hidden" name="action" value="make-4k"><button>Make missing 4K files</button></form>` : ""}</section>`
+}
+
+/** Where the job's files are in Google Drive, and what's still in Vercel. */
+function driveSection(job: RenderJob, q: (s: string) => string) {
+  const d = job.drive
+  if (!driveConfigured()) {
+    return `<section class="card" id="drive"><p class="label">Google Drive</p><h2>Drive isn't connected</h2><p class="muted">The client downloads from Vercel for now. Connect Drive from the jobs list and paid jobs move there by themselves.</p></section>`
+  }
+  const rows = job.previews
+    .map((p, i) => `<li>Image ${i + 1}: ${esc(p.label)} · ${p.delivery ? `<span class="pill done">In Drive · 4K, Full HD, Web</span>` : `<span class="pill wait">Not in Drive yet</span>`}</li>`)
+    .join("")
+  const allIn = job.previews.length > 0 && job.previews.every((p) => p.delivery)
+  const clearOn =
+    job.paidAt && !d?.workingClearedAt ? new Date(+new Date(job.paidAt) + WORKING_KEEP_DAYS * 86400000).toISOString() : ""
+  const facts = [
+    d?.folderId ? `<a class="link" href="${esc(driveFolderUrl(d.folderId))}" target="_blank" rel="noopener">Open the job folder in Drive</a>` : "",
+    d?.deliveryFolderId ? `<a class="link" href="${esc(driveFolderUrl(d.deliveryFolderId))}" target="_blank" rel="noopener">Delivery folder</a> <span class="muted small">(anyone with the link can view)</span>` : "",
+    d?.workingClearedAt
+      ? `Plans and drafts moved to Drive ${esc(when(d.workingClearedAt))}`
+      : clearOn
+        ? `Plans and drafts stay in Vercel until about ${esc(when(clearOn))}, for change requests, then move to Drive`
+        : "",
+    d?.archivedAt ? `Archived to Drive ${esc(when(d.archivedAt))}` : "",
+    d?.missing?.length ? `${d.missing.length} file(s) were already gone from Vercel before Drive was set up` : "",
+  ].filter(Boolean)
+  return `<section class="card" id="drive"><p class="label">Google Drive</p><h2>${allIn ? "Files delivered from Drive" : isPaid(job) ? "Files not in Drive yet" : "Archived in Drive"}</h2>
+<p class="muted">Once every image has its 4K file, the 4K, Full HD and Web files go to the job's Delivery folder and the client downloads from there. Then the Vercel copies are deleted.</p>
+${rows ? `<ul class="plain">${rows}</ul>` : ""}
+${facts.length ? `<ul class="plain">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""}
+${needsHandover(job) || (isPaid(job) && !allIn) ? `<form method="post" action="${q("")}"><input type="hidden" name="action" value="drive"><button>Copy to Drive now</button></form>` : ""}</section>`
 }
 
 /**
@@ -483,12 +552,23 @@ async function paymentTest(request: Request) {
   return NextResponse.redirect(new URL(rendersPreviewHref(job.id, job.key), origin), { status: 303 })
 }
 
+const DRIVE_FLASH: Record<string, string> = {
+  connected: "Google Drive is connected. Press Run the Drive tidy now to check it: a Scalr Renders folder appears in your Drive.",
+  refused: "Google Drive wasn't connected, because access wasn't allowed on Google's page.",
+  "no-permission": "Google Drive wasn't connected: tick the Drive permission on Google's page and try again.",
+  expired: "That Google sign-in took too long or came from another tab. Press Connect Google Drive again.",
+  "no-client": "Add GOOGLE_DRIVE_CLIENT_ID and GOOGLE_DRIVE_CLIENT_SECRET in Vercel first.",
+  failed: "Google didn't return access. Check the redirect address on the Google client, then try again.",
+  "signed-out": "Sign in to admin first, then press Connect Google Drive.",
+}
+
 export async function GET(request: Request) {
   const url = new URL(request.url)
   if (url.searchParams.has("logout")) return logout(request, "/api/renders/admin")
   if (!isAdmin(request)) return loginPage("/api/renders/admin", TITLE)
+  await loadDriveToken()
   const id = url.searchParams.get("job")
-  if (!id) return jobList(await listJobs(), url)
+  if (!id) return jobList(await listJobs(), url, await storageState().catch(() => null), DRIVE_FLASH[url.searchParams.get("drive") || ""] || "")
   const job = await loadJob(id)
   return job ? page(job) : deny()
 }
@@ -498,9 +578,19 @@ export async function POST(request: Request) {
     const login = await request.formData().catch(() => null)
     return login?.get("action") === "send-link" ? sendSignInLink(request, TITLE) : deny()
   }
+  await loadDriveToken()
   const form = await request.formData()
   const action = String(form.get("action") || "")
   if (action === "payment-test") return paymentTest(request)
+  if (action === "storage" || action === "tidy") {
+    const url = new URL(request.url)
+    if (action === "storage") {
+      const st = await countStorage()
+      return jobList(await listJobs(), url, st, `Counted ${st.files} file(s), ${mb(st.bytes)} in Vercel storage.`)
+    }
+    const r = await tidyRenders(await listJobs(1000))
+    return jobList(await listJobs(), url, r.state, r.log.length ? `Tidy: ${r.log.join(" | ")}` : "Tidy: nothing to move.")
+  }
   const found = await loadJob(new URL(request.url).searchParams.get("job") || "")
   if (!found) return deny()
   let job = found
@@ -530,7 +620,7 @@ export async function POST(request: Request) {
     for (const n of picks) {
       const d = job.drafts[n]
       if (d.width && d.height) continue
-      const stored = await readPrivateBlob(d.pathname)
+      const stored = await readStored(job, d.pathname)
       if (stored) Object.assign(d, await measureImage(stored.bytes))
     }
     job.previews = picks.map((n) => job.drafts[n])
@@ -674,7 +764,7 @@ export async function POST(request: Request) {
       const file = await uploadedFile(pathname)
       if (!file || !/^image\/(png|jpeg|webp|tiff)$/.test(file.contentType)) continue
       const label = (names[i] || "").replace(/\.[a-z0-9]+$/i, "").replace(/[^\p{L}\p{N} ,.'()&-]/gu, " ").trim().slice(0, 80)
-      const stored = await readPrivateBlob(pathname)
+      const stored = await readStored(job, pathname)
       const size = stored ? await measureImage(stored.bytes) : {}
       job.drafts.push({ pathname, label: label || "Your render", ...size })
       added++
@@ -685,9 +775,24 @@ export async function POST(request: Request) {
 
   if (action === "make-4k") {
     if (!isPaid(job)) return page(job, "4K files are only made once the job is paid.")
-    const r = await makeFourK(job.id)
+    const before = job.previews.filter((p) => p.fourK).length
+    const handed = await finishPaidJob(job.id)
     job = (await loadJob(job.id)) ?? job
-    return page(job, `${r.made} 4K file(s) made.${r.errors.length ? ` Problems: ${r.errors.join(" | ")}` : ""}`)
+    const made = job.previews.filter((p) => p.fourK).length - before
+    const problems = [...(handed?.errors ?? [])]
+    return page(
+      job,
+      `${made} 4K file(s) made.${handed ? ` ${handed.delivered} image(s) copied to Drive.` : ""}${problems.length ? ` Problems: ${problems.join(" | ")}` : ""}`
+    )
+  }
+
+  if (action === "drive") {
+    if (!isPaid(job)) return page(job, "Files go to Drive once the job is paid.")
+    if (!driveConfigured()) return page(job, "Google Drive isn't connected yet.")
+    const r = await finishPaidJob(job.id)
+    job = (await loadJob(job.id)) ?? job
+    if (!r) return page(job, job.previews.every((p) => p.fourK) ? "Nothing to copy, or a copy is already running." : "The 4K files need to be made first.")
+    return page(job, `${r.delivered} image(s) copied to Drive, ${r.removed} file(s) cleared from Vercel.${r.errors.length ? ` Problems: ${r.errors.join(" | ")}` : ""}`)
   }
 
   if (action === "status") {
@@ -701,7 +806,7 @@ export async function POST(request: Request) {
         if (!job.deposit?.paidAt) after(() => sendPurchase(job))
       }
       await saveJob(job)
-      if (needsFourK(job)) after(() => makeFourK(job.id).catch((err) => console.error("Render 4K error", err)))
+      if (needsFourK(job) || needsHandover(job)) after(() => finishPaidJobQuietly(job.id))
     }
     return page(job, `Marked ${job.status}.${needsFourK(job) ? " The 4K files are being made now." : ""}`)
   }
