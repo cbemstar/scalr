@@ -54,7 +54,7 @@ export function ProjectCard({ project, className, headingLevel = 3 }: { project:
         </span>
       </div>
       <div className="flex flex-col gap-2 px-4 pt-7 pb-5 min-[810px]:px-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <div className="flex flex-col gap-1 min-[1200px]:flex-row min-[1200px]:flex-wrap min-[1200px]:items-baseline min-[1200px]:justify-between min-[1200px]:gap-x-4">
           <H className="sk-h4">{project.name}</H>
           <p className="sk-label leading-[1.35] text-sk-muted">
             <span aria-hidden="true">[ </span>

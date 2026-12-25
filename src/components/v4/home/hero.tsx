@@ -47,7 +47,8 @@ export function Hero() {
         />
         <div aria-hidden="true" className="sk-noise absolute inset-0 -z-10 opacity-[0.22]" />
 
-        <div className="flex flex-1 flex-col justify-end gap-10 px-6 pt-[112px] pb-6 min-[810px]:flex-row min-[810px]:items-end min-[810px]:justify-between min-[810px]:px-8 min-[810px]:pt-[150px] min-[810px]:pb-8 min-[1200px]:px-12 min-[1200px]:pb-12">
+        {/* The bottom padding keeps the buttons and the call card clear of the fixed "Ask about Scalr" button. */}
+        <div className="flex flex-1 flex-col justify-end gap-10 px-6 pt-[112px] pb-[76px] min-[810px]:flex-row min-[810px]:items-end min-[810px]:justify-between min-[810px]:px-8 min-[810px]:pt-[150px] min-[1200px]:px-12">
           <div className="flex max-w-[760px] flex-col gap-6 min-[810px]:gap-8">
             <motion.ul
               data-sk-reveal=""
