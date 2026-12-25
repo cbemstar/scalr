@@ -3,14 +3,14 @@
  *
  * What Scalr checks is what renders.ts and the render terms already promise; don't add to it here
  * without Karan's word. Legal points are general information from the sources listed, read on
- * 24 December 2026. Fact-check: docs/seo/fact-checks/render-ai-accuracy.md.
+ * 24 December 2026, and the ACCC advertising page on 25 December. Fact-check: docs/seo/fact-checks/render-ai-accuracy.md.
  */
 import { v4Routes } from "./site"
 
 export const accuracyRoute = v4Routes.renderAccuracy
 
-export const ACCURACY_UPDATED = "24 December 2026"
-export const ACCURACY_UPDATED_ISO = "2026-12-24"
+export const ACCURACY_UPDATED = "25 December 2026"
+export const ACCURACY_UPDATED_ISO = "2026-12-25"
 
 export const accuracyPage = {
   label: "AI and accuracy",
@@ -58,7 +58,7 @@ export const accuracyRules = {
     },
     {
       title: "Say when AI made the picture",
-      body: "The ACCC's advice on advertising tells businesses to clearly disclose where images have been digitally created or enhanced using AI. A short line under the image is enough to read on a phone.",
+      body: "The ACCC's advice on advertising tells businesses to clearly disclose where images have been digitally created or enhanced using AI. Put it in a line right under the image, big enough to read on a phone.",
       source: { label: "ACCC, False or misleading claims", href: "https://www.accc.gov.au/consumers/advertising-and-promotions/false-or-misleading-claims" },
     },
     {
@@ -82,7 +82,7 @@ export const accuracyList = {
     "Follow the roofline from end to end and compare it with the drawing.",
     "Match brick, cladding, roof and joinery colours to the schedule buyers will sign.",
     "Make sure any view, tree or neighbour in the picture is really there, or say it isn't.",
-    "Label it as an artist's impression wherever buyers see it.",
+    "Label it as an artist's impression, and say AI was used, wherever buyers see it.",
     "Check it again when the drawings change.",
   ],
 }

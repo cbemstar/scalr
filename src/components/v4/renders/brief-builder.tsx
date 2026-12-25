@@ -2,10 +2,10 @@
 
 /**
  * /renders/what-to-send — brief builder. Pick views, tick the files you have, and the panel shows
- * what each view still needs and writes a plain-text brief. Nothing leaves the browser: "Take it to
- * the upload form" keeps the text in sessionStorage, and the /renders form puts it in the notes box.
+ * what each view still needs and writes a plain-text brief. The text is kept in sessionStorage, and
+ * the upload form puts it in the notes box. It leaves the browser only when that form is sent.
  */
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import {
   BRIEF_STORAGE_KEY,
@@ -59,14 +59,22 @@ export function BriefBuilder() {
     .filter(Boolean)
     .join("\n")
 
-  function keep() {
-    track("render_brief_used", { views: chosen.length, files: files.length })
+  // Kept as it changes, so any link to the upload form carries it.
+  const kept = chosen.length > 0 ? text : ""
+  useEffect(() => {
+    if (!kept) return
     try {
-      sessionStorage.setItem(BRIEF_STORAGE_KEY, text)
+      sessionStorage.setItem(BRIEF_STORAGE_KEY, kept)
     } catch {
       // Storage blocked: the form opens empty and the brief can still be copied from here.
     }
-  }
+  }, [kept])
+
+  useEffect(() => {
+    if (copy !== "done") return
+    const t = setTimeout(() => setCopy("idle"), 2000)
+    return () => clearTimeout(t)
+  }, [copy])
 
   async function copyBrief() {
     try {
@@ -160,11 +168,11 @@ export function BriefBuilder() {
           </div>
           {chosen.length > 0 ? (
             <>
-              <pre className="mt-3 rounded-sk-panel bg-white/10 p-4 font-[family-name:var(--sk-font-sans)] text-[15px] leading-[1.5] break-words whitespace-pre-wrap text-white">
+              <pre className="ph-no-capture mt-3 rounded-sk-panel bg-white/10 p-4 font-[family-name:var(--sk-font-sans)] text-[15px] leading-[1.5] break-words whitespace-pre-wrap text-white">
                 {text}
               </pre>
               <div className="mt-5 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
-                <Button href={`${rendersRoute}#upload`} onClick={keep} label={c.use} variant="light" className="w-full min-[480px]:w-fit" />
+                <Button href={`${rendersRoute}#upload`} onClick={() => track("render_brief_used", { views: chosen.length, files: files.length })} label={c.use} variant="light" className="w-full min-[480px]:w-fit" />
                 <Button
                   type="button"
                   onClick={copyBrief}

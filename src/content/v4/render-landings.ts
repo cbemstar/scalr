@@ -149,8 +149,8 @@ export const renderLandings: RenderLanding[] = [
     hero: {
       ...rendersHero,
       eyebrow: "Artist's impressions",
-      title: "An artist's impression that matches the drawings",
-      lead: "Send your elevations, floor plan or site plan. Get a photoreal picture of the finished home for the listing, the signboard and the brochure.",
+      title: "An artist's impression checked against the drawings",
+      lead: "Send your elevations, plus the floor plan and site plan if you have them. Get a photoreal picture of the finished home for the listing, the signboard and the brochure.",
       word: "Impression",
     },
     pairId: "elevation-to-street",
@@ -158,7 +158,7 @@ export const renderLandings: RenderLanding[] = [
       label: "Same thing, two names",
       title: "A picture of a home that isn't built yet",
       items: [
-        "Agents often say artist's impression, builders often say render",
+        "Some people say artist's impression, others say render",
         "Street, aerial, interior and outdoor views from the same drawings",
         "Photoreal, not watercolour or pencil",
         "Checked against your elevations and plans before you see it",
@@ -174,7 +174,7 @@ export const renderLandings: RenderLanding[] = [
         { name: "Brick, cladding and joinery", body: "The same as the schedule buyers will sign." },
         { name: "Rooms and walls", body: "The same as the floor plan." },
         { name: "Driveways and boundaries", body: "The same as the site plan." },
-        { name: "Views and neighbours", body: "What's really there. If it isn't, say so next to the picture." },
+        { name: "Views and neighbours", body: "What's really there, going by your site photo. Leave out a view the home won't have." },
         { name: "Trees and lawn", body: "Shown grown in. That part is the impression." },
         { name: "Furniture and cars", body: "Styling. Say if they aren't part of the price." },
       ],
@@ -187,7 +187,7 @@ export const renderLandings: RenderLanding[] = [
       },
       {
         q: "Does the label protect me if the picture is wrong?",
-        a: "Not on its own. In 2022 an Australian court found a render marked \"Artist Impression\" misleading because it showed an opening that couldn't be built. My guide on AI renders and accuracy has the case and the rules. It's general information, not legal advice.",
+        a: "Not on its own. In Ripani v Century Legend, the Federal Court of Australia found a render marked \"Artist Impression\" misleading because it showed an opening that couldn't be built as drawn. That finding stood through an appeal in 2022 and a second trial decided in 2024. My guide on AI renders and accuracy has the case and the rules. It's general information, not legal advice.",
       },
       {
         q: "What should I write under the image?",

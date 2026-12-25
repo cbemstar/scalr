@@ -100,10 +100,7 @@ export function RendersUploadForm() {
     // A brief built on /renders/what-to-send waits in this tab; it only fills an empty notes box.
     try {
       const brief = sessionStorage.getItem(BRIEF_STORAGE_KEY)
-      if (brief) {
-        sessionStorage.removeItem(BRIEF_STORAGE_KEY)
-        setValues((s) => (s.notes ? s : { ...s, notes: brief.slice(0, 4000) }))
-      }
+      if (brief) setValues((s) => (s.notes ? s : { ...s, notes: brief.slice(0, 4000) }))
     } catch {
       // Storage blocked: the notes box starts empty.
     }
@@ -198,6 +195,11 @@ export function RendersUploadForm() {
       }
       track("generate_lead", { form: "renders", pack, files: ready.length, page: window.location.pathname })
       if (!values.company) metaLead("renders", meta)
+      try {
+        sessionStorage.removeItem(BRIEF_STORAGE_KEY)
+      } catch {
+        // Storage blocked: nothing was kept.
+      }
       const data = (await res.json().catch(() => ({}))) as { id?: string }
       setReceipt({
         files: ready.length,
