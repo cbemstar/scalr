@@ -72,7 +72,7 @@ export function PostHeader({ article }: { article: MarkdownArticle }) {
           <p className="flex flex-col">
             <span className="sk-body">
               <span className="sr-only">By </span>
-              <Link href={v4Routes.about} rel="author" className="underline decoration-sk-line underline-offset-4 transition-colors hover:decoration-sk-ink">
+              <Link href={v4Routes.about} rel="author" className="-my-2.5 inline-block py-2.5 underline decoration-sk-line underline-offset-4 transition-colors hover:decoration-sk-ink">
                 {a.name}
               </Link>
             </span>

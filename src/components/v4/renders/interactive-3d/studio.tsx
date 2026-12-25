@@ -806,7 +806,7 @@ export function HomeStudio({ fill = false, only: onlyHome, startWith = "home" }:
                 </div>
               </>
             ) : (
-              <div className="flex h-full flex-col justify-between gap-8 p-5 min-[810px]:p-6">
+              <div className="flex flex-col justify-between gap-8 p-5 min-[1024px]:h-full min-[810px]:p-6">
                 <div>
                   <h3 className="sk-h5">{c.intro.title}</h3>
                   <ul className="mt-4 flex flex-col gap-3">
