@@ -33,9 +33,9 @@ const V4_PAGES = [
 
 /**
  * Interactive 3D (the /renders/interactive-3d page, the 3D prices, and its links and mentions on
- * other pages) shows on previews only. Change to true to put it on the live site.
+ * other pages) is on the live site. Change to false to take it off; previews still show it.
  */
-const INTERACTIVE_3D_LIVE = false;
+const INTERACTIVE_3D_LIVE = true;
 const isReview = process.env.VERCEL_ENV !== "production";
 
 const nextConfig: NextConfig = {

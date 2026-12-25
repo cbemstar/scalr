@@ -1,7 +1,6 @@
 /**
- * Interactive 3D is being reviewed: it shows on preview deployments and stays off the live site.
- * To put it live, set INTERACTIVE_3D_LIVE to true in next.config.ts, which sets the value read here
- * for the server and the browser alike.
+ * Interactive 3D, on or off. INTERACTIVE_3D_LIVE in next.config.ts sets the value read here for the
+ * server and the browser alike. Set it to false to take the service off the live site.
  */
 export const show3d = process.env.NEXT_PUBLIC_INTERACTIVE_3D === "1"
 

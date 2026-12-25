@@ -3,8 +3,8 @@
  * (/renders/interactive-3d), the home page section and the prices. The sample homes themselves are
  * in homes-3d.ts.
  *
- * PRICES ARE PROPOSED. Karan sets the final ones. While `pricesAreProposed` is true, every page that
- * shows them says so.
+ * Karan sets the prices. Set `pricesAreProposed` to true while new ones are being decided, and every
+ * page that shows them says so.
  */
 
 export const interactive3dPath = "/renders/interactive-3d"
@@ -229,8 +229,8 @@ export const rendersInteractive = {
 
 // ─── Prices ─────────────────────────────────────────────────
 
-/** While true, pages say that the 3D prices are proposed. Set to false once Karan has set them. */
-export const pricesAreProposed = true
+/** While true, pages say that the 3D prices are proposed, and search engines don't get them. */
+export const pricesAreProposed = false
 
 export type OfferId = "renders" | "3d" | "both"
 
