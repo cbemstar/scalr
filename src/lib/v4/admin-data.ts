@@ -26,16 +26,23 @@ export type Records<T> = {
  * How long to wait on storage. Left alone, its client retries for minutes while the page shows
  * nothing, so a list that's stuck becomes the "Try again" page and a stuck record is counted as unread.
  */
-const PATIENCE_MS = 12_000
-const orNull = <T,>(work: Promise<T | null>) =>
-  new Promise<T | null>((resolve, reject) => {
-    const t = setTimeout(() => resolve(null), PATIENCE_MS)
+const PATIENCE_MS = 10_000
+const LATE = Symbol("late")
+const inTime = <T,>(work: Promise<T>) =>
+  new Promise<T | typeof LATE>((resolve, reject) => {
+    const t = setTimeout(() => resolve(LATE), PATIENCE_MS)
     work.then(resolve, reject).finally(() => clearTimeout(t))
   })
 
 async function readAll<T>(prefix: string, load: (id: string) => Promise<T | null>, limit: number): Promise<Records<T>> {
   if (!blobConfigured()) return { items: [], failed: 0, older: 0 }
-  const { blobs } = await list({ prefix, limit: 1000, abortSignal: AbortSignal.timeout(PATIENCE_MS) })
+  const stop = new AbortController()
+  const found = await inTime(list({ prefix, limit: 1000, abortSignal: stop.signal }))
+  if (found === LATE) {
+    stop.abort()
+    throw new Error(`Storage didn't answer for ${prefix}`)
+  }
+  const { blobs } = found
   const records = blobs.filter((b) => b.pathname.endsWith(".json"))
   const newest = records.sort((a, b) => +new Date(b.uploadedAt) - +new Date(a.uploadedAt)).slice(0, limit)
   let failed = 0
@@ -44,7 +51,8 @@ async function readAll<T>(prefix: string, load: (id: string) => Promise<T | null
       const stamp = `${+new Date(b.uploadedAt)}:${b.size}`
       const have = kept.get(b.pathname)
       if (have?.stamp === stamp) return have.value as T
-      const value = await orNull(load(b.pathname.slice(prefix.length, -".json".length)))
+      const read = await inTime(load(b.pathname.slice(prefix.length, -".json".length)))
+      const value = read === LATE ? null : read
       if (value) kept.set(b.pathname, { stamp, value })
       else failed++
       return value

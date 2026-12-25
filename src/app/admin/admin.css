@@ -1184,7 +1184,7 @@
       justify-content: center;
       padding-inline: 10px;
     }
-    .ad-stage:not([data-state="current"]) span {
+    .ad-stage:not([data-state="current"]) > span {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -1195,7 +1195,10 @@
       position: relative;
       padding-bottom: 26px;
     }
-    .ad-stage[data-state="current"] span {
+    .ad-stages:not(:has([data-state="current"])) {
+      padding-bottom: 0;
+    }
+    .ad-stage[data-state="current"] > span {
       position: absolute;
       bottom: 0;
       left: 0;
