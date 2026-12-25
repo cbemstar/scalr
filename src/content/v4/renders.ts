@@ -72,6 +72,7 @@ export const rendersExamples: {
   },
 }
 
+
 export type RenderGalleryType = "street" | "interior" | "aerial" | "floor-plan"
 
 /** A gallery item: a sample drawing and, once it exists, its render (same name, .webp). */

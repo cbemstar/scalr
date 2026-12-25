@@ -86,6 +86,7 @@ export function Header() {
     (pathname.startsWith(`${v4Routes.aiRenders}/`) &&
       !pathname.startsWith(`${v4Routes.aiRenders}/preview`) &&
       !pathname.startsWith(`${v4Routes.aiRenders}/studio`) &&
+      pathname !== v4Routes.interactive3d &&
       pathname !== v4Routes.renderCost &&
       pathname !== v4Routes.renderAccuracy &&
       pathname !== v4Routes.renderTerms)

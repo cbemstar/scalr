@@ -5,6 +5,7 @@
  * Phase 2 adds pages under these routes; every shared component reads from here.
  */
 import { siteConfig } from "@/config/site"
+import { show3d } from "@/lib/v4/flags"
 
 export type NavLink = {
   label: string
@@ -26,6 +27,7 @@ export const v4Routes = {
   home: "/",
   monthlySupport: "/monthly-support",
   aiRenders: "/renders",
+  interactive3d: "/renders/interactive-3d",
   renderCost: "/renders/cost",
   renderAccuracy: "/renders/ai-accuracy",
   renderTerms: "/renders/terms",
@@ -43,6 +45,9 @@ export const v4Routes = {
   tradies: "/websites-for-tradies",
   emailMarketing: "/email-marketing",
 } as const
+
+/** Listed only where interactive 3D is switched on (see lib/v4/flags.ts). */
+const interactive3dLinks: NavLink[] = show3d ? [{ label: "Interactive 3D homes", href: v4Routes.interactive3d }] : []
 
 export const workHref = (slug: string) => `${v4Routes.work}/${slug}`
 export const blogHref = (slug: string) => `${v4Routes.blog}/${slug}`
@@ -73,6 +78,7 @@ export const menuLinks: NavLink[] = [
   { label: "Start here", href: v4Routes.start },
   { label: "Monthly support", href: v4Routes.monthlySupport },
   { label: "AI renders", href: v4Routes.aiRenders },
+  ...interactive3dLinks,
   { label: "Work", href: v4Routes.work },
   { label: "Services", href: v4Routes.services },
   { label: "About", href: v4Routes.about },
@@ -161,6 +167,7 @@ export const footer = {
     { label: "Local SEO", href: v4Routes.seo },
     { label: "Email marketing", href: v4Routes.emailMarketing },
     { label: "AI renders", href: v4Routes.aiRenders },
+    ...interactive3dLinks,
     { label: "Monthly support", href: v4Routes.monthlySupport },
   ] satisfies NavLink[],
   navTitle: "Scalr",

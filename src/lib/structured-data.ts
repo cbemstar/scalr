@@ -1,3 +1,4 @@
+import { show3d } from "@/lib/v4/flags"
 import { siteConfig } from "@/config/site"
 import { faqItems } from "@/data/faq"
 
@@ -41,6 +42,7 @@ export function buildOrganizationJsonLd(config: SiteConfig) {
       "Email marketing",
       "Architectural renders for builders and property developers",
       "3D floor plans",
+      ...(show3d ? ["Interactive 3D homes for builders and property developers"] : []),
     ],
     sameAs: socialProfiles,
   }
