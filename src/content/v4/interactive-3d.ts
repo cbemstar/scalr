@@ -143,7 +143,7 @@ export const interactive3d = {
   meta: {
     title: "Interactive 3D homes for builders and developers | Scalr",
     description:
-      "Turn a floor plan or elevation into a 3D home buyers can walk around, restyle and share. Made for NZ builders and developers selling off the plans.",
+      "Turn a floor plan or elevation into a 3D home buyers can walk around, restyle and share. Made for builders and developers in Australia and New Zealand.",
   },
   hero: {
     label: "Interactive 3D",

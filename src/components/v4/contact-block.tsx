@@ -8,6 +8,7 @@ import Link from "next/link"
 import { contactBlock } from "@/content/v4/site"
 
 import { ContactForm } from "./contact-form"
+import { ContactLead } from "./contact-lead"
 import { ArrowRight, pointIcons } from "./icons"
 import { Wordmark } from "./logo"
 import { ParallaxImage } from "./parallax-image"
@@ -37,7 +38,9 @@ export function ContactBlock({ id = "contact" }: { id?: string }) {
                 </h2>
               </Reveal>
               <Reveal delay={0.3}>
-                <p className="sk-body-l max-w-[520px] text-sk-paper">{c.lead}</p>
+                <p className="sk-body-l max-w-[520px] text-sk-paper">
+                  <ContactLead />
+                </p>
               </Reveal>
               <Reveal delay={0.4}>
                 <Link
