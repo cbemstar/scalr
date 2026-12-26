@@ -37,9 +37,9 @@ const V4_PAGES = [
 const INTERACTIVE_3D_LIVE = true;
 /**
  * The 3D home configurator page for small-home builders (/renders/3d-home-configurator) and the links
- * to it. Off on the live site until Karan says to put it live; previews always show it.
+ * to it. Change to false to take them off the live site; previews still show them.
  */
-const HOME_CONFIGURATOR_LIVE = false;
+const HOME_CONFIGURATOR_LIVE = true;
 const isReview = process.env.VERCEL_ENV !== "production";
 
 const nextConfig: NextConfig = {
