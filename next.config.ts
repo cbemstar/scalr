@@ -35,12 +35,18 @@ const V4_PAGES = [
  * other pages) is on the live site. Change to false to take it off; previews still show it.
  */
 const INTERACTIVE_3D_LIVE = true;
+/**
+ * The 3D home configurator page for small-home builders (/renders/3d-home-configurator) and the links
+ * to it. Change to false to take them off the live site; previews still show them.
+ */
+const HOME_CONFIGURATOR_LIVE = true;
 const isReview = process.env.VERCEL_ENV !== "production";
 
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_REVIEW: isReview ? "1" : "",
     NEXT_PUBLIC_INTERACTIVE_3D: INTERACTIVE_3D_LIVE || isReview ? "1" : "",
+    NEXT_PUBLIC_HOME_CONFIGURATOR: HOME_CONFIGURATOR_LIVE || isReview ? "1" : "",
   },
   turbopack: {
     root: path.resolve(__dirname),
@@ -140,6 +146,10 @@ const nextConfig: NextConfig = {
     // X-Frame-Options in every browser that knows it.
     const embeds = [{ source: "/3d/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }] }];
 
+    // The pull-apart home's model and pictures sit in a folder named after their contents, so a
+    // browser can keep them for good and a second visit downloads nothing.
+    const kept = [{ source: "/v4/home-3d/:version([0-9a-f]{10})/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+
     if (process.env.NODE_ENV === "production") {
       return [
         {
@@ -154,10 +164,11 @@ const nextConfig: NextConfig = {
         },
         ...noReferrer,
         ...embeds,
+        ...kept,
       ];
     }
 
-    return [{ source: "/:path*", headers: [...security] }, ...noReferrer, ...embeds];
+    return [{ source: "/:path*", headers: [...security] }, ...noReferrer, ...embeds, ...kept];
   },
   skipTrailingSlashRedirect: true,
 };
