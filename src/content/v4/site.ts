@@ -108,6 +108,11 @@ export const headerCta: NavLink = { label: "Start here", href: v4Routes.start }
 export const contactBlock = {
   heading: "Let’s bring in more of the right enquiries",
   lead: "Tell me what you need: a website that brings in work, Google Ads that pay their way, more calls from Google Maps or less admin. I’m based in Christchurch, work NZ-wide and reply within two business days.",
+  /** Pages whose visitors come from further away than NZ get their own lead. */
+  leadByPath: {
+    [v4Routes.interactive3d]:
+      "Tell me what you need: a website that brings in work, Google Ads that pay their way, more calls from Google Maps or less admin. I’m based in Christchurch, take on work across Australia and New Zealand and reply within two business days.",
+  } as Partial<Record<string, string>>,
   start: { label: "Not sure what to ask? Start here", note: "6 quick questions, about 4 minutes", href: v4Routes.start },
   points: [
     { icon: "key", label: "Remote, by video call" },
