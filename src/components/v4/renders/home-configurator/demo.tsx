@@ -3,9 +3,9 @@
 /**
  * The pull-apart home and, under it, the list of choices a builder would receive.
  *
- * The 3D home comes from a separate, private project: its script (home3dUrl) exports `mount`, which
- * draws into the element it's given and reports every change. It loads when the visitor gets near
- * it. Until then, and wherever it can't load, a picture of the home holds the space.
+ * The 3D home is a packed script (home3dUrl) that exports `mount`, which draws into the element it's
+ * given and reports every change. Its readable source isn't in this repository. It loads when the
+ * visitor gets near it. Until then, and wherever it can't load, a picture holds the space.
  */
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
@@ -25,7 +25,7 @@ export function ConfiguratorDemo() {
 
   useEffect(() => {
     const el = host.current
-    if (!el || !home3dUrl) return
+    if (!el) return
     let gone = false
     let home: { destroy: () => void } | null = null
     const open = async () => {
@@ -56,7 +56,7 @@ export function ConfiguratorDemo() {
     }
   }, [])
 
-  const note = !home3dUrl ? c.tool.waiting : state === "failed" ? c.tool.failed : null
+  const note = state === "failed" ? c.tool.failed : null
   const upgrades = lines.filter((l) => l.upgrade).length
 
   return (

@@ -40,8 +40,6 @@ const INTERACTIVE_3D_LIVE = true;
  * to it. Off on the live site until Karan says to put it live; previews always show it.
  */
 const HOME_CONFIGURATOR_LIVE = false;
-/** Where the pull-apart 3D home is served from: the address of its embed.js. Empty shows a picture. */
-const HOME_3D_URL = process.env.HOME_3D_URL ?? "";
 const isReview = process.env.VERCEL_ENV !== "production";
 
 const nextConfig: NextConfig = {
@@ -49,7 +47,6 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_REVIEW: isReview ? "1" : "",
     NEXT_PUBLIC_INTERACTIVE_3D: INTERACTIVE_3D_LIVE || isReview ? "1" : "",
     NEXT_PUBLIC_HOME_CONFIGURATOR: HOME_CONFIGURATOR_LIVE || isReview ? "1" : "",
-    NEXT_PUBLIC_HOME_3D_URL: HOME_3D_URL,
   },
   turbopack: {
     root: path.resolve(__dirname),
@@ -149,6 +146,10 @@ const nextConfig: NextConfig = {
     // X-Frame-Options in every browser that knows it.
     const embeds = [{ source: "/3d/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }] }];
 
+    // The pull-apart home's model and pictures sit in a folder named after their contents, so a
+    // browser can keep them for good and a second visit downloads nothing.
+    const kept = [{ source: "/v4/home-3d/:version([0-9a-f]{10})/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+
     if (process.env.NODE_ENV === "production") {
       return [
         {
@@ -163,10 +164,11 @@ const nextConfig: NextConfig = {
         },
         ...noReferrer,
         ...embeds,
+        ...kept,
       ];
     }
 
-    return [{ source: "/:path*", headers: [...security] }, ...noReferrer, ...embeds];
+    return [{ source: "/:path*", headers: [...security] }, ...noReferrer, ...embeds, ...kept];
   },
   skipTrailingSlashRedirect: true,
 };

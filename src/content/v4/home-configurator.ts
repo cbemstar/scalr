@@ -2,9 +2,9 @@
  * Copy for /renders/3d-home-configurator: the pull-apart home, sold monthly to builders who sell the
  * same few homes again and again.
  *
- * The 3D home itself isn't in this repository. It's a separate, private project that this page loads
- * from HOME_3D_URL (see next.config.ts). This page only passes it a place to sit and shows the list
- * of choices it reports back.
+ * The 3D home is a packed script with its own model and pictures, in public/v4/home-3d. Its readable
+ * source and the scripts that make a home aren't in this repository. This page only passes it a
+ * place to sit and shows the list of choices it reports back.
  *
  * Karan sets the prices.
  */
@@ -27,7 +27,6 @@ export const homeConfigurator = {
   tool: {
     title: "The 3D home",
     pictureAlt: "A small cedar home with a black steel roof, a sliding door and a front garden",
-    waiting: "The 3D home opens here once it has its own address. This is a picture of it.",
     failed: "The 3D home didn’t load. Check your connection and reload the page.",
     note: "Sample design and finishes. The upgrade labels are made up. It’s for choosing finishes, not for building from.",
   },
