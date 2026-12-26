@@ -8,7 +8,7 @@ import { ACCURACY_UPDATED_ISO } from "@/content/v4/render-accuracy"
 import { BRIEF_UPDATED_ISO } from "@/content/v4/render-brief"
 import { READ_ON_ISO } from "@/content/v4/render-cost"
 import { blogHref, v4Routes } from "@/content/v4/site"
-import { show3d } from "@/lib/v4/flags"
+import { show3d, showConfigurator } from "@/lib/v4/flags"
 
 // Re-checked hourly so articles that go live on their date are listed.
 export const revalidate = 3600
@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: v4Routes.monthlySupport, changeFrequency: "monthly", priority: 0.9 },
     { path: v4Routes.aiRenders, changeFrequency: "monthly", priority: 0.9 },
     ...(show3d ? [{ path: v4Routes.interactive3d, changeFrequency: "monthly" as const, priority: 0.9 }] : []),
+    ...(showConfigurator ? [{ path: v4Routes.homeConfigurator, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
     ...renderLandings.map((l) => ({ path: renderLandingHref(l.slug), changeFrequency: "monthly" as const, priority: 0.8 })),
     { path: v4Routes.renderCost, changeFrequency: "monthly", priority: 0.8, lastModified: READ_ON_ISO },
     { path: v4Routes.renderAccuracy, changeFrequency: "monthly", priority: 0.7, lastModified: ACCURACY_UPDATED_ISO },

@@ -18,6 +18,7 @@ import { z } from "zod"
 import { put } from "@vercel/blob"
 
 import { blockBots } from "@/lib/bot-check"
+import { homeConfigurator } from "@/content/v4/home-configurator"
 import { contactBlock, v4Contact } from "@/content/v4/site"
 import { readMatch, sendLead } from "@/lib/meta/capi"
 
@@ -25,7 +26,7 @@ const schema = z.object({
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(320),
   business: z.string().trim().max(200).optional().default(""),
-  topic: z.enum(contactBlock.form.fields.topic.options),
+  topic: z.enum([...contactBlock.form.fields.topic.options, homeConfigurator.form.topic]),
   message: z.string().trim().min(1).max(8000),
   /** Honeypot: hidden from people, bots tend to fill it. */
   website: z.string().max(500).optional().default(""),
