@@ -18,12 +18,11 @@ import { track } from "@/lib/track"
 import { turnstileSiteKey } from "@/lib/turnstile-keys"
 import { cn } from "@/lib/utils"
 
-import { Button } from "../button"
 import { FileUpload, FileUploadDropzone, FileUploadList, type FileUploadUploadOptions } from "../craftwork/file-upload"
 import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
 import { OrderConfirmed } from "./order-confirmed"
-import { SubmitProgress } from "./submit-progress"
+import { SendButton, type SendState } from "./send-button"
 
 const fieldCls =
   "w-full min-w-0 rounded-sk-pill bg-sk-bg px-4 py-3.5 text-[16px] leading-[1.4] text-sk-ink outline-none transition-shadow placeholder:text-sk-muted focus-visible:shadow-[inset_0_0_0_2px_var(--sk-accent)] focus-visible:outline-none aria-[invalid=true]:shadow-[inset_0_0_0_2px_var(--sk-error)]"
@@ -82,9 +81,10 @@ export function RendersUploadForm() {
   const [values, setValues] = useState({ name: "", email: "", business: "", notes: "", company: "" })
   const [terms, setTerms] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
-  /** Which progress step is showing while the order is sent (see rendersUpload.progress). */
-  const [step, setStep] = useState(0)
+  const [state, setState] = useState<SendState | "done">("idle")
+  const busy = state === "sending" || state === "landed" || state === "sent"
+  /** A spam check token works once, so a failed send mounts a fresh check. */
+  const [checkRound, setCheckRound] = useState(0)
   /** What went through, for the thank-you panel. */
   const [receipt, setReceipt] = useState<{ files: number; pack: string; email: string; reference?: string } | null>(null)
   const [formError, setFormError] = useState("")
@@ -107,9 +107,9 @@ export function RendersUploadForm() {
   }, [])
 
   useEffect(() => {
-    if (state === "done") successRef.current?.focus()
-    // The progress panel is shorter than the form, so bring it into view from the Send button.
-    if (state === "sending") {
+    // The thank-you panel is shorter than the form, so bring it into view from the Send button.
+    if (state === "done") {
+      successRef.current?.focus({ preventScroll: true })
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       document.getElementById("upload")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
     }
@@ -155,6 +155,7 @@ export function RendersUploadForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (busy) return
     const next: Record<string, string> = {}
     if (!values.name.trim()) next.name = "Please add your name."
     if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = "Please add an email I can send previews to."
@@ -170,10 +171,8 @@ export function RendersUploadForm() {
     if (Object.values(next).some(Boolean)) return
 
     setState("sending")
-    setStep(0)
     setFormError("")
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const stepMs = reduced ? 350 : u.progress.stepMs
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
     const started = Date.now()
     const meta = metaMatch()
@@ -188,6 +187,7 @@ export function RendersUploadForm() {
         const named = (data.fields ?? []).map((f) => FIELD_MESSAGES[f]).filter(Boolean)
         if (named.length > 0) {
           setState("error")
+          setCheckRound((n) => n + 1)
           setFormError(named.join(" "))
           return
         }
@@ -207,16 +207,17 @@ export function RendersUploadForm() {
         email: values.email.trim(),
         reference: data.id,
       })
-      // The order is in. Let step 1 show for a moment, then tick through the rest.
-      await wait(Math.max(stepMs - (Date.now() - started), 0))
-      for (let i = 1; i <= u.progress.steps.length; i++) {
-        setStep(i)
-        await wait(i === u.progress.steps.length ? stepMs * 0.6 : stepMs)
-      }
+      // The order is in. Let a very quick send finish closing, then show the tick and open out.
+      await wait(reduced ? 0 : Math.max(600 - (Date.now() - started), 0))
+      setState("landed")
+      await wait(reduced ? 0 : 480)
+      setState("sent")
+      await wait(1200)
       setState("done")
     } catch {
       setState("error")
-      setFormError("That didn't go through. Try again, or email karan@scalr.co.nz with your files.")
+      setCheckRound((n) => n + 1)
+      setFormError("That didn't go through. Your files and details are still here, so please try again. If it keeps happening, email karan@scalr.co.nz.")
     }
   }
 
@@ -225,9 +226,7 @@ export function RendersUploadForm() {
       <SectionIntro label={u.label} title={u.title} lead={u.lead} titleId="upload-title" />
       <Reveal className="mt-12 min-[1200px]:mt-16">
         <div className="rounded-sk-hero bg-sk-surface p-2">
-          {state === "sending" ? (
-            <SubmitProgress title={u.progress.title} steps={u.progress.steps} active={step} />
-          ) : state === "done" ? (
+          {state === "done" ? (
             <OrderConfirmed
               ref={successRef}
               title={u.success.title}
@@ -241,7 +240,13 @@ export function RendersUploadForm() {
           ) : (
             <form noValidate onSubmit={onSubmit} className="grid gap-2 min-[1200px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
               {/* Files: on desktop the dropzone stays in view while the details beside it scroll */}
-              <div className="flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-4 min-[810px]:p-6 min-[1200px]:sticky min-[1200px]:top-[112px] min-[1200px]:self-start">
+              <div
+                inert={busy}
+                className={cn(
+                  "flex flex-col gap-4 rounded-sk-panel bg-sk-surface-2 p-4 transition-opacity duration-300 min-[810px]:p-6 min-[1200px]:sticky min-[1200px]:top-[112px] min-[1200px]:self-start",
+                  busy && "opacity-50"
+                )}
+              >
                 <FileUpload
                   multiple
                   value={files}
@@ -290,6 +295,7 @@ export function RendersUploadForm() {
 
               {/* Details */}
               <div className="relative flex flex-col gap-5 p-4 min-[810px]:p-8">
+                <div inert={busy} className={cn("flex flex-col gap-5 transition-opacity duration-300", busy && "opacity-50")}>
                 <div className="grid gap-5 min-[810px]:grid-cols-2">
                   <div>
                     <label htmlFor="r-name" className="sk-body mb-2 block">
@@ -419,7 +425,9 @@ export function RendersUploadForm() {
                     </p>
                   ) : null}
                 </div>
+                </div>
                 {TURNSTILE_SITE_KEY ? <TurnstileField
+                    key={checkRound}
                     siteKey={TURNSTILE_SITE_KEY}
                     onToken={(t) => {
                       setTurnstileToken(t)
@@ -432,18 +440,26 @@ export function RendersUploadForm() {
                     {errors.turnstile}
                   </p>
                 ) : null}
+                <SendButton state={state} uploading={pending > 0} describedBy="r-send-note" />
+                <p role="status" className="sr-only">
+                  {state === "sending"
+                    ? "Sending your plans. Keep this page open."
+                    : state === "landed" || state === "sent"
+                      ? "Your plans arrived."
+                      : ""}
+                </p>
                 {formError ? (
                   <p role="alert" className="sk-small text-sk-error">
                     {formError}
                   </p>
                 ) : null}
-                <Button
-                  type="submit"
-                  label={pending > 0 ? "Uploading files…" : "Send for previews"}
-                  block
-                  className="justify-center disabled:opacity-60"
-                />
-                <p className="sk-small text-sk-muted">No payment now. Single home is paid when you approve the previews. Builder and developer packs take a 50% deposit once I&apos;ve confirmed your brief.</p>
+                <p id="r-send-note" className="sk-small text-sk-muted">
+                  {state === "sending" ? (
+                    "Keep this page open until you see the tick."
+                  ) : (
+                    <>No payment now. Single home is paid when you approve the previews. Builder and developer packs take a 50% deposit once I&apos;ve confirmed your brief.</>
+                  )}
+                </p>
               </div>
             </form>
           )}
