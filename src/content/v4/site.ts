@@ -104,14 +104,18 @@ export const socialLinks: NavLink[] = [
 /** Header CTA (STORCK “Let’s talk”). */
 export const headerCta: NavLink = { label: "Start here", href: v4Routes.start }
 
+/** The contact block’s lead on the pages the Australian ads link to. */
+const LEAD_AU_NZ =
+  "Tell me what you need: a website that brings in work, Google Ads that pay their way, more calls from Google Maps or less admin. I’m based in Christchurch, take on work across Australia and New Zealand and reply within two business days."
+
 /** Shared contact block (STORCK CTA) — on every page above the footer. */
 export const contactBlock = {
   heading: "Let’s bring in more of the right enquiries",
   lead: "Tell me what you need: a website that brings in work, Google Ads that pay their way, more calls from Google Maps or less admin. I’m based in Christchurch, work NZ-wide and reply within two business days.",
   /** Pages whose visitors come from further away than NZ get their own lead. */
   leadByPath: {
-    [v4Routes.interactive3d]:
-      "Tell me what you need: a website that brings in work, Google Ads that pay their way, more calls from Google Maps or less admin. I’m based in Christchurch, take on work across Australia and New Zealand and reply within two business days.",
+    [v4Routes.aiRenders]: LEAD_AU_NZ,
+    [v4Routes.interactive3d]: LEAD_AU_NZ,
   } as Partial<Record<string, string>>,
   start: { label: "Not sure what to ask? Start here", note: "6 quick questions, about 4 minutes", href: v4Routes.start },
   points: [
