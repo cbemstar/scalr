@@ -40,12 +40,18 @@ const INTERACTIVE_3D_LIVE = true;
  * to it. Change to false to take them off the live site; previews still show them.
  */
 const HOME_CONFIGURATOR_LIVE = true;
+/**
+ * The explorable home (/3d/explore): watch a sample home go up, walk through it, pull it apart, and
+ * change its finishes. Not on the live site yet. Change to true to put it there; previews show it now.
+ */
+const EXPLORE_HOME_LIVE = false;
 const isReview = process.env.VERCEL_ENV !== "production";
 
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_REVIEW: isReview ? "1" : "",
     NEXT_PUBLIC_INTERACTIVE_3D: INTERACTIVE_3D_LIVE || isReview ? "1" : "",
+    NEXT_PUBLIC_EXPLORE_HOME: EXPLORE_HOME_LIVE || isReview ? "1" : "",
     NEXT_PUBLIC_HOME_CONFIGURATOR: HOME_CONFIGURATOR_LIVE || isReview ? "1" : "",
   },
   turbopack: {
