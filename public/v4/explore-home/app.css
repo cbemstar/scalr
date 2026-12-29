@@ -123,3 +123,4 @@ dialog { margin: auto } .card { border-radius: 22px; padding: 32px }
 .flat #time, .flat #day, .flat #hint, .flat .tabs, .flat .picks, .flat #replay { display: none !important }
 .flat #marks { inset: auto 0 116px 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px; overflow: visible }
 .flat #marks button { position: static }
+@media (min-width: 1024px) { .flat #marks { inset: auto 0 104px 434px } }
