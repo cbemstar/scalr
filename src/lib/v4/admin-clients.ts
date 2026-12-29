@@ -2,8 +2,8 @@
 import type { BadgeTone, NextStep } from "@/lib/v4/admin-jobs"
 import { CLIENT_STAGES, monthName, nzd, nzToday, type AdsClient, type ClientStage } from "@/lib/v4/clients"
 
-export type ClientTab = "changes" | "numbers" | "checkup" | "welcome" | "details"
-export const CLIENT_TABS: ClientTab[] = ["changes", "numbers", "checkup", "welcome", "details"]
+export type ClientTab = "changes" | "report" | "numbers" | "checkup" | "welcome" | "details"
+export const CLIENT_TABS: ClientTab[] = ["changes", "report", "numbers", "checkup", "welcome", "details"]
 
 /** Last month in New Zealand, YYYY-MM. */
 export function lastMonth() {

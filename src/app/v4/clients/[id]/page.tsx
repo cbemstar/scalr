@@ -32,9 +32,9 @@ export default async function ClientDashboardPage({ params }: Props) {
   const jar = await cookies()
   const key = jar.get(dashboardCookie(id))?.value || ""
   const client = await loadClient(id)
-  if (client && safeEqual(key, client.key)) return <ClientDashboard client={client} />
-  // Karan, signed in to the admin, can open any client's page without their link.
+  // Karan, signed in to the admin, can open any client's page without their link, and sees a draft report too.
   if (client && isAdminCookies((name) => jar.get(name)?.value || "")) return <ClientDashboard client={client} adminView />
+  if (client && safeEqual(key, client.key)) return <ClientDashboard client={client} />
   // Anyone else gets a plain page that says how to open it, never whether this client exists.
   return <DashboardLinkNeeded />
 }

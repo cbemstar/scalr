@@ -12,6 +12,7 @@ import { randomBytes } from "node:crypto"
 
 import { list, put } from "@vercel/blob"
 
+import { SAMPLE_REPORT, type ClientReport } from "@/lib/v4/client-report"
 import { readPrivateBlob } from "@/lib/v4/renders"
 
 /** Where the client is in the service. Karan moves this on from the admin page. */
@@ -128,6 +129,8 @@ export type AdsClient = {
   welcomeNote: string
   welcomeSentAt?: string
   audit?: ClientAudit
+  /** The latest written report, shown at the top of the dashboard once it's published. */
+  report?: ClientReport
   updates: ClientUpdate[]
   months: MonthStats[]
   /** Monday update emails on or off for this client. */
@@ -271,6 +274,7 @@ export const SAMPLE_CLIENT: AdsClient = {
   welcomeNote: DEFAULT_WELCOME_NOTE,
   welcomeSentAt: "2026-11-03T20:00:00.000Z",
   weeklyEmails: true,
+  report: SAMPLE_REPORT,
   audit: {
     summary:
       "People are searching for campervan hire and clicking your ads, and the clicks are cheap. The big gap was that bookings weren't being counted, so Google had no way to tell which clicks were worth paying for. Fixing that comes first, then getting your ads in front of more of the people searching.",
