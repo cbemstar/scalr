@@ -226,9 +226,8 @@ html.sk-preload .sk-preloader {
     font-weight: 400;
     letter-spacing: 0.01em;
   }
-  /* Sized so all the services and pages show at once, and the longest label stays on one line. */
   .sk-menu-link {
-    font-size: clamp(23.5px, 7.4vw, 36px);
+    font-size: clamp(40px, 2rem + 1.4vw, 54.08px);
     line-height: 1.2;
     font-weight: 600;
     letter-spacing: -0.02em;

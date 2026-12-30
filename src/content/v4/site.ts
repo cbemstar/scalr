@@ -74,27 +74,25 @@ export const v4Contact = {
   booking: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2j7bC7QpisH-RVgPZSDTb-xDwMEBWLp0eeuk90SMx7cvK1SMYSJq2P4hTuenSjeEO9mEUeW1Y2" as string,
 } as const
 
-/**
- * Primary navigation, the menu overlay, in two groups: what Scalr sells first, then every other
- * page. Karan wants all of them here, because people may not scroll as far as the footer.
- */
-export const menuServices: NavLink[] = [
-  { label: "Website design", href: v4Routes.webDesign },
-  { label: "Google Ads", href: v4Routes.googleAds },
-  { label: "Local SEO", href: v4Routes.seo },
-  { label: "Renders", href: v4Routes.aiRenders },
-  ...interactive3dLinks,
+/** Primary navigation — the menu overlay. */
+export const menuLinks: NavLink[] = [
+  { label: "Home", href: v4Routes.home },
+  { label: "Start here", href: v4Routes.start },
   { label: "Monthly support", href: v4Routes.monthlySupport },
-]
-
-export const menuPages: NavLink[] = [
+  { label: "AI renders", href: v4Routes.aiRenders },
+  ...interactive3dLinks,
   { label: "Work", href: v4Routes.work },
   { label: "Services", href: v4Routes.services },
   { label: "About", href: v4Routes.about },
   { label: "Blog", href: v4Routes.blog },
-  { label: "Start here", href: v4Routes.start },
   { label: "Contact", href: v4Routes.contact },
-  { label: "Home", href: v4Routes.home },
+]
+
+/** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
+export const menuRows: NavLink[] = [
+  { label: "Start here: find your first wins", href: v4Routes.start },
+  { label: "Book a free intro call", href: v4Contact.bookingLink },
+  { label: "Email Karan", href: v4Contact.mailto },
 ]
 
 export const socialLinks: NavLink[] = [
@@ -103,7 +101,7 @@ export const socialLinks: NavLink[] = [
   { label: "Facebook", href: siteConfig.social.facebook, external: true },
 ]
 
-/** The site's main button: header and first row of the menu. `short` is the header's phone label. */
+/** The site's main button, in the header. `short` is the header's phone label. */
 export type MainCta = NavLink & { short: string }
 
 const bookCta: MainCta = { label: "Book a free intro call", short: "Book a call", href: v4Contact.bookingLink }
@@ -131,12 +129,6 @@ export function mainCta(path: string): MainCta {
     return { label: "Upload your plans", short: "Upload plans", href: `${page}#upload` }
   }
   return bookCta
-}
-
-/** Bordered rows under the menu links: the page's main button, then the call and email. */
-export function menuRows(path: string): NavLink[] {
-  const main = mainCta(path)
-  return [main, ...(main.href === bookCta.href ? [] : [bookCta]), { label: "Email Karan", href: v4Contact.mailto }]
 }
 
 /** The contact block’s lead on the pages the Australian ads link to. */
