@@ -3,9 +3,11 @@
  * plain sentence on where things stand, three numbers that matter, the audit as "going well" and
  * "what I'm fixing" cards with a simple status, and the latest changes. Everything else (all
  * months, every change, what's included, what the words mean) sits in panels that open on tap.
+ * When Karan has published a written report, that comes first instead.
  */
 import { ChangesTimeline } from "@/components/v4/clients/changes-timeline"
 import { Collapsible } from "@/components/v4/clients/collapsible"
+import { ReportView } from "@/components/v4/clients/report"
 import { CheckCircle } from "@/components/v4/icons"
 import { BracketLabel } from "@/components/v4/section-intro"
 import { v4Contact } from "@/content/v4/site"
@@ -289,6 +291,8 @@ export function ClientDashboard({
     detail: u.detail,
   }))
   const lastChange = updates[0]
+  // A draft report shows only to Karan. With a report, it leads and the older sections start closed.
+  const report = client.report && (client.report.publishedAt || adminView) ? client.report : undefined
 
   return (
     <div className="sk-container pt-[124px] pb-16 min-[810px]:pt-[150px]">
@@ -306,33 +310,44 @@ export function ClientDashboard({
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-5">
-        <BracketLabel>Google Ads · {client.client.business}</BracketLabel>
-        <h1 className="sk-h2 max-w-[1000px]">Hi {first}, here&apos;s how your ads are going</h1>
-        {client.headline ? <p className="sk-lead max-w-[820px]">{client.headline}</p> : null}
-        {client.goal ? (
-          <p className="sk-body text-sk-muted">
-            Your goal: <span className="text-sk-ink">{client.goal}</span>
-          </p>
-        ) : null}
-      </div>
+      {report && !report.publishedAt ? (
+        <p role="note" className="sk-body mb-8 max-w-[760px] rounded-sk-panel bg-sk-note px-5 py-4">
+          The report below is a draft. {first} can&apos;t see it until you publish it from the Report tab.
+        </p>
+      ) : null}
 
-      <div className="mt-10 flex flex-col gap-2">
+      {report ? (
+        <ReportView report={report} business={client.client.business} />
+      ) : (
+        <div className="flex flex-col gap-5">
+          <BracketLabel>Google Ads · {client.client.business}</BracketLabel>
+          <h1 className="sk-h2 max-w-[1000px]">Hi {first}, here&apos;s how your ads are going</h1>
+          {client.headline ? <p className="sk-lead max-w-[820px]">{client.headline}</p> : null}
+          {client.goal ? (
+            <p className="sk-body text-sk-muted">
+              Your goal: <span className="text-sk-ink">{client.goal}</span>
+            </p>
+          ) : null}
+        </div>
+      )}
+
+      <div className={cn("flex flex-col gap-2", report ? "mt-14" : "mt-10")}>
+        {report ? <h2 className="sk-h3 mb-3">Everything else</h2> : null}
         <Stages client={client} />
 
         <Collapsible
-          title="Your results"
+          title={report ? "Month by month" : "Your results"}
           summary={
             latest
               ? `${monthName(latest.month)}: ${latest.leads} ${plural(word, latest.leads)} from ${nzd(latest.spend)} of ads`
               : "After your first full month"
           }
-          defaultOpen
+          defaultOpen={!report}
         >
           <Results client={client} />
         </Collapsible>
 
-        <Collapsible title="Account check-up" summary={auditSummary(client)} defaultOpen>
+        <Collapsible title="Account check-up" summary={auditSummary(client)} defaultOpen={!report}>
           <Audit client={client} />
         </Collapsible>
 

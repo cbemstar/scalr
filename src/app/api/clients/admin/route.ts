@@ -14,6 +14,8 @@
  *     send-updates   — email the changes not yet sent, now
  *     month          — save a month's numbers (email=1 emails the monthly report)
  *     delete-month   — remove a month
+ *     report         — save the written report (JSON); publish=1 shows it on the dashboard
+ *     delete-report  — take the report off the dashboard and remove it
  *
  * Nothing reaches a client except from a button on the admin pages.
  */
@@ -21,6 +23,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 
 import { auditEmail, reportEmail, sendClientEmail, sendPendingUpdates, updatesEmail, welcomeEmail } from "@/lib/v4/client-email"
+import { reportSchema } from "@/lib/v4/client-report"
 import {
   CLIENT_STAGES,
   DEFAULT_SCOPE,
@@ -396,6 +399,29 @@ export async function POST(request: Request) {
       c.months = c.months.filter((m) => m.month !== month)
       await saveClient(c)
       return back(request, c.id, "Month removed.")
+    }
+    case "report": {
+      let raw: unknown
+      try {
+        raw = JSON.parse(String(form.get("json") || ""))
+      } catch {
+        return back(request, c.id, "That isn't valid JSON, so the report wasn't saved.", "bad")
+      }
+      const parsed = reportSchema.safeParse(raw)
+      if (!parsed.success) {
+        const issue = parsed.error.issues[0]
+        return back(request, c.id, `The report wasn't saved: ${issue?.path.join(".")} ${issue?.message}`, "bad")
+      }
+      const now = new Date().toISOString()
+      const publish = form.get("publish") === "1"
+      c.report = { ...parsed.data, savedAt: now, publishedAt: publish ? now : undefined }
+      await saveClient(c)
+      return back(request, c.id, publish ? "Report saved. It's at the top of their dashboard now." : "Report saved as a draft. Only you can see it on their dashboard.")
+    }
+    case "delete-report": {
+      c.report = undefined
+      await saveClient(c)
+      return back(request, c.id, "Report removed.")
     }
   }
   return back(request, c.id, "Nothing changed.", "bad")

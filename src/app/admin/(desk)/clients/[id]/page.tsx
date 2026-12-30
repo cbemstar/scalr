@@ -12,6 +12,7 @@ import { Badge, Check, Empty, Facts, Field, PageHead, Panel } from "@/components
 import { WorkRecord, type WorkTab } from "@/components/admin/work-tabs"
 import { CLIENT_TABS, clientNextStep, clientRow, lastMonth, type ClientTab } from "@/lib/v4/admin-clients"
 import { when } from "@/lib/v4/admin-jobs"
+import { reportJson } from "@/lib/v4/client-report"
 import { one, requireAdmin, signedIn } from "@/lib/v4/admin-page"
 import { seenClient } from "@/lib/v4/admin-data"
 import {
@@ -260,6 +261,65 @@ function NumbersTab({ c }: { c: AdsClient }) {
   )
 }
 
+function ReportTab({ c }: { c: AdsClient }) {
+  const r = c.report
+  const who = firstOf(c)
+  return (
+    <Panel
+      title="Written report"
+      intro={`It leads ${who}'s dashboard once it's published. Save it as a draft first and check it on their dashboard, where only you can see it.`}
+    >
+      <div className="ad-actions mt-4">
+        {!r ? (
+          <Badge tone="wait">No report yet</Badge>
+        ) : r.publishedAt ? (
+          <Badge tone="done">On the dashboard since {when(r.publishedAt)}</Badge>
+        ) : (
+          <Badge tone="wait">Draft saved {when(r.savedAt)}, only you can see it</Badge>
+        )}
+        {r ? (
+          <a className="ad-btn ad-btn--line" href={`/clients/${c.id}`} target="_blank" rel="noopener">
+            <ExternalLink aria-hidden="true" />
+            Check it
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : null}
+        {r ? (
+          <ActionForm endpoint={endpoint(c)} action="delete-report">
+            <Submit
+              look="quiet"
+              className="ad-btn--danger"
+              busyText="Removing"
+              confirm={{ title: "Remove this report?", body: "It leaves the dashboard too, and can't be brought back.", yes: "Remove" }}
+            >
+              Remove
+            </Submit>
+          </ActionForm>
+        ) : null}
+      </div>
+      <ActionForm endpoint={endpoint(c)} action="report" className="ad-form">
+        <Field id="report-json" label="The report, as JSON" hint="Paste the whole report. Saving again replaces the last one. Nothing is emailed.">
+          {/* Keyed by when it was saved, so a new save shows here. */}
+          <textarea
+            key={r?.savedAt ?? "none"}
+            id="report-json"
+            name="json"
+            className="ad-input min-h-60 font-mono"
+            required
+            spellCheck={false}
+            defaultValue={r ? reportJson(r) : ""}
+            aria-describedby="report-json-hint"
+          />
+        </Field>
+        <Check name="publish">Show it to {who} now</Check>
+        <Submit busyText="Saving" className="w-fit">
+          Save report
+        </Submit>
+      </ActionForm>
+    </Panel>
+  )
+}
+
 function CheckupTab({ c }: { c: AdsClient }) {
   const a = c.audit ?? { summary: "", wins: [], findings: [], publishedAt: undefined, emailedAt: undefined }
   const statuses = Object.entries(FINDING_STATUS)
@@ -420,6 +480,7 @@ export default async function ClientPage({ params, searchParams }: Props) {
 
   const tabs: WorkTab[] = [
     { id: "changes", label: "Changes", count: c.updates.length, content: <ChangesTab c={c} /> },
+    { id: "report", label: "Report", content: <ReportTab c={c} /> },
     { id: "numbers", label: "Numbers", count: c.months.length, content: <NumbersTab c={c} /> },
     { id: "checkup", label: "Check-up", content: <CheckupTab c={c} /> },
     { id: "welcome", label: "Welcome email", content: <WelcomeTab c={c} link={link} /> },
