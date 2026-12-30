@@ -3,6 +3,7 @@
  * homes, sold monthly. Copy and prices are in src/content/v4/home-configurator.ts. The page doesn't
  * exist where it's switched off (HOME_CONFIGURATOR_LIVE in next.config.ts).
  */
+import Image from "next/image"
 import { notFound } from "next/navigation"
 
 import { JsonLd } from "@/components/seo/json-ld"
@@ -17,7 +18,7 @@ import { siteConfig } from "@/config/site"
 import { homeConfigurator as c } from "@/content/v4/home-configurator"
 import { rendersRoute } from "@/content/v4/renders"
 import { v4Routes } from "@/content/v4/site"
-import { showConfigurator } from "@/lib/v4/flags"
+import { showConfigurator, showExplore } from "@/lib/v4/flags"
 import { pageMeta } from "@/lib/v4/page-meta"
 
 const route = v4Routes.homeConfigurator
@@ -79,6 +80,17 @@ export default function HomeConfiguratorPage() {
       </PageHeader>
 
       <ConfiguratorDemo />
+
+      {showExplore ? (
+        <section aria-labelledby="walk-title" className="sk-container sk-section">
+          <SectionIntro label={c.walk.label} title={c.walk.title} lead={c.walk.lead} titleId="walk-title">
+            <Button href="/3d/explore" label={c.walk.button} className="mt-2 w-full min-[480px]:w-fit" />
+          </SectionIntro>
+          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-sk-image bg-sk-surface min-[810px]:aspect-[16/9] min-[1000px]:rounded-sk-hero">
+            <Image src={c.walk.picture} alt={c.walk.pictureAlt} fill sizes="(min-width: 1440px) 1408px, 100vw" className="object-cover" />
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="configurator-steps-title" className="sk-container sk-section">
         <SectionIntro label={c.steps.label} title={c.steps.title} titleId="configurator-steps-title" />

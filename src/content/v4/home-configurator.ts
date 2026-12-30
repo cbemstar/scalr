@@ -30,6 +30,15 @@ export const homeConfigurator = {
     failed: "The 3D home didn’t load. Check your connection and reload the page.",
     note: "Sample design and finishes. The upgrade labels are made up. It’s for choosing finishes, not for building from.",
   },
+  /** Shown only where the explorable home is on (EXPLORE_HOME_LIVE in next.config.ts). */
+  walk: {
+    label: "Go inside",
+    title: "Or walk them through the whole home",
+    lead: "Watch a sample home go up, go in the front door, pull any room apart and change the finishes. It’s a sample, so ask me about one for a home you build.",
+    button: "Walk through the home",
+    picture: "/v4/explore-home/still-hall.jpg",
+    pictureAlt: "Looking from the entry of a sample home past the kitchen island to the living room and garden",
+  },
   list: {
     label: "Their choices",
     title: "You get their choices as a list",
