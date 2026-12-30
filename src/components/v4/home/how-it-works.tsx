@@ -49,6 +49,8 @@ export function HowItWorks() {
             alt={h.call.image.alt}
             sizes="(min-width: 1200px) 688px, 100vw"
             frameClassName="sk-on-dark h-[520px] rounded-sk-large bg-sk-ink min-[1200px]:h-full min-[1200px]:min-h-[692px]"
+            /* On phones the calendar moves up, clear of the text. */
+            layerClassName="max-[809px]:bottom-[130px]"
             className="grayscale"
           >
             <div className="absolute inset-0 bg-gradient-to-t from-sk-ink/90 via-sk-ink/30 to-sk-ink/40" />
