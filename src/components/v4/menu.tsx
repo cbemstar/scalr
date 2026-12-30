@@ -2,7 +2,7 @@
 
 /**
  * Menu overlay (STORCK): full-screen rgba(10,10,10,.94) backdrop (click closes) and a white
- * panel (r16, padding 40, gap 64) — desktop top/right 40 × 600px, tablet 90vw, phone full width
+ * panel (r16, padding 40, gap 32) — desktop top/right 40 × 600px, tablet 90vw, phone full width
  * minus 12px. The panel grows out of the menu button in its top-right corner and folds back
  * into it on close, while the backdrop fades. Under reduced motion both only fade.
  *
@@ -23,7 +23,7 @@ import {
 import { useLenis } from "lenis/react"
 import { AnimatePresence, motion, useIsPresent } from "motion/react"
 
-import { menuLinks, menuRows, socialLinks } from "@/content/v4/site"
+import { menuPages, menuRows, menuServices, socialLinks, type NavLink } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 
 import { ArrowRight, Close, socialIcons } from "./icons"
@@ -75,6 +75,34 @@ const CLIP_OPEN = "inset(0% 0% 0% 0% round 16px)"
 
 const openTransition = { duration: 0.5, ease: skEase.out }
 const closeTransition = { duration: 0.3, ease: skEase.standard }
+
+/** A menu link: a dot slides in on hover, on focus and on the current page. */
+function MenuLink({
+  link,
+  current,
+  onClick,
+  className,
+}: {
+  link: NavLink
+  current: boolean
+  onClick: () => void
+  className: string
+}) {
+  return (
+    <Link
+      href={link.href}
+      onClick={onClick}
+      aria-current={current ? "page" : undefined}
+      className={cn("group inline-flex min-h-11 items-center", className)}
+    >
+      <span
+        aria-hidden="true"
+        className="mr-0 size-0 shrink-0 rounded-full bg-sk-ink transition-all duration-300 ease-[var(--sk-ease-spring)] group-hover:mr-3 group-hover:size-2 group-focus-visible:mr-3 group-focus-visible:size-2 group-aria-[current=page]:mr-3 group-aria-[current=page]:size-2"
+      />
+      {link.label}
+    </Link>
+  )
+}
 
 function MenuOverlay() {
   const { close } = useMenu()
@@ -158,9 +186,9 @@ function MenuOverlay() {
         aria-label="Menu"
         data-lenis-prevent
         className={cn(
-          "absolute flex max-h-[calc(100dvh-24px)] flex-col gap-12 overflow-y-auto rounded-sk-panel bg-sk-surface p-6 text-sk-ink",
+          "absolute flex max-h-[calc(100dvh-24px)] flex-col gap-7 overflow-y-auto rounded-sk-panel bg-sk-surface p-6 text-sk-ink",
           "inset-x-3 top-3",
-          "min-[810px]:inset-x-auto min-[810px]:top-10 min-[810px]:right-[5vw] min-[810px]:max-h-[calc(100dvh-80px)] min-[810px]:w-[90vw] min-[810px]:gap-16 min-[810px]:p-10",
+          "min-[810px]:inset-x-auto min-[810px]:top-10 min-[810px]:right-[5vw] min-[810px]:max-h-[calc(100dvh-80px)] min-[810px]:w-[90vw] min-[810px]:gap-8 min-[810px]:p-10",
           "min-[1200px]:right-10 min-[1200px]:w-[600px]"
         )}
       >
@@ -176,22 +204,18 @@ function MenuOverlay() {
           <Close className="size-7" />
         </button>
 
-        <nav aria-label="Main">
-          <ul className="flex flex-col gap-3 min-[810px]:gap-4">
-            {menuLinks.map((link) => (
+        <nav aria-label="Main" className="flex flex-col gap-7 min-[810px]:gap-8">
+          <ul className="flex flex-col">
+            {menuServices.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={close}
-                  aria-current={isCurrent(link.href) ? "page" : undefined}
-                  className="group sk-menu-link inline-flex items-center"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mr-0 size-0 rounded-full bg-sk-ink transition-all duration-300 ease-[var(--sk-ease-spring)] group-hover:mr-[18px] group-hover:size-2.5 group-focus-visible:mr-[18px] group-focus-visible:size-2.5 group-aria-[current=page]:mr-[18px] group-aria-[current=page]:size-2.5"
-                  />
-                  {link.label}
-                </Link>
+                <MenuLink link={link} current={isCurrent(link.href)} onClick={close} className="sk-menu-link" />
+              </li>
+            ))}
+          </ul>
+          <ul className="grid grid-cols-2 gap-x-4 min-[810px]:grid-cols-3">
+            {menuPages.map((link) => (
+              <li key={link.href}>
+                <MenuLink link={link} current={isCurrent(link.href)} onClick={close} className="sk-h5" />
               </li>
             ))}
           </ul>

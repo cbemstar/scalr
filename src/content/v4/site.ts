@@ -75,17 +75,26 @@ export const v4Contact = {
 } as const
 
 /**
- * Primary navigation — the menu overlay. What Scalr sells comes first, in the home page's order.
- * The logo goes home; monthly support, email marketing, 3D homes and the blog are in the footer.
+ * Primary navigation, the menu overlay, in two groups: what Scalr sells first, then every other
+ * page. Karan wants all of them here, because people may not scroll as far as the footer.
  */
-export const menuLinks: NavLink[] = [
+export const menuServices: NavLink[] = [
   { label: "Website design", href: v4Routes.webDesign },
   { label: "Google Ads", href: v4Routes.googleAds },
   { label: "Local SEO", href: v4Routes.seo },
   { label: "Renders", href: v4Routes.aiRenders },
+  ...interactive3dLinks,
+  { label: "Monthly support", href: v4Routes.monthlySupport },
+]
+
+export const menuPages: NavLink[] = [
   { label: "Work", href: v4Routes.work },
+  { label: "Services", href: v4Routes.services },
   { label: "About", href: v4Routes.about },
+  { label: "Blog", href: v4Routes.blog },
+  { label: "Start here", href: v4Routes.start },
   { label: "Contact", href: v4Routes.contact },
+  { label: "Home", href: v4Routes.home },
 ]
 
 export const socialLinks: NavLink[] = [
