@@ -24,7 +24,8 @@ const sectionSchema = z.object({
     .optional(),
   table: z
     .object({
-      columns: z.array(needed(40)).min(2).max(4),
+      /** The first heading can be blank when the rows explain themselves. */
+      columns: z.array(text(40)).min(2).max(4),
       rows: z.array(z.array(text(140))).min(1).max(30),
     })
     .refine((t) => t.rows.every((r) => r.length === t.columns.length), "every table row needs one cell per column")
