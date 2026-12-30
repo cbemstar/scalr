@@ -46,7 +46,7 @@ export const renderLandings: RenderLanding[] = [
       lead: "Send your elevations and site plan. Get street, aerial and interior renders for the whole campaign, each one checked against your drawings.",
       word: "Pre-sales",
     },
-    pairId: "site-to-aerial",
+    pairId: "townhouse-block-aerial",
     points: {
       label: "Built for pre-sales",
       title: "One set of renders for the whole campaign",
@@ -216,7 +216,7 @@ export const renderLandings: RenderLanding[] = [
       cta: { label: "Upload your floor plan", href: "#upload" },
       word: "Inside",
     },
-    pairId: "plan-to-interior",
+    pairId: "bungalow-3d-floor-plan",
     points: {
       label: "From plan to room",
       title: "The rooms you're selling, before you can photograph them",
@@ -272,7 +272,7 @@ export const renderLandings: RenderLanding[] = [
       cta: { label: "Upload your floor plan", href: "#upload" },
       word: "3D plan",
     },
-    pairId: "plan-to-inside-out",
+    pairId: "bach-3d-floor-plan",
     points: {
       label: "From plan to 3D",
       title: "Every wall and opening from your plan",

@@ -15,7 +15,7 @@
 import { useEffect, useState } from "react"
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
 
-import { headerCta, v4Routes } from "@/content/v4/site"
+import { mainCta, v4Routes } from "@/content/v4/site"
 import { cn } from "@/lib/utils"
 
 import { Button } from "./button"
@@ -58,7 +58,12 @@ function Hamburger({ tone, className }: { tone: "onLight" | "onDark"; className?
   )
 }
 
+const ctaClass =
+  "min-w-0 shrink-0 gap-3 px-4 whitespace-nowrap max-[399px]:[&>span:last-child]:hidden min-[810px]:min-w-[140px] min-[810px]:gap-4"
+
 function NavPill({ inverted }: { inverted: boolean }) {
+  const cta = mainCta(useSitePath())
+  const variant = inverted ? "light" : "dark"
   return (
     <div
       className={cn(
@@ -67,12 +72,14 @@ function NavPill({ inverted }: { inverted: boolean }) {
       )}
     >
       <Hamburger tone={inverted ? "onDark" : "onLight"} className="mx-0.5" />
+      {/* The full label needs tablet width; phones get the short one. Only one is ever shown. */}
       <Button
-        href={headerCta.href}
-        label={headerCta.label}
-        variant={inverted ? "light" : "dark"}
-        className="min-w-0 shrink-0 gap-3 px-4 whitespace-nowrap max-[399px]:[&>span:last-child]:hidden min-[810px]:min-w-[140px] min-[810px]:gap-4"
+        href={cta.href}
+        label={cta.short}
+        variant={variant}
+        className={cn(ctaClass, "max-[359px]:px-3 max-[359px]:text-[13px] min-[810px]:hidden")}
       />
+      <Button href={cta.href} label={cta.label} variant={variant} className={cn(ctaClass, "max-[809px]:hidden")} />
     </div>
   )
 }

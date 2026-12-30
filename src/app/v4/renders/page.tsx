@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: rendersSeo.title,
     description: rendersSeo.description,
     url: rendersRoute,
-    images: [{ url: "/v4/render-examples/example-inside-out-angle.webp", width: 1800, height: 1012 }],
+    images: [{ url: "/v4/render-examples/example-street-render.webp", width: 1800, height: 1012 }],
   },
 }
 

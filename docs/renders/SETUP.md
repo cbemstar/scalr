@@ -100,6 +100,7 @@ US$0.11 per 4K image. Use the paid tier: on the free tier Google may use uploads
 The before/after pairs live in `src/content/v4/render-examples.json`, written the way off-plan
 marketing works: the drawings a builder already has (elevation, site plan, floor plan) next to
 the images buyers see. The drawings in `public/v4/render-examples/` are sample drawings, not client work.
+Six examples taken down in December 2026, and what to fix in each: `docs/renders/held-examples.md`.
 
 The photoreal "after" images are made with Gemini, then checked by eye:
 

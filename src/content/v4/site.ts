@@ -77,7 +77,6 @@ export const v4Contact = {
 /** Primary navigation — the menu overlay. */
 export const menuLinks: NavLink[] = [
   { label: "Home", href: v4Routes.home },
-  { label: "Start here", href: v4Routes.start },
   { label: "Monthly support", href: v4Routes.monthlySupport },
   { label: "AI renders", href: v4Routes.aiRenders },
   ...interactive3dLinks,
@@ -88,21 +87,47 @@ export const menuLinks: NavLink[] = [
   { label: "Contact", href: v4Routes.contact },
 ]
 
-/** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
-export const menuRows: NavLink[] = [
-  { label: "Start here: find your first wins", href: v4Routes.start },
-  { label: "Book a free intro call", href: v4Contact.bookingLink },
-  { label: "Email Karan", href: v4Contact.mailto },
-]
-
 export const socialLinks: NavLink[] = [
   { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
   { label: "Instagram", href: siteConfig.social.instagram, external: true },
   { label: "Facebook", href: siteConfig.social.facebook, external: true },
 ]
 
-/** Header CTA (STORCK “Let’s talk”). */
-export const headerCta: NavLink = { label: "Start here", href: v4Routes.start }
+/** The site's main button: header and first row of the menu. `short` is the header's phone label. */
+export type MainCta = NavLink & { short: string }
+
+const bookCta: MainCta = { label: "Book a free intro call", short: "Book a call", href: v4Contact.bookingLink }
+
+/** Render pages without their own upload form: the button goes to the one on /renders. */
+const RENDER_PAGES_WITHOUT_FORM: string[] = [
+  v4Routes.interactive3d,
+  v4Routes.homeConfigurator,
+  v4Routes.renderCost,
+  v4Routes.renderAccuracy,
+  v4Routes.renderBrief,
+  v4Routes.renderTerms,
+]
+
+/**
+ * What the main button does on a page: book a call, except on the render pages (upload plans) and
+ * on monthly support (the questionnaire, which asks about admin and AI). A client's private review
+ * page keeps the call.
+ */
+export function mainCta(path: string): MainCta {
+  if (path === v4Routes.monthlySupport) return { label: "Start here", short: "Start here", href: v4Routes.start }
+  const onRenders = path === v4Routes.aiRenders || path.startsWith(`${v4Routes.aiRenders}/`)
+  if (onRenders && !path.startsWith(`${v4Routes.aiRenders}/preview`)) {
+    const page = RENDER_PAGES_WITHOUT_FORM.includes(path) ? v4Routes.aiRenders : path
+    return { label: "Upload your plans", short: "Upload plans", href: `${page}#upload` }
+  }
+  return bookCta
+}
+
+/** Bordered rows under the menu links: the page's main button, then the call and email. */
+export function menuRows(path: string): NavLink[] {
+  const main = mainCta(path)
+  return [main, ...(main.href === bookCta.href ? [] : [bookCta]), { label: "Email Karan", href: v4Contact.mailto }]
+}
 
 /** The contact block’s lead on the pages the Australian ads link to. */
 const LEAD_AU_NZ =

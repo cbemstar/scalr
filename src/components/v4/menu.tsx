@@ -198,7 +198,7 @@ function MenuOverlay() {
         </nav>
 
         <ul className="flex flex-col">
-          {menuRows.map((row) => {
+          {menuRows(pathname).map((row) => {
             const external = /^(mailto:|tel:|https?:)/.test(row.href)
             const inner = (
               <>
