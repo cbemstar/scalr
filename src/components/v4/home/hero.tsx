@@ -89,7 +89,8 @@ export function Hero() {
                   href={hero.primary.href}
                   label={hero.primary.label}
                   variant="light"
-                  className="w-full min-[480px]:w-fit min-[480px]:min-w-[300px]"
+                  /* Slightly smaller on the narrowest phones, so the label stays on one line. */
+                  className="w-full max-[400px]:gap-3 max-[400px]:text-[13px] min-[480px]:w-fit min-[480px]:min-w-[300px]"
                 />
                 <Button
                   href={hero.secondary.href}
