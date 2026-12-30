@@ -25,7 +25,7 @@ import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
 import { Viewer, type View } from "./gallery"
 import { LaunchKit, Packs3d } from "./packs-3d"
-import { Price } from "./price"
+import { PackPrice } from "./pack-price"
 
 /**
  * `basePath` keeps the pack buttons on the page they're on; `featured` picks the highlighted pack;
@@ -95,7 +95,7 @@ export function RendersPacks({
                     {pack.name}
                   </h3>
                   <p className="flex items-baseline gap-3">
-                    <Price price={pack.price} />
+                    <PackPrice price={pack.price} />
                     {pack.priceNote ? (
                       <span className={cn("sk-body-l", dark ? "text-sk-muted-dark" : "text-sk-muted")}>{pack.priceNote}</span>
                     ) : null}

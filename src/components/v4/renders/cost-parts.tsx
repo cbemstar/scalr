@@ -25,7 +25,7 @@ import { Button } from "../button"
 import { CheckCircle, PlusCircle } from "../icons"
 import { Reveal } from "../reveal"
 import { BracketLabel, SectionIntro } from "../section-intro"
-import { Price } from "./price"
+import { PackPrice } from "./pack-price"
 
 /* ─── Hero ───────────────────────────────────────────────── */
 
@@ -217,7 +217,7 @@ export function PackBand() {
               </div>
               <div>
                 <p>
-                  <Price price={pack.price} />
+                  <PackPrice price={pack.price} />
                 </p>
                 <p className="sk-body mt-2 text-sk-muted min-[1200px]:min-h-[45px]">{c.perStill[pack.id]}</p>
               </div>

@@ -13,7 +13,7 @@ import { Button } from "../button"
 import { BorderBeam } from "../craftwork/border-beam"
 import { CheckCircle, Flag, Star } from "../icons"
 import { BracketLabel } from "../section-intro"
-import { Price } from "./price"
+import { PackPrice } from "./pack-price"
 
 const POSTERS = "/v4/render-examples/interactive/posters"
 const pictures: Record<Pack3d["id"], { src: string; alt: string }> = {
@@ -52,7 +52,7 @@ export function Packs3d({ offer }: { offer: Exclude<OfferId, "renders"> }) {
                 </h3>
                 <div className="flex flex-col gap-1">
                   <p>
-                    <Price price={pack.price} />
+                    <PackPrice price={pack.price} />
                   </p>
                   {pack.saving ? <p className={cn("sk-body", dark ? "text-sk-muted-dark" : "text-sk-muted")}>{c.save(pack.saving)}</p> : null}
                 </div>

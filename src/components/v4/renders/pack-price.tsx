@@ -1,5 +1,5 @@
 /** A pack's price. "From" is set small, so "From NZ$5,500" stays on one line in a narrow card. */
-export function Price({ price }: { price: string }) {
+export function PackPrice({ price }: { price: string }) {
   const from = price.startsWith("From ")
   return (
     <span className="flex flex-wrap items-baseline gap-x-2">
