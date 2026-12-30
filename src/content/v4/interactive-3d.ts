@@ -257,14 +257,14 @@ export const packs3d: Record<Exclude<OfferId, "renders">, Pack3d[]> = {
       id: "single",
       name: "Single home",
       who: "One home, from the outside",
-      price: "$1,690",
+      price: "NZ$1,690",
       features: ["The outside of one home in 3D", "3 ready-made looks", "Link, QR code and code for your website", "2 rounds of changes", "Hosting for 12 months"],
     },
     {
       id: "builder",
       name: "Builder plan",
       who: "One home that buyers can change",
-      price: "$2,990",
+      price: "NZ$2,990",
       popular: true,
       features: [
         "Outside, plus a furnished inside to walk through",
@@ -280,14 +280,14 @@ export const packs3d: Record<Exclude<OfferId, "renders">, Pack3d[]> = {
       id: "developer",
       name: "Developer campaign",
       who: "A whole development",
-      price: "From $5,900",
+      price: "From NZ$5,900",
       features: ["The whole street on its site plan", "Several home types", "Everything in Builder plan for each type", "Priced to the number of home types"],
     },
   ],
   both: [
-    { id: "single", name: "Single home", who: "Renders and 3D of one home", price: "$2,490", saving: "$390", features: ["Everything in the Single home renders pack", "Everything in the Single home 3D pack", "Matching finishes in both"] },
-    { id: "builder", name: "Builder plan", who: "Renders, and a home buyers can change", price: "$4,690", saving: "$790", popular: true, features: ["Everything in the Builder plan renders pack", "Everything in the Builder plan 3D pack", "Matching finishes in both"] },
-    { id: "developer", name: "Developer campaign", who: "The full campaign for a development", price: "From $9,900", saving: "$1,500", features: ["Everything in the Developer renders pack", "Everything in the Developer 3D pack", "Priced to your project"] },
+    { id: "single", name: "Single home", who: "Renders and 3D of one home", price: "NZ$2,490", saving: "NZ$390", features: ["Everything in the Single home renders pack", "Everything in the Single home 3D pack", "Matching finishes in both"] },
+    { id: "builder", name: "Builder plan", who: "Renders, and a home buyers can change", price: "NZ$4,690", saving: "NZ$790", popular: true, features: ["Everything in the Builder plan renders pack", "Everything in the Builder plan 3D pack", "Matching finishes in both"] },
+    { id: "developer", name: "Developer campaign", who: "The full campaign for a development", price: "From NZ$9,900", saving: "NZ$1,500", features: ["Everything in the Developer renders pack", "Everything in the Developer 3D pack", "Priced to your project"] },
   ],
 }
 
@@ -295,7 +295,7 @@ export const pricing3d = {
   pickLabel: "Choose what you need",
   proposed: "Proposed prices, for review. Not final.",
   cta: { label: "Ask about this pack", href: "#contact" },
-  hosting: "After the first year, hosting is $290 a year for each home or development.",
+  hosting: "After the first year, hosting is NZ$290 a year for each home or development.",
   terms: "Prices in NZD. Pay for a single home when you approve it. Builder and Developer packs are half up front, half when you approve them.",
   save: (amount: string) => `Saves ${amount} on buying them apart`,
 }
@@ -303,7 +303,7 @@ export const pricing3d = {
 export const launchKit = {
   label: "For your first plan with Scalr",
   title: "First plan launch kit",
-  price: "$2,990",
+  price: "NZ$2,990",
   lead: "For builders selling their own design for the first time. Everything a buyer needs to see, in one go.",
   features: ["The Single home renders pack", "The same home in 3D, with finishes and plan choices", "A one-page website for the home, with an enquiry form", "Hosting for 12 months"],
   terms: "One per builder. In return, I write up the project as a case study once your home is on the market.",

@@ -141,7 +141,7 @@ export type RenderJob = {
   drafts: RenderImage[]
   /** Images Karan approved for the client's watermarked preview. */
   previews: RenderImage[]
-  /** Price shown on the preview page, e.g. "$1,190". */
+  /** Price shown on the preview page, e.g. "NZ$1,190". */
   price?: string
   /** Stripe Payment Link (or Checkout URL) for this job. */
   paymentUrl?: string
@@ -212,9 +212,9 @@ export const depositPaid = (job: RenderJob) => (job.deposit?.paidAt ? job.deposi
 export const balanceDue = (job: RenderJob) =>
   typeof job.amount === "number" ? Math.max(job.amount - depositPaid(job), 0) : undefined
 
-/** "$1,190" from 119000 cents. */
+/** "NZ$1,190" from 119000 cents. Many clients are Australian, so the currency is always named. */
 export const formatNzd = (cents: number) =>
-  `$${(cents / 100).toLocaleString("en-NZ", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
+  `NZ$${(cents / 100).toLocaleString("en-NZ", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`
 
 /** Default price per pack, in NZD cents (developer is a starting price; Karan sets the real one). */
 export const packAmount: Record<RenderOrder["pack"], number | undefined> = {
@@ -369,9 +369,9 @@ export function safeEqual(a: string, b: string) {
 }
 
 export const packLabel: Record<RenderOrder["pack"], string> = {
-  single: "Single home ($1,190)",
-  builder: "Builder plan ($2,490)",
-  developer: "Developer campaign (from $5,500)",
+  single: "Single home (NZ$1,190)",
+  builder: "Builder plan (NZ$2,490)",
+  developer: "Developer campaign (from NZ$5,500)",
   unsure: "Not sure yet",
 }
 

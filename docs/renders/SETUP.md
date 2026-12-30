@@ -25,6 +25,7 @@ copy in `src/content/v4/render-landings.ts`):
 ## Tracking
 
 - `generate_lead` with `{ form: "renders", pack, files, page }` when a job is sent.
+- `book_call_click` and `phone_click` with `{ page, area }`, from any booking link or phone number on the site.
 - `render_files_added` with `{ count }` the first time files are dropped in.
 - Both go to GA4 (gtag) and the data layer as `scalr_<event>` for GTM, via `src/lib/track.ts`.
 - Meta (Facebook and Instagram ads) gets a `Lead` and, once paid, a `Purchase`: see `docs/growth/meta-tracking.md`.

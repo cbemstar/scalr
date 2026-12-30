@@ -9,10 +9,14 @@ import { useCallback, useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import { MessageCircle, Send, X } from "lucide-react"
 
+import { useCookieNotice } from "@/components/cookies/use-cookie-notice"
+import { v4Routes } from "@/content/v4/site"
 import { findContact } from "@/lib/chat/contact"
 import { metaLead, metaMatch } from "@/lib/meta/pixel"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
+
+import { useSitePath } from "../use-site-path"
 
 type Msg = { role: "user" | "assistant"; content: string }
 
@@ -21,15 +25,22 @@ const MAX_CHARS = 500
 const MAX_TURNS = 10
 const STORE_KEY = "scalr-chat"
 const STARTERS = [
-  "What could AI take off my plate?",
+  "What would a new website cost?",
+  "Can you run my Google Ads?",
   "How does monthly support work?",
-  "Can you help with Google Ads?",
   "How do I get started?",
+]
+/** On /renders and the pages under it. */
+const RENDER_STARTERS = [
+  "What does a pack cost?",
+  "What do I need to send?",
+  "When do I pay?",
+  "How accurate are the renders?",
 ]
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Kia ora! I'm Scalr's AI assistant. Ask me about the services, how working with Karan works, or the admin that's eating your week.",
+    "Kia ora! I'm Scalr's AI assistant. Ask me about websites, Google Ads, renders or how working with Karan works.",
 }
 
 function load(): { chatId: string; messages: Msg[] } {
@@ -82,6 +93,9 @@ export function ChatWidget() {
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const panelId = useId()
+  const onRenders = useSitePath().startsWith(v4Routes.aiRenders)
+  const starters = onRenders ? RENDER_STARTERS : STARTERS
+  const cookieNotice = useCookieNotice()
 
   useEffect(() => {
     const s = load()
@@ -141,6 +155,7 @@ export function ChatWidget() {
         }
         if (!reply.trim()) throw new Error("Empty reply")
         if (!messages.some((m) => m.role === "user")) track("chat_started", { page: window.location.pathname })
+        if (isLead) track("generate_lead", { form: "chat" })
         metaLead("chat", meta)
       } catch {
         setMessages(history.slice(0, -1))
@@ -164,7 +179,9 @@ export function ChatWidget() {
         aria-controls={panelId}
         className={cn(
           "fixed right-4 bottom-4 z-[60] flex items-center justify-center gap-2 rounded-sk-pill bg-sk-ink text-[15px] font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 max-sm:size-14 max-sm:rounded-full max-sm:ring-1 max-sm:ring-white/25 sm:right-6 sm:bottom-6 sm:px-5 sm:py-3.5",
-          open && "max-sm:hidden"
+          open && "max-sm:hidden",
+          // On phones the cookie bar has the bottom of the screen until it's answered.
+          cookieNotice !== "none" && !open && "max-[809px]:hidden"
         )}
       >
         {open ? <X className="size-4" aria-hidden /> : <MessageCircle className="size-6 sm:size-4" aria-hidden />}
@@ -208,7 +225,7 @@ export function ChatWidget() {
             ))}
             {messages.length === 0 && (
               <div className="flex flex-wrap gap-2 pt-1">
-                {STARTERS.map((s) => (
+                {starters.map((s) => (
                   <button
                     key={s}
                     type="button"

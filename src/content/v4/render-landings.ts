@@ -118,7 +118,7 @@ export const renderLandings: RenderLanding[] = [
       columns: ["Render", "What it's for"],
       rows: [
         { name: "Front exterior, from the street", body: "The picture on your website, the listing and the site sign. Send the front elevation and the colour schedule." },
-        { name: "A second façade or colour scheme", body: "The same house in another cladding, brick or roof colour, so buyers can compare. Extra stills are $220 each once the pack exists." },
+        { name: "A second façade or colour scheme", body: "The same house in another cladding, brick or roof colour, so buyers can compare. Extra stills are NZ$220 each once the pack exists." },
         { name: "Kitchen and living", body: "The main inside view. Mark on the floor plan where you'd stand." },
         { name: "Main bedroom or ensuite", body: "Worth adding when the finishes are part of the price." },
         { name: "Back of the house and outdoor living", body: "Shows how the living room opens to the section." },
@@ -129,7 +129,7 @@ export const renderLandings: RenderLanding[] = [
     faq: [
       {
         q: "I build the same plan many times. Do I pay each time?",
-        a: "No. With the builder plan, the renders and 3D floor plan for a house type can be used on every build of that plan. If the cladding or colours change, extra stills are $220 each.",
+        a: "No. With the builder plan, the renders and 3D floor plan for a house type can be used on every build of that plan. If the cladding or colours change, extra stills are NZ$220 each.",
       },
       {
         q: "Can you work from a hand sketch?",
@@ -195,7 +195,7 @@ export const renderLandings: RenderLanding[] = [
       },
       {
         q: "How much does an artist's impression cost?",
-        a: "The Single home pack is $1,190 in New Zealand dollars for four images of one home. The guide on what renders cost lists what eight studios publish for a single image.",
+        a: "The Single home pack is NZ$1,190 for four images of one home. The guide on what renders cost lists what eight studios publish for a single image.",
       },
     ],
   },

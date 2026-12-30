@@ -74,9 +74,9 @@ export const costPacks: { label: string; title: string; lead: string; perStill: 
   title: "One price for the set, checked against your drawings",
   lead: "Prices are in New Zealand dollars. Scalr isn't registered for GST, so none is added.",
   perStill: {
-    single: "About $298 a still",
-    builder: "$311 to $415 a still, with the walkthrough and floor plans in the price",
-    developer: "$367 to $550 a still at the starting price, with the walkthrough and floor plans in the price",
+    single: "About NZ$298 a still",
+    builder: "NZ$311 to $415 a still, with the walkthrough and floor plans in the price",
+    developer: "NZ$367 to $550 a still at the starting price, with the walkthrough and floor plans in the price",
   },
 }
 
@@ -111,13 +111,13 @@ export const costQuestions = {
   label: "Before you compare",
   title: "Seven questions to ask any studio, and Scalr's answers",
   rows: [
-    { title: "Is the price per image or for the set?", body: "For the set. Extra stills are $220 each once the pack exists." },
+    { title: "Is the price per image or for the set?", body: "For the set. Extra stills are NZ$220 each once the pack exists." },
     { title: "Is GST on top, and in which currency?", body: "No GST is added. Prices are in New Zealand dollars." },
     { title: "How many rounds of changes are included?", body: "Two for each image." },
     { title: "Who checks the image against the drawings?", body: "I do, before you see it: rooflines, openings, cladding and site layout." },
     { title: "When do I pay?", body: "Single home: after you approve watermarked previews. The other two packs take a 50% deposit, then the balance on approval." },
     { title: "Where can I use the images?", body: "Once you've paid, anywhere you market that project: listings, signboards, brochures, ads and planning documents." },
-    { title: "What happens if my plans change halfway?", body: "New plans are new work, at $220 a still or as quoted first." },
+    { title: "What happens if my plans change halfway?", body: "New plans are new work, at NZ$220 a still or as quoted first." },
   ],
 }
 

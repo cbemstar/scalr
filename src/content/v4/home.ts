@@ -1,8 +1,9 @@
 /**
  * v4 home page copy, in STORCK's section order. Section components read everything from here.
- * NZ English; curly quotes; no pricing; no invented results — every figure has a source.
+ * NZ English; curly quotes; no invented results — every figure has a source.
  */
 import { v4Contact, v4Routes, type ImageAsset, type NavLink, type Source } from "./site"
+import { websiteSteps } from "./website-steps"
 
 export type SectionIntro = {
   /** Mono `[ LABEL ]`. */
@@ -36,7 +37,7 @@ export const about = {
   intro: {
     label: "About",
     title: "I help Kiwi businesses get found, win more enquiries and spend less time on admin.",
-    lead: "Most customers check your website or Google listing before they call. I build the site, run the ads and tidy your local search so they find you and get in touch, then put AI to work on the follow-up, with a person checking anything that matters.",
+    lead: "Many customers check your website or Google listing before they call. I build the site, run the ads and tidy your local search so they find you and get in touch, then put AI to work on the follow-up, with a person checking anything that matters.",
   } satisfies SectionIntro,
   stats: [
     {
@@ -221,14 +222,15 @@ export const testimonials = {
 
 /* ─── 7. How it works (STORCK case study) ─────────────────── */
 
+const [freeCall, plan, build, launch] = websiteSteps
+
 export const howItWorks = {
   intro: {
     label: "How it works",
-    title: "Start small, measure the time saved, then build on it.",
+    title: "From first call to live website, in four steps.",
   } satisfies SectionIntro,
-  image: {
-    step: "01 — Free call",
-    title: "Every project starts with your week, not the tech.",
+  call: {
+    ...freeCall,
     link: { label: "Book a free intro call", href: v4Contact.bookingLink } satisfies NavLink,
     image: {
       src: "/v4/visuals/intro-call.png",
@@ -237,22 +239,11 @@ export const howItWorks = {
       height: 1200,
     } satisfies ImageAsset,
   },
-  map: {
-    step: "02 — AI time audit",
-    title: "Opportunity map",
-    body: "Every repetitive task ranked by impact, effort and risk.",
-    tiers: ["Quick wins", "Next", "Later"],
-  },
-  baseline: {
-    step: "03 — Build",
-    title: "Baseline first",
-    body: "Time per task is agreed before anything is built, then one to three workflows go live with a human approval step.",
-  },
-  report: {
-    step: "04 — Support",
-    title: "Monthly report",
-    body: "Automations kept running as your apps change, with hours saved reported against the baseline.",
-  },
+  /** `pages`: the small site map drawn on the card, home page first. */
+  plan: { ...plan, pages: ["Home", "Services", "About", "Contact"] },
+  build,
+  /** `checks`: ticked off on the card. The same three things the step's text names. */
+  launch: { ...launch, checks: ["Tracking", "Search Console", "Business Profile"] },
 } as const
 
 /* ─── 8. Ways to work together (STORCK pricing — no prices) ── */

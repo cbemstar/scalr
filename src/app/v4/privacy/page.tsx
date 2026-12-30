@@ -33,8 +33,8 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Contact form:</strong> your name, email, optional business name, the topic and
-          your message. This is used only to reply to you.
+          <strong>Contact form:</strong> your name, email, optional phone number and business name, the
+          topic and your message. This is used only to reply to you.
         </li>
         <li>
           <strong>Start here questionnaire:</strong> your answers about your business (type, team
@@ -103,8 +103,12 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        These companies process your information on our behalf and don&apos;t use it for their own purposes. We
-        keep order files in our private archive after your order is complete, so clients can download them
+        Vercel, Google and Resend process your information on our behalf and don&apos;t use it for their own
+        purposes. Stripe also uses some payment information for its own purposes, such as preventing fraud, under{" "}
+        <a href="https://stripe.com/privacy" rel="noopener noreferrer">
+          Stripe&apos;s privacy policy
+        </a>
+        . We keep order files in our private archive after your order is complete, so clients can download them
         again and we can pick up later changes, and we delete them whenever a client asks; payment and invoice
         records are kept for 7 years, as New Zealand tax law requires. You don&apos;t have to upload anything,
         but we can&apos;t make renders without your drawings. Our forms use Vercel BotID and, where enabled,

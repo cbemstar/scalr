@@ -77,6 +77,7 @@ export const v4Contact = {
 /** Primary navigation — the menu overlay. */
 export const menuLinks: NavLink[] = [
   { label: "Home", href: v4Routes.home },
+  { label: "Start here", href: v4Routes.start },
   { label: "Monthly support", href: v4Routes.monthlySupport },
   { label: "AI renders", href: v4Routes.aiRenders },
   ...interactive3dLinks,
@@ -87,13 +88,20 @@ export const menuLinks: NavLink[] = [
   { label: "Contact", href: v4Routes.contact },
 ]
 
+/** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
+export const menuRows: NavLink[] = [
+  { label: "Start here: find your first wins", href: v4Routes.start },
+  { label: "Book a free intro call", href: v4Contact.bookingLink },
+  { label: "Email Karan", href: v4Contact.mailto },
+]
+
 export const socialLinks: NavLink[] = [
   { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
   { label: "Instagram", href: siteConfig.social.instagram, external: true },
   { label: "Facebook", href: siteConfig.social.facebook, external: true },
 ]
 
-/** The site's main button: header and first row of the menu. `short` is the header's phone label. */
+/** The site's main button, in the header. `short` is the header's phone label. */
 export type MainCta = NavLink & { short: string }
 
 const bookCta: MainCta = { label: "Book a free intro call", short: "Book a call", href: v4Contact.bookingLink }
@@ -123,12 +131,6 @@ export function mainCta(path: string): MainCta {
   return bookCta
 }
 
-/** Bordered rows under the menu links: the page's main button, then the call and email. */
-export function menuRows(path: string): NavLink[] {
-  const main = mainCta(path)
-  return [main, ...(main.href === bookCta.href ? [] : [bookCta]), { label: "Email Karan", href: v4Contact.mailto }]
-}
-
 /** The contact block’s lead on the pages the Australian ads link to. */
 const LEAD_AU_NZ =
   "Tell me what you need: a website that brings in work, Google Ads that pay their way, more calls from Google Maps or less admin. I’m based in Christchurch, take on work across Australia and New Zealand and reply within two business days."
@@ -142,7 +144,7 @@ export const contactBlock = {
     [v4Routes.aiRenders]: LEAD_AU_NZ,
     [v4Routes.interactive3d]: LEAD_AU_NZ,
   } as Partial<Record<string, string>>,
-  start: { label: "Not sure what to ask? Start here", note: "6 quick questions, about 4 minutes", href: v4Routes.start },
+  start: { label: "Not sure what to ask? Start here", note: "6 short steps, about 4 minutes", href: v4Routes.start },
   points: [
     { icon: "key", label: "Remote, by video call" },
     { icon: "target", label: "Scope agreed up front" },
@@ -165,6 +167,7 @@ export const contactBlock = {
         required: "Please add your email so I can reply.",
         invalid: "That email doesn’t look right — check for typos.",
       },
+      phone: { label: "Phone", placeholder: "Optional" },
       business: { label: "Business name", placeholder: "Optional" },
       topic: {
         label: "What do you need help with?",

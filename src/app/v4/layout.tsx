@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import { CookieNotice } from "@/components/cookies/cookie-notice"
 import { ChatWidget } from "@/components/v4/chat/chat-widget"
+import { ContactClicks } from "@/components/v4/contact-clicks"
 import { ContactBlock } from "@/components/v4/contact-block"
 import { Footer } from "@/components/v4/footer"
 import { Header } from "@/components/v4/header"
@@ -64,6 +65,7 @@ export default function V4Layout({ children }: { children: React.ReactNode }) {
           <Footer />
           <CookieNotice />
           <ChatWidget />
+          <ContactClicks />
         </MenuProvider>
       </MotionProvider>
     </div>

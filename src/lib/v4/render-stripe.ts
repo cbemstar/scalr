@@ -273,7 +273,8 @@ async function depositEmails(job: RenderJob) {
 
 async function mismatchEmail(job: RenderJob, session: StripeSession, why: string) {
   const karan = process.env.RENDERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "karan@scalr.co.nz"
-  const paid = `${formatNzd(session.amount_total ?? 0)} ${(session.currency || "").toUpperCase()}`
+  // Not formatNzd: a payment lands here when something is off, and that can be the currency.
+  const paid = `${((session.amount_total ?? 0) / 100).toFixed(2)} ${(session.currency || "").toUpperCase()}`
   const admin = `${siteOrigin()}/api/renders/admin?job=${job.id}`
   await sendEmail({
     to: karan,
