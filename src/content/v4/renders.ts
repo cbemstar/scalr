@@ -63,7 +63,7 @@ export const rendersExamples: {
   title: "What you have now, and what buyers will see",
   lead: "Off-plan homes sell on renders. Drag the handle to compare the drawings a builder already has with the images that go on the listing, the signboard and the brochure.",
   items: renderExamplesData as RenderExample[],
-  note: "These examples use sample drawings, rendered with the same AI tools and checks as client work. Client work is added here only with the client's permission.",
+  note: "These examples use sample drawings, rendered with the same AI tools and checks as client work. Client work is shown only once that project is on the market, and not if the client has asked me to hold it back.",
   walkthrough: {
     src: "/v4/render-examples/walkthrough/walkthrough-1080.mp4",
     poster: "/v4/render-examples/walkthrough/walkthrough-1080-poster.webp",
@@ -122,7 +122,7 @@ export const rendersSteps = {
     },
     {
       title: "AI drafts, I check",
-      body: "Google's latest image model makes the drafts. I compare each one against your drawings: rooflines, windows, cladding and site layout.",
+      body: "Google's Gemini image model makes the drafts. I compare each one against your drawings: rooflines, windows, cladding and site layout.",
     },
     {
       title: "Preview online",
@@ -162,12 +162,12 @@ export type RenderPack = {
 export const rendersPacks: { label: string; title: string; lead: string; packs: RenderPack[]; footnote: string } = {
   label: "Packs",
   title: "Priced per project, not per prompt",
-  lead: "A medium off-plan campaign usually needs 8–10 renders. Studios charge thousands for that; these packs cover it per project.",
+  lead: "A medium off-plan campaign usually needs 8–10 renders. Australian studios charge thousands for that; these packs cover it per project.",
   packs: [
     {
       id: "single",
       name: "Single home",
-      price: "$1,190",
+      price: "NZ$1,190",
       for: "One home, sold off the plan",
       includes: ["Street-view hero render", "2 interiors and 1 outdoor view", "4K files, 2 rounds of changes", "Preview within 48 hours"],
       image: {
@@ -178,7 +178,7 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
     {
       id: "builder",
       name: "Builder plan",
-      price: "$2,490",
+      price: "NZ$2,490",
       for: "Townhouse blocks and repeat designs",
       includes: ["6–8 stills, street and interiors", "30–45 second walkthrough", "3D floor plan per house type", "Reuse on every build, 2 rounds of changes"],
       featured: true,
@@ -190,7 +190,7 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
     {
       id: "developer",
       name: "Developer campaign",
-      price: "From $5,500",
+      price: "From NZ$5,500",
       for: "Multi-unit developments",
       includes: ["10–15 stills including an aerial", "60 second walkthrough", "Your site photo or drone shot, built on", "3D floor plans, 2 rounds of changes"],
       image: {
@@ -199,7 +199,7 @@ export const rendersPacks: { label: string; title: string; lead: string; packs: 
       },
     },
   ],
-  footnote: "Extra stills $220 each once the pack exists.",
+  footnote: "Extra stills NZ$220 each once the pack exists.",
 }
 
 export const rendersUpload = {
@@ -246,7 +246,7 @@ export const rendersFaq = {
     },
     {
       q: "How much do the renders cost?",
-      a: "A Single home pack is $1,190 for a street view, two interiors and an outdoor view. The Builder plan is $2,490 for 6–8 stills, a walkthrough and a 3D floor plan per house type. Developer campaigns start at $5,500. Prices are in New Zealand dollars and include two rounds of changes.",
+      a: "A Single home pack is NZ$1,190 for a street view, two interiors and an outdoor view. The Builder plan is NZ$2,490 for 6–8 stills, a walkthrough and a 3D floor plan per house type. Developer campaigns start at NZ$5,500. Prices are in New Zealand dollars and include two rounds of changes.",
     },
     {
       q: "Do I pay before I see anything?",

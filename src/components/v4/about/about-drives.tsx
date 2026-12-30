@@ -34,7 +34,7 @@ export function AboutDrives() {
               src={img.src}
               alt={img.alt}
               sizes="(min-width: 1200px) 688px, (min-width: 810px) 50vw, 100vw"
-              frameClassName="h-[360px] rounded-sk-large bg-sk-surface-2 min-[810px]:h-[520px] min-[1200px]:h-[800px]"
+              frameClassName="h-[440px] rounded-sk-large bg-sk-surface-2 min-[810px]:h-[520px] min-[1200px]:h-[800px]"
             />
           </Reveal>
         ))}

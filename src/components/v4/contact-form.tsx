@@ -20,13 +20,13 @@ import { Button } from "./button"
 import { topicForPath } from "@/lib/v4/contact-topic"
 import { useSitePath } from "./use-site-path"
 
-type Values = { name: string; email: string; business: string; topic: string; message: string }
+type Values = { name: string; email: string; phone: string; business: string; topic: string; message: string }
 type FieldName = keyof Values
 type Errors = Partial<Record<FieldName, string>>
 
-const EMPTY: Values = { name: "", email: "", business: "", topic: "", message: "" }
+const EMPTY: Values = { name: "", email: "", phone: "", business: "", topic: "", message: "" }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const ORDER: FieldName[] = ["name", "email", "business", "topic", "message"]
+const ORDER: FieldName[] = ["name", "email", "phone", "business", "topic", "message"]
 const f = contactBlock.form.fields
 
 function validate(v: Values): Errors {
@@ -96,8 +96,10 @@ export function ContactForm({
       })
       if (res.ok) {
         result = "sent"
-        track("generate_lead", { form: "contact", topic: values.topic || undefined })
-        if (!honeypot) metaLead("contact", meta)
+        if (!honeypot) {
+          track("generate_lead", { form: "contact", topic: values.topic || undefined })
+          metaLead("contact", meta)
+        }
       }
     } catch {
       // network error → email fallback
@@ -109,7 +111,7 @@ export function ContactForm({
 
   const mailto = () => {
     const subject = `Enquiry: ${values.topic || "General"}${values.business ? ` — ${values.business}` : ""}`
-    const body = `${values.message}\n\n${values.name}${values.business ? `, ${values.business}` : ""}\n${values.email}`
+    const body = `${values.message}\n\n${values.name}${values.business ? `, ${values.business}` : ""}\n${values.email}${values.phone ? `\n${values.phone}` : ""}`
     return `${v4Contact.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
@@ -212,6 +214,19 @@ export function ContactForm({
           </div>
           <div className="grid gap-5 min-[810px]:grid-cols-2">
             <div>
+              {label("phone", f.phone.label, false)}
+              <input
+                {...a11y("phone")}
+                type="tel"
+                autoComplete="tel"
+                maxLength={40}
+                placeholder={f.phone.placeholder}
+                value={values.phone}
+                onChange={(e) => update("phone", e.target.value)}
+                className={fieldCls}
+              />
+            </div>
+            <div>
               {label("business", f.business.label, false)}
               <input
                 {...a11y("business")}
@@ -223,29 +238,29 @@ export function ContactForm({
                 className={fieldCls}
               />
             </div>
-            <div>
-              {label("topic", f.topic.label, true)}
-              <select
-                {...a11y("topic")}
-                value={values.topic}
-                onChange={(e) => update("topic", e.target.value)}
-                className={cn(fieldCls, "appearance-none bg-[length:12px] bg-[position:right_16px_center] bg-no-repeat pr-10", !values.topic && "text-sk-muted")}
-                style={{
-                  backgroundImage:
-                    "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23111212' stroke-width='1.6'/></svg>\")",
-                }}
-              >
-                <option value="" disabled>
-                  {f.topic.placeholder}
+          </div>
+          <div>
+            {label("topic", f.topic.label, true)}
+            <select
+              {...a11y("topic")}
+              value={values.topic}
+              onChange={(e) => update("topic", e.target.value)}
+              className={cn(fieldCls, "appearance-none bg-[length:12px] bg-[position:right_16px_center] bg-no-repeat pr-10", !values.topic && "text-sk-muted")}
+              style={{
+                backgroundImage:
+                  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23111212' stroke-width='1.6'/></svg>\")",
+              }}
+            >
+              <option value="" disabled>
+                {f.topic.placeholder}
+              </option>
+              {f.topic.options.map((o) => (
+                <option key={o} value={o}>
+                  {o}
                 </option>
-                {f.topic.options.map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
-              {error("topic")}
-            </div>
+              ))}
+            </select>
+            {error("topic")}
           </div>
           <div>
             {label("message", f.message.label, true)}

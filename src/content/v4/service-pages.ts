@@ -17,6 +17,7 @@
  * sets them); no guaranteed rankings, leads or results; no invented clients, figures or reviews.
  */
 import { v4Contact, v4Routes, type NavLink } from "./site"
+import { websiteSteps } from "./website-steps"
 
 export type ServicePageSlug =
   | "web-design-christchurch"
@@ -125,7 +126,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
     header: {
       label: "Website design · Christchurch",
       title: "Website design for Christchurch businesses that need more enquiries",
-      lead: "Most customers look at your website before they call. I build fast, clear sites that answer their questions, show why you’re the right choice and make it easy to get in touch, then set up tracking so you can see what the site brings in.",
+      lead: "Many customers look at your website before they call. I build fast, clear sites that answer their questions, show why you’re the right choice and make it easy to get in touch, then set up tracking so you can see what the site brings in.",
     },
     glance: [
       { label: "Built for", value: "Calls, quote requests and bookings" },
@@ -222,12 +223,7 @@ export const servicePages: Record<ServicePageSlug, ServicePage> = {
     steps: {
       label: "How it works",
       title: "From first call to live site",
-      items: [
-        { title: "Free call", body: "We talk through your services, customers and what the site needs to do. You get a fixed quote." },
-        { title: "Plan and words", body: "I map the pages and write or tidy the copy with you, so the site says what customers need to hear." },
-        { title: "Design and build", body: "You see the design before it goes live and can ask for changes." },
-        { title: "Launch and handover", body: "Tracking, Search Console and Business Profile are connected, and you get a short walkthrough." },
-      ],
+      items: websiteSteps,
     },
     work: ["jetmaxx", "signature-homes", "madras-square", "made-of-gold"],
     faq: {

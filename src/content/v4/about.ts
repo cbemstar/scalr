@@ -14,7 +14,7 @@ export const aboutPage = {
   },
   intro: {
     label: "Meet the founder",
-    title: "Founder-led by design. Practical about AI. Built to give small businesses time back.",
+    title: "Founder-led by design. Websites and Google Ads first. AI where it saves you time.",
     lead: "Not a web designer who knows some marketing — a marketer who builds. You deal with me directly, there’s a goal on every screen, and a person checks anything that matters."
   },
   founder: {
@@ -60,7 +60,7 @@ export const people = {
   },
   founder: {
     name: "Karan",
-    role: "Founder · AI consulting, Webflow, Google Ads, email",
+    role: "Founder · Websites, Google Ads, local SEO, AI",
   },
   facts: [
     {
@@ -105,16 +105,16 @@ export const background = {
 
 export const drives = {
   label: "What drives me",
-  title: "I don’t sell AI for its own sake. I give your week back.",
-  lead: "The same rules apply to every job, whether it’s an automation, a Webflow site, a Google Ads account or an email flow.",
+  title: "I build what helps customers find you and get in touch, then use AI to save you time.",
+  lead: "The same rules apply to every job, whether it’s a website, a Google Ads account, an email flow or an automation.",
   principles: [
     {
       title: "Expert-led",
       body: "The person who scopes the work does the work. No juniors, no handoffs.",
     },
     {
-      title: "Audit first",
-      body: "I measure where your time goes before anything is built, so savings are real, not promised.",
+      title: "Tracking first",
+      body: "Calls and forms are tracked, so you can see what brings enquiries in before you spend more on it.",
     },
     {
       title: "Plain English",
@@ -131,10 +131,10 @@ export const drives = {
   ],
   images: [
     {
-      src: "/v4/visuals/time-audit.png",
-      alt: "Chart of a working week showing how much of each day goes on admin",
-      width: 1200,
-      height: 1400,
+      src: "/v4/visuals/google-ads.png",
+      alt: "A search bar above a bar chart of enquiries by month",
+      width: 900,
+      height: 1200,
     },
     {
       src: "/v4/visuals/approval.png",
@@ -178,7 +178,7 @@ export const journey = {
     },
     {
       year: "Today",
-      body: "AI consulting first — audits, automations and training — alongside Webflow sites, Google Ads and email.",
+      body: "Websites, Google Ads and local SEO first, with AI and email for the follow-up.",
       icon: "target",
       tone: "ink",
     },

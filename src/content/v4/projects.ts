@@ -191,7 +191,7 @@ export const projects: Project[] = [
     challenge:
       "Make thousands of free pages easy to find for very different visitors — teachers, parents, care homes and grown-ups — with no sign-up needed.",
     shipped:
-      "6,928 free pages to print, search across everything, paths for each audience, and a shop with printable packs such as a Christmas Pass.",
+      "Almost 7,000 free pages to print, search across everything, paths for each audience, and a shop with printable packs such as a Christmas Pass.",
     stack: ["My own product", "Search", "Shop"],
     liveUrl: "https://colouringnest.com",
     image: {

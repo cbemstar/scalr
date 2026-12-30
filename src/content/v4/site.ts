@@ -74,16 +74,17 @@ export const v4Contact = {
   booking: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2j7bC7QpisH-RVgPZSDTb-xDwMEBWLp0eeuk90SMx7cvK1SMYSJq2P4hTuenSjeEO9mEUeW1Y2" as string,
 } as const
 
-/** Primary navigation — the menu overlay. */
+/**
+ * Primary navigation — the menu overlay. What Scalr sells comes first, in the home page's order.
+ * The logo goes home; monthly support, email marketing, 3D homes and the blog are in the footer.
+ */
 export const menuLinks: NavLink[] = [
-  { label: "Home", href: v4Routes.home },
-  { label: "Monthly support", href: v4Routes.monthlySupport },
-  { label: "AI renders", href: v4Routes.aiRenders },
-  ...interactive3dLinks,
+  { label: "Website design", href: v4Routes.webDesign },
+  { label: "Google Ads", href: v4Routes.googleAds },
+  { label: "Local SEO", href: v4Routes.seo },
+  { label: "Renders", href: v4Routes.aiRenders },
   { label: "Work", href: v4Routes.work },
-  { label: "Services", href: v4Routes.services },
   { label: "About", href: v4Routes.about },
-  { label: "Blog", href: v4Routes.blog },
   { label: "Contact", href: v4Routes.contact },
 ]
 
@@ -142,7 +143,7 @@ export const contactBlock = {
     [v4Routes.aiRenders]: LEAD_AU_NZ,
     [v4Routes.interactive3d]: LEAD_AU_NZ,
   } as Partial<Record<string, string>>,
-  start: { label: "Not sure what to ask? Start here", note: "6 quick questions, about 4 minutes", href: v4Routes.start },
+  start: { label: "Not sure what to ask? Start here", note: "6 short steps, about 4 minutes", href: v4Routes.start },
   points: [
     { icon: "key", label: "Remote, by video call" },
     { icon: "target", label: "Scope agreed up front" },
@@ -165,6 +166,7 @@ export const contactBlock = {
         required: "Please add your email so I can reply.",
         invalid: "That email doesn’t look right — check for typos.",
       },
+      phone: { label: "Phone", placeholder: "Optional" },
       business: { label: "Business name", placeholder: "Optional" },
       topic: {
         label: "What do you need help with?",

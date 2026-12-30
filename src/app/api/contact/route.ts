@@ -25,6 +25,7 @@ import { readMatch, sendLead } from "@/lib/meta/capi"
 const schema = z.object({
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(320),
+  phone: z.string().trim().max(40).optional().default(""),
   business: z.string().trim().max(200).optional().default(""),
   topic: z.enum([...contactBlock.form.fields.topic.options, homeConfigurator.form.topic]),
   message: z.string().trim().min(1).max(8000),
@@ -44,6 +45,7 @@ async function sendEmail(key: string, d: Enquiry, storageNote: string | null): P
   const rows: [string, string][] = [
     ["Name", d.name],
     ["Email", d.email],
+    ["Phone", d.phone || "—"],
     ["Business", d.business || "—"],
     ["Topic", d.topic],
   ]

@@ -34,7 +34,7 @@ type Props = {
   approved: boolean
   paid: boolean
   priceLabel: string | null
-  /** e.g. "$1,245 deposit already paid" when the price shown is the balance. */
+  /** e.g. "NZ$1,245 deposit already paid" when the price shown is the balance. */
   depositNote?: string | null
   canCheckout: boolean
   fallbackPayUrl: string | null
