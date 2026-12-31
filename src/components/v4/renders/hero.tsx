@@ -36,7 +36,7 @@ const REST = 42
 
 /**
  * `copy` swaps the text for the focused landing pages. The visual is the example `pairId` when it
- * has a render, else the first example with one (the pixel-aligned floor plan pair is first).
+ * has a render, else the first example with one.
  */
 export function RendersHero({ copy = rendersHero, pairId }: { copy?: RendersHeroCopy; pairId?: string }) {
   const h = copy

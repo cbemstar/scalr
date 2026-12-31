@@ -163,12 +163,13 @@ export function ChatWidget() {
         aria-expanded={open}
         aria-controls={panelId}
         className={cn(
-          "fixed right-4 bottom-4 z-[60] flex items-center gap-2 rounded-sk-pill bg-sk-ink px-5 py-3.5 text-[15px] font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 sm:right-6 sm:bottom-6",
+          "fixed right-4 bottom-4 z-[60] flex items-center justify-center gap-2 rounded-sk-pill bg-sk-ink text-[15px] font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 max-sm:size-14 max-sm:rounded-full max-sm:ring-1 max-sm:ring-white/25 sm:right-6 sm:bottom-6 sm:px-5 sm:py-3.5",
           open && "max-sm:hidden"
         )}
       >
-        {open ? <X className="size-4" aria-hidden /> : <MessageCircle className="size-4" aria-hidden />}
-        {open ? "Close" : "Ask about Scalr"}
+        {open ? <X className="size-4" aria-hidden /> : <MessageCircle className="size-6 sm:size-4" aria-hidden />}
+        {/* Phones get the icon alone, so the button covers less of the page; screen readers still hear the label. */}
+        <span className="max-sm:sr-only">{open ? "Close" : "Ask about Scalr"}</span>
       </button>
 
       {open && (

@@ -101,8 +101,35 @@ export const socialLinks: NavLink[] = [
   { label: "Facebook", href: siteConfig.social.facebook, external: true },
 ]
 
-/** Header CTA (STORCK “Let’s talk”). */
-export const headerCta: NavLink = { label: "Start here", href: v4Routes.start }
+/** The site's main button, in the header. `short` is the header's phone label. */
+export type MainCta = NavLink & { short: string }
+
+const bookCta: MainCta = { label: "Book a free intro call", short: "Book a call", href: v4Contact.bookingLink }
+
+/** Render pages without their own upload form: the button goes to the one on /renders. */
+const RENDER_PAGES_WITHOUT_FORM: string[] = [
+  v4Routes.interactive3d,
+  v4Routes.homeConfigurator,
+  v4Routes.renderCost,
+  v4Routes.renderAccuracy,
+  v4Routes.renderBrief,
+  v4Routes.renderTerms,
+]
+
+/**
+ * What the main button does on a page: book a call, except on the render pages (upload plans) and
+ * on monthly support (the questionnaire, which asks about admin and AI). A client's private review
+ * page keeps the call.
+ */
+export function mainCta(path: string): MainCta {
+  if (path === v4Routes.monthlySupport) return { label: "Start here", short: "Start here", href: v4Routes.start }
+  const onRenders = path === v4Routes.aiRenders || path.startsWith(`${v4Routes.aiRenders}/`)
+  if (onRenders && !path.startsWith(`${v4Routes.aiRenders}/preview`)) {
+    const page = RENDER_PAGES_WITHOUT_FORM.includes(path) ? v4Routes.aiRenders : path
+    return { label: "Upload your plans", short: "Upload plans", href: `${page}#upload` }
+  }
+  return bookCta
+}
 
 /** The contact block’s lead on the pages the Australian ads link to. */
 const LEAD_AU_NZ =

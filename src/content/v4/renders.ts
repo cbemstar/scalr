@@ -25,7 +25,7 @@ export const rendersHero = {
   lead: "Send the plans you have today. Get photoreal renders, each one checked against your drawings by a person before you see it.",
   cta: { label: "Upload your plans", href: "#upload" },
   secondary: { label: "See before & after", href: "#examples" },
-  reassurance: ["Checked by a person, not just AI", "Watermarked previews before you pay", "Previews within 48 hours on weekdays"],
+  reassurance: ["Checked by a person, not just AI", "Watermarked previews before the final payment", "Previews within 48 hours on weekdays"],
   word: "Off-plan",
 }
 
@@ -130,7 +130,7 @@ export const rendersSteps = {
     },
     {
       title: "Pay and download",
-      body: "Pay by secure card link and the full-resolution files unlock, ready for listings, signboards, brochures and ads.",
+      body: "Pay by secure card link, or pay the balance if your pack started with a deposit. The full-resolution files then unlock, ready for listings, signboards, brochures and ads.",
     },
   ],
 }
@@ -265,7 +265,7 @@ export const rendersFaq = {
 
 export const rendersFinalCta = {
   title: "Selling off the plan? Let buyers see the finished thing.",
-  body: "Send your plans and see watermarked previews before you pay anything. No account, no prompts, no call needed.",
+  body: "Send your plans to start. On a Single home, you see watermarked previews before you pay. Bigger packs start with a 50% deposit. No account, no prompts, no call needed.",
   cta: { label: "Upload your plans", href: "#upload" },
   secondary: { label: "Email Karan", href: v4Contact.mailto },
 }

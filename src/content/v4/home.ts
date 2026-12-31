@@ -17,19 +17,10 @@ export const hero = {
   categories: ["Websites", "Google Ads", "Local SEO", "AI follow-up"],
   title: "Websites and Google Ads that bring in enquiries",
   body: "A founder-led studio in Christchurch, run by a marketer who builds. I make your website, ads and Google listing work together so more of the right people call or ask for a quote, then use AI to take care of the follow-up.",
-  card: {
-    eyebrow: "Free 30-minute video call",
-    title: "Book a free intro call",
-    href: v4Contact.bookingLink,
-    image: {
-      src: "/v4/karan.jpg",
-      alt: "Karan, founder of Scalr",
-      width: 460,
-      height: 460,
-    } satisfies ImageAsset,
-  },
-  primary: { label: "Start here — 4 minutes", href: v4Routes.start } satisfies NavLink,
+  primary: { label: "Book a free intro call", href: v4Contact.bookingLink } satisfies NavLink,
   secondary: { label: "See services", href: v4Routes.services } satisfies NavLink,
+  /** Under the buttons: what the call is. */
+  note: "30 minutes by video. No pitch.",
 } as const
 
 /* ─── 2. About (sticky-note stats) ────────────────────────── */

@@ -5,6 +5,7 @@
  * Styled after a dark finance bento Karan picked on Craftwork, recoloured to fit Scalr: each
  * service tile takes its platform's colour (Webflow blue, Google's four colours, a note yellow
  * for email) and the call tile uses the site's own light CTA.
+ * Websites and Google Ads lead, matching the hero's headline; the tiles follow the order in home.ts.
  * Every chart-like mark here is decoration: no tile shows a number or a client result.
  */
 import Image from "next/image"
@@ -423,37 +424,65 @@ export function Services() {
         </div>
 
         <div className="grid gap-3 p-3 min-[810px]:grid-cols-6 min-[1200px]:grid-cols-12 min-[1200px]:gap-4 min-[1200px]:p-4">
-          {/* AI consulting */}
-          <Tile labelledBy={`service-${ai.id}`} className="min-[810px]:col-span-6 min-[1200px]:col-span-8" style={{ background: BG.ai }}>
-            <Eyebrow index={num(ai)} className="text-white/75">
-              AI
+          {/* Webflow websites */}
+          <Tile labelledBy={`service-${webflow.id}`} className="min-[810px]:col-span-3 min-[1200px]:col-span-7" style={{ background: BG.webflow }}>
+            <Eyebrow index={num(webflow)} className="text-white/80">
+              Websites
             </Eyebrow>
-            <h3 id={`service-${ai.id}`} className="sk-h3 mt-4 text-white">
-              {keepWords(ai.title)}
+            <h3 id={`service-${webflow.id}`} className="sk-h3 mt-4 text-white">
+              {webflow.title}
             </h3>
-            <p className="sk-body mt-3 max-w-[560px] text-white/85">{ai.body}</p>
-            <AdminStreams />
+            <p className="sk-body mt-3 max-w-[560px] text-white/85">{webflow.body}</p>
+            <ServiceLink item={webflow} className="text-white" />
+            <SiteWireframe />
             <div className="mt-5">
-              <Tags items={ai.tags} note={ai.note} />
+              <Tags items={webflow.tags} note={webflow.note} />
             </div>
           </Tile>
 
-          {/* How an AI project runs */}
-          <Tile as="div" className="ring-1 ring-white/10 min-[810px]:col-span-6 min-[1200px]:col-span-4" style={{ background: BG.gauge }}>
-            <Eyebrow className="text-white/60">How an AI project runs</Eyebrow>
-            <StepGauge steps={steps} />
-            <ol className="mt-auto divide-y divide-white/10 pt-4">
-              {steps.map((s, i) => (
-                <li key={s} className="flex items-center justify-between gap-3 py-2.5">
-                  <span className="flex shrink-0 items-center gap-2.5 text-[14.5px] font-semibold text-white">
-                    <span className="h-2 w-2 rounded-full" style={{ background: STEP_COLOURS[i] }} />
-                    {s}
-                  </span>
-                  <span className="sk-label min-w-0 text-right text-[11px] leading-[1.35] text-white/50">{ai.tags[i]}</span>
-                </li>
-              ))}
-            </ol>
+          {/* Google Ads */}
+          <Tile labelledBy={`service-${googleAds.id}`} className="min-[810px]:col-span-3 min-[1200px]:col-span-5" style={{ background: BG.googleAds }}>
+            <Eyebrow index={num(googleAds)} className="text-white/80">
+              Ads
+            </Eyebrow>
+            <h3 id={`service-${googleAds.id}`} className="sk-h3 mt-4 text-white">
+              {googleAds.title}
+            </h3>
+            <p className="sk-body mt-3 text-white/85">{googleAds.body}</p>
+            <ServiceLink item={googleAds} className="text-white" />
+            <div aria-hidden="true" className="mt-5 flex gap-1">
+              <span className="h-1.5 flex-[3] rounded-full" style={{ background: GOOGLE.blue }} />
+              <span className="h-1.5 flex-[2] rounded-full" style={{ background: GOOGLE.red }} />
+              <span className="h-1.5 flex-[2] rounded-full" style={{ background: GOOGLE.yellow }} />
+              <span className="h-1.5 flex-1 rounded-full" style={{ background: GOOGLE.green }} />
+            </div>
+            <AdsRows items={googleAds.tags} />
+            <p className="sk-label mt-auto pt-4 text-[11px] text-white/75">{googleAds.note}</p>
           </Tile>
+
+          {/* What the two lead services run on, the intro call, then the AI tools that lead into the AI tile. */}
+          <div className="min-[810px]:col-span-3">
+            <StackRows
+              title="Website stack"
+              rows={[
+                { l: logo.webflow, use: "Build" },
+                { l: logo.mcp, use: "AI edits" },
+                { l: logo.figma, use: "Design" },
+                { l: logo.searchConsole, use: "Indexing" },
+              ]}
+            />
+          </div>
+          <div className="min-[810px]:col-span-3">
+            <StackRows
+              title="Ads stack"
+              rows={[
+                { l: logo.googleAds, use: "Campaigns" },
+                { l: logo.tagManager, use: "Tracking" },
+                { l: logo.analytics, use: "Reporting" },
+                { l: logo.searchConsole, use: "Organic" },
+              ]}
+            />
+          </div>
 
           {/* Intro call */}
           <Tile as="div" className="min-h-[220px] min-[810px]:col-span-3" style={{ background: BG.call }}>
@@ -481,63 +510,36 @@ export function Services() {
             <Ticks lit={14} className="mt-auto pt-6" />
           </Tile>
 
-          <div className="min-[810px]:col-span-3">
-            <StackRows
-              title="Website stack"
-              rows={[
-                { l: logo.webflow, use: "Build" },
-                { l: logo.mcp, use: "AI edits" },
-                { l: logo.figma, use: "Design" },
-                { l: logo.searchConsole, use: "Indexing" },
-              ]}
-            />
-          </div>
-          <div className="min-[810px]:col-span-3">
-            <StackRows
-              title="Ads stack"
-              rows={[
-                { l: logo.googleAds, use: "Campaigns" },
-                { l: logo.tagManager, use: "Tracking" },
-                { l: logo.analytics, use: "Reporting" },
-                { l: logo.searchConsole, use: "Organic" },
-              ]}
-            />
-          </div>
-
-          {/* Webflow websites */}
-          <Tile labelledBy={`service-${webflow.id}`} className="min-[810px]:col-span-6 min-[1200px]:col-span-5" style={{ background: BG.webflow }}>
-            <Eyebrow index={num(webflow)} className="text-white/80">
-              Websites
+          {/* AI consulting */}
+          <Tile labelledBy={`service-${ai.id}`} className="min-[810px]:col-span-6" style={{ background: BG.ai }}>
+            <Eyebrow index={num(ai)} className="text-white/75">
+              AI
             </Eyebrow>
-            <h3 id={`service-${webflow.id}`} className="sk-h4 mt-4 text-white">
-              {webflow.title}
+            <h3 id={`service-${ai.id}`} className="sk-h4 mt-4 text-white">
+              {keepWords(ai.title)}
             </h3>
-            <p className="sk-small mt-3 text-white/85">{webflow.body}</p>
-            <ServiceLink item={webflow} className="text-white" />
-            <SiteWireframe />
+            <p className="sk-small mt-3 max-w-[560px] text-white/85">{ai.body}</p>
+            <AdminStreams />
             <div className="mt-5">
-              <Tags items={webflow.tags} note={webflow.note} />
+              <Tags items={ai.tags} note={ai.note} />
             </div>
           </Tile>
 
-          {/* Google Ads */}
-          <Tile labelledBy={`service-${googleAds.id}`} className="min-[810px]:col-span-3 min-[1200px]:col-span-4" style={{ background: BG.googleAds }}>
-            <Eyebrow index={num(googleAds)} className="text-white/80">
-              Ads
-            </Eyebrow>
-            <h3 id={`service-${googleAds.id}`} className="sk-h4 mt-4 text-white">
-              {googleAds.title}
-            </h3>
-            <p className="sk-small mt-3 text-white/85">{googleAds.body}</p>
-            <ServiceLink item={googleAds} className="text-white" />
-            <div aria-hidden="true" className="mt-5 flex gap-1">
-              <span className="h-1.5 flex-[3] rounded-full" style={{ background: GOOGLE.blue }} />
-              <span className="h-1.5 flex-[2] rounded-full" style={{ background: GOOGLE.red }} />
-              <span className="h-1.5 flex-[2] rounded-full" style={{ background: GOOGLE.yellow }} />
-              <span className="h-1.5 flex-1 rounded-full" style={{ background: GOOGLE.green }} />
-            </div>
-            <AdsRows items={googleAds.tags} />
-            <p className="sk-label mt-auto pt-4 text-[11px] text-white/75">{googleAds.note}</p>
+          {/* How an AI project runs */}
+          <Tile as="div" className="ring-1 ring-white/10 min-[810px]:col-span-3" style={{ background: BG.gauge }}>
+            <Eyebrow className="text-white/60">How an AI project runs</Eyebrow>
+            <StepGauge steps={steps} />
+            <ol className="mt-auto divide-y divide-white/10 pt-4">
+              {steps.map((s, i) => (
+                <li key={s} className="flex items-center justify-between gap-3 py-2.5">
+                  <span className="flex shrink-0 items-center gap-2.5 text-[14.5px] font-semibold text-white">
+                    <span className="h-2 w-2 rounded-full" style={{ background: STEP_COLOURS[i] }} />
+                    {s}
+                  </span>
+                  <span className="sk-label min-w-0 text-right text-[11px] leading-[1.35] text-white/50">{ai.tags[i]}</span>
+                </li>
+              ))}
+            </ol>
           </Tile>
 
           {/* Email */}

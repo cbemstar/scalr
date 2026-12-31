@@ -24,7 +24,8 @@ import { Reveal } from "../reveal"
 import { SectionIntro } from "../section-intro"
 import { Viewer, type View, type ViewerItem } from "./gallery"
 
-const same = (src: string) => src
+/** The gallery pairs keep a full-resolution copy beside each image; the others are shown as they are. */
+const fullSrc = (src: string) => (src.includes("/gallery/") ? src.replace(/\.webp$/, "-full.webp") : src)
 
 export function RendersExamples({ showPending = false }: { showPending?: boolean }) {
   const pending = showPending ? pendingExamples() : []
@@ -160,7 +161,7 @@ export function RendersExamples({ showPending = false }: { showPending?: boolean
           onIndex={(index) => setOpen((o) => (o ? { ...o, index } : o))}
           onView={(view) => setOpen((o) => (o ? { ...o, view } : o))}
           onClose={() => setOpen(null)}
-          fullSrc={same}
+          fullSrc={fullSrc}
         />
       ) : null}
     </section>
