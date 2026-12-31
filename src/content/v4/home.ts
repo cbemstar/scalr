@@ -191,7 +191,7 @@ export const services = {
       { label: "What renders cost", href: v4Routes.renderCost },
     ] satisfies NavLink[],
     /** Drawing and render in the slider, by id in render-examples.json. Pick a pair marked `aligned`, so the walls line up. */
-    pairId: "bach-3d-floor-plan",
+    pairId: "plan-to-inside-out",
   },
 } as const
 

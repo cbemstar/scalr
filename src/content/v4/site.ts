@@ -77,6 +77,7 @@ export const v4Contact = {
 /** Primary navigation — the menu overlay. */
 export const menuLinks: NavLink[] = [
   { label: "Home", href: v4Routes.home },
+  { label: "Start here", href: v4Routes.start },
   { label: "Monthly support", href: v4Routes.monthlySupport },
   { label: "AI renders", href: v4Routes.aiRenders },
   ...interactive3dLinks,
@@ -87,13 +88,20 @@ export const menuLinks: NavLink[] = [
   { label: "Contact", href: v4Routes.contact },
 ]
 
+/** Bordered rows under the menu links (STORCK: “Join the Team” / “Contact Us”). */
+export const menuRows: NavLink[] = [
+  { label: "Start here: find your first wins", href: v4Routes.start },
+  { label: "Book a free intro call", href: v4Contact.bookingLink },
+  { label: "Email Karan", href: v4Contact.mailto },
+]
+
 export const socialLinks: NavLink[] = [
   { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
   { label: "Instagram", href: siteConfig.social.instagram, external: true },
   { label: "Facebook", href: siteConfig.social.facebook, external: true },
 ]
 
-/** The site's main button: header and first row of the menu. `short` is the header's phone label. */
+/** The site's main button, in the header. `short` is the header's phone label. */
 export type MainCta = NavLink & { short: string }
 
 const bookCta: MainCta = { label: "Book a free intro call", short: "Book a call", href: v4Contact.bookingLink }
@@ -121,12 +129,6 @@ export function mainCta(path: string): MainCta {
     return { label: "Upload your plans", short: "Upload plans", href: `${page}#upload` }
   }
   return bookCta
-}
-
-/** Bordered rows under the menu links: the page's main button, then the call and email. */
-export function menuRows(path: string): NavLink[] {
-  const main = mainCta(path)
-  return [main, ...(main.href === bookCta.href ? [] : [bookCta]), { label: "Email Karan", href: v4Contact.mailto }]
 }
 
 /** The contact block’s lead on the pages the Australian ads link to. */

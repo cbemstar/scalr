@@ -1,7 +1,38 @@
 [
   {
+    "id": "plan-to-inside-out",
+    "title": "Floor plan to inside-out view",
+    "caption": "A flat floor plan becomes the finished home with the roof off: every room furnished and lit, laid out as drawn.",
+    "before": {
+      "src": "/v4/render-examples/gallery/home-plan-drawing.webp",
+      "alt": "2D floor plan of a three-bedroom single-level home, 14 by 10 metres"
+    },
+    "after": {
+      "src": "/v4/render-examples/gallery/home-plan-render.webp",
+      "alt": "The same home from above with the roof off: three furnished bedrooms, bathroom, laundry, study entry and an open-plan kitchen, dining and living room"
+    },
+    "aligned": true,
+    "beforeLabel": "Floor plan",
+    "afterLabel": "Inside-out render"
+  },
+  {
+    "id": "plan-to-interior",
+    "title": "Floor plan to interior view",
+    "caption": "The same plan, from inside: an eye-level render of the open-plan living and kitchen that buyers can picture themselves in.",
+    "before": {
+      "src": "/v4/render-examples/gallery/home-living-drawing.webp",
+      "alt": "The same floor plan with a marker in the living room showing where the interior view is taken from"
+    },
+    "after": {
+      "src": "/v4/render-examples/gallery/home-living-render.webp",
+      "alt": "Eye-level render of the open-plan living, dining and kitchen with oak floors, a stone island with four stools and four-panel sliding doors to the garden"
+    },
+    "beforeLabel": "Floor plan",
+    "afterLabel": "Interior render"
+  },
+  {
     "id": "elevation-to-street",
-    "title": "Four townhouses, street view",
+    "title": "Elevation to street view",
     "caption": "A front elevation becomes the listing's hero image: street level, real materials, planting and light.",
     "before": {
       "src": "/v4/render-examples/example-elevation.svg",
@@ -15,82 +46,18 @@
     "afterLabel": "Render"
   },
   {
-    "id": "townhouse-block-aerial",
-    "title": "Six townhouses, aerial view",
-    "caption": "A block of six townhouses on a shared driveway, laid out from the site plan and set among its neighbours.",
+    "id": "site-to-aerial",
+    "title": "Site plan to aerial view",
+    "caption": "A site plan becomes an aerial that shows the whole development, its shared driveway and the neighbourhood in one image.",
     "before": {
-      "src": "/v4/render-examples/gallery/g5-drawing.webp",
-      "alt": "Site plan of six townhouses either side of a shared driveway with fenced courtyards"
+      "src": "/v4/render-examples/gallery/four-townhouses-drawing.webp",
+      "alt": "Site plan of four separate townhouses on an 812 square metre section with one shared driveway"
     },
     "after": {
-      "src": "/v4/render-examples/gallery/g5-render.webp",
-      "alt": "Aerial render of six dark-clad townhouses with cedar accents on a shared driveway among older suburban houses"
+      "src": "/v4/render-examples/gallery/four-townhouses-render.webp",
+      "alt": "Aerial render of four gabled two-storey townhouses in pale brick and dark timber cladding, set along one shared driveway"
     },
     "beforeLabel": "Site plan",
     "afterLabel": "Aerial render"
-  },
-  {
-    "id": "brick-and-tile-street",
-    "title": "1970s brick-and-tile, street view",
-    "caption": "A classic Kiwi brick-and-tile home with a ranch slider and single garage, from its front elevation.",
-    "before": {
-      "src": "/v4/render-examples/gallery/g2-drawing.webp",
-      "alt": "Front elevation of a 1970s brick-and-tile home with a hip roof and single garage"
-    },
-    "after": {
-      "src": "/v4/render-examples/gallery/g2-render.webp",
-      "alt": "Street photo of the red-brown brick home with a tiled roof, clipped hedge, letterbox and an older car in the driveway"
-    },
-    "aligned": true,
-    "beforeLabel": "Elevation",
-    "afterLabel": "Render"
-  },
-  {
-    "id": "bach-3d-floor-plan",
-    "title": "Two-bed bach, 3D floor plan",
-    "caption": "A two-bedroom bach with a bunk room, outdoor shower and deck, furnished and seen from above.",
-    "before": {
-      "src": "/v4/render-examples/gallery/g8-drawing.webp",
-      "alt": "Floor plan of a two-bedroom bach with a bunk room, outdoor shower and a wide deck"
-    },
-    "after": {
-      "src": "/v4/render-examples/gallery/g8-render.webp",
-      "alt": "Furnished 3D floor plan of the bach from above with bunk beds, a wood burner and a deck with beanbags and surfboards"
-    },
-    "aligned": true,
-    "beforeLabel": "Floor plan",
-    "afterLabel": "3D floor plan"
-  },
-  {
-    "id": "subdivision-new-build-street",
-    "title": "New-build home, street view",
-    "caption": "A single-level new build in a Christchurch subdivision: brick and weatherboard, Colorsteel roof and a double garage, from its front elevation.",
-    "before": {
-      "src": "/v4/render-examples/gallery/g1-drawing.webp",
-      "alt": "Front elevation of a single-level new-build home with brick veneer, weatherboard gable and double garage"
-    },
-    "after": {
-      "src": "/v4/render-examples/gallery/g1-render.webp",
-      "alt": "Street photo of the new-build home with light grey brick, white weatherboard gable, dark Colorsteel roof, a ute in the driveway and a fenced lawn"
-    },
-    "aligned": true,
-    "beforeLabel": "Elevation",
-    "afterLabel": "Render"
-  },
-  {
-    "id": "bungalow-3d-floor-plan",
-    "title": "1930s bungalow, 3D floor plan",
-    "caption": "A renovated weatherboard bungalow: period front rooms, a new kitchen and family room at the back, furnished and seen from above.",
-    "before": {
-      "src": "/v4/render-examples/gallery/g7-drawing.webp",
-      "alt": "Floor plan of a renovated three-bedroom bungalow with a deck, carport and bay-windowed lounge"
-    },
-    "after": {
-      "src": "/v4/render-examples/gallery/g7-render.webp",
-      "alt": "Furnished 3D floor plan of the bungalow seen from above, with timber floors, a bay-window lounge and a deck"
-    },
-    "aligned": true,
-    "beforeLabel": "Floor plan",
-    "afterLabel": "3D floor plan"
   }
 ]
