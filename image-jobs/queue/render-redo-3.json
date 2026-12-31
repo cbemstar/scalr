@@ -1,0 +1,42 @@
+{
+ "model": "gemini-nano-banana-3",
+ "size": "4K",
+ "aspectRatio": "3:2",
+ "images": [
+  {
+   "name": "living-b",
+   "inputs": [
+    "image-jobs/in/redo/living2.jpg"
+   ],
+   "prompt": "This is an accurate 3D model of a real room, rendered with plain placeholder materials. Turn it into a finished real-estate photograph of the built room. Treat the model as the survey: keep the exact camera position, lens, framing and perspective, and keep every wall, corner, opening, window, door, bench, cabinet and piece of furniture in exactly the same place, at the same size and in the same number. Do not add, remove, move, mirror or resize any wall, window, door or opening, and do not add any window or door that is not in the model. Only replace the plain materials with real ones and add true-to-life light, texture, wear and small everyday objects. The view: the open-plan living, dining and kitchen of a new single-level New Zealand home. On the left wall, one long low two-pane window above the kitchen bench, with a sink and a black tap under it and a hob beside it. A tall charcoal oven cabinet in the far corner. In the far wall, one set of black-framed sliding doors with exactly four panels, looking out to a concrete patio, lawn, native planting and a dark timber fence. The wall to the right of the sliding doors is plain, with no window and no opening. Exactly four stools at the white stone island, one long timber dining table with six chairs, one L-shaped sofa and one low coffee table. Materials: wide oak boards, warm white plaster walls and flat white ceiling with small recessed downlights, charcoal timber-veneer cabinets, softly veined white stone, a textured linen sofa with one rust and one sage cushion, a wool rug, solid oak table and chairs. The sofa is fully upholstered in one plain linen on every side, arms included, with no black parts. Leave out the plant leaf cut off at the right edge, so the wall there is plain. Late morning sun coming through the sliding doors across the floor. It must read as a real interiors photograph on a full-frame camera with a 24 mm lens: straight verticals, natural colour, neutral white balance, bright daylight balanced with the view outside, soft shadow edges, fine surface texture, slight imperfections. Not a video game, not plastic, no glow, no orange cast. No people. No text, letters, numbers, labels, logos or watermarks."
+  },
+  {
+   "name": "kitchen-b",
+   "inputs": [
+    "image-jobs/in/redo/kitchen2.jpg"
+   ],
+   "prompt": "This is a finished photograph. Make only the small corrections listed here and return the same photograph otherwise unchanged: same camera, framing, sharpness, colour, light and every other object in exactly the same place. Correction: through the glass of the black sliding door on the right wall, the view must be a covered patio that ends in a solid, plain, full-height outside wall of the same house, painted warm white, running from the timber deck up to the patio's timber-lined ceiling and filling the whole view through the glass. So remove the hedge, garden, lawn, sky and neighbour's roof that show through that glass, and show the plain wall, the deck boards at its foot and one simple planter in soft daylight instead. The kitchen window over the sink keeps its garden view. Everything not mentioned stays exactly as it is. No people. No text, letters, numbers, logos or watermarks."
+  },
+  {
+   "name": "bach-b",
+   "inputs": [
+    "image-jobs/in/redo/bach2.jpg"
+   ],
+   "prompt": "This is a finished photograph. Make only the small corrections listed here and return the same photograph otherwise unchanged: same camera, framing, sharpness, colour, light and every other object in exactly the same place. Correction: the wide white door to the deck is one set of four sliding panels, with its two middle panels slid open behind the two outer panels. It is not a pair of hinged doors. So remove the lever handle and keyhole at the left panel, and remove every hinge from the two white posts beside the opening. Each side shows two slim white sliding frames, one just behind the other, flat in line with the wall, sitting on a straight sliding track with a second track line running across the floor of the opening and along the head of the frame. The width of the opening and the view through it stay the same. Everything not mentioned stays exactly as it is. No people. No text, letters, numbers, logos or watermarks."
+  },
+  {
+   "name": "block-b",
+   "inputs": [
+    "image-jobs/in/redo/block2.jpg"
+   ],
+   "prompt": "This is a finished photograph. Make only the small corrections listed here and return the same photograph otherwise unchanged: same camera, framing, sharpness, colour, light and every other object in exactly the same place. Corrections: 1) In the wire fence between the lawn and the paddock, near its far right end just in front of the flax bushes, add one closed galvanised steel farm gate with two timber gate posts, the same width and height as the gate already standing left of the water trough. 2) In the line of fence posts that runs from the trough corner towards the bottom right of the picture, add one closed galvanised steel farm gate of the same size between the first two posts, just to the right of the trough corner. 3) The cattle stop where the drive meets the road is a steel grid of parallel round rails across a dark pit, with a low white rail at each side. 4) The water in the concrete trough is clear and empty, with nothing in it. Everything not mentioned stays exactly as it is. No people. No text, letters, numbers, logos or watermarks."
+  },
+  {
+   "name": "top-b",
+   "inputs": [
+    "image-jobs/in/redo/top2.jpg"
+   ],
+   "prompt": "This is a finished photograph. Make only the small corrections listed here and return the same photograph otherwise unchanged: same camera, framing, sharpness, colour, light and every other object in exactly the same place. This is a roof-off view from straight above. Corrections: 1) In the laundry, at the right of the picture, there are exactly two white appliances side by side, a washing machine and a dryer, then the bench with the sink. Remove the third, cut-off white appliance against the left wall, and fill the dark gap behind the machines with the white wall. 2) In the bathroom, the walk-in shower keeps its corner position, with one fixed clear glass panel on its long side and its short left side fully open to walk in, with no glass there. Do not change any wall, door, window or doorway. Everything not mentioned stays exactly as it is. No people. No text, letters, numbers, logos or watermarks."
+  }
+ ]
+}
