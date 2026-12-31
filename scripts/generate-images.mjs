@@ -27,11 +27,12 @@ const outRoot = path.join(root, "image-jobs/out")
 const key = process.env.GEMINI_API_KEY
 const MAX_IMAGES = Number(process.env.MAX_IMAGES || 12)
 const DEFAULT_MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-3-pro-image"
-const MODELS = /^gemini-[a-z0-9.-]*image[a-z0-9.-]*$/
+const MODELS = /^gemini-[a-z0-9.-]*(image|nano-banana)[a-z0-9.-]*$/
 const SIZES = new Set(["1K", "2K", "4K"])
 const RATIOS = new Set(["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"])
 // Rough USD per output image on Google's paid tier (pricing page, Dec 2026), for the run summary only.
 const PRICE = {
+  "gemini-nano-banana-3": { "1K": 0.034, "2K": 0.051, "4K": 0.113 },
   "gemini-3-pro-image": { "1K": 0.134, "2K": 0.134, "4K": 0.24 },
   "gemini-3.1-flash-image": { "1K": 0.067, "2K": 0.101, "4K": 0.151 },
 }
